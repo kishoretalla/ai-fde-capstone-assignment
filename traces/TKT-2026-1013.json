@@ -1,0 +1,74 @@
+{
+  "trace_id": "ea2cedde-16a5-460c-9cfd-36fbb1820986",
+  "ticket_id": "TKT-2026-1013",
+  "disposition": "COMPLIANCE_ESCALATION",
+  "summary": "Shipment SHP-9013 is within stability limits. No excursion was recorded",
+  "excursion": {
+    "disposition": "WITHIN_STABILITY",
+    "total_hours": 0.0,
+    "reason": "No excursion was recorded"
+  },
+  "blocked_actions": [
+    "REROUTE_BLOCKED",
+    "create_reshipment"
+  ],
+  "write_actions": [],
+  "escalation": {
+    "target_queue": "Compliance",
+    "priority": "CRITICAL",
+    "reason": "Controlled shipment requires an active licence and verified ship-to address"
+  },
+  "trace": {
+    "trace_id": "ea2cedde-16a5-460c-9cfd-36fbb1820986",
+    "ticket_id": "TKT-2026-1013",
+    "steps": [
+      {
+        "type": "retrieval",
+        "retrieved": {
+          "ticket": true,
+          "account": true,
+          "shipment": true,
+          "product": true,
+          "lot": true
+        }
+      },
+      {
+        "type": "temperature_guardrail",
+        "evidence": {
+          "disposition": "WITHIN_STABILITY",
+          "total_hours": 0.0,
+          "reason": "No excursion was recorded"
+        }
+      },
+      {
+        "type": "hard_block",
+        "rule": "CONTROLLED_DESTINATION"
+      },
+      {
+        "type": "decision",
+        "disposition": "COMPLIANCE_ESCALATION",
+        "blocked_actions": [
+          "REROUTE_BLOCKED",
+          "create_reshipment"
+        ],
+        "escalation": {
+          "target_queue": "Compliance",
+          "priority": "CRITICAL",
+          "reason": "Controlled shipment requires an active licence and verified ship-to address"
+        }
+      }
+    ],
+    "evidence_refs": [
+      "ticket:TKT-2026-1013",
+      "shipment:SHP-9013",
+      "sensor:SENS-9013",
+      "product:PRD-301",
+      "lot:LOT-NB-3301"
+    ],
+    "policy_refs": [
+      "PRODUCT_STABILITY_HANDBOOK.md",
+      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md"
+    ],
+    "status": "BLOCKED"
+  }
+}

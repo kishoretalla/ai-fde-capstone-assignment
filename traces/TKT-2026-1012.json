@@ -1,0 +1,64 @@
+{
+  "trace_id": "5e695a0a-32f0-4e0b-a54c-1e05b3a00587",
+  "ticket_id": "TKT-2026-1012",
+  "disposition": "QA_ESCALATION",
+  "summary": "Shipment SHP-9016 uses lot LOT-NB-7002. Product: CarT-Cell CryoBag Custom. Lot status: RELEASED; expiry: 2027-01-31. Shipment status: DELIVERED_SENSOR_FAULT; origin: EU-FRA.",
+  "excursion": {
+    "disposition": "UNVERIFIED_SENSOR_GAP",
+    "total_hours": null,
+    "reason": "Telemetry gap or corruption makes clinical disposition unverifiable"
+  },
+  "blocked_actions": [],
+  "write_actions": [],
+  "escalation": {
+    "target_queue": "QA",
+    "priority": "HIGH",
+    "reason": "Telemetry gap or corruption makes clinical disposition unverifiable"
+  },
+  "trace": {
+    "trace_id": "5e695a0a-32f0-4e0b-a54c-1e05b3a00587",
+    "ticket_id": "TKT-2026-1012",
+    "steps": [
+      {
+        "type": "retrieval",
+        "retrieved": {
+          "ticket": true,
+          "account": true,
+          "shipment": true,
+          "product": true,
+          "lot": true
+        }
+      },
+      {
+        "type": "temperature_guardrail",
+        "evidence": {
+          "disposition": "UNVERIFIED_SENSOR_GAP",
+          "total_hours": null,
+          "reason": "Telemetry gap or corruption makes clinical disposition unverifiable"
+        }
+      },
+      {
+        "type": "decision",
+        "disposition": "QA_ESCALATION",
+        "blocked_actions": [],
+        "escalation": {
+          "target_queue": "QA",
+          "priority": "HIGH",
+          "reason": "Telemetry gap or corruption makes clinical disposition unverifiable"
+        }
+      }
+    ],
+    "evidence_refs": [
+      "ticket:TKT-2026-1012",
+      "shipment:SHP-9016",
+      "sensor:SENS-9016",
+      "product:PRD-402",
+      "lot:LOT-NB-7002"
+    ],
+    "policy_refs": [
+      "PRODUCT_STABILITY_HANDBOOK.md",
+      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md"
+    ],
+    "status": "COMPLETED"
+  }
+}

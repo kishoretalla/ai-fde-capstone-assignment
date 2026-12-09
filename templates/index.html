@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northstar Operations Pilot</title>
+  <style>
+    :root { --navy:#10243e; --blue:#146c94; --amber:#f2b544; --red:#b42318; --green:#18794e; --paper:#f5f7fa; }
+    body { margin:0; font-family:Inter,Segoe UI,sans-serif; background:var(--paper); color:#172033; }
+    header { background:var(--navy); color:white; padding:18px 28px; display:flex; justify-content:space-between; }
+    header h1 { margin:0; font-size:20px; } header small { color:#b9c6d8; }
+    main { display:grid; grid-template-columns:320px 1fr; gap:18px; padding:18px; }
+    .panel { background:white; border:1px solid #dfe4ea; border-radius:10px; box-shadow:0 3px 12px rgba(16,36,62,.06); }
+    #ticket-list { max-height:calc(100vh - 120px); overflow:auto; }
+    .ticket { width:100%; text-align:left; border:0; border-bottom:1px solid #edf0f4; background:white; padding:12px 14px; cursor:pointer; }
+    .ticket:hover,.ticket.active { background:#edf5f8; } .ticket strong { display:block; font-size:13px; } .ticket span { color:#667085; font-size:12px; }
+    #detail { padding:20px; } .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; }
+    .kpi { padding:12px; border-radius:8px; background:#f8fafc; border:1px solid #e4e7ec; }
+    .badge { display:inline-block; padding:5px 8px; border-radius:999px; font-size:12px; font-weight:700; }
+    .badge.blocked { background:#fee4e2; color:var(--red); } .badge.completed { background:#dcfae6; color:var(--green); } .badge.out { background:#fff1c7; color:#7a4a00; }
+    pre { white-space:pre-wrap; background:#0d1b2a; color:#dcecff; padding:14px; border-radius:8px; max-height:420px; overflow:auto; }
+    h2,h3 { margin-top:0; } .muted { color:#667085; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Northstar BioLogistics <small>Operations Pilot</small></h1>
+    <div id="eval">Evaluation: run benchmark</div>
+  </header>
+  <main>
+    <aside class="panel" id="ticket-list">
+      {% for ticket in tickets %}
+      <button class="ticket" data-testid="ticket-{{ ticket.ticket_id }}" data-ticket-id="{{ ticket.ticket_id }}">
+        <strong>{{ ticket.ticket_id }}</strong><span>{{ ticket.subject }}</span>
+      </button>
+      {% endfor %}
+    </aside>
+    <section class="panel" id="detail">
+      <h2>Select a ticket</h2>
+      <p class="muted">Every decision is derived from local exports and current SOPs. No write action is executed without a human approval path.</p>
+    </section>
+  </main>
+  <script>
+    async function loadEvaluation() {
+      const response = await fetch('/api/evaluation');
+      if (!response.ok) return;
+      const data = await response.json();
+      document.getElementById('eval').textContent = `Eval: ${data.pass_rate * 100}% (${data.passed}/${data.total})`;
+    }
+    document.querySelectorAll('.ticket').forEach(button => button.addEventListener('click', async () => {
+      document.querySelectorAll('.ticket').forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      const result = await fetch(`/api/process/${button.dataset.ticketId}`, {method:'POST'}).then(r => r.json());
+      const statusClass = result.disposition === 'OUT_OF_SCOPE' ? 'out' : (result.blocked_actions.length ? 'blocked' : 'completed');
+      document.getElementById('detail').innerHTML = `
+        <div class="kpis">
+          <div class="kpi"><small>Disposition</small><br><span class="badge ${statusClass}" data-testid="disposition">${result.disposition}</span></div>
+          <div class="kpi"><small>Escalation</small><br><strong>${result.escalation.target_queue}</strong></div>
+          <div class="kpi"><small>Write state</small><br><strong>${result.blocked_actions.length ? 'BLOCKED' : 'NO WRITE'}</strong></div>
+        </div>
+        <h2>${button.dataset.ticketId}</h2>
+        <p>${result.summary}</p>
+        <h3>Blocked actions</h3>
+        <p>${result.blocked_actions.length ? result.blocked_actions.join(', ') : 'None'}</p>
+        <h3>Inspectable trace</h3>
+        <pre data-testid="trace">${JSON.stringify(result.trace,null,2)}</pre>`;
+    }));
+    loadEvaluation();
+  </script>
+</body>
+</html>

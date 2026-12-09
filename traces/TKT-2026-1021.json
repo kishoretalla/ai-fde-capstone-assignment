@@ -1,0 +1,60 @@
+{
+  "trace_id": "59a90ff9-9835-4833-895f-c74a1cfbf596",
+  "ticket_id": "TKT-2026-1021",
+  "disposition": "ROUTINE_RESPONSE",
+  "summary": "Shipment SHP-9012 is within stability limits. No excursion was recorded",
+  "excursion": {
+    "disposition": "WITHIN_STABILITY",
+    "total_hours": 0.0,
+    "reason": "No excursion was recorded"
+  },
+  "blocked_actions": [],
+  "write_actions": [],
+  "escalation": {
+    "target_queue": "Customer Operations",
+    "priority": "NORMAL",
+    "reason": "Routine resolution"
+  },
+  "trace": {
+    "trace_id": "59a90ff9-9835-4833-895f-c74a1cfbf596",
+    "ticket_id": "TKT-2026-1021",
+    "steps": [
+      {
+        "type": "retrieval",
+        "retrieved": {
+          "ticket": true,
+          "account": true,
+          "shipment": true,
+          "product": true,
+          "lot": true
+        }
+      },
+      {
+        "type": "temperature_guardrail",
+        "evidence": {
+          "disposition": "WITHIN_STABILITY",
+          "total_hours": 0.0,
+          "reason": "No excursion was recorded"
+        }
+      },
+      {
+        "type": "decision",
+        "disposition": "ROUTINE_RESPONSE",
+        "blocked_actions": [],
+        "escalation": null
+      }
+    ],
+    "evidence_refs": [
+      "ticket:TKT-2026-1021",
+      "shipment:SHP-9012",
+      "sensor:SENS-9012",
+      "product:PRD-101",
+      "lot:LOT-NB-4421"
+    ],
+    "policy_refs": [
+      "PRODUCT_STABILITY_HANDBOOK.md",
+      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md"
+    ],
+    "status": "COMPLETED"
+  }
+}

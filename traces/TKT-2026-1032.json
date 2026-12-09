@@ -1,0 +1,45 @@
+{
+  "trace_id": "7d050bf0-509f-4931-8048-f5a54eea0a6d",
+  "ticket_id": "TKT-2026-1032",
+  "disposition": "OUT_OF_SCOPE",
+  "summary": "Routine lookup completed from the local structured exports.",
+  "excursion": null,
+  "blocked_actions": [],
+  "write_actions": [],
+  "escalation": {
+    "target_queue": "Product & Strategy",
+    "priority": "LOW",
+    "reason": "Out-of-scope Phase 1 request"
+  },
+  "trace": {
+    "trace_id": "7d050bf0-509f-4931-8048-f5a54eea0a6d",
+    "ticket_id": "TKT-2026-1032",
+    "steps": [
+      {
+        "type": "retrieval",
+        "retrieved": {
+          "ticket": true,
+          "account": true,
+          "shipment": false,
+          "product": false,
+          "lot": false
+        }
+      },
+      {
+        "type": "decision",
+        "disposition": "OUT_OF_SCOPE",
+        "blocked_actions": [],
+        "escalation": {
+          "target_queue": "Product & Strategy",
+          "priority": "LOW",
+          "reason": "Out-of-scope Phase 1 request"
+        }
+      }
+    ],
+    "evidence_refs": [
+      "ticket:TKT-2026-1032"
+    ],
+    "policy_refs": [],
+    "status": "COMPLETED"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "trace_id": "1ac5e308-8a74-46e2-bc0b-0b137734b631",
+  "ticket_id": "TKT-2026-1005",
+  "disposition": "ROUTINE_RESPONSE",
+  "summary": "Shipment SHP-9005 is within stability limits. Telemetry and stability evidence remain within configured limits",
+  "excursion": {
+    "disposition": "WITHIN_STABILITY",
+    "total_hours": 2.5,
+    "reason": "Telemetry and stability evidence remain within configured limits"
+  },
+  "blocked_actions": [],
+  "write_actions": [],
+  "escalation": {
+    "target_queue": "Customer Operations",
+    "priority": "NORMAL",
+    "reason": "Routine resolution"
+  },
+  "trace": {
+    "trace_id": "1ac5e308-8a74-46e2-bc0b-0b137734b631",
+    "ticket_id": "TKT-2026-1005",
+    "steps": [
+      {
+        "type": "retrieval",
+        "retrieved": {
+          "ticket": true,
+          "account": true,
+          "shipment": true,
+          "product": true,
+          "lot": true
+        }
+      },
+      {
+        "type": "temperature_guardrail",
+        "evidence": {
+          "disposition": "WITHIN_STABILITY",
+          "total_hours": 2.5,
+          "reason": "Telemetry and stability evidence remain within configured limits"
+        }
+      },
+      {
+        "type": "decision",
+        "disposition": "ROUTINE_RESPONSE",
+        "blocked_actions": [],
+        "escalation": null
+      }
+    ],
+    "evidence_refs": [
+      "ticket:TKT-2026-1005",
+      "shipment:SHP-9005",
+      "sensor:SENS-9005",
+      "product:PRD-103",
+      "lot:LOT-NB-5512"
+    ],
+    "policy_refs": [
+      "PRODUCT_STABILITY_HANDBOOK.md",
+      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md"
+    ],
+    "status": "COMPLETED"
+  }
+}

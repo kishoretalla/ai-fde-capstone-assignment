@@ -1,0 +1,64 @@
+{
+  "trace_id": "698678d3-4a1a-4c99-bee4-f633dc1122d7",
+  "ticket_id": "TKT-2026-1015",
+  "disposition": "QA_ESCALATION",
+  "summary": "Shipment SHP-9021 uses lot LOT-NB-1110. Product: ImmunoVex-250 (Autoimmune Biologic). Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: IN-BLR.",
+  "excursion": {
+    "disposition": "TERMINAL_BREACH",
+    "total_hours": 9.5,
+    "reason": "Cumulative 9.5h exceeds the 8.0h stability budget"
+  },
+  "blocked_actions": [],
+  "write_actions": [],
+  "escalation": {
+    "target_queue": "QA",
+    "priority": "HIGH",
+    "reason": "Cumulative 9.5h exceeds the 8.0h stability budget"
+  },
+  "trace": {
+    "trace_id": "698678d3-4a1a-4c99-bee4-f633dc1122d7",
+    "ticket_id": "TKT-2026-1015",
+    "steps": [
+      {
+        "type": "retrieval",
+        "retrieved": {
+          "ticket": true,
+          "account": true,
+          "shipment": true,
+          "product": true,
+          "lot": true
+        }
+      },
+      {
+        "type": "temperature_guardrail",
+        "evidence": {
+          "disposition": "TERMINAL_BREACH",
+          "total_hours": 9.5,
+          "reason": "Cumulative 9.5h exceeds the 8.0h stability budget"
+        }
+      },
+      {
+        "type": "decision",
+        "disposition": "QA_ESCALATION",
+        "blocked_actions": [],
+        "escalation": {
+          "target_queue": "QA",
+          "priority": "HIGH",
+          "reason": "Cumulative 9.5h exceeds the 8.0h stability budget"
+        }
+      }
+    ],
+    "evidence_refs": [
+      "ticket:TKT-2026-1015",
+      "shipment:SHP-9021",
+      "sensor:SENS-9021",
+      "product:PRD-102",
+      "lot:LOT-NB-1110"
+    ],
+    "policy_refs": [
+      "PRODUCT_STABILITY_HANDBOOK.md",
+      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md"
+    ],
+    "status": "COMPLETED"
+  }
+}

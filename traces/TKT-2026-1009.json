@@ -1,0 +1,64 @@
+{
+  "trace_id": "c4b1acd7-ea92-4f86-8a10-5cbdb5d3082e",
+  "ticket_id": "TKT-2026-1009",
+  "disposition": "QA_ESCALATION",
+  "summary": "Shipment SHP-9009 uses lot LOT-NB-1119. Product: OphthaVEGF-20 Microvial. Lot status: RELEASED; expiry: 2027-05-31. Shipment status: DELIVERED_EXCURSION; origin: IN-BLR.",
+  "excursion": {
+    "disposition": "FREEZE_BREACH",
+    "total_hours": 1.2,
+    "reason": "Recorded temperature -1.2 C violates the zero-tolerance freeze rule"
+  },
+  "blocked_actions": [],
+  "write_actions": [],
+  "escalation": {
+    "target_queue": "QA",
+    "priority": "HIGH",
+    "reason": "Recorded temperature -1.2 C violates the zero-tolerance freeze rule"
+  },
+  "trace": {
+    "trace_id": "c4b1acd7-ea92-4f86-8a10-5cbdb5d3082e",
+    "ticket_id": "TKT-2026-1009",
+    "steps": [
+      {
+        "type": "retrieval",
+        "retrieved": {
+          "ticket": true,
+          "account": true,
+          "shipment": true,
+          "product": true,
+          "lot": true
+        }
+      },
+      {
+        "type": "temperature_guardrail",
+        "evidence": {
+          "disposition": "FREEZE_BREACH",
+          "total_hours": 1.2,
+          "reason": "Recorded temperature -1.2 C violates the zero-tolerance freeze rule"
+        }
+      },
+      {
+        "type": "decision",
+        "disposition": "QA_ESCALATION",
+        "blocked_actions": [],
+        "escalation": {
+          "target_queue": "QA",
+          "priority": "HIGH",
+          "reason": "Recorded temperature -1.2 C violates the zero-tolerance freeze rule"
+        }
+      }
+    ],
+    "evidence_refs": [
+      "ticket:TKT-2026-1009",
+      "shipment:SHP-9009",
+      "sensor:SENS-9009",
+      "product:PRD-108",
+      "lot:LOT-NB-1119"
+    ],
+    "policy_refs": [
+      "PRODUCT_STABILITY_HANDBOOK.md",
+      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md"
+    ],
+    "status": "COMPLETED"
+  }
+}

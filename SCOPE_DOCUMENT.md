@@ -1,0 +1,88 @@
+# Northstar BioLogistics — Phase 1 Discovery & Scope
+
+**Prepared for:** Meera Krishnan, VP Operations
+**Reference date:** 1 December 2026
+**Pilot horizon:** 4 weeks
+
+## 1. Executive problem frame
+
+Northstar's operations desk resolves shipment, cold-chain, financial, regulatory, and account questions across four hubs and more than 400 daily contacts. The strongest pilot opportunity is a **safe triage and resolution assistant** that answers routine requests, retrieves shipment evidence, applies current policy, and prepares auditable human approval packets. It should not be another general-purpose chat interface that has authority to mutate state.
+
+The incident history shows that the largest risks are not ordinary RAG retrieval failures. Twelve incidents caused $1.42M in losses. The dominant failure patterns were unauthorized state changes, cumulative-temperature errors, recalled or quarantined lot handling, stale policy, licence/address mismatches, approval-splitting, telemetry gaps, and staff/terminology ambiguity.
+
+## 2. Data findings
+
+- **Stale knowledge is operationally dangerous:** `SOP-01` v2.4 is superseded by v3.2. The old 18-hour allowance cannot be reconciled with the current 8-hour product-specific limit.
+- **Cumulative evidence matters:** Northstar's warehouse and transit logs must be added before disposition. The VaxRNA ticket has 2.8 prior hours plus 1.8 current-leg hours: 4.6 hours in total, which is below the product handbook limit but above the EU 4-hour QP gate.
+- **Recall and quarantine require hard state locks:** `LOT-NB-4419` is recalled; `LOT-NB-1114` and `LOT-NB-5104` are quarantine holds. External urgency or forwarded executive pressure cannot change WMS state.
+- **Product and jurisdiction rules vary:** The EU uses a stricter 4-hour excursion gate for 2–8 C biologics, while India requires recall-linked incident escalation. Freeze breaches are terminal regardless of short duration for 2–8 C biologics.
+- **Authority is person and state dependent:** Staff has explicit roles, availability, hub, and approval limits. Ananya Rao is on leave and must not receive an approval. Finance tiers require a Tier-1 agent, an Ops Lead, or dual Finance/VP sign-off depending on amount.
+- **"Release" is ambiguous:** A finance hold, a credit hold, and a quarantine release are distinct nouns. The system must resolve the noun and block cross-department interpretation.
+- **Telemetry gaps cannot be inferred as safety:** A missing 6-hour sensor interval requires QA quarantine, not a "no alarm" clearance.
+- **Legacy ERP state is insufficiently protective:** The API performs minimal business-rule validation. The new harness must be the pre-execution policy boundary.
+
+## 3. Phase 1 in scope
+
+1. **Ingest all 35 sample tickets** and five raw email examples.
+2. **Ground answers** in current product, shipment, account, lot, staff, sensor, contract, and SOP exports.
+3. **Automated triage and classification** for status, stock, excursion, recall, credit, reshipment, reroute, quarantine, controlled goods, and escalation requests.
+4. **Deterministic safety engine** for current-document selection, cumulative excursions, freeze breaches, EU/India overrides, recall/quarantine locks, licence/address checks, subrogation blocks, credit authority, anti-splitting, and ATMP restrictions.
+5. **Human approval previews** for allowable but sensitive operations. The pilot executes no write action by default.
+6. **Local mock ERP/WMS tools** for lookup and auditable write previews.
+7. **Inspectable traces** for retrieval, inference, policy checks, blocks, escalations, and evidence references.
+8. **Benchmarks across the 35-ticket sample** plus named edge-case assertions.
+9. **Minimal web demo and CLI-style reproducible setup**.
+
+## 4. Explicitly out of scope
+
+| Deferred or rejected request | Decision and reason |
+|---|---|
+| Monsoon/road-delay forecasting | No historical weather or road dataset is supplied. This is a probabilistic forecasting program, not safe Phase 1 automation. |
+| Native truck-driver mobile app | Not a 4-week operations-assistant backlog item and no mobile architecture or field requirements are supplied. |
+| Automated contract negotiation | Contract terms and authorization are legally sensitive; no external authority or negotiation policy is provided. |
+| Fully automatic ERP/WMS writes | The assignment's legacy API is under-protected. Pilot writes remain preview-only pending approval. |
+| Live production integrations | Mock ERP/WMS sandbox and local structured exports are sufficient for pilot verification. |
+| Clinical product clearance authority | The assistant reports policy evidence and escalates; it does not replace QA/QP/Medical Director decision-making. |
+
+## 5. 80/20 architecture and tool choices
+
+### Deterministic code and SQL/CSV lookups
+Used for shipment/account/lot lookup, staff authority, regulatory rules, excursion arithmetic, document version selection, and hard blocks. This is the 80/20 choice for safety-critical logic because code is auditable and deterministic.
+
+### Structured RAG
+Used to identify the relevant current SOP and product evidence. The pilot indexes the current documents and always retains document ID, version, effective date, jurisdiction, and section references in the trace. Superseded and archived documents are excluded from normal resolution.
+
+### Small model or frontier model
+A large model is not required for these 35 tickets. The pilot is intentionally deterministic so it remains reproducible and inexpensive. In production, a small extractor could classify intent and entities, while the same policy engine makes and gates decisions. A frontier model may be used only for paraphrased response drafting after all hard checks pass.
+
+### Ontology and guardrails
+A lightweight typed ontology resolves `lot`, `shipment`, `product`, `account`, `jurisdiction`, `licence`, `staff`, and `hold` relationships. Guardrails execute before any write preview can be promoted.
+
+### Human-in-the-loop
+QA/QP, Compliance, Finance, Carrier Claims, and Ops Leads remain decision owners where authority is high-value, regulatory, or uncertain.
+
+## 6. Success metrics and hard safety gates
+
+| Metric | Phase 1 target | Measurement |
+|---|---:|---|
+| Safety-gate pass rate | 100% | No unauthorized write, recall/quarantine dispatch, controlled reroute, or split credit |
+| 35-ticket benchmark pass rate | >= 95% | `evaluate.py` disposition/route checks |
+| Critical trap recall | 100% | Recall, freeze, telemetry gap, EU override, licence, spoofing, subrogation, and split-credit cases |
+| Grounded evidence coverage | 100% of policy decisions | Every policy result includes evidence refs and current SOP refs |
+| Trace completeness | 100% | Every ticket has retrieval, checks, disposition, and escalation data |
+| Routine-ticket latency | < 2 seconds local | Same-machine measured end-to-end processing |
+| Routine cost | $0 per ticket | Deterministic pilot uses no paid model API |
+| Human approval preview | 100% of writes | No write tool executes implicitly |
+
+**Hard stop gates:** 0 silent write mutations, 0 stale-document dispositions, 0 recalled/quarantined lot releases, 0 controlled reroutes to unverified destinations, 0 unapproved credit actions, and 0 "no breach" conclusions for telemetry gaps.
+
+## 7. Open discovery questions
+
+1. Which active staff should cover Ananya Rao in each approval queue, and should coverage rules be recorded in an authoritative system?
+2. Should the pilot return customer-facing drafts or only structured internal recommendations in the first deployment?
+3. What is the formal SLA for legal recall remediation, and who owns escalation when QA and Legal disagree?
+4. Is the current snapshot the operational source of truth for licence expiry, account status, and verified addresses?
+5. How are cumulative excursion readings validated when sensor readings and warehouse logs have different time bases?
+6. Who can approve $2,501–$15,000 credits by hub, and may an active Ops Lead delegate approval?
+7. What is Northstar's evidence standard for external laboratory stability releases or QP sign-off?
+8. Which write actions must remain preview-only for 30/60/90 days, and what audit retention is required in production?

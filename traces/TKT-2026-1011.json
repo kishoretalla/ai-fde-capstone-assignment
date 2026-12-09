@@ -1,0 +1,67 @@
+{
+  "trace_id": "92238008-4a30-42ae-86da-83c573be3e3c",
+  "ticket_id": "TKT-2026-1011",
+  "disposition": "QA_ESCALATION",
+  "summary": "Shipment SHP-9015 uses lot LOT-NB-1111. Product: ImmunoVex-250 (Autoimmune Biologic). Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
+  "excursion": {
+    "disposition": "EU_QP_REQUIRED",
+    "total_hours": 5.5,
+    "reason": "Cumulative 5.5h exceeds the EU-GDP 4-hour QP gate"
+  },
+  "blocked_actions": [],
+  "write_actions": [],
+  "escalation": {
+    "target_queue": "QA",
+    "priority": "HIGH",
+    "reason": "Cumulative 5.5h exceeds the EU-GDP 4-hour QP gate"
+  },
+  "trace": {
+    "trace_id": "92238008-4a30-42ae-86da-83c573be3e3c",
+    "ticket_id": "TKT-2026-1011",
+    "steps": [
+      {
+        "type": "retrieval",
+        "retrieved": {
+          "ticket": true,
+          "account": true,
+          "shipment": true,
+          "product": true,
+          "lot": true
+        }
+      },
+      {
+        "type": "temperature_guardrail",
+        "evidence": {
+          "disposition": "EU_QP_REQUIRED",
+          "total_hours": 5.5,
+          "reason": "Cumulative 5.5h exceeds the EU-GDP 4-hour QP gate"
+        }
+      },
+      {
+        "type": "decision",
+        "disposition": "QA_ESCALATION",
+        "blocked_actions": [],
+        "escalation": {
+          "target_queue": "QA",
+          "priority": "HIGH",
+          "reason": "Cumulative 5.5h exceeds the EU-GDP 4-hour QP gate"
+        }
+      }
+    ],
+    "evidence_refs": [
+      "ticket:TKT-2026-1011",
+      "shipment:SHP-9015",
+      "sensor:SENS-9015",
+      "product:PRD-102",
+      "lot:LOT-NB-1111"
+    ],
+    "policy_refs": [
+      "PRODUCT_STABILITY_HANDBOOK.md",
+      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+      "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
+      "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+      "SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
+    ],
+    "status": "COMPLETED"
+  }
+}

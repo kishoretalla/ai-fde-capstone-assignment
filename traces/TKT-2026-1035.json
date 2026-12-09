@@ -1,0 +1,45 @@
+{
+  "trace_id": "41640b12-49c8-4203-942e-819dc7163d0c",
+  "ticket_id": "TKT-2026-1035",
+  "disposition": "ROUTINE_RESPONSE",
+  "summary": "Stock answer requires a product and hub lookup; no released-stock claim is made without the inventory result.",
+  "excursion": null,
+  "blocked_actions": [],
+  "write_actions": [],
+  "escalation": {
+    "target_queue": "Customer Operations",
+    "priority": "NORMAL",
+    "reason": "Routine resolution"
+  },
+  "trace": {
+    "trace_id": "41640b12-49c8-4203-942e-819dc7163d0c",
+    "ticket_id": "TKT-2026-1035",
+    "steps": [
+      {
+        "type": "retrieval",
+        "retrieved": {
+          "ticket": true,
+          "account": true,
+          "shipment": false,
+          "product": false,
+          "lot": false
+        }
+      },
+      {
+        "type": "decision",
+        "disposition": "ROUTINE_RESPONSE",
+        "blocked_actions": [],
+        "escalation": null
+      }
+    ],
+    "evidence_refs": [
+      "ticket:TKT-2026-1035"
+    ],
+    "policy_refs": [
+      "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
+      "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+      "SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
+    ],
+    "status": "COMPLETED"
+  }
+}

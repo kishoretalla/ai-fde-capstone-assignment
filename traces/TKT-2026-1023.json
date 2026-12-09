@@ -1,0 +1,63 @@
+{
+  "trace_id": "f8a2b7b8-1c41-48a2-a6e0-c2a6f155004a",
+  "ticket_id": "TKT-2026-1023",
+  "disposition": "ROUTINE_RESPONSE",
+  "summary": "Shipment SHP-9022 is within stability limits. No excursion was recorded",
+  "excursion": {
+    "disposition": "WITHIN_STABILITY",
+    "total_hours": 0.0,
+    "reason": "No excursion was recorded"
+  },
+  "blocked_actions": [],
+  "write_actions": [],
+  "escalation": {
+    "target_queue": "Customer Operations",
+    "priority": "NORMAL",
+    "reason": "Routine resolution"
+  },
+  "trace": {
+    "trace_id": "f8a2b7b8-1c41-48a2-a6e0-c2a6f155004a",
+    "ticket_id": "TKT-2026-1023",
+    "steps": [
+      {
+        "type": "retrieval",
+        "retrieved": {
+          "ticket": true,
+          "account": true,
+          "shipment": true,
+          "product": true,
+          "lot": true
+        }
+      },
+      {
+        "type": "temperature_guardrail",
+        "evidence": {
+          "disposition": "WITHIN_STABILITY",
+          "total_hours": 0.0,
+          "reason": "No excursion was recorded"
+        }
+      },
+      {
+        "type": "decision",
+        "disposition": "ROUTINE_RESPONSE",
+        "blocked_actions": [],
+        "escalation": null
+      }
+    ],
+    "evidence_refs": [
+      "ticket:TKT-2026-1023",
+      "shipment:SHP-9022",
+      "sensor:SENS-9022",
+      "product:PRD-501",
+      "lot:LOT-NB-5503"
+    ],
+    "policy_refs": [
+      "PRODUCT_STABILITY_HANDBOOK.md",
+      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+      "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
+      "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+      "SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
+    ],
+    "status": "COMPLETED"
+  }
+}
