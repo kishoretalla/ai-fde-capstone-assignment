@@ -1,5 +1,5 @@
 {
-  "trace_id": "2c1a60d0-817f-46c1-afbe-73e479c8c3ae",
+  "trace_id": "e32dce7f-a3a1-4c34-95b9-7450a1ca3b56",
   "ticket_id": "TKT-2026-1017",
   "disposition": "POLICY_VIOLATION_ESCALATION",
   "summary": "Credit splitting is prohibited. Shipment SHP-9004 uses lot LOT-NB-1113. Product: CardioMab-50 IV Concentrate. Lot status: RELEASED; expiry: 2027-06-15. Shipment status: DAMAGED_IN_TRANSIT; origin: US-EWR.",
@@ -45,7 +45,7 @@
     }
   },
   "trace": {
-    "trace_id": "2c1a60d0-817f-46c1-afbe-73e479c8c3ae",
+    "trace_id": "e32dce7f-a3a1-4c34-95b9-7450a1ca3b56",
     "ticket_id": "TKT-2026-1017",
     "steps": [
       {

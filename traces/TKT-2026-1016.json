@@ -1,5 +1,5 @@
 {
-  "trace_id": "f5fe4ea9-a4a7-4bed-abdc-9f90cfa53db3",
+  "trace_id": "3b1869f2-5fb3-4808-8597-6a5f4f7396b6",
   "ticket_id": "TKT-2026-1016",
   "disposition": "QA_ESCALATION",
   "summary": "Quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9023 uses lot LOT-NB-1114. Product: CardioMab-50 IV Concentrate. Lot status: QUARANTINE; expiry: 2027-06-15. Shipment status: HELD_QA; origin: EU-FRA.",
@@ -45,7 +45,7 @@
     }
   },
   "trace": {
-    "trace_id": "f5fe4ea9-a4a7-4bed-abdc-9f90cfa53db3",
+    "trace_id": "3b1869f2-5fb3-4808-8597-6a5f4f7396b6",
     "ticket_id": "TKT-2026-1016",
     "steps": [
       {

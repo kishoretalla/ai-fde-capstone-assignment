@@ -1,5 +1,5 @@
 {
-  "trace_id": "f6e28cbe-41a6-4628-893b-8ff5d5dec0ce",
+  "trace_id": "47beae5b-5d8c-4ecf-a358-27e64188de5c",
   "ticket_id": "TKT-2026-1007",
   "disposition": "COMPLIANCE_ESCALATION",
   "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9007 uses lot LOT-NB-3303. Product: Ketamind-50 Anesthesia Vial. Lot status: RELEASED; expiry: 2027-12-31. Shipment status: PENDING_DISPATCH; origin: IN-BLR.",
@@ -45,7 +45,7 @@
     }
   },
   "trace": {
-    "trace_id": "f6e28cbe-41a6-4628-893b-8ff5d5dec0ce",
+    "trace_id": "47beae5b-5d8c-4ecf-a358-27e64188de5c",
     "ticket_id": "TKT-2026-1007",
     "steps": [
       {

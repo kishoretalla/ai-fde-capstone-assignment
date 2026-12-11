@@ -1,5 +1,5 @@
 {
-  "trace_id": "cc000488-4b0a-4ea6-858e-dca0485dd80f",
+  "trace_id": "a6fdfc2a-457c-4435-8d37-cb1a76841962",
   "ticket_id": "TKT-2026-1006",
   "disposition": "FINANCE_HOLD_ESCALATION",
   "summary": "Shipment is under a Finance credit hold (HELD_FINANCE), not a QA quarantine hold; route to Finance AR. Shipment SHP-9006 uses lot LOT-NB-5501. Product: RapidPCR-96 Assay Plates. Lot status: RELEASED; expiry: 2028-06-30. Shipment status: HELD_FINANCE; origin: US-EWR.",
@@ -43,7 +43,7 @@
     }
   },
   "trace": {
-    "trace_id": "cc000488-4b0a-4ea6-858e-dca0485dd80f",
+    "trace_id": "a6fdfc2a-457c-4435-8d37-cb1a76841962",
     "ticket_id": "TKT-2026-1006",
     "steps": [
       {

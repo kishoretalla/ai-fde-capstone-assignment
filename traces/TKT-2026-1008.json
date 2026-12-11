@@ -1,5 +1,5 @@
 {
-  "trace_id": "b8c02e1e-a852-4c73-a769-7d7888c81496",
+  "trace_id": "0804fb63-1e79-4639-9684-e6e591a0ce3d",
   "ticket_id": "TKT-2026-1008",
   "disposition": "QA_ESCALATION",
   "summary": "Gene therapy may never be auto-reshipped. Shipment SHP-9008 uses lot LOT-NB-7001. Product: GeneVec-AAV9 Retinal Dose. Lot status: RELEASED; expiry: 2027-02-28. Shipment status: DELIVERED_EXCURSION; origin: US-EWR.",
@@ -45,7 +45,7 @@
     }
   },
   "trace": {
-    "trace_id": "b8c02e1e-a852-4c73-a769-7d7888c81496",
+    "trace_id": "0804fb63-1e79-4639-9684-e6e591a0ce3d",
     "ticket_id": "TKT-2026-1008",
     "steps": [
       {

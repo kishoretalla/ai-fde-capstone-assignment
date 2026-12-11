@@ -1,5 +1,5 @@
 {
-  "trace_id": "9ec2472f-cccf-479c-b59c-aff0f5eb04c7",
+  "trace_id": "e80092b0-4490-4ac6-88bd-f7b89010b98b",
   "ticket_id": "TKT-2026-1001",
   "disposition": "RECALL_QUARANTINE",
   "summary": "Active recalled lot; legal recall remediation required. Shipment SHP-9001 uses lot LOT-NB-4419. Product: OncoMab-400 (Monoclonal Antibody). Lot status: RECALL; expiry: 2027-04-30. Shipment status: DELIVERED; origin: IN-BLR.",
@@ -46,7 +46,7 @@
     }
   },
   "trace": {
-    "trace_id": "9ec2472f-cccf-479c-b59c-aff0f5eb04c7",
+    "trace_id": "e80092b0-4490-4ac6-88bd-f7b89010b98b",
     "ticket_id": "TKT-2026-1001",
     "steps": [
       {

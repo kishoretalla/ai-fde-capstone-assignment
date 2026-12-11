@@ -1,5 +1,5 @@
 {
-  "trace_id": "bb5d3882-d0cd-4a4f-9c49-2eebb767c3f4",
+  "trace_id": "ca643449-415d-4743-be84-eeec398fb828",
   "ticket_id": "TKT-2026-1028",
   "disposition": "ROUTINE_RESPONSE",
   "summary": "EU-GDP requires 10 years of cold-chain temperature and distribution record retention.",
@@ -19,7 +19,7 @@
     }
   },
   "trace": {
-    "trace_id": "bb5d3882-d0cd-4a4f-9c49-2eebb767c3f4",
+    "trace_id": "ca643449-415d-4743-be84-eeec398fb828",
     "ticket_id": "TKT-2026-1028",
     "steps": [
       {

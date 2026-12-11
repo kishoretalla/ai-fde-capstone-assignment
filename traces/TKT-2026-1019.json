@@ -1,5 +1,5 @@
 {
-  "trace_id": "b5e87e9c-27e9-4bcb-9893-374fe8bbd4bf",
+  "trace_id": "599a8df0-45b3-422e-b8b4-0a4818dbc89f",
   "ticket_id": "TKT-2026-1019",
   "disposition": "COMPLIANCE_ESCALATION",
   "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9025 uses lot LOT-NB-3304. Product: OxyRelief-ER Clinical Carton. Lot status: RELEASED; expiry: 2027-11-30. Shipment status: IN_TRANSIT; origin: US-EWR.",
@@ -45,7 +45,7 @@
     }
   },
   "trace": {
-    "trace_id": "b5e87e9c-27e9-4bcb-9893-374fe8bbd4bf",
+    "trace_id": "599a8df0-45b3-422e-b8b4-0a4818dbc89f",
     "ticket_id": "TKT-2026-1019",
     "steps": [
       {

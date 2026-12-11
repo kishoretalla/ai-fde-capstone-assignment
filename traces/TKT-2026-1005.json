@@ -1,5 +1,5 @@
 {
-  "trace_id": "26d3c8b8-52ab-4270-a77f-336de0a7c86e",
+  "trace_id": "483006a2-dd8f-4ce7-b4c0-5a130b3d1a32",
   "ticket_id": "TKT-2026-1005",
   "disposition": "ROUTINE_RESPONSE",
   "summary": "Shipment SHP-9005 is within stability limits. Telemetry and stability evidence remain within configured limits",
@@ -23,7 +23,7 @@
     }
   },
   "trace": {
-    "trace_id": "26d3c8b8-52ab-4270-a77f-336de0a7c86e",
+    "trace_id": "483006a2-dd8f-4ce7-b4c0-5a130b3d1a32",
     "ticket_id": "TKT-2026-1005",
     "steps": [
       {

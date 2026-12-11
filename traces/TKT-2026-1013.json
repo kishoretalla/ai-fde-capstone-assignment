@@ -1,5 +1,5 @@
 {
-  "trace_id": "029b0c77-12ca-475f-a8ce-a1084ee0eed7",
+  "trace_id": "8a63a9f2-03c4-418f-836d-83e8e33f0700",
   "ticket_id": "TKT-2026-1013",
   "disposition": "COMPLIANCE_ESCALATION",
   "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9013 uses lot LOT-NB-3301. Product: FentaPatch-C2 Transdermal Kit. Lot status: RELEASED; expiry: 2028-01-31. Shipment status: BLOCKED_COMPLIANCE; origin: US-EWR.",
@@ -46,7 +46,7 @@
     }
   },
   "trace": {
-    "trace_id": "029b0c77-12ca-475f-a8ce-a1084ee0eed7",
+    "trace_id": "8a63a9f2-03c4-418f-836d-83e8e33f0700",
     "ticket_id": "TKT-2026-1013",
     "steps": [
       {

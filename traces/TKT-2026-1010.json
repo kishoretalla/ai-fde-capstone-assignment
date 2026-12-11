@@ -1,5 +1,5 @@
 {
-  "trace_id": "667223ab-31bf-4020-bcd8-eea54707f980",
+  "trace_id": "78cc1ff4-4c1c-48bf-b7cf-3792f0940d2f",
   "ticket_id": "TKT-2026-1010",
   "disposition": "QA_ESCALATION",
   "summary": "Quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9010 uses lot LOT-NB-5104. Product: VaxRNA-X19 Multidose Vial. Lot status: QUARANTINE; expiry: 2027-05-31. Shipment status: HELD_QA; origin: IN-HYD.",
@@ -45,7 +45,7 @@
     }
   },
   "trace": {
-    "trace_id": "667223ab-31bf-4020-bcd8-eea54707f980",
+    "trace_id": "78cc1ff4-4c1c-48bf-b7cf-3792f0940d2f",
     "ticket_id": "TKT-2026-1010",
     "steps": [
       {

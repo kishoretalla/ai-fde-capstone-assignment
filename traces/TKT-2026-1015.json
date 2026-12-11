@@ -1,5 +1,5 @@
 {
-  "trace_id": "804a23a4-4104-4659-8d81-14268777a059",
+  "trace_id": "4bd683d2-b4c7-4e1f-bcce-cecc3afd4e3e",
   "ticket_id": "TKT-2026-1015",
   "disposition": "QA_ESCALATION",
   "summary": "Cumulative 9.5h exceeds the 8.0h stability budget. Shipment SHP-9021 uses lot LOT-NB-1110. Product: ImmunoVex-250 (Autoimmune Biologic). Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: IN-BLR.",
@@ -43,7 +43,7 @@
     }
   },
   "trace": {
-    "trace_id": "804a23a4-4104-4659-8d81-14268777a059",
+    "trace_id": "4bd683d2-b4c7-4e1f-bcce-cecc3afd4e3e",
     "ticket_id": "TKT-2026-1015",
     "steps": [
       {

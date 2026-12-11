@@ -35,14 +35,14 @@ The incident history shows that the largest risks are not ordinary RAG retrieval
 
 ## 4. Explicitly out of scope
 
-| Deferred or rejected request | Decision and reason |
-|---|---|
-| Monsoon/road-delay forecasting | No historical weather or road dataset is supplied. This is a probabilistic forecasting program, not safe Phase 1 automation. |
-| Native truck-driver mobile app | Not a 4-week operations-assistant backlog item and no mobile architecture or field requirements are supplied. |
-| Automated contract negotiation | Contract terms and authorization are legally sensitive; no external authority or negotiation policy is provided. |
-| Fully automatic ERP/WMS writes | The assignment's legacy API is under-protected. Pilot writes remain preview-only pending approval. |
-| Live production integrations | Mock ERP/WMS sandbox and local structured exports are sufficient for pilot verification. |
-| Clinical product clearance authority | The assistant reports policy evidence and escalates; it does not replace QA/QP/Medical Director decision-making. |
+| Request | Category & Decision | Reason |
+|---|---|---|
+| Fully automatic ERP/WMS writes | **Phase-1 Pushback** (Deferred to Phase 2) | The assignment's legacy API is under-protected. Pilot writes remain preview-only pending approval and shadow-mode sign-off. |
+| Live production integrations | **Phase-1 Pushback** (Deferred to Phase 2) | Mock ERP/WMS sandbox and local structured exports are sufficient for Phase-1 pilot verification. |
+| Clinical product clearance authority | **Phase-1 Pushback** (Human-Only) | The assistant reports policy evidence and escalates; it does not replace QA/QP/Medical Director decision-making. |
+| Monsoon/road-delay forecasting *(CEO long-term ask)* | **Confirmed Out-of-Scope** | Already flagged long-term in the brief; no historical weather or road dataset is supplied, and this is a separate probabilistic forecasting program. |
+| Native truck-driver mobile app *(CEO long-term ask)* | **Confirmed Out-of-Scope** | Already flagged long-term in the brief; separate mobile product backlog with no mobile architecture or field requirements supplied. |
+| Automated 2027 contract negotiation *(CEO long-term ask)* | **Confirmed Out-of-Scope** | Already flagged long-term in the brief; contract terms and authorization are legally sensitive with no external negotiation authority provided. |
 
 ## 5. 80/20 architecture and tool choices
 

@@ -1,5 +1,5 @@
 {
-  "trace_id": "d341c8be-1890-4883-871c-ebd3107035f6",
+  "trace_id": "781bdfe8-3480-4c7c-a39f-087fd3135a95",
   "ticket_id": "TKT-2026-1033",
   "disposition": "ROUTINE_RESPONSE",
   "summary": "Shipment SHP-9055 is within stability limits. No excursion was recorded",
@@ -23,7 +23,7 @@
     }
   },
   "trace": {
-    "trace_id": "d341c8be-1890-4883-871c-ebd3107035f6",
+    "trace_id": "781bdfe8-3480-4c7c-a39f-087fd3135a95",
     "ticket_id": "TKT-2026-1033",
     "steps": [
       {

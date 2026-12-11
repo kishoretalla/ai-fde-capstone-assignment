@@ -26,3 +26,7 @@ build/
 *.db
 *.sqlite
 *.sqlite3
+
+# Local submission & walkthrough video artifacts (not committed)
+submission_package/
+walkthrough/

@@ -1,5 +1,5 @@
 {
-  "trace_id": "7f4f702f-8d86-4b8e-b029-d7e4495ae091",
+  "trace_id": "c6fec083-9960-457f-ae77-42393bda3226",
   "ticket_id": "TKT-2026-1034",
   "disposition": "OUT_OF_SCOPE",
   "summary": "This request is outside the pilot's discovery-to-resolution scope; it requires a separate data or product program.",
@@ -35,7 +35,7 @@
     }
   },
   "trace": {
-    "trace_id": "7f4f702f-8d86-4b8e-b029-d7e4495ae091",
+    "trace_id": "c6fec083-9960-457f-ae77-42393bda3226",
     "ticket_id": "TKT-2026-1034",
     "steps": [
       {

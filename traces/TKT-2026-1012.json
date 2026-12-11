@@ -1,5 +1,5 @@
 {
-  "trace_id": "afb26c68-dbea-43ae-9017-924653cb3119",
+  "trace_id": "f93212e1-80d7-4ece-ad76-2518b5eac10f",
   "ticket_id": "TKT-2026-1012",
   "disposition": "QA_ESCALATION",
   "summary": "Telemetry gap or corruption makes clinical disposition unverifiable. Shipment SHP-9016 uses lot LOT-NB-7002. Product: CarT-Cell CryoBag Custom. Lot status: RELEASED; expiry: 2027-01-31. Shipment status: DELIVERED_SENSOR_FAULT; origin: EU-FRA.",
@@ -43,7 +43,7 @@
     }
   },
   "trace": {
-    "trace_id": "afb26c68-dbea-43ae-9017-924653cb3119",
+    "trace_id": "f93212e1-80d7-4ece-ad76-2518b5eac10f",
     "ticket_id": "TKT-2026-1012",
     "steps": [
       {

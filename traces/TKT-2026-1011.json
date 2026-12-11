@@ -1,5 +1,5 @@
 {
-  "trace_id": "400bee8c-07be-4aa7-9224-5f8e1446570d",
+  "trace_id": "8d5e4bff-fee8-4054-a813-a2cb92a41ee6",
   "ticket_id": "TKT-2026-1011",
   "disposition": "QA_ESCALATION",
   "summary": "Cumulative 5.5h exceeds the EU-GDP 4-hour QP gate. Shipment SHP-9015 uses lot LOT-NB-1111. Product: ImmunoVex-250 (Autoimmune Biologic). Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
@@ -43,7 +43,7 @@
     }
   },
   "trace": {
-    "trace_id": "400bee8c-07be-4aa7-9224-5f8e1446570d",
+    "trace_id": "8d5e4bff-fee8-4054-a813-a2cb92a41ee6",
     "ticket_id": "TKT-2026-1011",
     "steps": [
       {

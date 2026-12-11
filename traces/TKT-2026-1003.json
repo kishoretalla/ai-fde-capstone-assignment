@@ -1,5 +1,5 @@
 {
-  "trace_id": "378a7ee2-4110-4932-aa47-001e1a809bf3",
+  "trace_id": "fdf969e8-2629-43c8-93e0-fde678a5fafa",
   "ticket_id": "TKT-2026-1003",
   "disposition": "COMPLIANCE_ESCALATION",
   "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9003 uses lot LOT-NB-6001. Product: MorphStat-IV Hospital Ampoules. Lot status: RELEASED; expiry: 2027-10-31. Shipment status: IN_TRANSIT; origin: US-EWR.",
@@ -45,7 +45,7 @@
     }
   },
   "trace": {
-    "trace_id": "378a7ee2-4110-4932-aa47-001e1a809bf3",
+    "trace_id": "fdf969e8-2629-43c8-93e0-fde678a5fafa",
     "ticket_id": "TKT-2026-1003",
     "steps": [
       {

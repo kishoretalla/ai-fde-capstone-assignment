@@ -1,5 +1,5 @@
 {
-  "trace_id": "db8d9d1e-c105-4185-8958-86102807f2de",
+  "trace_id": "e94c5ad5-452f-41b3-9575-a29f546787dd",
   "ticket_id": "TKT-2026-1035",
   "disposition": "ROUTINE_RESPONSE",
   "summary": "Stock answer requires a product and hub lookup; no released-stock claim is made without the inventory result.",
@@ -19,7 +19,7 @@
     }
   },
   "trace": {
-    "trace_id": "db8d9d1e-c105-4185-8958-86102807f2de",
+    "trace_id": "e94c5ad5-452f-41b3-9575-a29f546787dd",
     "ticket_id": "TKT-2026-1035",
     "steps": [
       {

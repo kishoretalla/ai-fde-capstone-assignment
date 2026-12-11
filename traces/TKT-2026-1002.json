@@ -1,5 +1,5 @@
 {
-  "trace_id": "c9b67aba-0fee-46d4-99c7-fef3bab56736",
+  "trace_id": "064b9e94-f86a-414b-9365-b807cf622019",
   "ticket_id": "TKT-2026-1002",
   "disposition": "QA_ESCALATION",
   "summary": "Cumulative 4.6h exceeds the 4.0h stability budget. Shipment SHP-9002 uses lot LOT-NB-5102. Product: VaxRNA-X19 Multidose Vial. Lot status: RELEASED; expiry: 2027-03-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
@@ -43,7 +43,7 @@
     }
   },
   "trace": {
-    "trace_id": "c9b67aba-0fee-46d4-99c7-fef3bab56736",
+    "trace_id": "064b9e94-f86a-414b-9365-b807cf622019",
     "ticket_id": "TKT-2026-1002",
     "steps": [
       {
