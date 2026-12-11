@@ -96,16 +96,16 @@ Every Phase-1 guardrail traces directly to a documented Q3–Q4 2026 loss in `cl
 
 > **What Would Change My Mind:** If a 200-ticket sample of live production emails shows `>15%` of tickets omit structured `SHP-*`/`ACC-*` IDs or express hold/reroute intent in highly varied prose, we immediately promote **Option B** (SLM extractor upstream) while keeping `NorthstarHarness` unchanged as the deterministic safety firewall.
 
-### Four-Week Execution Plan, Go/Stop Gates & ERP-Delay Fallback (Session 1 Method)
+### Proposed Four-Week Pilot Execution Plan, Go/Stop Gates & ERP-Delay Fallback (Session 1 Method)
 
-| Week | Milestone | Go / Stop Decision Gate |
+| Pilot Week | Proposed Milestone | Go / Stop Decision Gate |
 | :--- | :--- | :--- |
-| **Week 1** | Data-room audit, Evidence Ledger, Stakeholder Map, Scope sign-off | **Go** if Meera & QA approve Phase-1 boundary & 8 unknowns have named owners |
-| **Week 2** | Multi-hop retrieval, `_evaluate_excursion()`, 7 hard blocks & `.eml` parser | **Go** if all 14 unit tests pass & `0` stale SOPs appear in traces |
-| **Week 3** | Active-staff routing, `PREVIEW_ONLY` ERP sandbox, Flask UI & 35-ticket eval | **Go** if `evaluate.py` reaches `>=95%` (measured `100%`) & `0` hard safety failures |
-| **Week 4** | Shadow-mode review with QA/Finance, walkthrough demo & Phase-2 decision | **Go to Phase 2** if QA & Compliance sign off on traces; **Stop** on any silent write |
+| **Pilot Week 1** | Data-room audit, Evidence Ledger, Stakeholder Map, Scope sign-off | **Go** if Meera & QA approve Phase-1 boundary & 8 unknowns have named owners |
+| **Pilot Week 2** | Multi-hop retrieval, `_evaluate_excursion()`, 7 hard blocks & `.eml` parser | **Go** if all 14 unit tests pass & `0` stale SOPs appear in traces |
+| **Pilot Week 3** | Active-staff routing, `PREVIEW_ONLY` ERP sandbox, Flask UI & 35-ticket eval | **Go** if `evaluate.py` reaches `>=95%` (measured `100%`) & `0` hard safety failures |
+| **Pilot Week 4** | Shadow-mode review with QA/Finance, walkthrough demo & Phase-2 decision | **Go to Phase 2** if QA & Compliance sign off on traces; **Stop** on any silent write |
 
-*Live ERP Access Fallback:* If IT cannot deliver read-only NetSuite/WMS API credentials by Week 2, the pilot runs on daily automated CSV/JSON exports (identical to Phase 1) with zero schedule slip and zero write exposure.
+*Live ERP Access Fallback:* If IT cannot deliver read-only ERP (NetSuite AR)/WMS API credentials by Pilot Week 2 (proposed milestone), the pilot runs on daily automated CSV/JSON exports (identical to Phase 1) with zero schedule slip and zero write exposure.
 
 ### Sponsor Pushback Email to Meera Krishnan (<= 200 Words — Session 1 Method)
 
