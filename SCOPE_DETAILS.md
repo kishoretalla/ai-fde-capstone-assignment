@@ -224,15 +224,18 @@ Unstructured Production Email
   -> [Optional Frontier LLM: Post-Guardrail Reply Drafting Only]
 ```
 
-### Pre-Production Open Questions (Owners & Timing)
-1. **Leave coverage (`Meera + Ops`, W1 D3):** Authoritative Bengaluru coverage for Ananya Rao (`STF-106`).
-2. **Draft vs. internal mode (`Meera + Legal`, W1 D4):** Internal ops packets only vs. customer-facing reply drafts.
-3. **Recall SLA (`Dr. Marcus Vance + Legal`, W1 D5):** Escalation tie-breaker when QA and Legal disagree.
-4. **Master-data freshness (`IT + Compliance`, W2 D2):** Sync cadence for DEA/CDSCO licences & verified addresses.
-5. **Sensor time bases (`QA + IoT`, W2 D3):** Reconciling warehouse vs. transit logger timestamps.
-6. **Credit delegation (`Rachel Goldstein`, W2 D3):** `$2,501–$15,000` hub delegation rules.
-7. **Lab QP evidence (`Dr. Elena Fischer`, W2 D4):** Required schema/attachments to clear EU QP holds.
-8. **Write promotion & retention (`Tobias Becker + IT`, W2 D5):** 30/60/90-day write rollout & 10-year EU-GDP trace retention.
+### Pre-Production Open Questions (Owners, Timing & Rationale)
+
+| # | Open Question | Owner & Timing | Why We're Asking (Risk / Decision Unblocked) |
+| :-: | :--- | :--- | :--- |
+| 1 | **Leave coverage:** Which active staff cover Ananya Rao (`STF-106`) per queue, and where is authoritative availability stored? | `Meera + Ops` (W1 D3) | Static CSV flags `STF-106` `ON_LEAVE`, but production needs a live HR/directory source and delegation matrix so urgent tickets never stall or route to unauthorized approvers. |
+| 2 | **Draft vs. internal mode:** Return internal ops packets only, or editable customer-facing reply drafts? | `Meera + Legal` (W1 D4) | Legal threatened to halt AI after the contractor incident; even an unreviewed draft can be copy-pasted by a rushed agent, creating regulatory or contractual liability. Sets the Legal sign-off boundary. |
+| 3 | **Recall SLA & tie-breaker:** Formal SLA for recall remediation, and who owns escalation if QA and Legal disagree? | `Dr. Marcus Vance + Legal` (W1 D5) | Recalled lots (`LOT-NB-4419`) trigger a hard block and India CDSCO escalation; production needs an SLA timer and single tie-breaker so recalled batches don't stall between QA and Legal. |
+| 4 | **Master-data freshness:** Is the current export the source of truth for DEA/CDSCO licence expiry, account status, and verified addresses? | `IT + Compliance` (W2 D2) | Controlled-substance reroutes (e.g., blocking `TKT-2026-1019`) depend on live licence and address validity; stale exports could approve an expired licence or block a renewed hospital. Sets sync cadence. |
+| 5 | **Sensor time bases:** How are cumulative excursion hours reconciled when warehouse and transit loggers have different time bases? | `QA + IoT` (W2 D3) | Cumulative math (e.g., VaxRNA `2.8h + 1.8h = 4.6h` > EU `4.0h` QP gate) can fail on timezone drift, overlaps, or gaps; QA must sign off on the exact deterministic reconciliation and rounding rule. |
+| 6 | **Credit delegation:** Who can approve `$2,501–$15,000` credits by hub, and may an active Ops Lead delegate approval? | `Rachel Goldstein` (W2 D3) | Tiered credit authority and anti-splitting rules require explicit hub coverage and delegation policy to enforce segregation of duties and route previews cleanly. |
+| 7 | **Lab & EU QP evidence:** What structured proof/attachments are required to clear external lab stability releases or EU QP holds? | `Dr. Elena Fischer` (W2 D4) | Phase 1 blocks spoofed executive overrides; Phase 2 needs an authentic verification schema (signed CoA/stability report, LIMS ID, digital sign-off) instead of free-text email claims. |
+| 8 | **Write promotion & retention:** Which writes stay preview-only for 30/60/90 days, and what audit retention is required? | `Tobias Becker + IT` (W2 D5) | Legacy ERP lacks server-side checks, so Phase 1 stays 100% `PREVIEW_ONLY`. Defines which low-risk writes graduate after shadow mode, which stay human-only, and 10-year EU-GDP trace retention. |
 
 ---
 
