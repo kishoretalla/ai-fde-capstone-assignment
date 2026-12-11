@@ -86,3 +86,14 @@ QA/QP, Compliance, Finance, Carrier Claims, and Ops Leads remain decision owners
 6. Who can approve $2,501–$15,000 credits by hub, and may an active Ops Lead delegate approval?
 7. What is Northstar's evidence standard for external laboratory stability releases or QP sign-off?
 8. Which write actions must remain preview-only for 30/60/90 days, and what audit retention is required in production?
+
+## 8. Phase 2 roadmap (post-pilot)
+
+Once Phase 1 passes QA, Compliance, and Q1 board sign-off, Phase 2 scales the pilot to 400+ daily production tickets while keeping the deterministic guardrail firewall unchanged:
+
+1. **Bounded SLM extraction for unstructured emails:** Add a low-cost Small Language Model upstream to extract entities and intent from arbitrary free-form emails and attachments, feeding the same deterministic `NorthstarHarness` policy boundary.
+2. **Live read-only ERP/WMS & HR roster integration:** Replace point-in-time CSV/JSON snapshots with live read APIs for NetSuite, WMS lots, DEA/CDSCO licences, IoT loggers, and authoritative staff leave coverage (so `ON_LEAVE` staff are excluded automatically).
+3. **Staged 30/60/90-day write promotion:** Keep all writes preview-only during the first 30 days of shadow telemetry; promote low-risk Tier-1 actions (such as `<= $2,500` credit memos with human click-to-confirm) only after QA and Finance sign-off, while keeping recalls, quarantine releases, ATMP, and controlled-substance overrides permanently human-gated.
+4. **Production observability & compliance retention:** Ship version-stamped OpenTelemetry/Langfuse traces with PII masking, named alert ownership, tested rollback to a read-only kill switch, and 10-year EU-GDP audit retention.
+5. **Post-guardrail reply drafting (optional):** Use a language model only *after* all hard checks pass to polish customer-facing reply drafts for adviser review.
+

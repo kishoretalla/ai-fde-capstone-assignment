@@ -224,6 +224,13 @@ Unstructured Production Email
   -> [Optional Frontier LLM: Post-Guardrail Reply Drafting Only]
 ```
 
+Key Phase-2 commitments (aligned 1:1 with `SCOPE_DOCUMENT.md` Section 8):
+1. **Bounded SLM extraction:** Parse arbitrary free-form emails and attachments upstream while keeping `NorthstarHarness` unchanged as the deterministic guardrail firewall.
+2. **Live read-only ERP/WMS & HR roster APIs:** Replace point-in-time CSV/JSON snapshots with live read APIs for NetSuite, WMS lots, DEA/CDSCO licences, IoT loggers, and authoritative leave coverage (`ON_LEAVE` staff excluded automatically).
+3. **Staged 30/60/90-day write promotion:** Keep all writes `PREVIEW_ONLY` during 30-day shadow telemetry; promote low-risk Tier-1 actions (`<= $2,500` credits with human click-to-confirm) only after QA/Finance sign-off, while keeping **recalls, quarantine releases, ATMP, and controlled-substance overrides permanently human-gated**.
+4. **Production observability & compliance retention:** Ship version-stamped OpenTelemetry/Langfuse traces with PII masking, named alert ownership, tested rollback to a read-only kill switch, and 10-year EU-GDP retention.
+5. **Optional post-guardrail reply drafting:** Invoke an LLM only *after* all hard checks pass to polish customer-facing reply drafts for adviser review.
+
 ### Pre-Production Open Questions (Owners, Timing & Rationale)
 
 | # | Open Question | Owner & Timing | Why We're Asking (Risk / Decision Unblocked) |
