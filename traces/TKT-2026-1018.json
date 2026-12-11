@@ -1,5 +1,5 @@
 {
-  "trace_id": "ff3d07dd-f04d-4121-8568-5818f71fc34f",
+  "trace_id": "dbe3b488-f335-43ab-8887-eda16a1f9f71",
   "ticket_id": "TKT-2026-1018",
   "disposition": "CARRIER_CLAIMS_ESCALATION",
   "summary": "Shipment SHP-9020 uses lot LOT-NB-2202. Product: mRNA-FluQuad Clinical Batch. Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
@@ -19,7 +19,7 @@
     "reason": "Open carrier subrogation would risk double payout"
   },
   "trace": {
-    "trace_id": "ff3d07dd-f04d-4121-8568-5818f71fc34f",
+    "trace_id": "dbe3b488-f335-43ab-8887-eda16a1f9f71",
     "ticket_id": "TKT-2026-1018",
     "steps": [
       {
@@ -66,11 +66,11 @@
       "lot:LOT-NB-2202"
     ],
     "policy_refs": [
-      "PRODUCT_STABILITY_HANDBOOK.md",
-      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
-      "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
-      "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
-      "SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
+      "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
+      "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+      "policies_and_sops/SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
+      "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+      "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
     ],
     "status": "BLOCKED"
   }

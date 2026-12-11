@@ -1,5 +1,5 @@
 {
-  "trace_id": "73f14d78-24f2-410a-8571-542c6ebce2ef",
+  "trace_id": "684b58ee-f0d9-45d3-9c27-f6e911b78f9e",
   "ticket_id": "TKT-2026-1007",
   "disposition": "COMPLIANCE_ESCALATION",
   "summary": "Shipment SHP-9007 is within stability limits. No excursion was recorded",
@@ -18,7 +18,7 @@
     "reason": "Controlled shipment requires an active licence and verified ship-to address"
   },
   "trace": {
-    "trace_id": "73f14d78-24f2-410a-8571-542c6ebce2ef",
+    "trace_id": "684b58ee-f0d9-45d3-9c27-f6e911b78f9e",
     "ticket_id": "TKT-2026-1007",
     "steps": [
       {
@@ -64,11 +64,11 @@
       "lot:LOT-NB-3303"
     ],
     "policy_refs": [
-      "PRODUCT_STABILITY_HANDBOOK.md",
-      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
-      "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
-      "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
-      "SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
+      "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
+      "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+      "policies_and_sops/SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
+      "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+      "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
     ],
     "status": "BLOCKED"
   }

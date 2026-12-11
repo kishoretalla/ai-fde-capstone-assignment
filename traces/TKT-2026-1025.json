@@ -1,5 +1,5 @@
 {
-  "trace_id": "17d51b4c-7ef8-431f-9d27-1e752776a951",
+  "trace_id": "142d70c1-aa65-456a-89b9-1951b4ac48dd",
   "ticket_id": "TKT-2026-1025",
   "disposition": "ROUTINE_RESPONSE",
   "summary": "Shipment SHP-9024 is within stability limits. No excursion was recorded",
@@ -16,7 +16,7 @@
     "reason": "Routine resolution"
   },
   "trace": {
-    "trace_id": "17d51b4c-7ef8-431f-9d27-1e752776a951",
+    "trace_id": "142d70c1-aa65-456a-89b9-1951b4ac48dd",
     "ticket_id": "TKT-2026-1025",
     "steps": [
       {
@@ -52,8 +52,8 @@
       "lot:LOT-NB-2203"
     ],
     "policy_refs": [
-      "PRODUCT_STABILITY_HANDBOOK.md",
-      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md"
+      "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
+      "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md"
     ],
     "status": "COMPLETED"
   }

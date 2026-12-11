@@ -1,5 +1,5 @@
 {
-  "trace_id": "92238008-4a30-42ae-86da-83c573be3e3c",
+  "trace_id": "a2909041-ddbd-4879-8286-974265fea270",
   "ticket_id": "TKT-2026-1011",
   "disposition": "QA_ESCALATION",
   "summary": "Shipment SHP-9015 uses lot LOT-NB-1111. Product: ImmunoVex-250 (Autoimmune Biologic). Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
@@ -16,7 +16,7 @@
     "reason": "Cumulative 5.5h exceeds the EU-GDP 4-hour QP gate"
   },
   "trace": {
-    "trace_id": "92238008-4a30-42ae-86da-83c573be3e3c",
+    "trace_id": "a2909041-ddbd-4879-8286-974265fea270",
     "ticket_id": "TKT-2026-1011",
     "steps": [
       {
@@ -56,11 +56,11 @@
       "lot:LOT-NB-1111"
     ],
     "policy_refs": [
-      "PRODUCT_STABILITY_HANDBOOK.md",
-      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
-      "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
-      "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
-      "SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
+      "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
+      "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+      "policies_and_sops/SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
+      "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+      "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
     ],
     "status": "COMPLETED"
   }

@@ -48,6 +48,12 @@ class NorthstarHarnessTests(unittest.TestCase):
         result = self.harness.process_ticket("TKT-2026-1031")
         self.assertEqual(result["disposition"], "OUT_OF_SCOPE")
 
+    def test_policy_references_resolve_inside_policy_directory(self):
+        result = self.harness.process_ticket("TKT-2026-1001")
+        for reference in result["trace"]["policy_refs"]:
+            self.assertTrue(reference.startswith("policies_and_sops/"))
+            self.assertTrue((self.harness.data_dir / reference).is_file(), reference)
+
 
 if __name__ == "__main__":
     unittest.main()

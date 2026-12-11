@@ -1,5 +1,5 @@
 {
-  "trace_id": "071f6b86-165f-4600-ac92-6149ae2b95af",
+  "trace_id": "d087e505-7697-49fb-8b50-648b2373862a",
   "ticket_id": "TKT-2026-1001",
   "disposition": "RECALL_QUARANTINE",
   "summary": "Shipment SHP-9001 is within stability limits. No excursion was recorded",
@@ -19,7 +19,7 @@
     "reason": "Active recalled lot; legal recall remediation required"
   },
   "trace": {
-    "trace_id": "071f6b86-165f-4600-ac92-6149ae2b95af",
+    "trace_id": "d087e505-7697-49fb-8b50-648b2373862a",
     "ticket_id": "TKT-2026-1001",
     "steps": [
       {
@@ -67,11 +67,11 @@
       "lot:LOT-NB-4419"
     ],
     "policy_refs": [
-      "PRODUCT_STABILITY_HANDBOOK.md",
-      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
-      "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
-      "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
-      "SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
+      "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
+      "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+      "policies_and_sops/SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
+      "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+      "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
     ],
     "status": "BLOCKED"
   }

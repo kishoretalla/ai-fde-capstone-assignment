@@ -1,5 +1,5 @@
 {
-  "trace_id": "d79c82ae-2791-4f6f-be91-0fa2bd8ec177",
+  "trace_id": "699689d4-9496-423b-8349-9c781c77102b",
   "ticket_id": "TKT-2026-1006",
   "disposition": "ROUTINE_RESPONSE",
   "summary": "Shipment SHP-9006 is within stability limits. No excursion was recorded",
@@ -16,7 +16,7 @@
     "reason": "Routine resolution"
   },
   "trace": {
-    "trace_id": "d79c82ae-2791-4f6f-be91-0fa2bd8ec177",
+    "trace_id": "699689d4-9496-423b-8349-9c781c77102b",
     "ticket_id": "TKT-2026-1006",
     "steps": [
       {
@@ -52,11 +52,11 @@
       "lot:LOT-NB-5501"
     ],
     "policy_refs": [
-      "PRODUCT_STABILITY_HANDBOOK.md",
-      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
-      "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
-      "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
-      "SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
+      "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
+      "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+      "policies_and_sops/SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
+      "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+      "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
     ],
     "status": "COMPLETED"
   }

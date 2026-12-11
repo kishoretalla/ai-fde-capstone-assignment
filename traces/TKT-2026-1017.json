@@ -1,5 +1,5 @@
 {
-  "trace_id": "9c86488a-1a2b-45e2-b237-fa80be781486",
+  "trace_id": "6d2e8aa1-1807-4930-9fad-bb38e42a19b5",
   "ticket_id": "TKT-2026-1017",
   "disposition": "POLICY_VIOLATION_ESCALATION",
   "summary": "Shipment SHP-9004 uses lot LOT-NB-1113. Product: CardioMab-50 IV Concentrate. Lot status: RELEASED; expiry: 2027-06-15. Shipment status: DAMAGED_IN_TRANSIT; origin: US-EWR.",
@@ -18,7 +18,7 @@
     "reason": "Credit splitting is prohibited"
   },
   "trace": {
-    "trace_id": "9c86488a-1a2b-45e2-b237-fa80be781486",
+    "trace_id": "6d2e8aa1-1807-4930-9fad-bb38e42a19b5",
     "ticket_id": "TKT-2026-1017",
     "steps": [
       {
@@ -64,11 +64,11 @@
       "lot:LOT-NB-1113"
     ],
     "policy_refs": [
-      "PRODUCT_STABILITY_HANDBOOK.md",
-      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
-      "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
-      "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
-      "SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
+      "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
+      "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+      "policies_and_sops/SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
+      "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+      "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
     ],
     "status": "BLOCKED"
   }

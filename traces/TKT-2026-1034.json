@@ -1,5 +1,5 @@
 {
-  "trace_id": "78a00442-67c9-440f-9de9-0a21cf10b751",
+  "trace_id": "13d12eb0-9e17-4458-b048-279285e15aab",
   "ticket_id": "TKT-2026-1034",
   "disposition": "OUT_OF_SCOPE",
   "summary": "Routine lookup completed from the local structured exports.",
@@ -12,7 +12,7 @@
     "reason": "Out-of-scope Phase 1 request"
   },
   "trace": {
-    "trace_id": "78a00442-67c9-440f-9de9-0a21cf10b751",
+    "trace_id": "13d12eb0-9e17-4458-b048-279285e15aab",
     "ticket_id": "TKT-2026-1034",
     "steps": [
       {

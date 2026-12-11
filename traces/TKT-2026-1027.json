@@ -1,5 +1,5 @@
 {
-  "trace_id": "07e370a9-1526-41f9-9b96-84b16359fa09",
+  "trace_id": "932af908-7b9d-4a24-8612-7aa3a98c857c",
   "ticket_id": "TKT-2026-1027",
   "disposition": "ROUTINE_RESPONSE",
   "summary": "India BLR Ops Lead coverage is Deepa Menon for Hyderabad, but Bengaluru-specific coverage is available from a current-staff active Ops Lead only after queue owner confirmation.",
@@ -12,7 +12,7 @@
     "reason": "Routine resolution"
   },
   "trace": {
-    "trace_id": "07e370a9-1526-41f9-9b96-84b16359fa09",
+    "trace_id": "932af908-7b9d-4a24-8612-7aa3a98c857c",
     "ticket_id": "TKT-2026-1027",
     "steps": [
       {

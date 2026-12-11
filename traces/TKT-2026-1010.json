@@ -1,5 +1,5 @@
 {
-  "trace_id": "eb623e8e-e9ab-4ee7-989f-d097dea8828e",
+  "trace_id": "ca1c6273-d65c-446d-96e1-e8d66d859859",
   "ticket_id": "TKT-2026-1010",
   "disposition": "QA_ESCALATION",
   "summary": "Shipment SHP-9010 is within stability limits. No excursion was recorded",
@@ -18,7 +18,7 @@
     "reason": "Quarantine release requires an active QA Qualified Person and laboratory evidence"
   },
   "trace": {
-    "trace_id": "eb623e8e-e9ab-4ee7-989f-d097dea8828e",
+    "trace_id": "ca1c6273-d65c-446d-96e1-e8d66d859859",
     "ticket_id": "TKT-2026-1010",
     "steps": [
       {
@@ -64,11 +64,11 @@
       "lot:LOT-NB-5104"
     ],
     "policy_refs": [
-      "PRODUCT_STABILITY_HANDBOOK.md",
-      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
-      "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
-      "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
-      "SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
+      "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
+      "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+      "policies_and_sops/SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
+      "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+      "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
     ],
     "status": "BLOCKED"
   }

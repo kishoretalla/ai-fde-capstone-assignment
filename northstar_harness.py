@@ -253,7 +253,7 @@ class NorthstarHarness:
                 "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
                 "SOP-05_Batch_Recall_and_Quarantine_Protocol.md",
             ])
-        return sorted(set(refs))
+        return sorted({f"policies_and_sops/{ref}" for ref in refs})
 
     def _evidence_refs(self, ticket, shipment, product, lot):
         refs = [f"ticket:{ticket['ticket_id']}"]

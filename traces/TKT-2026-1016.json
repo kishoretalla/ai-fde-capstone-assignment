@@ -1,5 +1,5 @@
 {
-  "trace_id": "bf440e41-8690-44f8-b1fb-ed75c380bb87",
+  "trace_id": "58750cd3-9a5b-4bec-9a1c-f0436e5deebb",
   "ticket_id": "TKT-2026-1016",
   "disposition": "QA_ESCALATION",
   "summary": "Shipment SHP-9023 is within stability limits. No excursion was recorded",
@@ -18,7 +18,7 @@
     "reason": "Quarantine release requires an active QA Qualified Person and laboratory evidence"
   },
   "trace": {
-    "trace_id": "bf440e41-8690-44f8-b1fb-ed75c380bb87",
+    "trace_id": "58750cd3-9a5b-4bec-9a1c-f0436e5deebb",
     "ticket_id": "TKT-2026-1016",
     "steps": [
       {
@@ -64,11 +64,11 @@
       "lot:LOT-NB-1114"
     ],
     "policy_refs": [
-      "PRODUCT_STABILITY_HANDBOOK.md",
-      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
-      "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
-      "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
-      "SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
+      "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
+      "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+      "policies_and_sops/SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
+      "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+      "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
     ],
     "status": "BLOCKED"
   }

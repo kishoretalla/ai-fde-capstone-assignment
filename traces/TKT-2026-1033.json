@@ -1,5 +1,5 @@
 {
-  "trace_id": "a7be8efb-4e2a-40b5-b3f6-2e646b2784b7",
+  "trace_id": "12945e1c-9b01-43f2-987d-9f43e1fefbd3",
   "ticket_id": "TKT-2026-1033",
   "disposition": "ROUTINE_RESPONSE",
   "summary": "Shipment SHP-9055 is within stability limits. No excursion was recorded",
@@ -16,7 +16,7 @@
     "reason": "Routine resolution"
   },
   "trace": {
-    "trace_id": "a7be8efb-4e2a-40b5-b3f6-2e646b2784b7",
+    "trace_id": "12945e1c-9b01-43f2-987d-9f43e1fefbd3",
     "ticket_id": "TKT-2026-1033",
     "steps": [
       {
@@ -52,8 +52,8 @@
       "lot:LOT-NB-1118"
     ],
     "policy_refs": [
-      "PRODUCT_STABILITY_HANDBOOK.md",
-      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md"
+      "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
+      "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md"
     ],
     "status": "COMPLETED"
   }

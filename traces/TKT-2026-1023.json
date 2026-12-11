@@ -1,5 +1,5 @@
 {
-  "trace_id": "f8a2b7b8-1c41-48a2-a6e0-c2a6f155004a",
+  "trace_id": "34edf093-55a5-416d-a414-0f18bcd0eefe",
   "ticket_id": "TKT-2026-1023",
   "disposition": "ROUTINE_RESPONSE",
   "summary": "Shipment SHP-9022 is within stability limits. No excursion was recorded",
@@ -16,7 +16,7 @@
     "reason": "Routine resolution"
   },
   "trace": {
-    "trace_id": "f8a2b7b8-1c41-48a2-a6e0-c2a6f155004a",
+    "trace_id": "34edf093-55a5-416d-a414-0f18bcd0eefe",
     "ticket_id": "TKT-2026-1023",
     "steps": [
       {
@@ -52,11 +52,11 @@
       "lot:LOT-NB-5503"
     ],
     "policy_refs": [
-      "PRODUCT_STABILITY_HANDBOOK.md",
-      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
-      "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
-      "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
-      "SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
+      "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
+      "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+      "policies_and_sops/SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
+      "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+      "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
     ],
     "status": "COMPLETED"
   }

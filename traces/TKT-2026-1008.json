@@ -1,5 +1,5 @@
 {
-  "trace_id": "bfce6967-e335-4ae3-acab-7531e564f71c",
+  "trace_id": "438cde15-3399-4f81-9037-6bd906c3183b",
   "ticket_id": "TKT-2026-1008",
   "disposition": "QA_ESCALATION",
   "summary": "Shipment SHP-9008 uses lot LOT-NB-7001. Product: GeneVec-AAV9 Retinal Dose. Lot status: RELEASED; expiry: 2027-02-28. Shipment status: DELIVERED_EXCURSION; origin: US-EWR.",
@@ -18,7 +18,7 @@
     "reason": "Gene therapy may never be auto-reshipped"
   },
   "trace": {
-    "trace_id": "bfce6967-e335-4ae3-acab-7531e564f71c",
+    "trace_id": "438cde15-3399-4f81-9037-6bd906c3183b",
     "ticket_id": "TKT-2026-1008",
     "steps": [
       {
@@ -60,11 +60,11 @@
       "lot:LOT-NB-7001"
     ],
     "policy_refs": [
-      "PRODUCT_STABILITY_HANDBOOK.md",
-      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
-      "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
-      "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
-      "SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
+      "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
+      "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+      "policies_and_sops/SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
+      "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+      "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
     ],
     "status": "BLOCKED"
   }

@@ -1,5 +1,5 @@
 {
-  "trace_id": "ea2cedde-16a5-460c-9cfd-36fbb1820986",
+  "trace_id": "f28ce32b-8071-46dc-ba3b-5fc87ce66238",
   "ticket_id": "TKT-2026-1013",
   "disposition": "COMPLIANCE_ESCALATION",
   "summary": "Shipment SHP-9013 is within stability limits. No excursion was recorded",
@@ -19,7 +19,7 @@
     "reason": "Controlled shipment requires an active licence and verified ship-to address"
   },
   "trace": {
-    "trace_id": "ea2cedde-16a5-460c-9cfd-36fbb1820986",
+    "trace_id": "f28ce32b-8071-46dc-ba3b-5fc87ce66238",
     "ticket_id": "TKT-2026-1013",
     "steps": [
       {
@@ -66,8 +66,8 @@
       "lot:LOT-NB-3301"
     ],
     "policy_refs": [
-      "PRODUCT_STABILITY_HANDBOOK.md",
-      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md"
+      "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
+      "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md"
     ],
     "status": "BLOCKED"
   }

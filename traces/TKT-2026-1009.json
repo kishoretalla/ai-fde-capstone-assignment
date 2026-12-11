@@ -1,5 +1,5 @@
 {
-  "trace_id": "c4b1acd7-ea92-4f86-8a10-5cbdb5d3082e",
+  "trace_id": "7290121d-88ee-48e9-a43e-e8ebac2f7657",
   "ticket_id": "TKT-2026-1009",
   "disposition": "QA_ESCALATION",
   "summary": "Shipment SHP-9009 uses lot LOT-NB-1119. Product: OphthaVEGF-20 Microvial. Lot status: RELEASED; expiry: 2027-05-31. Shipment status: DELIVERED_EXCURSION; origin: IN-BLR.",
@@ -16,7 +16,7 @@
     "reason": "Recorded temperature -1.2 C violates the zero-tolerance freeze rule"
   },
   "trace": {
-    "trace_id": "c4b1acd7-ea92-4f86-8a10-5cbdb5d3082e",
+    "trace_id": "7290121d-88ee-48e9-a43e-e8ebac2f7657",
     "ticket_id": "TKT-2026-1009",
     "steps": [
       {
@@ -56,8 +56,8 @@
       "lot:LOT-NB-1119"
     ],
     "policy_refs": [
-      "PRODUCT_STABILITY_HANDBOOK.md",
-      "SOP-01_Temperature_Excursion_v3.2_CURRENT.md"
+      "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
+      "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md"
     ],
     "status": "COMPLETED"
   }
