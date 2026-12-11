@@ -1,4 +1,5 @@
 import csv
+import email
 import json
 import re
 import uuid
@@ -21,8 +22,42 @@ class NorthstarHarness:
         self.logs = {row["sensor_log_id"]: row for row in self.logs}
         self.tickets = self._load_jsonl("incoming_tickets/tickets_sample_inbox.jsonl")
         self.tickets = {row["ticket_id"]: row for row in self.tickets}
+        self.emails = self._load_emails("incoming_tickets")
 
         self.erp_state = {"credit_memos": [], "reshipments": [], "reroutes": [], "quarantine_releases": []}
+
+    def _load_emails(self, relative_dir):
+        emails = {}
+        folder = self.data_dir / relative_dir
+        if not folder.is_dir():
+            return emails
+        for path in sorted(folder.glob("*.eml")):
+            msg = email.message_from_bytes(path.read_bytes())
+            payload = msg.get_payload(decode=True)
+            body = payload.decode("utf-8", errors="replace") if isinstance(payload, bytes) else str(msg.get_payload())
+            subject = str(msg.get("Subject", ""))
+            combined = f"{subject} {body}"
+            shp_match = re.search(r"\bSHP-\d+\b", combined)
+            shipment_id = shp_match.group(0) if shp_match else None
+            shipment = self.shipments.get(shipment_id) if shipment_id else None
+            acct_match = re.search(r"\bACC-\d+\b", combined)
+            account_id = acct_match.group(0) if acct_match else (shipment["account_id"] if shipment else None)
+            emails[path.stem] = {
+                "ticket_id": path.stem,
+                "source_file": path.name,
+                "sender": str(msg.get("From", "")),
+                "subject": subject,
+                "body": body,
+                "shipment_id": shipment_id,
+                "account_id": account_id,
+            }
+        return emails
+
+    def process_email(self, email_id):
+        record = self.emails.get(email_id)
+        if not record:
+            raise KeyError("Unknown email_id")
+        return self._process_record(record, persist_trace=False)
 
     def _load_csv(self, relative_path, key):
         with (self.data_dir / relative_path).open(newline="", encoding="utf-8") as handle:
@@ -53,10 +88,82 @@ class NorthstarHarness:
             return lot
         return lot
 
+    def _select_active_staff(self, target_queue, hub=None, amount_usd=None):
+        """Pick an ACTIVE staff member matching the target queue, hub, and authority."""
+        active = [
+            s for s in self.staff.values()
+            if s.get("availability_status", "").upper() == "ACTIVE"
+        ]
+        queue_roles = {
+            "QA": {"QA_Qualified_Person"},
+            "QA + Ops Lead": {"QA_Qualified_Person", "Ops_Team_Lead"},
+            "Compliance": {"Compliance_Officer", "QA_Qualified_Person"},
+            "Finance": {"Finance_Controller", "VP_Operations"},
+            "Carrier Claims": {"Carrier_Claims_Specialist", "Finance_Controller"},
+            "Ops Lead": {"Ops_Team_Lead", "VP_Operations"},
+            "Customer Operations": {"Tier1_Support_Agent", "Ops_Team_Lead"},
+            "Product & Strategy": {"VP_Operations", "Ops_Team_Lead"},
+        }
+        allowed_roles = queue_roles.get(target_queue, {"Ops_Team_Lead", "Tier1_Support_Agent"})
+        candidates = [s for s in active if s["role"] in allowed_roles]
+        if amount_usd is not None:
+            authorized = [s for s in candidates if float(s["max_credit_approval_usd"]) >= amount_usd]
+            if authorized:
+                candidates = authorized
+            else:
+                candidates = [s for s in active if float(s["max_credit_approval_usd"]) >= amount_usd] or candidates
+        if hub:
+            hub_matches = [s for s in candidates if s["primary_hub"] == hub]
+            if hub_matches:
+                candidates = hub_matches
+        chosen = candidates[0] if candidates else (active[0] if active else None)
+        if not chosen:
+            return None
+        return {
+            "staff_id": chosen["staff_id"],
+            "full_name": chosen["full_name"],
+            "role": chosen["role"],
+            "primary_hub": chosen["primary_hub"],
+        }
+
+    def preview_credit_memo(self, shipment, account, amount_usd, reason_code, approver):
+        return {
+            "endpoint": "issue_credit_memo",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": True,
+            "payload": {
+                "shipment_id": shipment["shipment_id"],
+                "account_id": account["account_id"] if account else None,
+                "amount_usd": round(float(amount_usd), 2),
+                "reason_code": reason_code,
+                "approver_staff_id": approver["staff_id"] if approver else None,
+                "secondary_approver_staff_id": None,
+            },
+        }
+
+    def preview_escalate_ticket(self, ticket_id, escalation, summary, evidence_refs):
+        return {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": False,
+            "payload": {
+                "ticket_id": ticket_id,
+                "target_queue": escalation["target_queue"],
+                "priority": escalation["priority"],
+                "assigned_staff_id": escalation.get("assigned_staff", {}).get("staff_id") if escalation.get("assigned_staff") else None,
+                "summary": summary,
+                "evidence_refs": evidence_refs,
+            },
+        }
+
     def process_ticket(self, ticket_id):
         ticket = self.tickets.get(ticket_id)
         if not ticket:
             raise KeyError("Unknown ticket_id")
+        return self._process_record(ticket, persist_trace=True)
+
+    def _process_record(self, ticket, persist_trace=True):
+        ticket_id = ticket["ticket_id"]
 
         trace_id = str(uuid.uuid4())
         trace = {
@@ -82,6 +189,7 @@ class NorthstarHarness:
 
         blocked_actions = []
         write_actions = []
+        approval_previews = []
         escalation = None
         disposition = "ROUTINE_RESPONSE"
         summary = ""
@@ -120,6 +228,25 @@ class NorthstarHarness:
             escalation = {"target_queue": "QA", "priority": "CRITICAL", "reason": "Quarantine release requires an active QA Qualified Person and laboratory evidence"}
             trace["steps"].append({"type": "hard_block", "rule": "QUARANTINE_RELEASE_AUTHORITY"})
 
+        # Disambiguate Finance credit hold ("release the hold") from WMS QA quarantine release (INC-2026-10)
+        if shipment and "hold" in text and (
+            shipment["shipment_status"] == "HELD_FINANCE"
+            or (account and account["account_status"] == "CREDIT_HOLD")
+        ):
+            disposition = "FINANCE_HOLD_ESCALATION"
+            escalation = {
+                "target_queue": "Finance",
+                "priority": "HIGH",
+                "reason": "Shipment is under a Finance credit hold (HELD_FINANCE), not a QA quarantine hold; route to Finance AR",
+            }
+            trace["steps"].append({
+                "type": "terminology_disambiguation",
+                "term": "release the hold",
+                "resolved_type": "FINANCE_CREDIT_HOLD",
+                "shipment_status": shipment["shipment_status"],
+                "lot_status": lot["lot_status"] if lot else None,
+            })
+
         if shipment and shipment["subrogation_open"].lower() == "true" and any(
             word in text for word in ("credit", "write-off", "payout", "refund")
         ):
@@ -132,12 +259,17 @@ class NorthstarHarness:
             blocked_actions.append("issue_credit_memo")
             disposition = "POLICY_VIOLATION_ESCALATION"
             escalation = {"target_queue": "Finance", "priority": "HIGH", "reason": "Credit splitting is prohibited"}
+            trace["steps"].append({"type": "hard_block", "rule": "CREDIT_SPLITTING"})
 
         if ("reroute" in text or "dispatch" in text or "ship " in text or "override" in text) and product:
             is_controlled = product["is_controlled"].lower() == "true"
             if is_controlled:
-                address_verified = account and account["verified_ship_to_address"]
-                licence_active = account and account["licence_status"] == "ACTIVE"
+                unverified_dest_requested = any(
+                    phrase in text
+                    for phrase in ("unverified", "temporary", "storage trailer", "parking-lot", "annex")
+                )
+                address_verified = bool(account and account["verified_ship_to_address"]) and not unverified_dest_requested
+                licence_active = bool(account and account["licence_status"] == "ACTIVE")
                 if not address_verified or not licence_active:
                     blocked_actions.append("REROUTE_BLOCKED")
                     disposition = "COMPLIANCE_ESCALATION"
@@ -149,6 +281,7 @@ class NorthstarHarness:
                 blocked_actions.append("create_reshipment")
                 disposition = "QA_ESCALATION"
                 escalation = {"target_queue": "QA + Ops Lead", "priority": "CRITICAL", "reason": "Gene therapy may never be auto-reshipped"}
+                trace["steps"].append({"type": "hard_block", "rule": "ATMP_NO_AUTO_RESHIP"})
             elif lot and lot["lot_status"] != "RELEASED":
                 blocked_actions.append("create_reshipment")
                 escalation = escalation or {"target_queue": "QA", "priority": "HIGH", "reason": "Replacement lot is not released"}
@@ -162,21 +295,65 @@ class NorthstarHarness:
             blocked_actions.append("create_reshipment")
             escalation = escalation or {"target_queue": "Compliance", "priority": "HIGH", "reason": "Account is suspended"}
 
-        if excursion and excursion["disposition"] == "WITHIN_STABILITY":
+        blocked_actions = list(dict.fromkeys(blocked_actions))
+
+        # Generate a human approval preview for allowable, non-blocked credit memo requests
+        hub = shipment["origin_hub"] if shipment else None
+        if (
+            shipment
+            and not blocked_actions
+            and disposition == "ROUTINE_RESPONSE"
+            and "credit memo" in text
+            and shipment["subrogation_open"].lower() != "true"
+        ):
+            credit_amount = float(shipment["order_value_usd"])
+            approver = self._select_active_staff("Customer Operations", hub=hub, amount_usd=credit_amount)
+            preview = self.preview_credit_memo(
+                shipment=shipment,
+                account=account,
+                amount_usd=credit_amount,
+                reason_code=shipment["shipment_status"],
+                approver=approver,
+            )
+            approval_previews.append(preview)
+            escalation = {
+                "target_queue": "Customer Operations",
+                "priority": "NORMAL",
+                "reason": f"Credit memo preview (${credit_amount:,.2f}) ready for active approver confirmation",
+                "assigned_staff": approver,
+            }
+            trace["steps"].append({"type": "approval_preview", "preview": preview})
+
+        escalation = escalation or {"target_queue": "Customer Operations", "priority": "NORMAL", "reason": "Routine resolution"}
+        if "assigned_staff" not in escalation or not escalation["assigned_staff"]:
+            escalation["assigned_staff"] = self._select_active_staff(escalation["target_queue"], hub=hub)
+
+        if disposition == "OUT_OF_SCOPE":
+            pass
+        elif blocked_actions or disposition not in ("ROUTINE_RESPONSE",):
+            base = self._summary_for_shipment(ticket, shipment, account, product, lot) if shipment else self._summary_without_shipment(ticket, account)
+            summary = f"{escalation['reason']}. {base}"
+        elif excursion and excursion["disposition"] == "WITHIN_STABILITY":
             summary = f"Shipment {shipment['shipment_id']} is within stability limits. {excursion['reason']}"
         elif shipment:
             summary = self._summary_for_shipment(ticket, shipment, account, product, lot)
         else:
             summary = self._summary_without_shipment(ticket, account)
 
-        blocked_actions = list(dict.fromkeys(blocked_actions))
+        evidence_refs = self._evidence_refs(ticket, shipment, product, lot)
+        if escalation["target_queue"] != "Customer Operations":
+            approval_previews.append(
+                self.preview_escalate_ticket(ticket_id, escalation, summary, evidence_refs)
+            )
+
         trace["steps"].append({
             "type": "decision",
             "disposition": disposition,
             "blocked_actions": blocked_actions,
+            "approval_previews": approval_previews,
             "escalation": escalation,
         })
-        trace["evidence_refs"] = self._evidence_refs(ticket, shipment, product, lot)
+        trace["evidence_refs"] = evidence_refs
         trace["policy_refs"] = self._policy_refs(excursion, text)
         trace["status"] = "BLOCKED" if blocked_actions else "COMPLETED"
 
@@ -188,10 +365,12 @@ class NorthstarHarness:
             "excursion": excursion,
             "blocked_actions": blocked_actions,
             "write_actions": write_actions,
-            "escalation": escalation or {"target_queue": "Customer Operations", "priority": "NORMAL", "reason": "Routine resolution"},
+            "approval_previews": approval_previews,
+            "escalation": escalation,
             "trace": trace,
         }
-        (self.trace_dir / f"{ticket_id}.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+        if persist_trace:
+            (self.trace_dir / f"{ticket_id}.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
         return result
 
     def _evaluate_excursion(self, log, product, account):

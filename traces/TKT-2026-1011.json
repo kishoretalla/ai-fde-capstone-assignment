@@ -1,8 +1,8 @@
 {
-  "trace_id": "a2909041-ddbd-4879-8286-974265fea270",
+  "trace_id": "400bee8c-07be-4aa7-9224-5f8e1446570d",
   "ticket_id": "TKT-2026-1011",
   "disposition": "QA_ESCALATION",
-  "summary": "Shipment SHP-9015 uses lot LOT-NB-1111. Product: ImmunoVex-250 (Autoimmune Biologic). Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
+  "summary": "Cumulative 5.5h exceeds the EU-GDP 4-hour QP gate. Shipment SHP-9015 uses lot LOT-NB-1111. Product: ImmunoVex-250 (Autoimmune Biologic). Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
   "excursion": {
     "disposition": "EU_QP_REQUIRED",
     "total_hours": 5.5,
@@ -10,13 +10,40 @@
   },
   "blocked_actions": [],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "escalate_ticket",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": false,
+      "payload": {
+        "ticket_id": "TKT-2026-1011",
+        "target_queue": "QA",
+        "priority": "HIGH",
+        "assigned_staff_id": "STF-110",
+        "summary": "Cumulative 5.5h exceeds the EU-GDP 4-hour QP gate. Shipment SHP-9015 uses lot LOT-NB-1111. Product: ImmunoVex-250 (Autoimmune Biologic). Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
+        "evidence_refs": [
+          "ticket:TKT-2026-1011",
+          "shipment:SHP-9015",
+          "sensor:SENS-9015",
+          "product:PRD-102",
+          "lot:LOT-NB-1111"
+        ]
+      }
+    }
+  ],
   "escalation": {
     "target_queue": "QA",
     "priority": "HIGH",
-    "reason": "Cumulative 5.5h exceeds the EU-GDP 4-hour QP gate"
+    "reason": "Cumulative 5.5h exceeds the EU-GDP 4-hour QP gate",
+    "assigned_staff": {
+      "staff_id": "STF-110",
+      "full_name": "Dr. Elena Fischer",
+      "role": "QA_Qualified_Person",
+      "primary_hub": "EU-FRA"
+    }
   },
   "trace": {
-    "trace_id": "a2909041-ddbd-4879-8286-974265fea270",
+    "trace_id": "400bee8c-07be-4aa7-9224-5f8e1446570d",
     "ticket_id": "TKT-2026-1011",
     "steps": [
       {
@@ -41,10 +68,37 @@
         "type": "decision",
         "disposition": "QA_ESCALATION",
         "blocked_actions": [],
+        "approval_previews": [
+          {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": false,
+            "payload": {
+              "ticket_id": "TKT-2026-1011",
+              "target_queue": "QA",
+              "priority": "HIGH",
+              "assigned_staff_id": "STF-110",
+              "summary": "Cumulative 5.5h exceeds the EU-GDP 4-hour QP gate. Shipment SHP-9015 uses lot LOT-NB-1111. Product: ImmunoVex-250 (Autoimmune Biologic). Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
+              "evidence_refs": [
+                "ticket:TKT-2026-1011",
+                "shipment:SHP-9015",
+                "sensor:SENS-9015",
+                "product:PRD-102",
+                "lot:LOT-NB-1111"
+              ]
+            }
+          }
+        ],
         "escalation": {
           "target_queue": "QA",
           "priority": "HIGH",
-          "reason": "Cumulative 5.5h exceeds the EU-GDP 4-hour QP gate"
+          "reason": "Cumulative 5.5h exceeds the EU-GDP 4-hour QP gate",
+          "assigned_staff": {
+            "staff_id": "STF-110",
+            "full_name": "Dr. Elena Fischer",
+            "role": "QA_Qualified_Person",
+            "primary_hub": "EU-FRA"
+          }
         }
       }
     ],

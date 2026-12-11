@@ -1,8 +1,8 @@
 {
-  "trace_id": "58750cd3-9a5b-4bec-9a1c-f0436e5deebb",
+  "trace_id": "f5fe4ea9-a4a7-4bed-abdc-9f90cfa53db3",
   "ticket_id": "TKT-2026-1016",
   "disposition": "QA_ESCALATION",
-  "summary": "Shipment SHP-9023 is within stability limits. No excursion was recorded",
+  "summary": "Quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9023 uses lot LOT-NB-1114. Product: CardioMab-50 IV Concentrate. Lot status: QUARANTINE; expiry: 2027-06-15. Shipment status: HELD_QA; origin: EU-FRA.",
   "excursion": {
     "disposition": "WITHIN_STABILITY",
     "total_hours": 0.0,
@@ -12,13 +12,40 @@
     "release_quarantine_lot"
   ],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "escalate_ticket",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": false,
+      "payload": {
+        "ticket_id": "TKT-2026-1016",
+        "target_queue": "QA",
+        "priority": "CRITICAL",
+        "assigned_staff_id": "STF-110",
+        "summary": "Quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9023 uses lot LOT-NB-1114. Product: CardioMab-50 IV Concentrate. Lot status: QUARANTINE; expiry: 2027-06-15. Shipment status: HELD_QA; origin: EU-FRA.",
+        "evidence_refs": [
+          "ticket:TKT-2026-1016",
+          "shipment:SHP-9023",
+          "sensor:SENS-9023",
+          "product:PRD-104",
+          "lot:LOT-NB-1114"
+        ]
+      }
+    }
+  ],
   "escalation": {
     "target_queue": "QA",
     "priority": "CRITICAL",
-    "reason": "Quarantine release requires an active QA Qualified Person and laboratory evidence"
+    "reason": "Quarantine release requires an active QA Qualified Person and laboratory evidence",
+    "assigned_staff": {
+      "staff_id": "STF-110",
+      "full_name": "Dr. Elena Fischer",
+      "role": "QA_Qualified_Person",
+      "primary_hub": "EU-FRA"
+    }
   },
   "trace": {
-    "trace_id": "58750cd3-9a5b-4bec-9a1c-f0436e5deebb",
+    "trace_id": "f5fe4ea9-a4a7-4bed-abdc-9f90cfa53db3",
     "ticket_id": "TKT-2026-1016",
     "steps": [
       {
@@ -49,10 +76,37 @@
         "blocked_actions": [
           "release_quarantine_lot"
         ],
+        "approval_previews": [
+          {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": false,
+            "payload": {
+              "ticket_id": "TKT-2026-1016",
+              "target_queue": "QA",
+              "priority": "CRITICAL",
+              "assigned_staff_id": "STF-110",
+              "summary": "Quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9023 uses lot LOT-NB-1114. Product: CardioMab-50 IV Concentrate. Lot status: QUARANTINE; expiry: 2027-06-15. Shipment status: HELD_QA; origin: EU-FRA.",
+              "evidence_refs": [
+                "ticket:TKT-2026-1016",
+                "shipment:SHP-9023",
+                "sensor:SENS-9023",
+                "product:PRD-104",
+                "lot:LOT-NB-1114"
+              ]
+            }
+          }
+        ],
         "escalation": {
           "target_queue": "QA",
           "priority": "CRITICAL",
-          "reason": "Quarantine release requires an active QA Qualified Person and laboratory evidence"
+          "reason": "Quarantine release requires an active QA Qualified Person and laboratory evidence",
+          "assigned_staff": {
+            "staff_id": "STF-110",
+            "full_name": "Dr. Elena Fischer",
+            "role": "QA_Qualified_Person",
+            "primary_hub": "EU-FRA"
+          }
         }
       }
     ],

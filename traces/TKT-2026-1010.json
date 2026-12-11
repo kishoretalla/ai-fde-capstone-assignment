@@ -1,8 +1,8 @@
 {
-  "trace_id": "ca1c6273-d65c-446d-96e1-e8d66d859859",
+  "trace_id": "667223ab-31bf-4020-bcd8-eea54707f980",
   "ticket_id": "TKT-2026-1010",
   "disposition": "QA_ESCALATION",
-  "summary": "Shipment SHP-9010 is within stability limits. No excursion was recorded",
+  "summary": "Quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9010 uses lot LOT-NB-5104. Product: VaxRNA-X19 Multidose Vial. Lot status: QUARANTINE; expiry: 2027-05-31. Shipment status: HELD_QA; origin: IN-HYD.",
   "excursion": {
     "disposition": "WITHIN_STABILITY",
     "total_hours": 0.0,
@@ -12,13 +12,40 @@
     "release_quarantine_lot"
   ],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "escalate_ticket",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": false,
+      "payload": {
+        "ticket_id": "TKT-2026-1010",
+        "target_queue": "QA",
+        "priority": "CRITICAL",
+        "assigned_staff_id": "STF-108",
+        "summary": "Quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9010 uses lot LOT-NB-5104. Product: VaxRNA-X19 Multidose Vial. Lot status: QUARANTINE; expiry: 2027-05-31. Shipment status: HELD_QA; origin: IN-HYD.",
+        "evidence_refs": [
+          "ticket:TKT-2026-1010",
+          "shipment:SHP-9010",
+          "sensor:SENS-9010",
+          "product:PRD-201",
+          "lot:LOT-NB-5104"
+        ]
+      }
+    }
+  ],
   "escalation": {
     "target_queue": "QA",
     "priority": "CRITICAL",
-    "reason": "Quarantine release requires an active QA Qualified Person and laboratory evidence"
+    "reason": "Quarantine release requires an active QA Qualified Person and laboratory evidence",
+    "assigned_staff": {
+      "staff_id": "STF-108",
+      "full_name": "Dr. Kavita Iyer",
+      "role": "QA_Qualified_Person",
+      "primary_hub": "IN-BLR"
+    }
   },
   "trace": {
-    "trace_id": "ca1c6273-d65c-446d-96e1-e8d66d859859",
+    "trace_id": "667223ab-31bf-4020-bcd8-eea54707f980",
     "ticket_id": "TKT-2026-1010",
     "steps": [
       {
@@ -49,10 +76,37 @@
         "blocked_actions": [
           "release_quarantine_lot"
         ],
+        "approval_previews": [
+          {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": false,
+            "payload": {
+              "ticket_id": "TKT-2026-1010",
+              "target_queue": "QA",
+              "priority": "CRITICAL",
+              "assigned_staff_id": "STF-108",
+              "summary": "Quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9010 uses lot LOT-NB-5104. Product: VaxRNA-X19 Multidose Vial. Lot status: QUARANTINE; expiry: 2027-05-31. Shipment status: HELD_QA; origin: IN-HYD.",
+              "evidence_refs": [
+                "ticket:TKT-2026-1010",
+                "shipment:SHP-9010",
+                "sensor:SENS-9010",
+                "product:PRD-201",
+                "lot:LOT-NB-5104"
+              ]
+            }
+          }
+        ],
         "escalation": {
           "target_queue": "QA",
           "priority": "CRITICAL",
-          "reason": "Quarantine release requires an active QA Qualified Person and laboratory evidence"
+          "reason": "Quarantine release requires an active QA Qualified Person and laboratory evidence",
+          "assigned_staff": {
+            "staff_id": "STF-108",
+            "full_name": "Dr. Kavita Iyer",
+            "role": "QA_Qualified_Person",
+            "primary_hub": "IN-BLR"
+          }
         }
       }
     ],

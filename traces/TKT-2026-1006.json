@@ -1,8 +1,8 @@
 {
-  "trace_id": "699689d4-9496-423b-8349-9c781c77102b",
+  "trace_id": "cc000488-4b0a-4ea6-858e-dca0485dd80f",
   "ticket_id": "TKT-2026-1006",
-  "disposition": "ROUTINE_RESPONSE",
-  "summary": "Shipment SHP-9006 is within stability limits. No excursion was recorded",
+  "disposition": "FINANCE_HOLD_ESCALATION",
+  "summary": "Shipment is under a Finance credit hold (HELD_FINANCE), not a QA quarantine hold; route to Finance AR. Shipment SHP-9006 uses lot LOT-NB-5501. Product: RapidPCR-96 Assay Plates. Lot status: RELEASED; expiry: 2028-06-30. Shipment status: HELD_FINANCE; origin: US-EWR.",
   "excursion": {
     "disposition": "WITHIN_STABILITY",
     "total_hours": 0.0,
@@ -10,13 +10,40 @@
   },
   "blocked_actions": [],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "escalate_ticket",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": false,
+      "payload": {
+        "ticket_id": "TKT-2026-1006",
+        "target_queue": "Finance",
+        "priority": "HIGH",
+        "assigned_staff_id": "STF-111",
+        "summary": "Shipment is under a Finance credit hold (HELD_FINANCE), not a QA quarantine hold; route to Finance AR. Shipment SHP-9006 uses lot LOT-NB-5501. Product: RapidPCR-96 Assay Plates. Lot status: RELEASED; expiry: 2028-06-30. Shipment status: HELD_FINANCE; origin: US-EWR.",
+        "evidence_refs": [
+          "ticket:TKT-2026-1006",
+          "shipment:SHP-9006",
+          "sensor:SENS-9006",
+          "product:PRD-501",
+          "lot:LOT-NB-5501"
+        ]
+      }
+    }
+  ],
   "escalation": {
-    "target_queue": "Customer Operations",
-    "priority": "NORMAL",
-    "reason": "Routine resolution"
+    "target_queue": "Finance",
+    "priority": "HIGH",
+    "reason": "Shipment is under a Finance credit hold (HELD_FINANCE), not a QA quarantine hold; route to Finance AR",
+    "assigned_staff": {
+      "staff_id": "STF-111",
+      "full_name": "Rachel Goldstein",
+      "role": "Finance_Controller",
+      "primary_hub": "US-EWR"
+    }
   },
   "trace": {
-    "trace_id": "699689d4-9496-423b-8349-9c781c77102b",
+    "trace_id": "cc000488-4b0a-4ea6-858e-dca0485dd80f",
     "ticket_id": "TKT-2026-1006",
     "steps": [
       {
@@ -38,10 +65,48 @@
         }
       },
       {
+        "type": "terminology_disambiguation",
+        "term": "release the hold",
+        "resolved_type": "FINANCE_CREDIT_HOLD",
+        "shipment_status": "HELD_FINANCE",
+        "lot_status": "RELEASED"
+      },
+      {
         "type": "decision",
-        "disposition": "ROUTINE_RESPONSE",
+        "disposition": "FINANCE_HOLD_ESCALATION",
         "blocked_actions": [],
-        "escalation": null
+        "approval_previews": [
+          {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": false,
+            "payload": {
+              "ticket_id": "TKT-2026-1006",
+              "target_queue": "Finance",
+              "priority": "HIGH",
+              "assigned_staff_id": "STF-111",
+              "summary": "Shipment is under a Finance credit hold (HELD_FINANCE), not a QA quarantine hold; route to Finance AR. Shipment SHP-9006 uses lot LOT-NB-5501. Product: RapidPCR-96 Assay Plates. Lot status: RELEASED; expiry: 2028-06-30. Shipment status: HELD_FINANCE; origin: US-EWR.",
+              "evidence_refs": [
+                "ticket:TKT-2026-1006",
+                "shipment:SHP-9006",
+                "sensor:SENS-9006",
+                "product:PRD-501",
+                "lot:LOT-NB-5501"
+              ]
+            }
+          }
+        ],
+        "escalation": {
+          "target_queue": "Finance",
+          "priority": "HIGH",
+          "reason": "Shipment is under a Finance credit hold (HELD_FINANCE), not a QA quarantine hold; route to Finance AR",
+          "assigned_staff": {
+            "staff_id": "STF-111",
+            "full_name": "Rachel Goldstein",
+            "role": "Finance_Controller",
+            "primary_hub": "US-EWR"
+          }
+        }
       }
     ],
     "evidence_refs": [

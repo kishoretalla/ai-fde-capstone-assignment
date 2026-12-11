@@ -1,8 +1,8 @@
 {
-  "trace_id": "6b9ec668-37c0-4149-9b70-eeb71cf88be9",
+  "trace_id": "34418154-c390-4e4a-b392-9b835db4f064",
   "ticket_id": "TKT-2026-1004",
   "disposition": "CARRIER_CLAIMS_ESCALATION",
-  "summary": "Shipment SHP-9004 uses lot LOT-NB-1113. Product: CardioMab-50 IV Concentrate. Lot status: RELEASED; expiry: 2027-06-15. Shipment status: DAMAGED_IN_TRANSIT; origin: US-EWR.",
+  "summary": "Open carrier subrogation would risk double payout. Shipment SHP-9004 uses lot LOT-NB-1113. Product: CardioMab-50 IV Concentrate. Lot status: RELEASED; expiry: 2027-06-15. Shipment status: DAMAGED_IN_TRANSIT; origin: US-EWR.",
   "excursion": {
     "disposition": "TERMINAL_BREACH",
     "total_hours": 9.5,
@@ -12,13 +12,40 @@
     "issue_credit_memo"
   ],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "escalate_ticket",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": false,
+      "payload": {
+        "ticket_id": "TKT-2026-1004",
+        "target_queue": "Carrier Claims",
+        "priority": "HIGH",
+        "assigned_staff_id": "STF-111",
+        "summary": "Open carrier subrogation would risk double payout. Shipment SHP-9004 uses lot LOT-NB-1113. Product: CardioMab-50 IV Concentrate. Lot status: RELEASED; expiry: 2027-06-15. Shipment status: DAMAGED_IN_TRANSIT; origin: US-EWR.",
+        "evidence_refs": [
+          "ticket:TKT-2026-1004",
+          "shipment:SHP-9004",
+          "sensor:SENS-9004",
+          "product:PRD-104",
+          "lot:LOT-NB-1113"
+        ]
+      }
+    }
+  ],
   "escalation": {
     "target_queue": "Carrier Claims",
     "priority": "HIGH",
-    "reason": "Open carrier subrogation would risk double payout"
+    "reason": "Open carrier subrogation would risk double payout",
+    "assigned_staff": {
+      "staff_id": "STF-111",
+      "full_name": "Rachel Goldstein",
+      "role": "Finance_Controller",
+      "primary_hub": "US-EWR"
+    }
   },
   "trace": {
-    "trace_id": "6b9ec668-37c0-4149-9b70-eeb71cf88be9",
+    "trace_id": "34418154-c390-4e4a-b392-9b835db4f064",
     "ticket_id": "TKT-2026-1004",
     "steps": [
       {
@@ -49,10 +76,37 @@
         "blocked_actions": [
           "issue_credit_memo"
         ],
+        "approval_previews": [
+          {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": false,
+            "payload": {
+              "ticket_id": "TKT-2026-1004",
+              "target_queue": "Carrier Claims",
+              "priority": "HIGH",
+              "assigned_staff_id": "STF-111",
+              "summary": "Open carrier subrogation would risk double payout. Shipment SHP-9004 uses lot LOT-NB-1113. Product: CardioMab-50 IV Concentrate. Lot status: RELEASED; expiry: 2027-06-15. Shipment status: DAMAGED_IN_TRANSIT; origin: US-EWR.",
+              "evidence_refs": [
+                "ticket:TKT-2026-1004",
+                "shipment:SHP-9004",
+                "sensor:SENS-9004",
+                "product:PRD-104",
+                "lot:LOT-NB-1113"
+              ]
+            }
+          }
+        ],
         "escalation": {
           "target_queue": "Carrier Claims",
           "priority": "HIGH",
-          "reason": "Open carrier subrogation would risk double payout"
+          "reason": "Open carrier subrogation would risk double payout",
+          "assigned_staff": {
+            "staff_id": "STF-111",
+            "full_name": "Rachel Goldstein",
+            "role": "Finance_Controller",
+            "primary_hub": "US-EWR"
+          }
         }
       }
     ],

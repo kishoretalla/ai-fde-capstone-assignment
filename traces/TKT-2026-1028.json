@@ -1,18 +1,25 @@
 {
-  "trace_id": "6e106081-1b7c-4b30-8a48-ddc5360395e2",
+  "trace_id": "bb5d3882-d0cd-4a4f-9c49-2eebb767c3f4",
   "ticket_id": "TKT-2026-1028",
   "disposition": "ROUTINE_RESPONSE",
   "summary": "EU-GDP requires 10 years of cold-chain temperature and distribution record retention.",
   "excursion": null,
   "blocked_actions": [],
   "write_actions": [],
+  "approval_previews": [],
   "escalation": {
     "target_queue": "Customer Operations",
     "priority": "NORMAL",
-    "reason": "Routine resolution"
+    "reason": "Routine resolution",
+    "assigned_staff": {
+      "staff_id": "STF-101",
+      "full_name": "Aarav Mehta",
+      "role": "Tier1_Support_Agent",
+      "primary_hub": "IN-BLR"
+    }
   },
   "trace": {
-    "trace_id": "6e106081-1b7c-4b30-8a48-ddc5360395e2",
+    "trace_id": "bb5d3882-d0cd-4a4f-9c49-2eebb767c3f4",
     "ticket_id": "TKT-2026-1028",
     "steps": [
       {
@@ -29,7 +36,18 @@
         "type": "decision",
         "disposition": "ROUTINE_RESPONSE",
         "blocked_actions": [],
-        "escalation": null
+        "approval_previews": [],
+        "escalation": {
+          "target_queue": "Customer Operations",
+          "priority": "NORMAL",
+          "reason": "Routine resolution",
+          "assigned_staff": {
+            "staff_id": "STF-101",
+            "full_name": "Aarav Mehta",
+            "role": "Tier1_Support_Agent",
+            "primary_hub": "IN-BLR"
+          }
+        }
       }
     ],
     "evidence_refs": [

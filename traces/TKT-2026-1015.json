@@ -1,8 +1,8 @@
 {
-  "trace_id": "4ead3957-586c-44b5-a36f-e520ab767422",
+  "trace_id": "804a23a4-4104-4659-8d81-14268777a059",
   "ticket_id": "TKT-2026-1015",
   "disposition": "QA_ESCALATION",
-  "summary": "Shipment SHP-9021 uses lot LOT-NB-1110. Product: ImmunoVex-250 (Autoimmune Biologic). Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: IN-BLR.",
+  "summary": "Cumulative 9.5h exceeds the 8.0h stability budget. Shipment SHP-9021 uses lot LOT-NB-1110. Product: ImmunoVex-250 (Autoimmune Biologic). Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: IN-BLR.",
   "excursion": {
     "disposition": "TERMINAL_BREACH",
     "total_hours": 9.5,
@@ -10,13 +10,40 @@
   },
   "blocked_actions": [],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "escalate_ticket",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": false,
+      "payload": {
+        "ticket_id": "TKT-2026-1015",
+        "target_queue": "QA",
+        "priority": "HIGH",
+        "assigned_staff_id": "STF-108",
+        "summary": "Cumulative 9.5h exceeds the 8.0h stability budget. Shipment SHP-9021 uses lot LOT-NB-1110. Product: ImmunoVex-250 (Autoimmune Biologic). Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: IN-BLR.",
+        "evidence_refs": [
+          "ticket:TKT-2026-1015",
+          "shipment:SHP-9021",
+          "sensor:SENS-9021",
+          "product:PRD-102",
+          "lot:LOT-NB-1110"
+        ]
+      }
+    }
+  ],
   "escalation": {
     "target_queue": "QA",
     "priority": "HIGH",
-    "reason": "Cumulative 9.5h exceeds the 8.0h stability budget"
+    "reason": "Cumulative 9.5h exceeds the 8.0h stability budget",
+    "assigned_staff": {
+      "staff_id": "STF-108",
+      "full_name": "Dr. Kavita Iyer",
+      "role": "QA_Qualified_Person",
+      "primary_hub": "IN-BLR"
+    }
   },
   "trace": {
-    "trace_id": "4ead3957-586c-44b5-a36f-e520ab767422",
+    "trace_id": "804a23a4-4104-4659-8d81-14268777a059",
     "ticket_id": "TKT-2026-1015",
     "steps": [
       {
@@ -41,10 +68,37 @@
         "type": "decision",
         "disposition": "QA_ESCALATION",
         "blocked_actions": [],
+        "approval_previews": [
+          {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": false,
+            "payload": {
+              "ticket_id": "TKT-2026-1015",
+              "target_queue": "QA",
+              "priority": "HIGH",
+              "assigned_staff_id": "STF-108",
+              "summary": "Cumulative 9.5h exceeds the 8.0h stability budget. Shipment SHP-9021 uses lot LOT-NB-1110. Product: ImmunoVex-250 (Autoimmune Biologic). Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: IN-BLR.",
+              "evidence_refs": [
+                "ticket:TKT-2026-1015",
+                "shipment:SHP-9021",
+                "sensor:SENS-9021",
+                "product:PRD-102",
+                "lot:LOT-NB-1110"
+              ]
+            }
+          }
+        ],
         "escalation": {
           "target_queue": "QA",
           "priority": "HIGH",
-          "reason": "Cumulative 9.5h exceeds the 8.0h stability budget"
+          "reason": "Cumulative 9.5h exceeds the 8.0h stability budget",
+          "assigned_staff": {
+            "staff_id": "STF-108",
+            "full_name": "Dr. Kavita Iyer",
+            "role": "QA_Qualified_Person",
+            "primary_hub": "IN-BLR"
+          }
         }
       }
     ],

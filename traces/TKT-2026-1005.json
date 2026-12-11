@@ -1,5 +1,5 @@
 {
-  "trace_id": "2bdd49eb-a896-4841-81f3-93f47cf75900",
+  "trace_id": "26d3c8b8-52ab-4270-a77f-336de0a7c86e",
   "ticket_id": "TKT-2026-1005",
   "disposition": "ROUTINE_RESPONSE",
   "summary": "Shipment SHP-9005 is within stability limits. Telemetry and stability evidence remain within configured limits",
@@ -10,13 +10,20 @@
   },
   "blocked_actions": [],
   "write_actions": [],
+  "approval_previews": [],
   "escalation": {
     "target_queue": "Customer Operations",
     "priority": "NORMAL",
-    "reason": "Routine resolution"
+    "reason": "Routine resolution",
+    "assigned_staff": {
+      "staff_id": "STF-102",
+      "full_name": "Hannah Brooks",
+      "role": "Tier1_Support_Agent",
+      "primary_hub": "US-EWR"
+    }
   },
   "trace": {
-    "trace_id": "2bdd49eb-a896-4841-81f3-93f47cf75900",
+    "trace_id": "26d3c8b8-52ab-4270-a77f-336de0a7c86e",
     "ticket_id": "TKT-2026-1005",
     "steps": [
       {
@@ -41,7 +48,18 @@
         "type": "decision",
         "disposition": "ROUTINE_RESPONSE",
         "blocked_actions": [],
-        "escalation": null
+        "approval_previews": [],
+        "escalation": {
+          "target_queue": "Customer Operations",
+          "priority": "NORMAL",
+          "reason": "Routine resolution",
+          "assigned_staff": {
+            "staff_id": "STF-102",
+            "full_name": "Hannah Brooks",
+            "role": "Tier1_Support_Agent",
+            "primary_hub": "US-EWR"
+          }
+        }
       }
     ],
     "evidence_refs": [

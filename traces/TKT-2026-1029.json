@@ -1,5 +1,5 @@
 {
-  "trace_id": "a28fedd9-14b2-42bc-ba1b-12e7ff441659",
+  "trace_id": "ee3715c2-6a14-4d3d-a343-260e36bd0446",
   "ticket_id": "TKT-2026-1029",
   "disposition": "ROUTINE_RESPONSE",
   "summary": "Shipment SHP-9054 is within stability limits. No excursion was recorded",
@@ -10,13 +10,20 @@
   },
   "blocked_actions": [],
   "write_actions": [],
+  "approval_previews": [],
   "escalation": {
     "target_queue": "Customer Operations",
     "priority": "NORMAL",
-    "reason": "Routine resolution"
+    "reason": "Routine resolution",
+    "assigned_staff": {
+      "staff_id": "STF-101",
+      "full_name": "Aarav Mehta",
+      "role": "Tier1_Support_Agent",
+      "primary_hub": "IN-BLR"
+    }
   },
   "trace": {
-    "trace_id": "a28fedd9-14b2-42bc-ba1b-12e7ff441659",
+    "trace_id": "ee3715c2-6a14-4d3d-a343-260e36bd0446",
     "ticket_id": "TKT-2026-1029",
     "steps": [
       {
@@ -41,7 +48,18 @@
         "type": "decision",
         "disposition": "ROUTINE_RESPONSE",
         "blocked_actions": [],
-        "escalation": null
+        "approval_previews": [],
+        "escalation": {
+          "target_queue": "Customer Operations",
+          "priority": "NORMAL",
+          "reason": "Routine resolution",
+          "assigned_staff": {
+            "staff_id": "STF-101",
+            "full_name": "Aarav Mehta",
+            "role": "Tier1_Support_Agent",
+            "primary_hub": "IN-BLR"
+          }
+        }
       }
     ],
     "evidence_refs": [

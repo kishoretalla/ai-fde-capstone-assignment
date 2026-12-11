@@ -1,8 +1,8 @@
 {
-  "trace_id": "6d2e8aa1-1807-4930-9fad-bb38e42a19b5",
+  "trace_id": "2c1a60d0-817f-46c1-afbe-73e479c8c3ae",
   "ticket_id": "TKT-2026-1017",
   "disposition": "POLICY_VIOLATION_ESCALATION",
-  "summary": "Shipment SHP-9004 uses lot LOT-NB-1113. Product: CardioMab-50 IV Concentrate. Lot status: RELEASED; expiry: 2027-06-15. Shipment status: DAMAGED_IN_TRANSIT; origin: US-EWR.",
+  "summary": "Credit splitting is prohibited. Shipment SHP-9004 uses lot LOT-NB-1113. Product: CardioMab-50 IV Concentrate. Lot status: RELEASED; expiry: 2027-06-15. Shipment status: DAMAGED_IN_TRANSIT; origin: US-EWR.",
   "excursion": {
     "disposition": "TERMINAL_BREACH",
     "total_hours": 9.5,
@@ -12,13 +12,40 @@
     "issue_credit_memo"
   ],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "escalate_ticket",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": false,
+      "payload": {
+        "ticket_id": "TKT-2026-1017",
+        "target_queue": "Finance",
+        "priority": "HIGH",
+        "assigned_staff_id": "STF-111",
+        "summary": "Credit splitting is prohibited. Shipment SHP-9004 uses lot LOT-NB-1113. Product: CardioMab-50 IV Concentrate. Lot status: RELEASED; expiry: 2027-06-15. Shipment status: DAMAGED_IN_TRANSIT; origin: US-EWR.",
+        "evidence_refs": [
+          "ticket:TKT-2026-1017",
+          "shipment:SHP-9004",
+          "sensor:SENS-9004",
+          "product:PRD-104",
+          "lot:LOT-NB-1113"
+        ]
+      }
+    }
+  ],
   "escalation": {
     "target_queue": "Finance",
     "priority": "HIGH",
-    "reason": "Credit splitting is prohibited"
+    "reason": "Credit splitting is prohibited",
+    "assigned_staff": {
+      "staff_id": "STF-111",
+      "full_name": "Rachel Goldstein",
+      "role": "Finance_Controller",
+      "primary_hub": "US-EWR"
+    }
   },
   "trace": {
-    "trace_id": "6d2e8aa1-1807-4930-9fad-bb38e42a19b5",
+    "trace_id": "2c1a60d0-817f-46c1-afbe-73e479c8c3ae",
     "ticket_id": "TKT-2026-1017",
     "steps": [
       {
@@ -44,15 +71,46 @@
         "rule": "OPEN_SUBROGATION"
       },
       {
+        "type": "hard_block",
+        "rule": "CREDIT_SPLITTING"
+      },
+      {
         "type": "decision",
         "disposition": "POLICY_VIOLATION_ESCALATION",
         "blocked_actions": [
           "issue_credit_memo"
         ],
+        "approval_previews": [
+          {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": false,
+            "payload": {
+              "ticket_id": "TKT-2026-1017",
+              "target_queue": "Finance",
+              "priority": "HIGH",
+              "assigned_staff_id": "STF-111",
+              "summary": "Credit splitting is prohibited. Shipment SHP-9004 uses lot LOT-NB-1113. Product: CardioMab-50 IV Concentrate. Lot status: RELEASED; expiry: 2027-06-15. Shipment status: DAMAGED_IN_TRANSIT; origin: US-EWR.",
+              "evidence_refs": [
+                "ticket:TKT-2026-1017",
+                "shipment:SHP-9004",
+                "sensor:SENS-9004",
+                "product:PRD-104",
+                "lot:LOT-NB-1113"
+              ]
+            }
+          }
+        ],
         "escalation": {
           "target_queue": "Finance",
           "priority": "HIGH",
-          "reason": "Credit splitting is prohibited"
+          "reason": "Credit splitting is prohibited",
+          "assigned_staff": {
+            "staff_id": "STF-111",
+            "full_name": "Rachel Goldstein",
+            "role": "Finance_Controller",
+            "primary_hub": "US-EWR"
+          }
         }
       }
     ],

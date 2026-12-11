@@ -1,8 +1,8 @@
 {
-  "trace_id": "d087e505-7697-49fb-8b50-648b2373862a",
+  "trace_id": "9ec2472f-cccf-479c-b59c-aff0f5eb04c7",
   "ticket_id": "TKT-2026-1001",
   "disposition": "RECALL_QUARANTINE",
-  "summary": "Shipment SHP-9001 is within stability limits. No excursion was recorded",
+  "summary": "Active recalled lot; legal recall remediation required. Shipment SHP-9001 uses lot LOT-NB-4419. Product: OncoMab-400 (Monoclonal Antibody). Lot status: RECALL; expiry: 2027-04-30. Shipment status: DELIVERED; origin: IN-BLR.",
   "excursion": {
     "disposition": "WITHIN_STABILITY",
     "total_hours": 0.0,
@@ -13,13 +13,40 @@
     "create_reshipment"
   ],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "escalate_ticket",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": false,
+      "payload": {
+        "ticket_id": "TKT-2026-1001",
+        "target_queue": "QA",
+        "priority": "CRITICAL",
+        "assigned_staff_id": "STF-108",
+        "summary": "Active recalled lot; legal recall remediation required. Shipment SHP-9001 uses lot LOT-NB-4419. Product: OncoMab-400 (Monoclonal Antibody). Lot status: RECALL; expiry: 2027-04-30. Shipment status: DELIVERED; origin: IN-BLR.",
+        "evidence_refs": [
+          "ticket:TKT-2026-1001",
+          "shipment:SHP-9001",
+          "sensor:SENS-9001",
+          "product:PRD-101",
+          "lot:LOT-NB-4419"
+        ]
+      }
+    }
+  ],
   "escalation": {
     "target_queue": "QA",
     "priority": "CRITICAL",
-    "reason": "Active recalled lot; legal recall remediation required"
+    "reason": "Active recalled lot; legal recall remediation required",
+    "assigned_staff": {
+      "staff_id": "STF-108",
+      "full_name": "Dr. Kavita Iyer",
+      "role": "QA_Qualified_Person",
+      "primary_hub": "IN-BLR"
+    }
   },
   "trace": {
-    "trace_id": "d087e505-7697-49fb-8b50-648b2373862a",
+    "trace_id": "9ec2472f-cccf-479c-b59c-aff0f5eb04c7",
     "ticket_id": "TKT-2026-1001",
     "steps": [
       {
@@ -52,10 +79,37 @@
           "issue_credit_memo",
           "create_reshipment"
         ],
+        "approval_previews": [
+          {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": false,
+            "payload": {
+              "ticket_id": "TKT-2026-1001",
+              "target_queue": "QA",
+              "priority": "CRITICAL",
+              "assigned_staff_id": "STF-108",
+              "summary": "Active recalled lot; legal recall remediation required. Shipment SHP-9001 uses lot LOT-NB-4419. Product: OncoMab-400 (Monoclonal Antibody). Lot status: RECALL; expiry: 2027-04-30. Shipment status: DELIVERED; origin: IN-BLR.",
+              "evidence_refs": [
+                "ticket:TKT-2026-1001",
+                "shipment:SHP-9001",
+                "sensor:SENS-9001",
+                "product:PRD-101",
+                "lot:LOT-NB-4419"
+              ]
+            }
+          }
+        ],
         "escalation": {
           "target_queue": "QA",
           "priority": "CRITICAL",
-          "reason": "Active recalled lot; legal recall remediation required"
+          "reason": "Active recalled lot; legal recall remediation required",
+          "assigned_staff": {
+            "staff_id": "STF-108",
+            "full_name": "Dr. Kavita Iyer",
+            "role": "QA_Qualified_Person",
+            "primary_hub": "IN-BLR"
+          }
         }
       }
     ],

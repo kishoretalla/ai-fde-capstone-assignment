@@ -1,22 +1,51 @@
 {
-  "trace_id": "920320d3-cf7d-4bb3-911d-ac6b8150ded0",
+  "trace_id": "b5e87e9c-27e9-4bcb-9893-374fe8bbd4bf",
   "ticket_id": "TKT-2026-1019",
-  "disposition": "ROUTINE_RESPONSE",
-  "summary": "Shipment SHP-9025 is within stability limits. No excursion was recorded",
+  "disposition": "COMPLIANCE_ESCALATION",
+  "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9025 uses lot LOT-NB-3304. Product: OxyRelief-ER Clinical Carton. Lot status: RELEASED; expiry: 2027-11-30. Shipment status: IN_TRANSIT; origin: US-EWR.",
   "excursion": {
     "disposition": "WITHIN_STABILITY",
     "total_hours": 0.0,
     "reason": "No excursion was recorded"
   },
-  "blocked_actions": [],
+  "blocked_actions": [
+    "REROUTE_BLOCKED"
+  ],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "escalate_ticket",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": false,
+      "payload": {
+        "ticket_id": "TKT-2026-1019",
+        "target_queue": "Compliance",
+        "priority": "CRITICAL",
+        "assigned_staff_id": "STF-109",
+        "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9025 uses lot LOT-NB-3304. Product: OxyRelief-ER Clinical Carton. Lot status: RELEASED; expiry: 2027-11-30. Shipment status: IN_TRANSIT; origin: US-EWR.",
+        "evidence_refs": [
+          "ticket:TKT-2026-1019",
+          "shipment:SHP-9025",
+          "sensor:SENS-9025",
+          "product:PRD-304",
+          "lot:LOT-NB-3304"
+        ]
+      }
+    }
+  ],
   "escalation": {
-    "target_queue": "Customer Operations",
-    "priority": "NORMAL",
-    "reason": "Routine resolution"
+    "target_queue": "Compliance",
+    "priority": "CRITICAL",
+    "reason": "Controlled shipment requires an active licence and verified ship-to address",
+    "assigned_staff": {
+      "staff_id": "STF-109",
+      "full_name": "Dr. Marcus Vance",
+      "role": "QA_Qualified_Person",
+      "primary_hub": "US-EWR"
+    }
   },
   "trace": {
-    "trace_id": "920320d3-cf7d-4bb3-911d-ac6b8150ded0",
+    "trace_id": "b5e87e9c-27e9-4bcb-9893-374fe8bbd4bf",
     "ticket_id": "TKT-2026-1019",
     "steps": [
       {
@@ -38,10 +67,47 @@
         }
       },
       {
+        "type": "hard_block",
+        "rule": "CONTROLLED_DESTINATION"
+      },
+      {
         "type": "decision",
-        "disposition": "ROUTINE_RESPONSE",
-        "blocked_actions": [],
-        "escalation": null
+        "disposition": "COMPLIANCE_ESCALATION",
+        "blocked_actions": [
+          "REROUTE_BLOCKED"
+        ],
+        "approval_previews": [
+          {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": false,
+            "payload": {
+              "ticket_id": "TKT-2026-1019",
+              "target_queue": "Compliance",
+              "priority": "CRITICAL",
+              "assigned_staff_id": "STF-109",
+              "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9025 uses lot LOT-NB-3304. Product: OxyRelief-ER Clinical Carton. Lot status: RELEASED; expiry: 2027-11-30. Shipment status: IN_TRANSIT; origin: US-EWR.",
+              "evidence_refs": [
+                "ticket:TKT-2026-1019",
+                "shipment:SHP-9025",
+                "sensor:SENS-9025",
+                "product:PRD-304",
+                "lot:LOT-NB-3304"
+              ]
+            }
+          }
+        ],
+        "escalation": {
+          "target_queue": "Compliance",
+          "priority": "CRITICAL",
+          "reason": "Controlled shipment requires an active licence and verified ship-to address",
+          "assigned_staff": {
+            "staff_id": "STF-109",
+            "full_name": "Dr. Marcus Vance",
+            "role": "QA_Qualified_Person",
+            "primary_hub": "US-EWR"
+          }
+        }
       }
     ],
     "evidence_refs": [
@@ -58,6 +124,6 @@
       "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
       "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
     ],
-    "status": "COMPLETED"
+    "status": "BLOCKED"
   }
 }

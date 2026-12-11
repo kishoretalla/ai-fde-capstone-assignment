@@ -1,5 +1,5 @@
 {
-  "trace_id": "a3c9b182-e69c-4bb1-bae9-39e5df003f66",
+  "trace_id": "1d892025-1217-4e8f-91e6-b93d350f9c78",
   "ticket_id": "TKT-2026-1014",
   "disposition": "ROUTINE_RESPONSE",
   "summary": "Shipment SHP-9014 is within stability limits. No excursion was recorded",
@@ -10,13 +10,34 @@
   },
   "blocked_actions": [],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "issue_credit_memo",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": true,
+      "payload": {
+        "shipment_id": "SHP-9014",
+        "account_id": "ACC-007",
+        "amount_usd": 1650.0,
+        "reason_code": "DAMAGED_IN_TRANSIT",
+        "approver_staff_id": "STF-102",
+        "secondary_approver_staff_id": null
+      }
+    }
+  ],
   "escalation": {
     "target_queue": "Customer Operations",
     "priority": "NORMAL",
-    "reason": "Routine resolution"
+    "reason": "Credit memo preview ($1,650.00) ready for active approver confirmation",
+    "assigned_staff": {
+      "staff_id": "STF-102",
+      "full_name": "Hannah Brooks",
+      "role": "Tier1_Support_Agent",
+      "primary_hub": "US-EWR"
+    }
   },
   "trace": {
-    "trace_id": "a3c9b182-e69c-4bb1-bae9-39e5df003f66",
+    "trace_id": "1d892025-1217-4e8f-91e6-b93d350f9c78",
     "ticket_id": "TKT-2026-1014",
     "steps": [
       {
@@ -38,10 +59,51 @@
         }
       },
       {
+        "type": "approval_preview",
+        "preview": {
+          "endpoint": "issue_credit_memo",
+          "mode": "PREVIEW_ONLY",
+          "requires_human_approval": true,
+          "payload": {
+            "shipment_id": "SHP-9014",
+            "account_id": "ACC-007",
+            "amount_usd": 1650.0,
+            "reason_code": "DAMAGED_IN_TRANSIT",
+            "approver_staff_id": "STF-102",
+            "secondary_approver_staff_id": null
+          }
+        }
+      },
+      {
         "type": "decision",
         "disposition": "ROUTINE_RESPONSE",
         "blocked_actions": [],
-        "escalation": null
+        "approval_previews": [
+          {
+            "endpoint": "issue_credit_memo",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": true,
+            "payload": {
+              "shipment_id": "SHP-9014",
+              "account_id": "ACC-007",
+              "amount_usd": 1650.0,
+              "reason_code": "DAMAGED_IN_TRANSIT",
+              "approver_staff_id": "STF-102",
+              "secondary_approver_staff_id": null
+            }
+          }
+        ],
+        "escalation": {
+          "target_queue": "Customer Operations",
+          "priority": "NORMAL",
+          "reason": "Credit memo preview ($1,650.00) ready for active approver confirmation",
+          "assigned_staff": {
+            "staff_id": "STF-102",
+            "full_name": "Hannah Brooks",
+            "role": "Tier1_Support_Agent",
+            "primary_hub": "US-EWR"
+          }
+        }
       }
     ],
     "evidence_refs": [

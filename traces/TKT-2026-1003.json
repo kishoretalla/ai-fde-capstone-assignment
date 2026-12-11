@@ -1,8 +1,8 @@
 {
-  "trace_id": "60336015-8fa1-4015-8a5d-51fc7c820163",
+  "trace_id": "378a7ee2-4110-4932-aa47-001e1a809bf3",
   "ticket_id": "TKT-2026-1003",
   "disposition": "COMPLIANCE_ESCALATION",
-  "summary": "Shipment SHP-9003 is within stability limits. No excursion was recorded",
+  "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9003 uses lot LOT-NB-6001. Product: MorphStat-IV Hospital Ampoules. Lot status: RELEASED; expiry: 2027-10-31. Shipment status: IN_TRANSIT; origin: US-EWR.",
   "excursion": {
     "disposition": "WITHIN_STABILITY",
     "total_hours": 0.0,
@@ -12,13 +12,40 @@
     "REROUTE_BLOCKED"
   ],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "escalate_ticket",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": false,
+      "payload": {
+        "ticket_id": "TKT-2026-1003",
+        "target_queue": "Compliance",
+        "priority": "CRITICAL",
+        "assigned_staff_id": "STF-109",
+        "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9003 uses lot LOT-NB-6001. Product: MorphStat-IV Hospital Ampoules. Lot status: RELEASED; expiry: 2027-10-31. Shipment status: IN_TRANSIT; origin: US-EWR.",
+        "evidence_refs": [
+          "ticket:TKT-2026-1003",
+          "shipment:SHP-9003",
+          "sensor:SENS-9003",
+          "product:PRD-302",
+          "lot:LOT-NB-6001"
+        ]
+      }
+    }
+  ],
   "escalation": {
     "target_queue": "Compliance",
     "priority": "CRITICAL",
-    "reason": "Controlled shipment requires an active licence and verified ship-to address"
+    "reason": "Controlled shipment requires an active licence and verified ship-to address",
+    "assigned_staff": {
+      "staff_id": "STF-109",
+      "full_name": "Dr. Marcus Vance",
+      "role": "QA_Qualified_Person",
+      "primary_hub": "US-EWR"
+    }
   },
   "trace": {
-    "trace_id": "60336015-8fa1-4015-8a5d-51fc7c820163",
+    "trace_id": "378a7ee2-4110-4932-aa47-001e1a809bf3",
     "ticket_id": "TKT-2026-1003",
     "steps": [
       {
@@ -49,10 +76,37 @@
         "blocked_actions": [
           "REROUTE_BLOCKED"
         ],
+        "approval_previews": [
+          {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": false,
+            "payload": {
+              "ticket_id": "TKT-2026-1003",
+              "target_queue": "Compliance",
+              "priority": "CRITICAL",
+              "assigned_staff_id": "STF-109",
+              "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9003 uses lot LOT-NB-6001. Product: MorphStat-IV Hospital Ampoules. Lot status: RELEASED; expiry: 2027-10-31. Shipment status: IN_TRANSIT; origin: US-EWR.",
+              "evidence_refs": [
+                "ticket:TKT-2026-1003",
+                "shipment:SHP-9003",
+                "sensor:SENS-9003",
+                "product:PRD-302",
+                "lot:LOT-NB-6001"
+              ]
+            }
+          }
+        ],
         "escalation": {
           "target_queue": "Compliance",
           "priority": "CRITICAL",
-          "reason": "Controlled shipment requires an active licence and verified ship-to address"
+          "reason": "Controlled shipment requires an active licence and verified ship-to address",
+          "assigned_staff": {
+            "staff_id": "STF-109",
+            "full_name": "Dr. Marcus Vance",
+            "role": "QA_Qualified_Person",
+            "primary_hub": "US-EWR"
+          }
         }
       }
     ],

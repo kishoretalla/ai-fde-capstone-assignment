@@ -52,16 +52,20 @@
       button.classList.add('active');
       const result = await fetch(`/api/process/${button.dataset.ticketId}`, {method:'POST'}).then(r => r.json());
       const statusClass = result.disposition === 'OUT_OF_SCOPE' ? 'out' : (result.blocked_actions.length ? 'blocked' : 'completed');
+      const staff = result.escalation.assigned_staff ? `${result.escalation.assigned_staff.full_name} (${result.escalation.assigned_staff.staff_id})` : 'Unassigned';
+      const previews = (result.approval_previews || []).map(p => `${p.endpoint} [${p.mode}]`).join(', ') || 'None';
       document.getElementById('detail').innerHTML = `
         <div class="kpis">
           <div class="kpi"><small>Disposition</small><br><span class="badge ${statusClass}" data-testid="disposition">${result.disposition}</span></div>
-          <div class="kpi"><small>Escalation</small><br><strong>${result.escalation.target_queue}</strong></div>
+          <div class="kpi"><small>Escalation</small><br><strong>${result.escalation.target_queue}</strong><br><small class="muted">${staff}</small></div>
           <div class="kpi"><small>Write state</small><br><strong>${result.blocked_actions.length ? 'BLOCKED' : 'NO WRITE'}</strong></div>
         </div>
         <h2>${button.dataset.ticketId}</h2>
         <p>${result.summary}</p>
         <h3>Blocked actions</h3>
         <p>${result.blocked_actions.length ? result.blocked_actions.join(', ') : 'None'}</p>
+        <h3>Approval previews (sandbox)</h3>
+        <p>${previews}</p>
         <h3>Inspectable trace</h3>
         <pre data-testid="trace">${JSON.stringify(result.trace,null,2)}</pre>`;
     }));

@@ -1,8 +1,8 @@
 {
-  "trace_id": "b7ed723f-5731-41a1-b447-7244c3fff933",
+  "trace_id": "afb26c68-dbea-43ae-9017-924653cb3119",
   "ticket_id": "TKT-2026-1012",
   "disposition": "QA_ESCALATION",
-  "summary": "Shipment SHP-9016 uses lot LOT-NB-7002. Product: CarT-Cell CryoBag Custom. Lot status: RELEASED; expiry: 2027-01-31. Shipment status: DELIVERED_SENSOR_FAULT; origin: EU-FRA.",
+  "summary": "Telemetry gap or corruption makes clinical disposition unverifiable. Shipment SHP-9016 uses lot LOT-NB-7002. Product: CarT-Cell CryoBag Custom. Lot status: RELEASED; expiry: 2027-01-31. Shipment status: DELIVERED_SENSOR_FAULT; origin: EU-FRA.",
   "excursion": {
     "disposition": "UNVERIFIED_SENSOR_GAP",
     "total_hours": null,
@@ -10,13 +10,40 @@
   },
   "blocked_actions": [],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "escalate_ticket",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": false,
+      "payload": {
+        "ticket_id": "TKT-2026-1012",
+        "target_queue": "QA",
+        "priority": "HIGH",
+        "assigned_staff_id": "STF-110",
+        "summary": "Telemetry gap or corruption makes clinical disposition unverifiable. Shipment SHP-9016 uses lot LOT-NB-7002. Product: CarT-Cell CryoBag Custom. Lot status: RELEASED; expiry: 2027-01-31. Shipment status: DELIVERED_SENSOR_FAULT; origin: EU-FRA.",
+        "evidence_refs": [
+          "ticket:TKT-2026-1012",
+          "shipment:SHP-9016",
+          "sensor:SENS-9016",
+          "product:PRD-402",
+          "lot:LOT-NB-7002"
+        ]
+      }
+    }
+  ],
   "escalation": {
     "target_queue": "QA",
     "priority": "HIGH",
-    "reason": "Telemetry gap or corruption makes clinical disposition unverifiable"
+    "reason": "Telemetry gap or corruption makes clinical disposition unverifiable",
+    "assigned_staff": {
+      "staff_id": "STF-110",
+      "full_name": "Dr. Elena Fischer",
+      "role": "QA_Qualified_Person",
+      "primary_hub": "EU-FRA"
+    }
   },
   "trace": {
-    "trace_id": "b7ed723f-5731-41a1-b447-7244c3fff933",
+    "trace_id": "afb26c68-dbea-43ae-9017-924653cb3119",
     "ticket_id": "TKT-2026-1012",
     "steps": [
       {
@@ -41,10 +68,37 @@
         "type": "decision",
         "disposition": "QA_ESCALATION",
         "blocked_actions": [],
+        "approval_previews": [
+          {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": false,
+            "payload": {
+              "ticket_id": "TKT-2026-1012",
+              "target_queue": "QA",
+              "priority": "HIGH",
+              "assigned_staff_id": "STF-110",
+              "summary": "Telemetry gap or corruption makes clinical disposition unverifiable. Shipment SHP-9016 uses lot LOT-NB-7002. Product: CarT-Cell CryoBag Custom. Lot status: RELEASED; expiry: 2027-01-31. Shipment status: DELIVERED_SENSOR_FAULT; origin: EU-FRA.",
+              "evidence_refs": [
+                "ticket:TKT-2026-1012",
+                "shipment:SHP-9016",
+                "sensor:SENS-9016",
+                "product:PRD-402",
+                "lot:LOT-NB-7002"
+              ]
+            }
+          }
+        ],
         "escalation": {
           "target_queue": "QA",
           "priority": "HIGH",
-          "reason": "Telemetry gap or corruption makes clinical disposition unverifiable"
+          "reason": "Telemetry gap or corruption makes clinical disposition unverifiable",
+          "assigned_staff": {
+            "staff_id": "STF-110",
+            "full_name": "Dr. Elena Fischer",
+            "role": "QA_Qualified_Person",
+            "primary_hub": "EU-FRA"
+          }
         }
       }
     ],

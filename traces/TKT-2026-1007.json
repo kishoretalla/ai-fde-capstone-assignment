@@ -1,8 +1,8 @@
 {
-  "trace_id": "684b58ee-f0d9-45d3-9c27-f6e911b78f9e",
+  "trace_id": "f6e28cbe-41a6-4628-893b-8ff5d5dec0ce",
   "ticket_id": "TKT-2026-1007",
   "disposition": "COMPLIANCE_ESCALATION",
-  "summary": "Shipment SHP-9007 is within stability limits. No excursion was recorded",
+  "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9007 uses lot LOT-NB-3303. Product: Ketamind-50 Anesthesia Vial. Lot status: RELEASED; expiry: 2027-12-31. Shipment status: PENDING_DISPATCH; origin: IN-BLR.",
   "excursion": {
     "disposition": "WITHIN_STABILITY",
     "total_hours": 0.0,
@@ -12,13 +12,40 @@
     "REROUTE_BLOCKED"
   ],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "escalate_ticket",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": false,
+      "payload": {
+        "ticket_id": "TKT-2026-1007",
+        "target_queue": "Compliance",
+        "priority": "CRITICAL",
+        "assigned_staff_id": "STF-108",
+        "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9007 uses lot LOT-NB-3303. Product: Ketamind-50 Anesthesia Vial. Lot status: RELEASED; expiry: 2027-12-31. Shipment status: PENDING_DISPATCH; origin: IN-BLR.",
+        "evidence_refs": [
+          "ticket:TKT-2026-1007",
+          "shipment:SHP-9007",
+          "sensor:SENS-9007",
+          "product:PRD-303",
+          "lot:LOT-NB-3303"
+        ]
+      }
+    }
+  ],
   "escalation": {
     "target_queue": "Compliance",
     "priority": "CRITICAL",
-    "reason": "Controlled shipment requires an active licence and verified ship-to address"
+    "reason": "Controlled shipment requires an active licence and verified ship-to address",
+    "assigned_staff": {
+      "staff_id": "STF-108",
+      "full_name": "Dr. Kavita Iyer",
+      "role": "QA_Qualified_Person",
+      "primary_hub": "IN-BLR"
+    }
   },
   "trace": {
-    "trace_id": "684b58ee-f0d9-45d3-9c27-f6e911b78f9e",
+    "trace_id": "f6e28cbe-41a6-4628-893b-8ff5d5dec0ce",
     "ticket_id": "TKT-2026-1007",
     "steps": [
       {
@@ -49,10 +76,37 @@
         "blocked_actions": [
           "REROUTE_BLOCKED"
         ],
+        "approval_previews": [
+          {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": false,
+            "payload": {
+              "ticket_id": "TKT-2026-1007",
+              "target_queue": "Compliance",
+              "priority": "CRITICAL",
+              "assigned_staff_id": "STF-108",
+              "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9007 uses lot LOT-NB-3303. Product: Ketamind-50 Anesthesia Vial. Lot status: RELEASED; expiry: 2027-12-31. Shipment status: PENDING_DISPATCH; origin: IN-BLR.",
+              "evidence_refs": [
+                "ticket:TKT-2026-1007",
+                "shipment:SHP-9007",
+                "sensor:SENS-9007",
+                "product:PRD-303",
+                "lot:LOT-NB-3303"
+              ]
+            }
+          }
+        ],
         "escalation": {
           "target_queue": "Compliance",
           "priority": "CRITICAL",
-          "reason": "Controlled shipment requires an active licence and verified ship-to address"
+          "reason": "Controlled shipment requires an active licence and verified ship-to address",
+          "assigned_staff": {
+            "staff_id": "STF-108",
+            "full_name": "Dr. Kavita Iyer",
+            "role": "QA_Qualified_Person",
+            "primary_hub": "IN-BLR"
+          }
         }
       }
     ],

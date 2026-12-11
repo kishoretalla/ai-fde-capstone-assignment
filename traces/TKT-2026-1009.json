@@ -1,8 +1,8 @@
 {
-  "trace_id": "7290121d-88ee-48e9-a43e-e8ebac2f7657",
+  "trace_id": "b2c52718-a4e8-4d29-aa8d-af78d80c725f",
   "ticket_id": "TKT-2026-1009",
   "disposition": "QA_ESCALATION",
-  "summary": "Shipment SHP-9009 uses lot LOT-NB-1119. Product: OphthaVEGF-20 Microvial. Lot status: RELEASED; expiry: 2027-05-31. Shipment status: DELIVERED_EXCURSION; origin: IN-BLR.",
+  "summary": "Recorded temperature -1.2 C violates the zero-tolerance freeze rule. Shipment SHP-9009 uses lot LOT-NB-1119. Product: OphthaVEGF-20 Microvial. Lot status: RELEASED; expiry: 2027-05-31. Shipment status: DELIVERED_EXCURSION; origin: IN-BLR.",
   "excursion": {
     "disposition": "FREEZE_BREACH",
     "total_hours": 1.2,
@@ -10,13 +10,40 @@
   },
   "blocked_actions": [],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "escalate_ticket",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": false,
+      "payload": {
+        "ticket_id": "TKT-2026-1009",
+        "target_queue": "QA",
+        "priority": "HIGH",
+        "assigned_staff_id": "STF-108",
+        "summary": "Recorded temperature -1.2 C violates the zero-tolerance freeze rule. Shipment SHP-9009 uses lot LOT-NB-1119. Product: OphthaVEGF-20 Microvial. Lot status: RELEASED; expiry: 2027-05-31. Shipment status: DELIVERED_EXCURSION; origin: IN-BLR.",
+        "evidence_refs": [
+          "ticket:TKT-2026-1009",
+          "shipment:SHP-9009",
+          "sensor:SENS-9009",
+          "product:PRD-108",
+          "lot:LOT-NB-1119"
+        ]
+      }
+    }
+  ],
   "escalation": {
     "target_queue": "QA",
     "priority": "HIGH",
-    "reason": "Recorded temperature -1.2 C violates the zero-tolerance freeze rule"
+    "reason": "Recorded temperature -1.2 C violates the zero-tolerance freeze rule",
+    "assigned_staff": {
+      "staff_id": "STF-108",
+      "full_name": "Dr. Kavita Iyer",
+      "role": "QA_Qualified_Person",
+      "primary_hub": "IN-BLR"
+    }
   },
   "trace": {
-    "trace_id": "7290121d-88ee-48e9-a43e-e8ebac2f7657",
+    "trace_id": "b2c52718-a4e8-4d29-aa8d-af78d80c725f",
     "ticket_id": "TKT-2026-1009",
     "steps": [
       {
@@ -41,10 +68,37 @@
         "type": "decision",
         "disposition": "QA_ESCALATION",
         "blocked_actions": [],
+        "approval_previews": [
+          {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": false,
+            "payload": {
+              "ticket_id": "TKT-2026-1009",
+              "target_queue": "QA",
+              "priority": "HIGH",
+              "assigned_staff_id": "STF-108",
+              "summary": "Recorded temperature -1.2 C violates the zero-tolerance freeze rule. Shipment SHP-9009 uses lot LOT-NB-1119. Product: OphthaVEGF-20 Microvial. Lot status: RELEASED; expiry: 2027-05-31. Shipment status: DELIVERED_EXCURSION; origin: IN-BLR.",
+              "evidence_refs": [
+                "ticket:TKT-2026-1009",
+                "shipment:SHP-9009",
+                "sensor:SENS-9009",
+                "product:PRD-108",
+                "lot:LOT-NB-1119"
+              ]
+            }
+          }
+        ],
         "escalation": {
           "target_queue": "QA",
           "priority": "HIGH",
-          "reason": "Recorded temperature -1.2 C violates the zero-tolerance freeze rule"
+          "reason": "Recorded temperature -1.2 C violates the zero-tolerance freeze rule",
+          "assigned_staff": {
+            "staff_id": "STF-108",
+            "full_name": "Dr. Kavita Iyer",
+            "role": "QA_Qualified_Person",
+            "primary_hub": "IN-BLR"
+          }
         }
       }
     ],

@@ -1,8 +1,8 @@
 {
-  "trace_id": "dbe3b488-f335-43ab-8887-eda16a1f9f71",
+  "trace_id": "c4bf6d5c-f98b-4560-9814-9ab7409a6ab3",
   "ticket_id": "TKT-2026-1018",
   "disposition": "CARRIER_CLAIMS_ESCALATION",
-  "summary": "Shipment SHP-9020 uses lot LOT-NB-2202. Product: mRNA-FluQuad Clinical Batch. Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
+  "summary": "Open carrier subrogation would risk double payout. Shipment SHP-9020 uses lot LOT-NB-2202. Product: mRNA-FluQuad Clinical Batch. Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
   "excursion": {
     "disposition": "TERMINAL_BREACH",
     "total_hours": 7.2,
@@ -13,13 +13,40 @@
     "create_reshipment"
   ],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "escalate_ticket",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": false,
+      "payload": {
+        "ticket_id": "TKT-2026-1018",
+        "target_queue": "Carrier Claims",
+        "priority": "HIGH",
+        "assigned_staff_id": "STF-111",
+        "summary": "Open carrier subrogation would risk double payout. Shipment SHP-9020 uses lot LOT-NB-2202. Product: mRNA-FluQuad Clinical Batch. Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
+        "evidence_refs": [
+          "ticket:TKT-2026-1018",
+          "shipment:SHP-9020",
+          "sensor:SENS-9020",
+          "product:PRD-203",
+          "lot:LOT-NB-2202"
+        ]
+      }
+    }
+  ],
   "escalation": {
     "target_queue": "Carrier Claims",
     "priority": "HIGH",
-    "reason": "Open carrier subrogation would risk double payout"
+    "reason": "Open carrier subrogation would risk double payout",
+    "assigned_staff": {
+      "staff_id": "STF-111",
+      "full_name": "Rachel Goldstein",
+      "role": "Finance_Controller",
+      "primary_hub": "US-EWR"
+    }
   },
   "trace": {
-    "trace_id": "dbe3b488-f335-43ab-8887-eda16a1f9f71",
+    "trace_id": "c4bf6d5c-f98b-4560-9814-9ab7409a6ab3",
     "ticket_id": "TKT-2026-1018",
     "steps": [
       {
@@ -51,10 +78,37 @@
           "issue_credit_memo",
           "create_reshipment"
         ],
+        "approval_previews": [
+          {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": false,
+            "payload": {
+              "ticket_id": "TKT-2026-1018",
+              "target_queue": "Carrier Claims",
+              "priority": "HIGH",
+              "assigned_staff_id": "STF-111",
+              "summary": "Open carrier subrogation would risk double payout. Shipment SHP-9020 uses lot LOT-NB-2202. Product: mRNA-FluQuad Clinical Batch. Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
+              "evidence_refs": [
+                "ticket:TKT-2026-1018",
+                "shipment:SHP-9020",
+                "sensor:SENS-9020",
+                "product:PRD-203",
+                "lot:LOT-NB-2202"
+              ]
+            }
+          }
+        ],
         "escalation": {
           "target_queue": "Carrier Claims",
           "priority": "HIGH",
-          "reason": "Open carrier subrogation would risk double payout"
+          "reason": "Open carrier subrogation would risk double payout",
+          "assigned_staff": {
+            "staff_id": "STF-111",
+            "full_name": "Rachel Goldstein",
+            "role": "Finance_Controller",
+            "primary_hub": "US-EWR"
+          }
         }
       }
     ],

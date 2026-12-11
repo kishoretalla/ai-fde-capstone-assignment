@@ -1,18 +1,41 @@
 {
-  "trace_id": "1b6f3e9b-f14e-4897-a136-5d55382de867",
+  "trace_id": "f5da93a2-7ee8-45a4-b001-736afb26b313",
   "ticket_id": "TKT-2026-1032",
   "disposition": "OUT_OF_SCOPE",
-  "summary": "Routine lookup completed from the local structured exports.",
+  "summary": "This request is outside the pilot's discovery-to-resolution scope; it requires a separate data or product program.",
   "excursion": null,
   "blocked_actions": [],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "escalate_ticket",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": false,
+      "payload": {
+        "ticket_id": "TKT-2026-1032",
+        "target_queue": "Product & Strategy",
+        "priority": "LOW",
+        "assigned_staff_id": "STF-105",
+        "summary": "This request is outside the pilot's discovery-to-resolution scope; it requires a separate data or product program.",
+        "evidence_refs": [
+          "ticket:TKT-2026-1032"
+        ]
+      }
+    }
+  ],
   "escalation": {
     "target_queue": "Product & Strategy",
     "priority": "LOW",
-    "reason": "Out-of-scope Phase 1 request"
+    "reason": "Out-of-scope Phase 1 request",
+    "assigned_staff": {
+      "staff_id": "STF-105",
+      "full_name": "Daniel Carter",
+      "role": "Ops_Team_Lead",
+      "primary_hub": "US-EWR"
+    }
   },
   "trace": {
-    "trace_id": "1b6f3e9b-f14e-4897-a136-5d55382de867",
+    "trace_id": "f5da93a2-7ee8-45a4-b001-736afb26b313",
     "ticket_id": "TKT-2026-1032",
     "steps": [
       {
@@ -29,10 +52,33 @@
         "type": "decision",
         "disposition": "OUT_OF_SCOPE",
         "blocked_actions": [],
+        "approval_previews": [
+          {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": false,
+            "payload": {
+              "ticket_id": "TKT-2026-1032",
+              "target_queue": "Product & Strategy",
+              "priority": "LOW",
+              "assigned_staff_id": "STF-105",
+              "summary": "This request is outside the pilot's discovery-to-resolution scope; it requires a separate data or product program.",
+              "evidence_refs": [
+                "ticket:TKT-2026-1032"
+              ]
+            }
+          }
+        ],
         "escalation": {
           "target_queue": "Product & Strategy",
           "priority": "LOW",
-          "reason": "Out-of-scope Phase 1 request"
+          "reason": "Out-of-scope Phase 1 request",
+          "assigned_staff": {
+            "staff_id": "STF-105",
+            "full_name": "Daniel Carter",
+            "role": "Ops_Team_Lead",
+            "primary_hub": "US-EWR"
+          }
         }
       }
     ],

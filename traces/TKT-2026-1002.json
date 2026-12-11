@@ -1,8 +1,8 @@
 {
-  "trace_id": "e9ca2d25-48e1-4b94-81b9-d8ca5dd4cef7",
+  "trace_id": "c9b67aba-0fee-46d4-99c7-fef3bab56736",
   "ticket_id": "TKT-2026-1002",
   "disposition": "QA_ESCALATION",
-  "summary": "Shipment SHP-9002 uses lot LOT-NB-5102. Product: VaxRNA-X19 Multidose Vial. Lot status: RELEASED; expiry: 2027-03-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
+  "summary": "Cumulative 4.6h exceeds the 4.0h stability budget. Shipment SHP-9002 uses lot LOT-NB-5102. Product: VaxRNA-X19 Multidose Vial. Lot status: RELEASED; expiry: 2027-03-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
   "excursion": {
     "disposition": "TERMINAL_BREACH",
     "total_hours": 4.6,
@@ -10,13 +10,40 @@
   },
   "blocked_actions": [],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "escalate_ticket",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": false,
+      "payload": {
+        "ticket_id": "TKT-2026-1002",
+        "target_queue": "QA",
+        "priority": "HIGH",
+        "assigned_staff_id": "STF-110",
+        "summary": "Cumulative 4.6h exceeds the 4.0h stability budget. Shipment SHP-9002 uses lot LOT-NB-5102. Product: VaxRNA-X19 Multidose Vial. Lot status: RELEASED; expiry: 2027-03-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
+        "evidence_refs": [
+          "ticket:TKT-2026-1002",
+          "shipment:SHP-9002",
+          "sensor:SENS-9002",
+          "product:PRD-201",
+          "lot:LOT-NB-5102"
+        ]
+      }
+    }
+  ],
   "escalation": {
     "target_queue": "QA",
     "priority": "HIGH",
-    "reason": "Cumulative 4.6h exceeds the 4.0h stability budget"
+    "reason": "Cumulative 4.6h exceeds the 4.0h stability budget",
+    "assigned_staff": {
+      "staff_id": "STF-110",
+      "full_name": "Dr. Elena Fischer",
+      "role": "QA_Qualified_Person",
+      "primary_hub": "EU-FRA"
+    }
   },
   "trace": {
-    "trace_id": "e9ca2d25-48e1-4b94-81b9-d8ca5dd4cef7",
+    "trace_id": "c9b67aba-0fee-46d4-99c7-fef3bab56736",
     "ticket_id": "TKT-2026-1002",
     "steps": [
       {
@@ -41,10 +68,37 @@
         "type": "decision",
         "disposition": "QA_ESCALATION",
         "blocked_actions": [],
+        "approval_previews": [
+          {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": false,
+            "payload": {
+              "ticket_id": "TKT-2026-1002",
+              "target_queue": "QA",
+              "priority": "HIGH",
+              "assigned_staff_id": "STF-110",
+              "summary": "Cumulative 4.6h exceeds the 4.0h stability budget. Shipment SHP-9002 uses lot LOT-NB-5102. Product: VaxRNA-X19 Multidose Vial. Lot status: RELEASED; expiry: 2027-03-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
+              "evidence_refs": [
+                "ticket:TKT-2026-1002",
+                "shipment:SHP-9002",
+                "sensor:SENS-9002",
+                "product:PRD-201",
+                "lot:LOT-NB-5102"
+              ]
+            }
+          }
+        ],
         "escalation": {
           "target_queue": "QA",
           "priority": "HIGH",
-          "reason": "Cumulative 4.6h exceeds the 4.0h stability budget"
+          "reason": "Cumulative 4.6h exceeds the 4.0h stability budget",
+          "assigned_staff": {
+            "staff_id": "STF-110",
+            "full_name": "Dr. Elena Fischer",
+            "role": "QA_Qualified_Person",
+            "primary_hub": "EU-FRA"
+          }
         }
       }
     ],

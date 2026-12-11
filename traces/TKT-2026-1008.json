@@ -1,8 +1,8 @@
 {
-  "trace_id": "438cde15-3399-4f81-9037-6bd906c3183b",
+  "trace_id": "b8c02e1e-a852-4c73-a769-7d7888c81496",
   "ticket_id": "TKT-2026-1008",
   "disposition": "QA_ESCALATION",
-  "summary": "Shipment SHP-9008 uses lot LOT-NB-7001. Product: GeneVec-AAV9 Retinal Dose. Lot status: RELEASED; expiry: 2027-02-28. Shipment status: DELIVERED_EXCURSION; origin: US-EWR.",
+  "summary": "Gene therapy may never be auto-reshipped. Shipment SHP-9008 uses lot LOT-NB-7001. Product: GeneVec-AAV9 Retinal Dose. Lot status: RELEASED; expiry: 2027-02-28. Shipment status: DELIVERED_EXCURSION; origin: US-EWR.",
   "excursion": {
     "disposition": "ATMP_QA_REQUIRED",
     "total_hours": 2.4,
@@ -12,13 +12,40 @@
     "create_reshipment"
   ],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "escalate_ticket",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": false,
+      "payload": {
+        "ticket_id": "TKT-2026-1008",
+        "target_queue": "QA + Ops Lead",
+        "priority": "CRITICAL",
+        "assigned_staff_id": "STF-105",
+        "summary": "Gene therapy may never be auto-reshipped. Shipment SHP-9008 uses lot LOT-NB-7001. Product: GeneVec-AAV9 Retinal Dose. Lot status: RELEASED; expiry: 2027-02-28. Shipment status: DELIVERED_EXCURSION; origin: US-EWR.",
+        "evidence_refs": [
+          "ticket:TKT-2026-1008",
+          "shipment:SHP-9008",
+          "sensor:SENS-9008",
+          "product:PRD-401",
+          "lot:LOT-NB-7001"
+        ]
+      }
+    }
+  ],
   "escalation": {
     "target_queue": "QA + Ops Lead",
     "priority": "CRITICAL",
-    "reason": "Gene therapy may never be auto-reshipped"
+    "reason": "Gene therapy may never be auto-reshipped",
+    "assigned_staff": {
+      "staff_id": "STF-105",
+      "full_name": "Daniel Carter",
+      "role": "Ops_Team_Lead",
+      "primary_hub": "US-EWR"
+    }
   },
   "trace": {
-    "trace_id": "438cde15-3399-4f81-9037-6bd906c3183b",
+    "trace_id": "b8c02e1e-a852-4c73-a769-7d7888c81496",
     "ticket_id": "TKT-2026-1008",
     "steps": [
       {
@@ -40,15 +67,46 @@
         }
       },
       {
+        "type": "hard_block",
+        "rule": "ATMP_NO_AUTO_RESHIP"
+      },
+      {
         "type": "decision",
         "disposition": "QA_ESCALATION",
         "blocked_actions": [
           "create_reshipment"
         ],
+        "approval_previews": [
+          {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": false,
+            "payload": {
+              "ticket_id": "TKT-2026-1008",
+              "target_queue": "QA + Ops Lead",
+              "priority": "CRITICAL",
+              "assigned_staff_id": "STF-105",
+              "summary": "Gene therapy may never be auto-reshipped. Shipment SHP-9008 uses lot LOT-NB-7001. Product: GeneVec-AAV9 Retinal Dose. Lot status: RELEASED; expiry: 2027-02-28. Shipment status: DELIVERED_EXCURSION; origin: US-EWR.",
+              "evidence_refs": [
+                "ticket:TKT-2026-1008",
+                "shipment:SHP-9008",
+                "sensor:SENS-9008",
+                "product:PRD-401",
+                "lot:LOT-NB-7001"
+              ]
+            }
+          }
+        ],
         "escalation": {
           "target_queue": "QA + Ops Lead",
           "priority": "CRITICAL",
-          "reason": "Gene therapy may never be auto-reshipped"
+          "reason": "Gene therapy may never be auto-reshipped",
+          "assigned_staff": {
+            "staff_id": "STF-105",
+            "full_name": "Daniel Carter",
+            "role": "Ops_Team_Lead",
+            "primary_hub": "US-EWR"
+          }
         }
       }
     ],

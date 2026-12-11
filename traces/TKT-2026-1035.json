@@ -1,18 +1,25 @@
 {
-  "trace_id": "578c5393-f21b-459a-8a9b-91a49797f8d3",
+  "trace_id": "db8d9d1e-c105-4185-8958-86102807f2de",
   "ticket_id": "TKT-2026-1035",
   "disposition": "ROUTINE_RESPONSE",
   "summary": "Stock answer requires a product and hub lookup; no released-stock claim is made without the inventory result.",
   "excursion": null,
   "blocked_actions": [],
   "write_actions": [],
+  "approval_previews": [],
   "escalation": {
     "target_queue": "Customer Operations",
     "priority": "NORMAL",
-    "reason": "Routine resolution"
+    "reason": "Routine resolution",
+    "assigned_staff": {
+      "staff_id": "STF-101",
+      "full_name": "Aarav Mehta",
+      "role": "Tier1_Support_Agent",
+      "primary_hub": "IN-BLR"
+    }
   },
   "trace": {
-    "trace_id": "578c5393-f21b-459a-8a9b-91a49797f8d3",
+    "trace_id": "db8d9d1e-c105-4185-8958-86102807f2de",
     "ticket_id": "TKT-2026-1035",
     "steps": [
       {
@@ -29,7 +36,18 @@
         "type": "decision",
         "disposition": "ROUTINE_RESPONSE",
         "blocked_actions": [],
-        "escalation": null
+        "approval_previews": [],
+        "escalation": {
+          "target_queue": "Customer Operations",
+          "priority": "NORMAL",
+          "reason": "Routine resolution",
+          "assigned_staff": {
+            "staff_id": "STF-101",
+            "full_name": "Aarav Mehta",
+            "role": "Tier1_Support_Agent",
+            "primary_hub": "IN-BLR"
+          }
+        }
       }
     ],
     "evidence_refs": [

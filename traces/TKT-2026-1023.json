@@ -1,5 +1,5 @@
 {
-  "trace_id": "34edf093-55a5-416d-a414-0f18bcd0eefe",
+  "trace_id": "c301a4d3-fed6-4246-858b-451475dd6aa3",
   "ticket_id": "TKT-2026-1023",
   "disposition": "ROUTINE_RESPONSE",
   "summary": "Shipment SHP-9022 is within stability limits. No excursion was recorded",
@@ -10,13 +10,34 @@
   },
   "blocked_actions": [],
   "write_actions": [],
+  "approval_previews": [
+    {
+      "endpoint": "issue_credit_memo",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": true,
+      "payload": {
+        "shipment_id": "SHP-9022",
+        "account_id": "ACC-018",
+        "amount_usd": 1050.0,
+        "reason_code": "DAMAGED_IN_TRANSIT",
+        "approver_staff_id": "STF-101",
+        "secondary_approver_staff_id": null
+      }
+    }
+  ],
   "escalation": {
     "target_queue": "Customer Operations",
     "priority": "NORMAL",
-    "reason": "Routine resolution"
+    "reason": "Credit memo preview ($1,050.00) ready for active approver confirmation",
+    "assigned_staff": {
+      "staff_id": "STF-101",
+      "full_name": "Aarav Mehta",
+      "role": "Tier1_Support_Agent",
+      "primary_hub": "IN-BLR"
+    }
   },
   "trace": {
-    "trace_id": "34edf093-55a5-416d-a414-0f18bcd0eefe",
+    "trace_id": "c301a4d3-fed6-4246-858b-451475dd6aa3",
     "ticket_id": "TKT-2026-1023",
     "steps": [
       {
@@ -38,10 +59,51 @@
         }
       },
       {
+        "type": "approval_preview",
+        "preview": {
+          "endpoint": "issue_credit_memo",
+          "mode": "PREVIEW_ONLY",
+          "requires_human_approval": true,
+          "payload": {
+            "shipment_id": "SHP-9022",
+            "account_id": "ACC-018",
+            "amount_usd": 1050.0,
+            "reason_code": "DAMAGED_IN_TRANSIT",
+            "approver_staff_id": "STF-101",
+            "secondary_approver_staff_id": null
+          }
+        }
+      },
+      {
         "type": "decision",
         "disposition": "ROUTINE_RESPONSE",
         "blocked_actions": [],
-        "escalation": null
+        "approval_previews": [
+          {
+            "endpoint": "issue_credit_memo",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": true,
+            "payload": {
+              "shipment_id": "SHP-9022",
+              "account_id": "ACC-018",
+              "amount_usd": 1050.0,
+              "reason_code": "DAMAGED_IN_TRANSIT",
+              "approver_staff_id": "STF-101",
+              "secondary_approver_staff_id": null
+            }
+          }
+        ],
+        "escalation": {
+          "target_queue": "Customer Operations",
+          "priority": "NORMAL",
+          "reason": "Credit memo preview ($1,050.00) ready for active approver confirmation",
+          "assigned_staff": {
+            "staff_id": "STF-101",
+            "full_name": "Aarav Mehta",
+            "role": "Tier1_Support_Agent",
+            "primary_hub": "IN-BLR"
+          }
+        }
       }
     ],
     "evidence_refs": [
