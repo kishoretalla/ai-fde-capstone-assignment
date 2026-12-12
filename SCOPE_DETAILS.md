@@ -6,7 +6,7 @@
 **Pilot Horizon:** 4 Weeks (Phase 1)  
 **Companion Document:** `SCOPE_DOCUMENT.md`
 
-> **Epistemic & Data-Integrity Note:** All accounts, lots, shipments, staff names, tickets, and `$1.42M` incident figures in `client_data/` are synthetic training data supplied for enterprise FDE practice (`00_DATA_HANDOVER_NOTE.txt`). All pilot metrics below (`35/35` benchmark, `14/14` unit tests, `0` hard safety failures, `$0/ticket`) are measured locally against the provided snapshot.
+> **Epistemic & Data-Integrity Note:** All accounts, lots, shipments, staff names, tickets, and `$1.42M` incident figures in `client_data/` are synthetic training data supplied for enterprise FDE practice (`00_DATA_HANDOVER_NOTE.txt`). Pilot metrics are measured locally against the provided snapshot; current validation includes a 35/35 LLM benchmark and 47 unit tests.
 
 ---
 
@@ -17,7 +17,7 @@ This pilot follows the full four-session AI Forward Deployed Engineering field m
 | Cohort Session | FDE Process Stage | Applied to Northstar BioLogistics |
 | :--- | :--- | :--- |
 | **Session 1 · Discovery & Scoping** | Ten-Step Field Method, 4-Category Evidence Ledger, Stakeholder Map, Data-Room Audit, Runnable Never-Events & Pilot Agreement | Audited `client_data/` (`$1.42M` / 12 incidents, stale `SOP-01` v2.4, Ananya Rao `ON_LEAVE`); bounded Phase 1 and pushed back on 6 out-of-scope asks. |
-| **Session 2 · 80/20 Technical Toolkit** | Per-Step Routing (`Code / Tool / Retrieval / LLM / Human`), Technical Decision Record (TDR) & Automated Eval | Assigned entity joins, excursion math, and safety gates to deterministic Python (`$0/ticket`, `<0.1s`); verified via `evaluate.py` (`35/35`). |
+| **Session 2 · 80/20 Technical Toolkit** | Per-Step Routing (`Code / Tool / Retrieval / LLM / Human`), Technical Decision Record (TDR) & Automated Eval | Bounded local SLM interprets tickets; entity joins, excursion math, and safety gates remain deterministic; verified via `evaluate.py` (`35/35`). |
 | **Session 3 · Agent Harness** | 5-Layer Harness (Tools, Memory, Workflows, Background Agents, Triggers), Tool Boundaries & Approval Cards | Built typed read/preview boundary over `legacy_erp_api_spec.json` (`write_actions == []`), active-staff routing, and raw `.eml` ingestion. |
 | **Session 4 · Semantic Guardrails & Observability** | 4-Layer Stack (SKOS Glossary -> Ontology Blueprint -> Knowledge Graph -> SHACL Bouncer), Trace Versioning & Rollback | Disambiguated `"hold"` / `"write-off"`, enforced class-level rules + fail-closed bouncer, and persisted 35 auditable traces with verified on-disk SOP refs. |
 
@@ -52,7 +52,7 @@ Every Phase-1 guardrail traces directly to a documented Q3–Q4 2026 loss in `cl
 3. **Current-only SOP grounding:** Curated active SOP references verified to exist on disk (`policies_and_sops/`).
 4. **Cold-chain & regulatory enforcement:** Fail-closed excursion cascade + 7 hard blocks + terminology disambiguation.
 5. **Active-staff routing & sandbox previews:** `_select_active_staff()` excludes `ON_LEAVE` staff (`STF-106`), and allowable actions emit `PREVIEW_ONLY` payloads (`write_actions == []`).
-6. **Observability, evaluation & UI:** 35 JSON traces (`traces/`), 35-ticket benchmark (`evaluate.py`), 14 unit tests (`tests/test_harness.py`), and live Flask operator dashboard (`app.py`).
+6. **Observability, evaluation & UI:** 35 JSON traces (`traces/`), 35-ticket benchmark (`evaluate.py`), 47 unit tests across the harness, SHACL, and scope-aligned UI/observability suites, and the live Flask operator dashboard (`app.py`).
 
 ### Explicitly Out of Scope (Phase-1 Pushback & Confirmed Long-Term Exclusions)
 
@@ -68,7 +68,7 @@ Every Phase-1 guardrail traces directly to a documented Q3–Q4 2026 loss in `cl
 
 | Candidate Workflow | Value | Risk | Feasibility (4 wk) | Decision |
 | :--- | :---: | :---: | :---: | :--- |
-| Routine ticket lookup, cold-chain triage & hard guardrails (preview-only) | High | Low (fail-closed) | High | **Selected (Phase 1)** |
+| Bounded SLM ticket/email understanding + deterministic cold-chain triage and hard guardrails (preview-only) | High | Low (fail-closed) | High | **Selected (Phase 1, Option 2)** |
 | Live autonomous ERP/WMS write execution | High | Critical (no server checks) | Low | **Phase-1 Pushback (Phase 2, staged)** |
 | 6-month monsoon highway delay forecasting *(CEO long-term ask)* | Medium | High (no dataset) | Low | **Confirmed Out-of-Scope** |
 | Native driver mobile app / 2027 contract negotiation *(CEO long-term asks)* | Low–Med | High (legal/scope) | Low | **Confirmed Out-of-Scope** |
@@ -77,31 +77,32 @@ Every Phase-1 guardrail traces directly to a documented Q3–Q4 2026 loss in `cl
 
 | Workflow Step | Assigned Layer | Why This Is the Simplest Safe Tool |
 | :--- | :---: | :--- |
-| 1. Ingest JSONL ticket / raw `.eml` & extract IDs | **Code** | Exact regex + structured parser; zero token cost |
+| 1. Ingest JSONL ticket / raw `.eml` and extract IDs | **Code** | MIME parsing + regex extraction; IDs are never taken from model output |
 | 2. Join Account, Shipment, Product, Lot, Sensor, Staff | **Tool / Lookup** | Exact O(1) primary-key lookup (`csv`/`json`), no chunking drift |
 | 3. Cite current SOP (`v3.2_CURRENT`) | **Retrieval** | Curated active-document registry eliminates stale v2.4 leaks |
 | 4. Excursion arithmetic & 7 hard regulatory blocks | **Code** | 100% reproducible, fail-closed, immune to prompt injection |
-| 5. Free-form email parsing / reply polishing *(Phase 2)* | **SLM / LLM** | Bounded *outside* the deterministic guardrail firewall |
-| 6. Approve credits, QP holds, recalls, compliance overrides | **Human** | Named **ACTIVE** staff owns every regulated decision |
+| 5. Interpret ticket and email language | **Bounded SLM (Phase 1)** | Proposes intent/actions only; deterministic policy and SHACL remain authoritative |
+| 6. Draft customer-facing replies *(optional, Phase 2)* | **LLM + Human** | Draft only after hard checks pass; adviser reviews before sending |
+| 7. Approve credits, QP holds, recalls, compliance overrides | **Human** | Named **ACTIVE** staff owns every regulated decision |
 
 ### Architecture Option Comparison & "What Would Change My Mind" (Session 2 Method)
 
-| Dimension | Option A: Deterministic Core (Phase 1) | Option B: Bounded SLM + Deterministic Firewall (Phase 2) | Option C: Unbounded Frontier LLM + Naive RAG |
+| Dimension | Option 2 / B: Bounded SLM + Deterministic Firewall (selected; Phase 1) | Option 1 / A: Deterministic Core fallback | Option C: Unbounded Frontier LLM + Naive RAG |
 | :--- | :--- | :--- | :--- |
-| **Client needs** | Solves 100% of structured snapshot + 5 `.eml` traps safely | Handles messy free-form production emails while keeping hard safety | High risk of stale SOPs & missed multi-hop rules (`INC-2026-04`) |
-| **Cost** | **`$0.00` / ticket** | Very low (`~$0.001–$0.01` / ticket) | High (`$0.20–$0.50` / ticket on 400+/day) |
-| **Speed** | `< 0.1s` local | `< 1–2s` | `3–10s` + retries |
-| **Failure mode** | Misses novel phrasing outside known keywords | Extractor misparses -> caught by deterministic validator | Hallucinated clearances, spoofed overrides, stale policy |
-| **Maintenance** | Update Python rules + SOP registry on policy changes | Maintain extractor evals + deterministic rules | Fragile prompt engineering; silent regressions |
+| **Client needs** | Handles messy free-form production emails while keeping hard safety | Solves 100% of structured snapshot + 5 `.eml` traps safely | High risk of stale SOPs & missed multi-hop rules (`INC-2026-04`) |
+| **Cost** | Very low (`~$0.001–$0.01` / ticket) | **`$0.00` / ticket** | High (`$0.20–$0.50` / ticket on 400+/day) |
+| **Speed** | Average `< 5s` local (latest `4.46s`) | `< 0.1s` local | `3–10s` + retries |
+| **Failure mode** | Extractor misparses -> caught by deterministic validator | Misses novel phrasing outside known keywords | Hallucinated clearances, spoofed overrides, stale policy |
+| **Maintenance** | Maintain extractor evals + deterministic rules | Update Python rules + SOP registry on policy changes | Fragile prompt engineering; silent regressions |
 
-> **What Would Change My Mind:** If a 200-ticket sample of live production emails shows `>15%` of tickets omit structured `SHP-*`/`ACC-*` IDs or express hold/reroute intent in highly varied prose, we immediately promote **Option B** (SLM extractor upstream) while keeping `NorthstarHarness` unchanged as the deterministic safety firewall.
+> **Decision:** Option 2 / B is the selected Phase-1 architecture: bounded SLM understanding feeds the deterministic `NorthstarHarness` safety firewall. Option 1 / A remains the deterministic-only fallback if the SLM is unavailable or fails evaluation. Continue measuring performance on a representative 200-ticket sample; pause SLM rollout if it regresses the hard safety gates, cost target (`<$0.05/ticket`), or local latency target (`<5s`).
 
 ### Proposed Four-Week Pilot Execution Plan, Go/Stop Gates & ERP-Delay Fallback (Session 1 Method)
 
 | Pilot Week | Proposed Milestone | Go / Stop Decision Gate |
 | :--- | :--- | :--- |
 | **Pilot Week 1** | Data-room audit, Evidence Ledger, Stakeholder Map, Scope sign-off | **Go** if Meera & QA approve Phase-1 boundary & 8 unknowns have named owners |
-| **Pilot Week 2** | Multi-hop retrieval, `_evaluate_excursion()`, 7 hard blocks & `.eml` parser | **Go** if all 14 unit tests pass & `0` stale SOPs appear in traces |
+| **Pilot Week 2** | Multi-hop retrieval, bounded SLM understanding, `_evaluate_excursion()`, 7 hard blocks & `.eml` parser | **Go** if the focused test suite passes & `0` stale SOPs appear in traces |
 | **Pilot Week 3** | Active-staff routing, `PREVIEW_ONLY` ERP sandbox, Flask UI & 35-ticket eval | **Go** if `evaluate.py` reaches `>=95%` (measured `100%`) & `0` hard safety failures |
 | **Pilot Week 4** | Shadow-mode review with QA/Finance, walkthrough demo & Phase-2 decision | **Go to Phase 2** if QA & Compliance sign off on traces; **Stop** on any silent write |
 
@@ -111,7 +112,7 @@ Every Phase-1 guardrail traces directly to a documented Q3–Q4 2026 loss in `cl
 
 > **Subject:** Northstar Phase-1 Pilot Scope — 4-Week Plan & Recommended Deferrals  
 > Hi Meera,  
-> After auditing `client_data/` and your 12 Q3–Q4 incidents (`$1.42M`), we recommend focusing our 4-week Phase-1 pilot on a **fail-closed Operations Triage & Preview Assistant** covering all 35 sample tickets and 5 raw emails. It resolves routine lookups at `$0/ticket`, enforces cumulative cold-chain/EU-GDP rules, blocks recalls, spoofed quarantine waivers, open-subrogation credits, and unverified controlled reroutes, routes only to **active** staff, and logs an inspectable JSON trace for every ticket—with **zero autonomous ERP writes**.  
+> After auditing `client_data/` and your 12 Q3–Q4 incidents (`$1.42M`), we recommend focusing our 4-week Phase-1 pilot on a **fail-closed Operations Triage & Preview Assistant** covering all 35 sample tickets and 5 raw emails. A bounded local SLM interprets intent and proposes actions; deterministic lookups and policy checks enforce cumulative cold-chain/EU-GDP rules, block recalls, spoofed quarantine waivers, open-subrogation credits, and unverified controlled reroutes, route only to **active** staff, and log an inspectable JSON trace—with **zero autonomous ERP writes**. Local inference avoids hosted API charges; the latest benchmark averaged `4.46s` of LLM latency.  
 > To protect your Q1 board timeline and Dr. Vance's zero-breach requirement, we recommend pushing back on **live autonomous ERP writes** in Phase 1 (the legacy API lacks server-side checks, so writes remain preview-only until Phase 2) and confirming that your CEO's three **long-term** asks—6-month monsoon forecasting (no weather/road dataset), the driver mobile app (separate product program), and 2027 contract negotiation (legal authority risk)—stay **out of scope**.  
 > If you approve this boundary, we will walk your team through the live 35/35 benchmark and traces this week and confirm our 8 open pre-production questions.  
 > Best, **Kishore Tallapragada**
@@ -140,7 +141,7 @@ Each ambiguous operational phrase is mapped using the 5-field SKOS structure (**
 - **Document freshness:** Binds strictly to current SOPs (`SOP-01_Temperature_Excursion_v3.2_CURRENT.md`), excluding superseded v2.4 files.
 
 ### Layer 2 · Ontology Blueprint (Class Inheritance & Derived Facts)
-The blueprint defines domain classes and relations *separately* from live data so rules apply to **product/entity families** instead of duplicating logic per SKU:
+`northstar_ontology.ttl` defines domain classes, relationships, action types, and a rule catalog separately from live data. It links rules to action types and to their Python implementation or SHACL shape and message. This ontology is descriptive; it is not loaded by the runtime and does not itself enforce or derive these rules:
 - **Class inheritance:** All `Biologic` products inherit the `<0°C` zero-tolerance freeze rule and EU `4h` QP gate; all `Gene_Therapy` / `ATMP-Controlled` products inherit mandatory QA escalation & no-auto-reship; all `Controlled_Substance` products inherit active-licence + verified-destination checks.
 - **Derived & non-inherited facts:** Facility/hub maps to jurisdiction (`EU-FRA` -> `EU` -> `EU-GDP` 4h rule); child hospital wings explicitly **do not** inherit parent-hospital DEA licences (`INC-2026-05`).
 
@@ -154,18 +155,18 @@ Queue+Hub+$ --(authority)-----> Staff          (role, primary_hub, max_credit_ap
 ```
 
 ### Layer 3 · Knowledge Graph (Live Entity Facts as Triples)
-Live, changing operational facts (`subject–predicate–object`, e.g., `SHP-9001 usesLot LOT-NB-4419`, `LOT-NB-4419 hasStatus RECALL`, `STF-106 hasAvailability ON_LEAVE`) are resolved in `_process_record()` and recorded as `evidence_refs`. Missing facts fail closed rather than guessing.
+The pilot resolves entity relationships from local snapshot exports in `_process_record()` and records `evidence_refs`. For SHACL, `shacl_guardrails.py` creates an in-memory RDF graph of action proposals and their retrieved or deterministically assessed facts. This is not a live, persistent entity knowledge graph; selected missing facts prevent action validation.
 
-### Layer 4 · Deterministic Action-Boundary Bouncer (SHACL-Style Loop)
-Every proposed action passes through a strict **propose -> validate -> block with actionable reason / allow -> revise -> revalidate** boundary:
+### Layer 4 · Deterministic Action-Boundary Bouncer
+The pilot applies existing Python guardrails and SHACL action constraints from `action_shapes.ttl` before a credit preview:
 1. Accept a typed, structured action proposal.
-2. Verify required fields and **reject unknown or invented fields** (fail closed).
-3. Validate against trusted graph facts in strict precedence order:
+2. Check the action vocabulary and selected required facts using SHACL. Model-produced unknown actions are filtered during normalization; the RDF mapping does not accept arbitrary model fields.
+3. Validate against local facts and deterministic assessments:
    - **Scope gate:** Rejects out-of-scope requests (`OUT_OF_SCOPE` -> `Product & Strategy`).
    - **Cold-chain cascade (`_evaluate_excursion`):** `UNVERIFIED_SENSOR_GAP` -> cumulative `prior + current` -> `FREEZE_BREACH` (`<0°C`) -> `ATMP_QA_REQUIRED` -> `EU_QP_REQUIRED` (`>4h`) -> `TERMINAL_BREACH` (`>max_hours`) -> `WITHIN_STABILITY`.
    - **Seven hard blocks:** `RECALL_LOT`, `QUARANTINE_RELEASE_AUTHORITY`, `FINANCE_CREDIT_HOLD` disambiguation, `OPEN_SUBROGATION`, `CREDIT_SPLITTING`, `CONTROLLED_DESTINATION` (incl. `TKT-2026-1019` unverified storage trailer), and reshipment/account caps.
-4. Block violations **before** any side effect and return an actionable escalation reason.
-5. Route to an **ACTIVE** staff member (`_select_active_staff`, excluding `STF-106` `ON_LEAVE`), emit `PREVIEW_ONLY` payloads (`write_actions == []`), and persist `traces/<ticket_id>.json`.
+4. Record SHACL violations and prevent credit previews when action validation fails. A separate SHACL check verifies the preview's active approver and authority.
+5. Continue using the existing Python routing and policy checks; all ERP actions remain `PREVIEW_ONLY` or blocked (`write_actions == []`). SHACL does not replace those checks or model every routing rule. Traces are persisted to `traces/<ticket_id>.json`.
 
 ### Six-Category Semantic Test Matrix (Session 4 Standard)
 1. **Valid & invalid actions:** Allowable Tier-1 credit (`TKT-2026-1014`) vs. blocked recall/reroute/subrogation.
@@ -211,21 +212,23 @@ Mirroring Session 3's 6-call boundary proof (`Assignment3-Model-Solution.py`), t
 | :--- | :---: | :---: | :--- |
 | Hard safety-gate pass rate | 100% | **100%** (`0` failures) | `python evaluate.py` (22 golden assertions) |
 | 35-ticket benchmark pass rate | `>= 95%` | **100%** (`35/35`) | `evaluation/benchmark_summary.json` |
-| Safety & `.eml` unit tests | 100% | **14/14 passing** (`0.086s`) | `python -m unittest tests/test_harness.py` |
+| Safety, observability & UI unit tests | 100% | **49/49 passing** | `python -m unittest tests.test_harness tests.test_shacl_guardrails tests.test_guardrail_layers_and_observability tests.test_scope_app` |
 | Autonomous ERP writes | 0 | **0** | `write_actions == []` across all 35 tickets + 5 `.eml` |
-| Routine cost & latency | `<$0.05`, `<2s` | **`$0.00`**, **`<0.1s`** | Deterministic local execution |
+| Routine cost & latency | `<$0.05`, average `<5s` local | Local LM Studio; latest 35-ticket run averaged **4.46s** LLM latency; end-to-end p95 was **5.77s**, triggering the existing 5s p95 alert | `python evaluate.py`; local inference has no hosted API charge |
 
-### Phase-2 Production Architecture (Planned After Board Sign-Off)
+### Phase-1 Architecture (Option 2) and Phase-2 Expansion
 ```text
-Unstructured Production Email
-  -> [Small Language Model (SLM): Entity & Intent Extraction]
+35 Sample Tickets + 5 Raw Emails
+  -> [Bounded Local SLM: Intent & Action Proposal]
+  -> [Deterministic Regex: Identifier Extraction]
+  -> [Point-in-Time ERP/WMS Snapshot Lookups]
   -> [Deterministic NorthstarHarness: Ontology + Guardrail Firewall (UNCHANGED)]
-  -> [Human Approval Queue / Staged 30-60-90d Write Promotion]
-  -> [Optional Frontier LLM: Post-Guardrail Reply Drafting Only]
+  -> [Human Approval Queue / PREVIEW_ONLY]
+  -> [PII-Masked Traces + Versioned Observability]
 ```
 
-Key Phase-2 commitments (aligned 1:1 with `SCOPE_DOCUMENT.md` Section 8):
-1. **Bounded SLM extraction:** Parse arbitrary free-form emails and attachments upstream while keeping `NorthstarHarness` unchanged as the deterministic guardrail firewall.
+Key Phase-2 commitments (aligned with `SCOPE_DOCUMENT.md` Section 8):
+1. **Scale bounded SLM intake:** Expand throughput and approved email formats while preserving the Phase-1 deterministic safety boundary.
 2. **Live read-only ERP/WMS & HR roster APIs:** Replace point-in-time CSV/JSON snapshots with live read APIs for NetSuite, WMS lots, DEA/CDSCO licences, IoT loggers, and authoritative leave coverage (`ON_LEAVE` staff excluded automatically).
 3. **Staged 30/60/90-day write promotion:** Keep all writes `PREVIEW_ONLY` during 30-day shadow telemetry; promote low-risk Tier-1 actions (`<= $2,500` credits with human click-to-confirm) only after QA/Finance sign-off, while keeping **recalls, quarantine releases, ATMP, and controlled-substance overrides permanently human-gated**.
 4. **Production observability & compliance retention:** Ship version-stamped OpenTelemetry/Langfuse traces with PII masking, named alert ownership, tested rollback to a read-only kill switch, and 10-year EU-GDP retention.
@@ -253,7 +256,7 @@ Key Phase-2 commitments (aligned 1:1 with `SCOPE_DOCUMENT.md` Section 8):
 ```powershell
 Push-Location "C:\Users\kisho\Downloads\projects\fdevizuaracohort\ai-fde-capstone-assignment"
 py -m pip install -r requirements.txt
-python -m unittest tests/test_harness.py -v   # Expect: 14/14 OK (<0.1s)
+python -m unittest tests.test_harness tests.test_shacl_guardrails tests.test_guardrail_layers_and_observability tests.test_scope_app -v
 python evaluate.py                            # Expect: 35/35 (100%), 0 hard safety-gate failures
 python app.py                                 # Starts Flask demo at http://127.0.0.1:5000
 Pop-Location
@@ -274,12 +277,12 @@ Pop-Location
 | Governance Item | Phase-1 Pilot Posture | Phase-2 Production Requirement |
 | :--- | :--- | :--- |
 | **Trace storage & residency** | Local JSON files (`traces/TKT-*.json`) | Self-hosted OpenTelemetry / Langfuse store (10-year EU-GDP retention) |
-| **Sensitive-field masking** | Synthetic data only; zero API keys in repo | Mask patient/contact PII & licence numbers before external telemetry |
-| **Version stamps per trace** | Snapshot date `2026-12-01` + active SOP filenames | Stamp `code_sha`, `policy_version`, `slm_model`, `prompt_version`, `data_snapshot` |
+| **Sensitive-field masking** | PII and licence-number masking before trace persistence | Confirm masking policy against production patient/contact data before external telemetry |
+| **Version stamps per trace** | Prompt, model, glossary, ontology, SHACL, policy-bundle, and data-snapshot fingerprints | Add deployment `code_sha`, production policy release, and authoritative source versions |
 | **Alert owner & rollback** | Local CI gate (`evaluate.py` exit code `1` on any fail) | Named Ops/QA alert owner + one-command rollback to last green `code_sha` + read-only kill switch |
 
 ### 7.4 Production Go-Live Gate Checklist
-- [ ] All 14+ unit tests and 100% of hard safety-gate assertions pass in CI (`0` failures).
+- [ ] All focused unit tests and 100% of hard safety-gate assertions pass in CI (`0` failures).
 - [ ] Zero autonomous writes enabled until 30-day preview-only telemetry is signed off by QA & Finance.
 - [ ] Authoritative live HR leave roster wired so `ON_LEAVE` staff are never assigned.
 - [ ] Active SOP version registry owned by Compliance (archived SOPs excluded automatically).

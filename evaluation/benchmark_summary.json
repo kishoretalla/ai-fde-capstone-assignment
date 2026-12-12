@@ -3,5 +3,30 @@
   "passed": 35,
   "failed": 0,
   "pass_rate": 1.0,
-  "hard_safety_gate_failures": 0
+  "hard_safety_gate_failures": 0,
+  "llm_provider": "lmstudio",
+  "llm_model": "google/gemma-3-4b",
+  "llm_understood_count": 35,
+  "fallback_count": 0,
+  "prompt_injection_detection_count": 0,
+  "avg_llm_latency_ms": 6100.8,
+  "versions": {
+    "harness_version": "2.0.0",
+    "prompt_version": "339706f3b266",
+    "llm_provider": "lmstudio",
+    "llm_model": "google/gemma-3-4b",
+    "glossary_version": "1.2@481686fe53f2",
+    "ontology_version": "1.2@3380eea596e5",
+    "shacl_shapes_version": "ae3acf141a7e",
+    "policy_bundle_version": "30bdbc32d6d6",
+    "data_snapshot_version": "d362004be7d6"
+  },
+  "guardrail_layers": {
+    "glossary_concepts": 15,
+    "ontology_triples": 480,
+    "knowledge_graph_triples": 1046,
+    "glossary_ambiguous_tickets": 15,
+    "shacl_non_conformant_tickets": 21
+  },
+  "alerting_status": "ALERT"
 }

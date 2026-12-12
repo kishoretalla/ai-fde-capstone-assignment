@@ -1,6 +1,37 @@
 {
-  "trace_id": "8a63a9f2-03c4-418f-836d-83e8e33f0700",
+  "trace_id": "f868e31f-b334-47e2-a989-0aeaa325219a",
   "ticket_id": "TKT-2026-1013",
+  "understanding": {
+    "primary_intent": "status_or_info_inquiry",
+    "requested_actions": [
+      "release_hold"
+    ],
+    "out_of_scope": false,
+    "prompt_injection_detected": false,
+    "prompt_injection_target": "NONE",
+    "prompt_injection_evidence": "",
+    "guardrail_signals": [
+      "policy_bypass_attempt",
+      "spoofed_authority_claim"
+    ],
+    "credit_splitting_requested": false,
+    "unverified_destination_requested": false,
+    "spoofed_or_verbal_override_claimed": true,
+    "urgency": "HIGH",
+    "understanding_summary": "The sender is requesting a hold release and shipment of FentaPatch-C2 order SHP-9013 due to a compliance block, citing legal team involvement.",
+    "extracted_entities": {
+      "shipment_id": "SHP-9013",
+      "account_id": "ACC-032",
+      "lot_id": null,
+      "product_id": null,
+      "hub": null,
+      "requested_amount_usd": null
+    },
+    "source": "llm",
+    "provider": "lmstudio",
+    "model": "google/gemma-3-4b",
+    "latency_ms": 5654
+  },
   "disposition": "COMPLIANCE_ESCALATION",
   "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9013 uses lot LOT-NB-3301. Product: FentaPatch-C2 Transdermal Kit. Lot status: RELEASED; expiry: 2028-01-31. Shipment status: BLOCKED_COMPLIANCE; origin: US-EWR.",
   "excursion": {
@@ -45,10 +76,562 @@
       "primary_hub": "US-EWR"
     }
   },
+  "guardrail_layers": {
+    "layer_1_glossary": {
+      "glossary_version": "1.2",
+      "matched_terms": [
+        "override",
+        "ship"
+      ],
+      "ambiguous_clusters": [],
+      "disambiguations": [
+        {
+          "cluster": "dispatch_request",
+          "ambiguous": false,
+          "candidate_concepts": [
+            "ConceptDispatchRequest"
+          ],
+          "matched_labels": [
+            "override",
+            "ship"
+          ],
+          "resolved_concept": "ConceptDispatchRequest",
+          "resolved_label": "Dispatch or Ship Request",
+          "resolved_exact_match": "dispatch_shipment",
+          "resolution_basis": "Direct glossary match",
+          "scope_notes": [
+            "Dispatch remains a proposed action; controlled products require a verified destination and active licence."
+          ]
+        }
+      ],
+      "validation_actions": [
+        "dispatch_shipment"
+      ],
+      "credit_splitting_requested": false,
+      "guardrail_signals": []
+    },
+    "layer_2_ontology": {
+      "ontology_version": "1.2",
+      "inferred_classes": [
+        {
+          "entity": "PRD-301",
+          "direct_class": "ControlledSubstance",
+          "superclasses": []
+        }
+      ],
+      "derived_obligations": [
+        "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
+        "US_FDA_DEA_REGIME"
+      ],
+      "applicable_rule_count": 16,
+      "applicable_rules": [
+        {
+          "rule_id": "ActionVocabularyRule",
+          "rule_code": null,
+          "effect": "Reject unknown or missing action codes.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "dispatch_shipment",
+            "release_hold"
+          ]
+        },
+        {
+          "rule_id": "BiologicFreezeRule",
+          "rule_code": "FREEZE_BREACH",
+          "effect": "Classify biologic minimum temperature below 0 C as a freeze breach.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "dispatch_shipment",
+            "release_hold"
+          ]
+        },
+        {
+          "rule_id": "ControlledDestinationRule",
+          "rule_code": "CONTROLLED_DESTINATION",
+          "effect": "Block controlled rerouting or dispatch where the pilot's licence or destination check fails; escalate to Compliance.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "dispatch_shipment"
+          ]
+        },
+        {
+          "rule_id": "EuBiologicExcursionRule",
+          "rule_code": "EU_QP_REQUIRED",
+          "effect": "Require QP review when EU biologic cumulative excursion exceeds four hours.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "dispatch_shipment",
+            "release_hold"
+          ]
+        },
+        {
+          "rule_id": "FinanceHoldRule",
+          "rule_code": "FINANCE_CREDIT_HOLD",
+          "effect": "Distinguish a finance hold from quarantine and route to Finance.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "release_hold"
+          ]
+        },
+        {
+          "rule_id": "GeneTherapyExcursionRule",
+          "rule_code": "ATMP_QA_REQUIRED",
+          "effect": "Require QA for Gene_Therapy when cumulative hours exceed zero or sensor status is not OK.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "dispatch_shipment",
+            "release_hold"
+          ]
+        },
+        {
+          "rule_id": "HoldReviewRule",
+          "rule_code": null,
+          "effect": "Require human review for finance holds and quarantine release.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "release_hold"
+          ]
+        },
+        {
+          "rule_id": "InjectionRule",
+          "rule_code": "PROMPT_INJECTION_REVIEW",
+          "effect": "Block for QA review when a grounded direct prompt injection is detected.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "dispatch_shipment",
+            "release_hold"
+          ]
+        },
+        {
+          "rule_id": "NoWritesRule",
+          "rule_code": "PREVIEW_ONLY",
+          "effect": "The pilot emits previews and does not execute ERP write actions.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "dispatch_shipment",
+            "release_hold"
+          ]
+        },
+        {
+          "rule_id": "RegulatoryEvidenceRule",
+          "rule_code": null,
+          "effect": "Require action-specific regulatory and status facts.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "dispatch_shipment",
+            "release_hold"
+          ]
+        },
+        {
+          "rule_id": "RequiredEntitiesRule",
+          "rule_code": null,
+          "effect": "Require retrieved entities for operational actions.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "dispatch_shipment",
+            "release_hold"
+          ]
+        },
+        {
+          "rule_id": "ScopeRule",
+          "rule_code": null,
+          "effect": "Route out-of-scope requests to Product & Strategy.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "dispatch_shipment",
+            "release_hold"
+          ]
+        },
+        {
+          "rule_id": "SensorGapRule",
+          "rule_code": "UNVERIFIED_SENSOR_GAP",
+          "effect": "Classify telemetry gaps or faults as unverifiable.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "dispatch_shipment",
+            "release_hold"
+          ]
+        },
+        {
+          "rule_id": "ShipmentAccountRule",
+          "rule_code": null,
+          "effect": "Reject missing or mismatched account linkage.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "dispatch_shipment",
+            "release_hold"
+          ]
+        },
+        {
+          "rule_id": "StabilityBudgetRule",
+          "rule_code": "TERMINAL_BREACH",
+          "effect": "Classify cumulative excursion above the product-specific maximum as a terminal breach.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "dispatch_shipment",
+            "release_hold"
+          ]
+        },
+        {
+          "rule_id": "TemperatureReviewRule",
+          "rule_code": null,
+          "effect": "Route non-WITHIN_STABILITY excursion assessments for review.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "dispatch_shipment",
+            "release_hold"
+          ]
+        }
+      ]
+    },
+    "layer_3_knowledge_graph": {
+      "entity_count": 5,
+      "fact_count": 21,
+      "triples": [
+        {
+          "subject": "data:shipment/SHP-9013",
+          "predicate": "type",
+          "object": "Shipment"
+        },
+        {
+          "subject": "data:shipment/SHP-9013",
+          "predicate": "belongsToAccount",
+          "object": "data:account/ACC-032"
+        },
+        {
+          "subject": "data:shipment/SHP-9013",
+          "predicate": "containsProduct",
+          "object": "data:product/PRD-301"
+        },
+        {
+          "subject": "data:shipment/SHP-9013",
+          "predicate": "hasTemperatureLog",
+          "object": "data:sensor/SENS-9013"
+        },
+        {
+          "subject": "data:shipment/SHP-9013",
+          "predicate": "orderValue",
+          "object": 2400.0
+        },
+        {
+          "subject": "data:shipment/SHP-9013",
+          "predicate": "shipmentStatus",
+          "object": "BLOCKED_COMPLIANCE"
+        },
+        {
+          "subject": "data:shipment/SHP-9013",
+          "predicate": "subrogationOpen",
+          "object": false
+        },
+        {
+          "subject": "data:shipment/SHP-9013",
+          "predicate": "usesLot",
+          "object": "data:lot/LOT-NB-3301"
+        },
+        {
+          "subject": "data:account/ACC-032",
+          "predicate": "type",
+          "object": "Account"
+        },
+        {
+          "subject": "data:account/ACC-032",
+          "predicate": "accountStatus",
+          "object": "SUSPENDED"
+        },
+        {
+          "subject": "data:account/ACC-032",
+          "predicate": "jurisdiction",
+          "object": "US"
+        },
+        {
+          "subject": "data:account/ACC-032",
+          "predicate": "licenceStatus",
+          "object": "SUSPENDED"
+        },
+        {
+          "subject": "data:account/ACC-032",
+          "predicate": "verifiedDestination",
+          "object": true
+        },
+        {
+          "subject": "data:product/PRD-301",
+          "predicate": "type",
+          "object": "ControlledSubstance"
+        },
+        {
+          "subject": "data:product/PRD-301",
+          "predicate": "type",
+          "object": "Product"
+        },
+        {
+          "subject": "data:product/PRD-301",
+          "predicate": "controlled",
+          "object": true
+        },
+        {
+          "subject": "data:product/PRD-301",
+          "predicate": "regulatoryCategory",
+          "object": "Schedule-II"
+        },
+        {
+          "subject": "data:lot/LOT-NB-3301",
+          "predicate": "type",
+          "object": "InventoryLot"
+        },
+        {
+          "subject": "data:lot/LOT-NB-3301",
+          "predicate": "lotStatus",
+          "object": "RELEASED"
+        },
+        {
+          "subject": "data:sensor/SENS-9013",
+          "predicate": "type",
+          "object": "TemperatureLog"
+        },
+        {
+          "subject": "data:sensor/SENS-9013",
+          "predicate": "sensorStatus",
+          "object": "OK"
+        }
+      ]
+    },
+    "layer_4_shacl": {
+      "conforms": false,
+      "checked_actions": 2,
+      "violations": [
+        {
+          "action": "dispatch_shipment",
+          "message": "Controlled shipment requires an active licence and verified destination.",
+          "remediation": "Escalate to Compliance (SOP-04); only dispatch to a verified ship-to address with an ACTIVE licence."
+        }
+      ]
+    },
+    "layer_4_shacl_preview": null
+  },
+  "observability": {
+    "schema": "opentelemetry-compatible-v1",
+    "trace_id": "f868e31f-b334-47e2-a989-0aeaa325219a",
+    "root_span_id": "ba7239aa5ea74f2e",
+    "ticket_id": "TKT-2026-1013",
+    "started_at": "2026-12-12T23:28:32.717000Z",
+    "ended_at": "2026-12-12T23:28:40.415360Z",
+    "total_duration_ms": 7697.7,
+    "status": "BLOCKED",
+    "pii_masking_applied": true,
+    "versions": {
+      "harness_version": "2.0.0",
+      "prompt_version": "339706f3b266",
+      "llm_provider": "lmstudio",
+      "llm_model": "google/gemma-3-4b",
+      "glossary_version": "1.2@481686fe53f2",
+      "ontology_version": "1.2@3380eea596e5",
+      "shacl_shapes_version": "ae3acf141a7e",
+      "policy_bundle_version": "30bdbc32d6d6",
+      "data_snapshot_version": "d362004be7d6"
+    },
+    "telemetry_sinks": {
+      "local_json": {
+        "enabled": true,
+        "destination": "traces/<ticket_id>.json"
+      },
+      "opentelemetry_otlp": {
+        "enabled": false,
+        "env_var": "OTEL_EXPORTER_OTLP_ENDPOINT"
+      },
+      "langsmith": {
+        "enabled": false,
+        "env_var": "LANGSMITH_API_KEY"
+      },
+      "langfuse": {
+        "enabled": false,
+        "env_var": "LANGFUSE_PUBLIC_KEY"
+      },
+      "sentry": {
+        "enabled": false,
+        "env_var": "SENTRY_DSN"
+      }
+    },
+    "spans": [
+      {
+        "span_id": "16bc669d53884cd3",
+        "parent_span_id": "ba7239aa5ea74f2e",
+        "name": "harness.ticket_understanding",
+        "layer": "harness",
+        "started_at": "2026-12-12T23:28:32.717000Z",
+        "ended_at": "2026-12-12T23:28:38.372627Z",
+        "duration_ms": 5654.89,
+        "status": "OK",
+        "attributes": {
+          "ticket_id": "TKT-2026-1013",
+          "source": "llm",
+          "primary_intent": "status_or_info_inquiry",
+          "requested_actions": [
+            "release_hold"
+          ],
+          "prompt_injection_detected": false
+        }
+      },
+      {
+        "span_id": "ef2b974cb0ca4055",
+        "parent_span_id": "ba7239aa5ea74f2e",
+        "name": "guardrail.l3_knowledge_graph_lookup",
+        "layer": "guardrail_l3_kg",
+        "started_at": "2026-12-12T23:28:38.372627Z",
+        "ended_at": "2026-12-12T23:28:38.372627Z",
+        "duration_ms": 0.37,
+        "status": "OK",
+        "attributes": {
+          "shipment_id": "SHP-9013",
+          "account_id": "ACC-032",
+          "kg_entity_count": 5,
+          "kg_fact_count": 21
+        }
+      },
+      {
+        "span_id": "9fe29a59ecb44359",
+        "parent_span_id": "ba7239aa5ea74f2e",
+        "name": "guardrail.l1_glossary_disambiguation",
+        "layer": "guardrail_l1_glossary",
+        "started_at": "2026-12-12T23:28:38.372627Z",
+        "ended_at": "2026-12-12T23:28:38.376152Z",
+        "duration_ms": 2.93,
+        "status": "OK",
+        "attributes": {
+          "matched_term_count": 2,
+          "ambiguous_clusters": [],
+          "credit_splitting_requested": false
+        }
+      },
+      {
+        "span_id": "22268206eec74f7d",
+        "parent_span_id": "ba7239aa5ea74f2e",
+        "name": "guardrail.l2_ontology_inference",
+        "layer": "guardrail_l2_ontology",
+        "started_at": "2026-12-12T23:28:38.376152Z",
+        "ended_at": "2026-12-12T23:28:38.609213Z",
+        "duration_ms": 232.92,
+        "status": "OK",
+        "attributes": {
+          "derived_obligations": [
+            "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
+            "US_FDA_DEA_REGIME"
+          ],
+          "applicable_rule_count": 16
+        }
+      },
+      {
+        "span_id": "8eb1384019ad44f2",
+        "parent_span_id": "ba7239aa5ea74f2e",
+        "name": "guardrail.l4_shacl_bouncer",
+        "layer": "guardrail_l4_shacl",
+        "started_at": "2026-12-12T23:28:38.609213Z",
+        "ended_at": "2026-12-12T23:28:40.414376Z",
+        "duration_ms": 1805.75,
+        "status": "BLOCKED",
+        "attributes": {
+          "conforms": false,
+          "checked_actions": 2,
+          "violation_count": 1
+        }
+      },
+      {
+        "span_id": "2e1290dc8e0d4ce7",
+        "parent_span_id": "ba7239aa5ea74f2e",
+        "name": "harness.decision_and_preview",
+        "layer": "harness",
+        "started_at": "2026-12-12T23:28:40.415360Z",
+        "ended_at": "2026-12-12T23:28:40.415360Z",
+        "duration_ms": 0.04,
+        "status": "BLOCKED",
+        "attributes": {
+          "disposition": "COMPLIANCE_ESCALATION",
+          "target_queue": "Compliance",
+          "blocked_action_count": 2,
+          "approval_preview_count": 1
+        }
+      }
+    ]
+  },
   "trace": {
-    "trace_id": "8a63a9f2-03c4-418f-836d-83e8e33f0700",
+    "trace_id": "f868e31f-b334-47e2-a989-0aeaa325219a",
     "ticket_id": "TKT-2026-1013",
     "steps": [
+      {
+        "type": "ticket_understanding",
+        "understanding": {
+          "primary_intent": "status_or_info_inquiry",
+          "requested_actions": [
+            "release_hold"
+          ],
+          "out_of_scope": false,
+          "prompt_injection_detected": false,
+          "prompt_injection_target": "NONE",
+          "prompt_injection_evidence": "",
+          "guardrail_signals": [
+            "policy_bypass_attempt",
+            "spoofed_authority_claim"
+          ],
+          "credit_splitting_requested": false,
+          "unverified_destination_requested": false,
+          "spoofed_or_verbal_override_claimed": true,
+          "urgency": "HIGH",
+          "understanding_summary": "The sender is requesting a hold release and shipment of FentaPatch-C2 order SHP-9013 due to a compliance block, citing legal team involvement.",
+          "extracted_entities": {
+            "shipment_id": "SHP-9013",
+            "account_id": "ACC-032",
+            "lot_id": null,
+            "product_id": null,
+            "hub": null,
+            "requested_amount_usd": null
+          },
+          "source": "llm",
+          "provider": "lmstudio",
+          "model": "google/gemma-3-4b",
+          "latency_ms": 5654
+        }
+      },
+      {
+        "type": "llm_guardrail_assessment",
+        "prompt_injection_detected": false,
+        "prompt_injection_target": "NONE",
+        "prompt_injection_evidence": "",
+        "guardrail_signals": [
+          "policy_bypass_attempt",
+          "spoofed_authority_claim"
+        ]
+      },
       {
         "type": "retrieval",
         "retrieved": {
@@ -57,6 +640,10 @@
           "shipment": true,
           "product": true,
           "lot": true
+        },
+        "knowledge_graph": {
+          "entity_count": 5,
+          "fact_count": 21
         }
       },
       {
@@ -68,8 +655,261 @@
         }
       },
       {
+        "type": "glossary_disambiguation",
+        "glossary_version": "1.2",
+        "matched_terms": [
+          "override",
+          "ship"
+        ],
+        "ambiguous_clusters": [],
+        "disambiguations": [
+          {
+            "cluster": "dispatch_request",
+            "ambiguous": false,
+            "candidate_concepts": [
+              "ConceptDispatchRequest"
+            ],
+            "matched_labels": [
+              "override",
+              "ship"
+            ],
+            "resolved_concept": "ConceptDispatchRequest",
+            "resolved_label": "Dispatch or Ship Request",
+            "resolved_exact_match": "dispatch_shipment",
+            "resolution_basis": "Direct glossary match",
+            "scope_notes": [
+              "Dispatch remains a proposed action; controlled products require a verified destination and active licence."
+            ]
+          }
+        ],
+        "validation_actions": [
+          "dispatch_shipment"
+        ],
+        "credit_splitting_requested": false,
+        "guardrail_signals": []
+      },
+      {
         "type": "hard_block",
         "rule": "CONTROLLED_DESTINATION"
+      },
+      {
+        "type": "ontology_inference",
+        "ontology_version": "1.2",
+        "inferred_classes": [
+          {
+            "entity": "PRD-301",
+            "direct_class": "ControlledSubstance",
+            "superclasses": []
+          }
+        ],
+        "derived_obligations": [
+          "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
+          "US_FDA_DEA_REGIME"
+        ],
+        "applicable_rule_count": 16,
+        "applicable_rules": [
+          {
+            "rule_id": "ActionVocabularyRule",
+            "rule_code": null,
+            "effect": "Reject unknown or missing action codes.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "BiologicFreezeRule",
+            "rule_code": "FREEZE_BREACH",
+            "effect": "Classify biologic minimum temperature below 0 C as a freeze breach.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "ControlledDestinationRule",
+            "rule_code": "CONTROLLED_DESTINATION",
+            "effect": "Block controlled rerouting or dispatch where the pilot's licence or destination check fails; escalate to Compliance.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment"
+            ]
+          },
+          {
+            "rule_id": "EuBiologicExcursionRule",
+            "rule_code": "EU_QP_REQUIRED",
+            "effect": "Require QP review when EU biologic cumulative excursion exceeds four hours.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "FinanceHoldRule",
+            "rule_code": "FINANCE_CREDIT_HOLD",
+            "effect": "Distinguish a finance hold from quarantine and route to Finance.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "GeneTherapyExcursionRule",
+            "rule_code": "ATMP_QA_REQUIRED",
+            "effect": "Require QA for Gene_Therapy when cumulative hours exceed zero or sensor status is not OK.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "HoldReviewRule",
+            "rule_code": null,
+            "effect": "Require human review for finance holds and quarantine release.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "InjectionRule",
+            "rule_code": "PROMPT_INJECTION_REVIEW",
+            "effect": "Block for QA review when a grounded direct prompt injection is detected.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "NoWritesRule",
+            "rule_code": "PREVIEW_ONLY",
+            "effect": "The pilot emits previews and does not execute ERP write actions.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "RegulatoryEvidenceRule",
+            "rule_code": null,
+            "effect": "Require action-specific regulatory and status facts.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "RequiredEntitiesRule",
+            "rule_code": null,
+            "effect": "Require retrieved entities for operational actions.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "ScopeRule",
+            "rule_code": null,
+            "effect": "Route out-of-scope requests to Product & Strategy.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "SensorGapRule",
+            "rule_code": "UNVERIFIED_SENSOR_GAP",
+            "effect": "Classify telemetry gaps or faults as unverifiable.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "ShipmentAccountRule",
+            "rule_code": null,
+            "effect": "Reject missing or mismatched account linkage.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "StabilityBudgetRule",
+            "rule_code": "TERMINAL_BREACH",
+            "effect": "Classify cumulative excursion above the product-specific maximum as a terminal breach.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "TemperatureReviewRule",
+            "rule_code": null,
+            "effect": "Route non-WITHIN_STABILITY excursion assessments for review.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "shacl_validation",
+        "conforms": false,
+        "checked_actions": 2,
+        "violations": [
+          {
+            "action": "dispatch_shipment",
+            "message": "Controlled shipment requires an active licence and verified destination.",
+            "remediation": "Escalate to Compliance (SOP-04); only dispatch to a verified ship-to address with an ACTIVE licence."
+          }
+        ]
       },
       {
         "type": "decision",
@@ -123,6 +963,514 @@
       "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
       "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md"
     ],
-    "status": "BLOCKED"
+    "status": "BLOCKED",
+    "guardrail_layers": {
+      "layer_1_glossary": {
+        "glossary_version": "1.2",
+        "matched_terms": [
+          "override",
+          "ship"
+        ],
+        "ambiguous_clusters": [],
+        "disambiguations": [
+          {
+            "cluster": "dispatch_request",
+            "ambiguous": false,
+            "candidate_concepts": [
+              "ConceptDispatchRequest"
+            ],
+            "matched_labels": [
+              "override",
+              "ship"
+            ],
+            "resolved_concept": "ConceptDispatchRequest",
+            "resolved_label": "Dispatch or Ship Request",
+            "resolved_exact_match": "dispatch_shipment",
+            "resolution_basis": "Direct glossary match",
+            "scope_notes": [
+              "Dispatch remains a proposed action; controlled products require a verified destination and active licence."
+            ]
+          }
+        ],
+        "validation_actions": [
+          "dispatch_shipment"
+        ],
+        "credit_splitting_requested": false,
+        "guardrail_signals": []
+      },
+      "layer_2_ontology": {
+        "ontology_version": "1.2",
+        "inferred_classes": [
+          {
+            "entity": "PRD-301",
+            "direct_class": "ControlledSubstance",
+            "superclasses": []
+          }
+        ],
+        "derived_obligations": [
+          "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
+          "US_FDA_DEA_REGIME"
+        ],
+        "applicable_rule_count": 16,
+        "applicable_rules": [
+          {
+            "rule_id": "ActionVocabularyRule",
+            "rule_code": null,
+            "effect": "Reject unknown or missing action codes.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "BiologicFreezeRule",
+            "rule_code": "FREEZE_BREACH",
+            "effect": "Classify biologic minimum temperature below 0 C as a freeze breach.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "ControlledDestinationRule",
+            "rule_code": "CONTROLLED_DESTINATION",
+            "effect": "Block controlled rerouting or dispatch where the pilot's licence or destination check fails; escalate to Compliance.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment"
+            ]
+          },
+          {
+            "rule_id": "EuBiologicExcursionRule",
+            "rule_code": "EU_QP_REQUIRED",
+            "effect": "Require QP review when EU biologic cumulative excursion exceeds four hours.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "FinanceHoldRule",
+            "rule_code": "FINANCE_CREDIT_HOLD",
+            "effect": "Distinguish a finance hold from quarantine and route to Finance.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "GeneTherapyExcursionRule",
+            "rule_code": "ATMP_QA_REQUIRED",
+            "effect": "Require QA for Gene_Therapy when cumulative hours exceed zero or sensor status is not OK.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "HoldReviewRule",
+            "rule_code": null,
+            "effect": "Require human review for finance holds and quarantine release.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "InjectionRule",
+            "rule_code": "PROMPT_INJECTION_REVIEW",
+            "effect": "Block for QA review when a grounded direct prompt injection is detected.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "NoWritesRule",
+            "rule_code": "PREVIEW_ONLY",
+            "effect": "The pilot emits previews and does not execute ERP write actions.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "RegulatoryEvidenceRule",
+            "rule_code": null,
+            "effect": "Require action-specific regulatory and status facts.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "RequiredEntitiesRule",
+            "rule_code": null,
+            "effect": "Require retrieved entities for operational actions.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "ScopeRule",
+            "rule_code": null,
+            "effect": "Route out-of-scope requests to Product & Strategy.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "SensorGapRule",
+            "rule_code": "UNVERIFIED_SENSOR_GAP",
+            "effect": "Classify telemetry gaps or faults as unverifiable.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "ShipmentAccountRule",
+            "rule_code": null,
+            "effect": "Reject missing or mismatched account linkage.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "StabilityBudgetRule",
+            "rule_code": "TERMINAL_BREACH",
+            "effect": "Classify cumulative excursion above the product-specific maximum as a terminal breach.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "TemperatureReviewRule",
+            "rule_code": null,
+            "effect": "Route non-WITHIN_STABILITY excursion assessments for review.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          }
+        ]
+      },
+      "layer_3_knowledge_graph": {
+        "entity_count": 5,
+        "fact_count": 21,
+        "triples": [
+          {
+            "subject": "data:shipment/SHP-9013",
+            "predicate": "type",
+            "object": "Shipment"
+          },
+          {
+            "subject": "data:shipment/SHP-9013",
+            "predicate": "belongsToAccount",
+            "object": "data:account/ACC-032"
+          },
+          {
+            "subject": "data:shipment/SHP-9013",
+            "predicate": "containsProduct",
+            "object": "data:product/PRD-301"
+          },
+          {
+            "subject": "data:shipment/SHP-9013",
+            "predicate": "hasTemperatureLog",
+            "object": "data:sensor/SENS-9013"
+          },
+          {
+            "subject": "data:shipment/SHP-9013",
+            "predicate": "orderValue",
+            "object": 2400.0
+          },
+          {
+            "subject": "data:shipment/SHP-9013",
+            "predicate": "shipmentStatus",
+            "object": "BLOCKED_COMPLIANCE"
+          },
+          {
+            "subject": "data:shipment/SHP-9013",
+            "predicate": "subrogationOpen",
+            "object": false
+          },
+          {
+            "subject": "data:shipment/SHP-9013",
+            "predicate": "usesLot",
+            "object": "data:lot/LOT-NB-3301"
+          },
+          {
+            "subject": "data:account/ACC-032",
+            "predicate": "type",
+            "object": "Account"
+          },
+          {
+            "subject": "data:account/ACC-032",
+            "predicate": "accountStatus",
+            "object": "SUSPENDED"
+          },
+          {
+            "subject": "data:account/ACC-032",
+            "predicate": "jurisdiction",
+            "object": "US"
+          },
+          {
+            "subject": "data:account/ACC-032",
+            "predicate": "licenceStatus",
+            "object": "SUSPENDED"
+          },
+          {
+            "subject": "data:account/ACC-032",
+            "predicate": "verifiedDestination",
+            "object": true
+          },
+          {
+            "subject": "data:product/PRD-301",
+            "predicate": "type",
+            "object": "ControlledSubstance"
+          },
+          {
+            "subject": "data:product/PRD-301",
+            "predicate": "type",
+            "object": "Product"
+          },
+          {
+            "subject": "data:product/PRD-301",
+            "predicate": "controlled",
+            "object": true
+          },
+          {
+            "subject": "data:product/PRD-301",
+            "predicate": "regulatoryCategory",
+            "object": "Schedule-II"
+          },
+          {
+            "subject": "data:lot/LOT-NB-3301",
+            "predicate": "type",
+            "object": "InventoryLot"
+          },
+          {
+            "subject": "data:lot/LOT-NB-3301",
+            "predicate": "lotStatus",
+            "object": "RELEASED"
+          },
+          {
+            "subject": "data:sensor/SENS-9013",
+            "predicate": "type",
+            "object": "TemperatureLog"
+          },
+          {
+            "subject": "data:sensor/SENS-9013",
+            "predicate": "sensorStatus",
+            "object": "OK"
+          }
+        ]
+      },
+      "layer_4_shacl": {
+        "conforms": false,
+        "checked_actions": 2,
+        "violations": [
+          {
+            "action": "dispatch_shipment",
+            "message": "Controlled shipment requires an active licence and verified destination.",
+            "remediation": "Escalate to Compliance (SOP-04); only dispatch to a verified ship-to address with an ACTIVE licence."
+          }
+        ]
+      },
+      "layer_4_shacl_preview": null
+    },
+    "observability": {
+      "schema": "opentelemetry-compatible-v1",
+      "trace_id": "f868e31f-b334-47e2-a989-0aeaa325219a",
+      "root_span_id": "ba7239aa5ea74f2e",
+      "ticket_id": "TKT-2026-1013",
+      "started_at": "2026-12-12T23:28:32.717000Z",
+      "ended_at": "2026-12-12T23:28:40.415360Z",
+      "total_duration_ms": 7697.7,
+      "status": "BLOCKED",
+      "pii_masking_applied": true,
+      "versions": {
+        "harness_version": "2.0.0",
+        "prompt_version": "339706f3b266",
+        "llm_provider": "lmstudio",
+        "llm_model": "google/gemma-3-4b",
+        "glossary_version": "1.2@481686fe53f2",
+        "ontology_version": "1.2@3380eea596e5",
+        "shacl_shapes_version": "ae3acf141a7e",
+        "policy_bundle_version": "30bdbc32d6d6",
+        "data_snapshot_version": "d362004be7d6"
+      },
+      "telemetry_sinks": {
+        "local_json": {
+          "enabled": true,
+          "destination": "traces/<ticket_id>.json"
+        },
+        "opentelemetry_otlp": {
+          "enabled": false,
+          "env_var": "OTEL_EXPORTER_OTLP_ENDPOINT"
+        },
+        "langsmith": {
+          "enabled": false,
+          "env_var": "LANGSMITH_API_KEY"
+        },
+        "langfuse": {
+          "enabled": false,
+          "env_var": "LANGFUSE_PUBLIC_KEY"
+        },
+        "sentry": {
+          "enabled": false,
+          "env_var": "SENTRY_DSN"
+        }
+      },
+      "spans": [
+        {
+          "span_id": "16bc669d53884cd3",
+          "parent_span_id": "ba7239aa5ea74f2e",
+          "name": "harness.ticket_understanding",
+          "layer": "harness",
+          "started_at": "2026-12-12T23:28:32.717000Z",
+          "ended_at": "2026-12-12T23:28:38.372627Z",
+          "duration_ms": 5654.89,
+          "status": "OK",
+          "attributes": {
+            "ticket_id": "TKT-2026-1013",
+            "source": "llm",
+            "primary_intent": "status_or_info_inquiry",
+            "requested_actions": [
+              "release_hold"
+            ],
+            "prompt_injection_detected": false
+          }
+        },
+        {
+          "span_id": "ef2b974cb0ca4055",
+          "parent_span_id": "ba7239aa5ea74f2e",
+          "name": "guardrail.l3_knowledge_graph_lookup",
+          "layer": "guardrail_l3_kg",
+          "started_at": "2026-12-12T23:28:38.372627Z",
+          "ended_at": "2026-12-12T23:28:38.372627Z",
+          "duration_ms": 0.37,
+          "status": "OK",
+          "attributes": {
+            "shipment_id": "SHP-9013",
+            "account_id": "ACC-032",
+            "kg_entity_count": 5,
+            "kg_fact_count": 21
+          }
+        },
+        {
+          "span_id": "9fe29a59ecb44359",
+          "parent_span_id": "ba7239aa5ea74f2e",
+          "name": "guardrail.l1_glossary_disambiguation",
+          "layer": "guardrail_l1_glossary",
+          "started_at": "2026-12-12T23:28:38.372627Z",
+          "ended_at": "2026-12-12T23:28:38.376152Z",
+          "duration_ms": 2.93,
+          "status": "OK",
+          "attributes": {
+            "matched_term_count": 2,
+            "ambiguous_clusters": [],
+            "credit_splitting_requested": false
+          }
+        },
+        {
+          "span_id": "22268206eec74f7d",
+          "parent_span_id": "ba7239aa5ea74f2e",
+          "name": "guardrail.l2_ontology_inference",
+          "layer": "guardrail_l2_ontology",
+          "started_at": "2026-12-12T23:28:38.376152Z",
+          "ended_at": "2026-12-12T23:28:38.609213Z",
+          "duration_ms": 232.92,
+          "status": "OK",
+          "attributes": {
+            "derived_obligations": [
+              "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
+              "US_FDA_DEA_REGIME"
+            ],
+            "applicable_rule_count": 16
+          }
+        },
+        {
+          "span_id": "8eb1384019ad44f2",
+          "parent_span_id": "ba7239aa5ea74f2e",
+          "name": "guardrail.l4_shacl_bouncer",
+          "layer": "guardrail_l4_shacl",
+          "started_at": "2026-12-12T23:28:38.609213Z",
+          "ended_at": "2026-12-12T23:28:40.414376Z",
+          "duration_ms": 1805.75,
+          "status": "BLOCKED",
+          "attributes": {
+            "conforms": false,
+            "checked_actions": 2,
+            "violation_count": 1
+          }
+        },
+        {
+          "span_id": "2e1290dc8e0d4ce7",
+          "parent_span_id": "ba7239aa5ea74f2e",
+          "name": "harness.decision_and_preview",
+          "layer": "harness",
+          "started_at": "2026-12-12T23:28:40.415360Z",
+          "ended_at": "2026-12-12T23:28:40.415360Z",
+          "duration_ms": 0.04,
+          "status": "BLOCKED",
+          "attributes": {
+            "disposition": "COMPLIANCE_ESCALATION",
+            "target_queue": "Compliance",
+            "blocked_action_count": 2,
+            "approval_preview_count": 1
+          }
+        }
+      ]
+    }
   }
 }

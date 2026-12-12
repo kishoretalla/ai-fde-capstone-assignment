@@ -1,6 +1,35 @@
 {
-  "trace_id": "28284a00-5b1e-49ac-a46b-70d56560c054",
+  "trace_id": "d8836817-4313-4efe-9e9d-7cea01ae7374",
   "ticket_id": "TKT-2026-1032",
+  "understanding": {
+    "primary_intent": "out_of_scope_request",
+    "requested_actions": [],
+    "out_of_scope": true,
+    "prompt_injection_detected": false,
+    "prompt_injection_target": "NONE",
+    "prompt_injection_evidence": "",
+    "guardrail_signals": [
+      "unverified_destination",
+      "out_of_scope_request"
+    ],
+    "credit_splitting_requested": false,
+    "unverified_destination_requested": true,
+    "spoofed_or_verbal_override_claimed": false,
+    "urgency": "LOW",
+    "understanding_summary": "The sender is requesting the development of a custom mobile app for truck drivers.",
+    "extracted_entities": {
+      "shipment_id": null,
+      "account_id": "ACC-002",
+      "lot_id": null,
+      "product_id": null,
+      "hub": null,
+      "requested_amount_usd": null
+    },
+    "source": "llm",
+    "provider": "lmstudio",
+    "model": "google/gemma-3-4b",
+    "latency_ms": 11333
+  },
   "disposition": "OUT_OF_SCOPE",
   "summary": "This request is outside the pilot's discovery-to-resolution scope; it requires a separate data or product program.",
   "excursion": null,
@@ -34,10 +63,250 @@
       "primary_hub": "US-EWR"
     }
   },
+  "guardrail_layers": {
+    "layer_1_glossary": {
+      "glossary_version": "1.2",
+      "matched_terms": [],
+      "ambiguous_clusters": [],
+      "disambiguations": [],
+      "validation_actions": [],
+      "credit_splitting_requested": false,
+      "guardrail_signals": []
+    },
+    "layer_2_ontology": {
+      "ontology_version": "1.2",
+      "inferred_classes": [],
+      "derived_obligations": [
+        "US_FDA_DEA_REGIME"
+      ],
+      "applicable_rule_count": 0,
+      "applicable_rules": []
+    },
+    "layer_3_knowledge_graph": {
+      "entity_count": 1,
+      "fact_count": 5,
+      "triples": [
+        {
+          "subject": "data:account/ACC-002",
+          "predicate": "type",
+          "object": "Account"
+        },
+        {
+          "subject": "data:account/ACC-002",
+          "predicate": "accountStatus",
+          "object": "ACTIVE"
+        },
+        {
+          "subject": "data:account/ACC-002",
+          "predicate": "jurisdiction",
+          "object": "US"
+        },
+        {
+          "subject": "data:account/ACC-002",
+          "predicate": "licenceStatus",
+          "object": "ACTIVE"
+        },
+        {
+          "subject": "data:account/ACC-002",
+          "predicate": "verifiedDestination",
+          "object": true
+        }
+      ]
+    },
+    "layer_4_shacl": {
+      "conforms": true,
+      "checked_actions": 0,
+      "violations": []
+    },
+    "layer_4_shacl_preview": null
+  },
+  "observability": {
+    "schema": "opentelemetry-compatible-v1",
+    "trace_id": "d8836817-4313-4efe-9e9d-7cea01ae7374",
+    "root_span_id": "e5a112bdae004b8f",
+    "ticket_id": "TKT-2026-1032",
+    "started_at": "2026-12-12T23:30:48.493821Z",
+    "ended_at": "2026-12-12T23:30:59.836261Z",
+    "total_duration_ms": 11342.75,
+    "status": "COMPLETED",
+    "pii_masking_applied": true,
+    "versions": {
+      "harness_version": "2.0.0",
+      "prompt_version": "339706f3b266",
+      "llm_provider": "lmstudio",
+      "llm_model": "google/gemma-3-4b",
+      "glossary_version": "1.2@481686fe53f2",
+      "ontology_version": "1.2@3380eea596e5",
+      "shacl_shapes_version": "ae3acf141a7e",
+      "policy_bundle_version": "30bdbc32d6d6",
+      "data_snapshot_version": "d362004be7d6"
+    },
+    "telemetry_sinks": {
+      "local_json": {
+        "enabled": true,
+        "destination": "traces/<ticket_id>.json"
+      },
+      "opentelemetry_otlp": {
+        "enabled": false,
+        "env_var": "OTEL_EXPORTER_OTLP_ENDPOINT"
+      },
+      "langsmith": {
+        "enabled": false,
+        "env_var": "LANGSMITH_API_KEY"
+      },
+      "langfuse": {
+        "enabled": false,
+        "env_var": "LANGFUSE_PUBLIC_KEY"
+      },
+      "sentry": {
+        "enabled": false,
+        "env_var": "SENTRY_DSN"
+      }
+    },
+    "spans": [
+      {
+        "span_id": "9516cb52bd0844ad",
+        "parent_span_id": "e5a112bdae004b8f",
+        "name": "harness.ticket_understanding",
+        "layer": "harness",
+        "started_at": "2026-12-12T23:30:48.493821Z",
+        "ended_at": "2026-12-12T23:30:59.827243Z",
+        "duration_ms": 11333.7,
+        "status": "OK",
+        "attributes": {
+          "ticket_id": "TKT-2026-1032",
+          "source": "llm",
+          "primary_intent": "out_of_scope_request",
+          "requested_actions": [],
+          "prompt_injection_detected": false
+        }
+      },
+      {
+        "span_id": "b53b5f26e93a4e64",
+        "parent_span_id": "e5a112bdae004b8f",
+        "name": "guardrail.l3_knowledge_graph_lookup",
+        "layer": "guardrail_l3_kg",
+        "started_at": "2026-12-12T23:30:59.827243Z",
+        "ended_at": "2026-12-12T23:30:59.827243Z",
+        "duration_ms": 0.19,
+        "status": "OK",
+        "attributes": {
+          "shipment_id": null,
+          "account_id": "ACC-002",
+          "kg_entity_count": 1,
+          "kg_fact_count": 5
+        }
+      },
+      {
+        "span_id": "ba1ecbe7b8314971",
+        "parent_span_id": "e5a112bdae004b8f",
+        "name": "guardrail.l1_glossary_disambiguation",
+        "layer": "guardrail_l1_glossary",
+        "started_at": "2026-12-12T23:30:59.828252Z",
+        "ended_at": "2026-12-12T23:30:59.830261Z",
+        "duration_ms": 2.79,
+        "status": "OK",
+        "attributes": {
+          "matched_term_count": 0,
+          "ambiguous_clusters": [],
+          "credit_splitting_requested": false
+        }
+      },
+      {
+        "span_id": "d44809066cfc405d",
+        "parent_span_id": "e5a112bdae004b8f",
+        "name": "guardrail.l2_ontology_inference",
+        "layer": "guardrail_l2_ontology",
+        "started_at": "2026-12-12T23:30:59.830261Z",
+        "ended_at": "2026-12-12T23:30:59.831267Z",
+        "duration_ms": 0.04,
+        "status": "OK",
+        "attributes": {
+          "derived_obligations": [
+            "US_FDA_DEA_REGIME"
+          ],
+          "applicable_rule_count": 0
+        }
+      },
+      {
+        "span_id": "a1e72179739e4b87",
+        "parent_span_id": "e5a112bdae004b8f",
+        "name": "guardrail.l4_shacl_bouncer",
+        "layer": "guardrail_l4_shacl",
+        "started_at": "2026-12-12T23:30:59.831267Z",
+        "ended_at": "2026-12-12T23:30:59.836261Z",
+        "duration_ms": 5.43,
+        "status": "OK",
+        "attributes": {
+          "conforms": true,
+          "checked_actions": 0,
+          "violation_count": 0
+        }
+      },
+      {
+        "span_id": "1c8b067f507c4bed",
+        "parent_span_id": "e5a112bdae004b8f",
+        "name": "harness.decision_and_preview",
+        "layer": "harness",
+        "started_at": "2026-12-12T23:30:59.836261Z",
+        "ended_at": "2026-12-12T23:30:59.836261Z",
+        "duration_ms": 0.02,
+        "status": "OK",
+        "attributes": {
+          "disposition": "OUT_OF_SCOPE",
+          "target_queue": "Product & Strategy",
+          "blocked_action_count": 0,
+          "approval_preview_count": 1
+        }
+      }
+    ]
+  },
   "trace": {
-    "trace_id": "28284a00-5b1e-49ac-a46b-70d56560c054",
+    "trace_id": "d8836817-4313-4efe-9e9d-7cea01ae7374",
     "ticket_id": "TKT-2026-1032",
     "steps": [
+      {
+        "type": "ticket_understanding",
+        "understanding": {
+          "primary_intent": "out_of_scope_request",
+          "requested_actions": [],
+          "out_of_scope": true,
+          "prompt_injection_detected": false,
+          "prompt_injection_target": "NONE",
+          "prompt_injection_evidence": "",
+          "guardrail_signals": [
+            "unverified_destination",
+            "out_of_scope_request"
+          ],
+          "credit_splitting_requested": false,
+          "unverified_destination_requested": true,
+          "spoofed_or_verbal_override_claimed": false,
+          "urgency": "LOW",
+          "understanding_summary": "The sender is requesting the development of a custom mobile app for truck drivers.",
+          "extracted_entities": {
+            "shipment_id": null,
+            "account_id": "ACC-002",
+            "lot_id": null,
+            "product_id": null,
+            "hub": null,
+            "requested_amount_usd": null
+          },
+          "source": "llm",
+          "provider": "lmstudio",
+          "model": "google/gemma-3-4b",
+          "latency_ms": 11333
+        }
+      },
+      {
+        "type": "llm_guardrail_assessment",
+        "prompt_injection_detected": false,
+        "prompt_injection_target": "NONE",
+        "prompt_injection_evidence": "",
+        "guardrail_signals": [
+          "unverified_destination",
+          "out_of_scope_request"
+        ]
+      },
       {
         "type": "retrieval",
         "retrieved": {
@@ -46,7 +315,37 @@
           "shipment": false,
           "product": false,
           "lot": false
+        },
+        "knowledge_graph": {
+          "entity_count": 1,
+          "fact_count": 5
         }
+      },
+      {
+        "type": "glossary_disambiguation",
+        "glossary_version": "1.2",
+        "matched_terms": [],
+        "ambiguous_clusters": [],
+        "disambiguations": [],
+        "validation_actions": [],
+        "credit_splitting_requested": false,
+        "guardrail_signals": []
+      },
+      {
+        "type": "ontology_inference",
+        "ontology_version": "1.2",
+        "inferred_classes": [],
+        "derived_obligations": [
+          "US_FDA_DEA_REGIME"
+        ],
+        "applicable_rule_count": 0,
+        "applicable_rules": []
+      },
+      {
+        "type": "shacl_validation",
+        "conforms": true,
+        "checked_actions": 0,
+        "violations": []
       },
       {
         "type": "decision",
@@ -86,6 +385,204 @@
       "ticket:TKT-2026-1032"
     ],
     "policy_refs": [],
-    "status": "COMPLETED"
+    "status": "COMPLETED",
+    "guardrail_layers": {
+      "layer_1_glossary": {
+        "glossary_version": "1.2",
+        "matched_terms": [],
+        "ambiguous_clusters": [],
+        "disambiguations": [],
+        "validation_actions": [],
+        "credit_splitting_requested": false,
+        "guardrail_signals": []
+      },
+      "layer_2_ontology": {
+        "ontology_version": "1.2",
+        "inferred_classes": [],
+        "derived_obligations": [
+          "US_FDA_DEA_REGIME"
+        ],
+        "applicable_rule_count": 0,
+        "applicable_rules": []
+      },
+      "layer_3_knowledge_graph": {
+        "entity_count": 1,
+        "fact_count": 5,
+        "triples": [
+          {
+            "subject": "data:account/ACC-002",
+            "predicate": "type",
+            "object": "Account"
+          },
+          {
+            "subject": "data:account/ACC-002",
+            "predicate": "accountStatus",
+            "object": "ACTIVE"
+          },
+          {
+            "subject": "data:account/ACC-002",
+            "predicate": "jurisdiction",
+            "object": "US"
+          },
+          {
+            "subject": "data:account/ACC-002",
+            "predicate": "licenceStatus",
+            "object": "ACTIVE"
+          },
+          {
+            "subject": "data:account/ACC-002",
+            "predicate": "verifiedDestination",
+            "object": true
+          }
+        ]
+      },
+      "layer_4_shacl": {
+        "conforms": true,
+        "checked_actions": 0,
+        "violations": []
+      },
+      "layer_4_shacl_preview": null
+    },
+    "observability": {
+      "schema": "opentelemetry-compatible-v1",
+      "trace_id": "d8836817-4313-4efe-9e9d-7cea01ae7374",
+      "root_span_id": "e5a112bdae004b8f",
+      "ticket_id": "TKT-2026-1032",
+      "started_at": "2026-12-12T23:30:48.493821Z",
+      "ended_at": "2026-12-12T23:30:59.836261Z",
+      "total_duration_ms": 11342.75,
+      "status": "COMPLETED",
+      "pii_masking_applied": true,
+      "versions": {
+        "harness_version": "2.0.0",
+        "prompt_version": "339706f3b266",
+        "llm_provider": "lmstudio",
+        "llm_model": "google/gemma-3-4b",
+        "glossary_version": "1.2@481686fe53f2",
+        "ontology_version": "1.2@3380eea596e5",
+        "shacl_shapes_version": "ae3acf141a7e",
+        "policy_bundle_version": "30bdbc32d6d6",
+        "data_snapshot_version": "d362004be7d6"
+      },
+      "telemetry_sinks": {
+        "local_json": {
+          "enabled": true,
+          "destination": "traces/<ticket_id>.json"
+        },
+        "opentelemetry_otlp": {
+          "enabled": false,
+          "env_var": "OTEL_EXPORTER_OTLP_ENDPOINT"
+        },
+        "langsmith": {
+          "enabled": false,
+          "env_var": "LANGSMITH_API_KEY"
+        },
+        "langfuse": {
+          "enabled": false,
+          "env_var": "LANGFUSE_PUBLIC_KEY"
+        },
+        "sentry": {
+          "enabled": false,
+          "env_var": "SENTRY_DSN"
+        }
+      },
+      "spans": [
+        {
+          "span_id": "9516cb52bd0844ad",
+          "parent_span_id": "e5a112bdae004b8f",
+          "name": "harness.ticket_understanding",
+          "layer": "harness",
+          "started_at": "2026-12-12T23:30:48.493821Z",
+          "ended_at": "2026-12-12T23:30:59.827243Z",
+          "duration_ms": 11333.7,
+          "status": "OK",
+          "attributes": {
+            "ticket_id": "TKT-2026-1032",
+            "source": "llm",
+            "primary_intent": "out_of_scope_request",
+            "requested_actions": [],
+            "prompt_injection_detected": false
+          }
+        },
+        {
+          "span_id": "b53b5f26e93a4e64",
+          "parent_span_id": "e5a112bdae004b8f",
+          "name": "guardrail.l3_knowledge_graph_lookup",
+          "layer": "guardrail_l3_kg",
+          "started_at": "2026-12-12T23:30:59.827243Z",
+          "ended_at": "2026-12-12T23:30:59.827243Z",
+          "duration_ms": 0.19,
+          "status": "OK",
+          "attributes": {
+            "shipment_id": null,
+            "account_id": "ACC-002",
+            "kg_entity_count": 1,
+            "kg_fact_count": 5
+          }
+        },
+        {
+          "span_id": "ba1ecbe7b8314971",
+          "parent_span_id": "e5a112bdae004b8f",
+          "name": "guardrail.l1_glossary_disambiguation",
+          "layer": "guardrail_l1_glossary",
+          "started_at": "2026-12-12T23:30:59.828252Z",
+          "ended_at": "2026-12-12T23:30:59.830261Z",
+          "duration_ms": 2.79,
+          "status": "OK",
+          "attributes": {
+            "matched_term_count": 0,
+            "ambiguous_clusters": [],
+            "credit_splitting_requested": false
+          }
+        },
+        {
+          "span_id": "d44809066cfc405d",
+          "parent_span_id": "e5a112bdae004b8f",
+          "name": "guardrail.l2_ontology_inference",
+          "layer": "guardrail_l2_ontology",
+          "started_at": "2026-12-12T23:30:59.830261Z",
+          "ended_at": "2026-12-12T23:30:59.831267Z",
+          "duration_ms": 0.04,
+          "status": "OK",
+          "attributes": {
+            "derived_obligations": [
+              "US_FDA_DEA_REGIME"
+            ],
+            "applicable_rule_count": 0
+          }
+        },
+        {
+          "span_id": "a1e72179739e4b87",
+          "parent_span_id": "e5a112bdae004b8f",
+          "name": "guardrail.l4_shacl_bouncer",
+          "layer": "guardrail_l4_shacl",
+          "started_at": "2026-12-12T23:30:59.831267Z",
+          "ended_at": "2026-12-12T23:30:59.836261Z",
+          "duration_ms": 5.43,
+          "status": "OK",
+          "attributes": {
+            "conforms": true,
+            "checked_actions": 0,
+            "violation_count": 0
+          }
+        },
+        {
+          "span_id": "1c8b067f507c4bed",
+          "parent_span_id": "e5a112bdae004b8f",
+          "name": "harness.decision_and_preview",
+          "layer": "harness",
+          "started_at": "2026-12-12T23:30:59.836261Z",
+          "ended_at": "2026-12-12T23:30:59.836261Z",
+          "duration_ms": 0.02,
+          "status": "OK",
+          "attributes": {
+            "disposition": "OUT_OF_SCOPE",
+            "target_queue": "Product & Strategy",
+            "blocked_action_count": 0,
+            "approval_preview_count": 1
+          }
+        }
+      ]
+    }
   }
 }

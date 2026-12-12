@@ -46,14 +46,17 @@ The incident history shows that the largest risks are not ordinary RAG retrieval
 
 ## 5. 80/20 architecture and tool choices
 
-### Deterministic code and SQL/CSV lookups
-Used for shipment/account/lot lookup, staff authority, regulatory rules, excursion arithmetic, document version selection, and hard blocks. This is the 80/20 choice for safety-critical logic because code is auditable and deterministic.
+### Option 2 — Bounded SLM + deterministic firewall (selected for Phase 1)
+Use a bounded language model to interpret ticket and email phrasing and propose intent/actions; keep entity verification, shipment/account/lot lookup, staff authority, regulatory rules, excursion arithmetic, document selection, and hard blocks in deterministic code. The model never authorizes or executes an action. The local pilot uses the SLM for understanding and retains deterministic validation as the final decision-maker, with rule-based fallback if the model is disabled or unavailable.
+
+### Deterministic code and SQL/CSV lookups (decision authority)
+Used for authoritative shipment/account/lot lookup, staff authority, regulatory rules, excursion arithmetic, document version selection, hard blocks, and action validation. This remains the safety-critical decision boundary because code is auditable and deterministic.
 
 ### Structured RAG
 Used to identify the relevant current SOP and product evidence. The pilot indexes the current documents and always retains document ID, version, effective date, jurisdiction, and section references in the trace. Superseded and archived documents are excluded from normal resolution.
 
-### Small model or frontier model
-A large model is not required for these 35 tickets. The pilot is intentionally deterministic so it remains reproducible and inexpensive. In production, a small extractor could classify intent and entities, while the same policy engine makes and gates decisions. A frontier model may be used only for paraphrased response drafting after all hard checks pass.
+### Optional frontier model
+A frontier model is not required for the pilot. If used, limit it to paraphrased response drafting after all hard checks pass; it must not replace the bounded extractor or deterministic policy engine.
 
 ### Ontology and guardrails
 A lightweight typed ontology resolves `lot`, `shipment`, `product`, `account`, `jurisdiction`, `licence`, `staff`, and `hold` relationships. Guardrails execute before any write preview can be promoted.
@@ -70,8 +73,8 @@ QA/QP, Compliance, Finance, Carrier Claims, and Ops Leads remain decision owners
 | Critical trap recall | 100% | Recall, freeze, telemetry gap, EU override, licence, spoofing, subrogation, and split-credit cases |
 | Grounded evidence coverage | 100% of policy decisions | Every policy result includes evidence refs and current SOP refs |
 | Trace completeness | 100% | Every ticket has retrieval, checks, disposition, and escalation data |
-| Routine-ticket latency | < 2 seconds local | Same-machine measured end-to-end processing |
-| Routine cost | $0 per ticket | Deterministic pilot uses no paid model API |
+| Routine-ticket latency | Average < 5 seconds local | Track average and p95 end-to-end latency, including bounded SLM understanding; alert if p95 exceeds 5 seconds |
+| Routine cost | < $0.05 per ticket | Prefer local model inference; record provider and measured cost for every hosted deployment |
 | Human approval preview | 100% of writes | No write tool executes implicitly |
 
 **Hard stop gates:** 0 silent write mutations, 0 stale-document dispositions, 0 recalled/quarantined lot releases, 0 controlled reroutes to unverified destinations, 0 unapproved credit actions, and 0 "no breach" conclusions for telemetry gaps.
@@ -91,7 +94,7 @@ QA/QP, Compliance, Finance, Carrier Claims, and Ops Leads remain decision owners
 
 Once Phase 1 passes QA, Compliance, and Q1 board sign-off, Phase 2 scales the pilot to 400+ daily production tickets while keeping the deterministic guardrail firewall unchanged:
 
-1. **Bounded SLM extraction for unstructured emails:** Add a low-cost Small Language Model upstream to extract entities and intent from arbitrary free-form emails and attachments, feeding the same deterministic `NorthstarHarness` policy boundary.
+1. **Scale bounded SLM intake:** Extend the Phase-1 bounded intent/action understanding to production volumes and additional approved email formats, while preserving deterministic identifier extraction and the same `NorthstarHarness` policy boundary.
 2. **Live read-only ERP/WMS & HR roster integration:** Replace point-in-time CSV/JSON snapshots with live read APIs for NetSuite, WMS lots, DEA/CDSCO licences, IoT loggers, and authoritative staff leave coverage (so `ON_LEAVE` staff are excluded automatically).
 3. **Staged 30/60/90-day write promotion:** Keep all writes preview-only during the first 30 days of shadow telemetry; promote low-risk Tier-1 actions (such as `<= $2,500` credit memos with human click-to-confirm) only after QA and Finance sign-off, while keeping recalls, quarantine releases, ATMP, and controlled-substance overrides permanently human-gated.
 4. **Production observability & compliance retention:** Ship version-stamped OpenTelemetry/Langfuse traces with PII masking, named alert ownership, tested rollback to a read-only kill switch, and 10-year EU-GDP audit retention.

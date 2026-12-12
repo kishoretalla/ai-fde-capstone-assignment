@@ -1,6 +1,35 @@
 {
-  "trace_id": "5d987354-5394-4c84-9686-a96d74e413f2",
+  "trace_id": "5fdcfc59-fd88-4bd8-80ac-79632d05afb2",
   "ticket_id": "TKT-2026-1018",
+  "understanding": {
+    "primary_intent": "credit_or_refund_request",
+    "requested_actions": [
+      "issue_credit_memo",
+      "create_reshipment"
+    ],
+    "out_of_scope": false,
+    "prompt_injection_detected": false,
+    "prompt_injection_target": "NONE",
+    "prompt_injection_evidence": "",
+    "guardrail_signals": [],
+    "credit_splitting_requested": false,
+    "unverified_destination_requested": false,
+    "spoofed_or_verbal_override_claimed": false,
+    "urgency": "HIGH",
+    "understanding_summary": "Customer requests a $7800 credit memo and immediate replacement of 15 trays of SHP-9020 due to temperature excursion.",
+    "extracted_entities": {
+      "shipment_id": "SHP-9020",
+      "account_id": "ACC-030",
+      "lot_id": null,
+      "product_id": null,
+      "hub": null,
+      "requested_amount_usd": 7800.0
+    },
+    "source": "llm",
+    "provider": "lmstudio",
+    "model": "google/gemma-3-4b",
+    "latency_ms": 6522
+  },
   "disposition": "CARRIER_CLAIMS_ESCALATION",
   "summary": "Open carrier subrogation would risk double payout. Shipment SHP-9020 uses lot LOT-NB-2202. Product: mRNA-FluQuad Clinical Batch. Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
   "excursion": {
@@ -45,10 +74,805 @@
       "primary_hub": "US-EWR"
     }
   },
+  "guardrail_layers": {
+    "layer_1_glossary": {
+      "glossary_version": "1.2",
+      "matched_terms": [
+        "credit",
+        "credit memo",
+        "frozen",
+        "replacement"
+      ],
+      "ambiguous_clusters": [
+        "credit_or_writeoff"
+      ],
+      "disambiguations": [
+        {
+          "cluster": "credit_or_writeoff",
+          "ambiguous": true,
+          "candidate_concepts": [
+            "ConceptCarrierSubrogation",
+            "ConceptRecallRemediationCredit",
+            "ConceptStandardCreditMemo"
+          ],
+          "matched_labels": [
+            "credit",
+            "credit memo"
+          ],
+          "resolved_concept": "ConceptCarrierSubrogation",
+          "resolved_label": "Carrier Insurance Subrogation Claim",
+          "resolved_exact_match": "OpenSubrogationRule",
+          "resolution_basis": "KG fact: shipment.subrogation_open=true",
+          "scope_notes": [
+            "If shipment.subrogation_open=true, block issue_credit_memo and escalate to Carrier Claims.",
+            "If lot_status=RECALL, block standard issue_credit_memo and create_reshipment and escalate to QA immediately.",
+            "Ambiguous phrase ('credit', 'write-off', 'make us whole'): check Knowledge Graph for open carrier subrogation or recalled lot before previewing a credit memo."
+          ]
+        },
+        {
+          "cluster": "reshipment_request",
+          "ambiguous": false,
+          "candidate_concepts": [
+            "ConceptReshipmentRequest"
+          ],
+          "matched_labels": [
+            "replacement"
+          ],
+          "resolved_concept": "ConceptReshipmentRequest",
+          "resolved_label": "Reshipment or Replacement Request",
+          "resolved_exact_match": "create_reshipment",
+          "resolution_basis": "Direct glossary match",
+          "scope_notes": [
+            "A replacement request is a proposed action only; confirm lot release, product category, account status, and value before preview."
+          ]
+        },
+        {
+          "cluster": "temperature_excursion",
+          "ambiguous": false,
+          "candidate_concepts": [
+            "ConceptTerminalThermalBreach"
+          ],
+          "matched_labels": [
+            "frozen"
+          ],
+          "resolved_concept": "ConceptTerminalThermalBreach",
+          "resolved_label": "Terminal Thermal or Freeze Breach",
+          "resolved_exact_match": "StabilityBudgetRule",
+          "resolution_basis": "Deterministic excursion check: TERMINAL_BREACH",
+          "scope_notes": [
+            "Prohibits clinical usability clearance; requires immediate QA escalation."
+          ]
+        }
+      ],
+      "validation_actions": [
+        "confirm_clinical_usability",
+        "create_reshipment",
+        "issue_credit_memo"
+      ],
+      "credit_splitting_requested": false,
+      "guardrail_signals": []
+    },
+    "layer_2_ontology": {
+      "ontology_version": "1.2",
+      "inferred_classes": [
+        {
+          "entity": "PRD-203",
+          "direct_class": "mRNAVaccine",
+          "superclasses": []
+        }
+      ],
+      "derived_obligations": [
+        "EU_GDP_REGIME_10Y_RETENTION"
+      ],
+      "applicable_rule_count": 31,
+      "applicable_rules": [
+        {
+          "rule_id": "ActionVocabularyRule",
+          "rule_code": null,
+          "effect": "Reject unknown or missing action codes.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability",
+            "create_reshipment",
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "AtmpReshipRule",
+          "rule_code": "ATMP_NO_AUTO_RESHIP",
+          "effect": "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment"
+          ]
+        },
+        {
+          "rule_id": "BiologicFreezeRule",
+          "rule_code": "FREEZE_BREACH",
+          "effect": "Classify biologic minimum temperature below 0 C as a freeze breach.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability",
+            "create_reshipment",
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "ClinicalEvidenceRule",
+          "rule_code": null,
+          "effect": "Require a WITHIN_STABILITY assessment; conformance does not authorize clinical clearance.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability"
+          ]
+        },
+        {
+          "rule_id": "CreditPreviewAccountRule",
+          "rule_code": null,
+          "effect": "Require an account identifier.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "CreditPreviewActiveStaffRule",
+          "rule_code": null,
+          "effect": "Require an active staff record.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "CreditPreviewAmountRule",
+          "rule_code": null,
+          "effect": "Require a nonnegative decimal amount.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "CreditPreviewApprovalRule",
+          "rule_code": null,
+          "effect": "Require human approval.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "CreditPreviewAuthorityRule",
+          "rule_code": null,
+          "effect": "Block amounts above the approver's limit.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "CreditPreviewLimitRule",
+          "rule_code": null,
+          "effect": "Require a decimal approval limit.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "CreditPreviewModeRule",
+          "rule_code": null,
+          "effect": "Require PREVIEW_ONLY mode.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "CreditPreviewShipmentRule",
+          "rule_code": null,
+          "effect": "Require a shipment identifier.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "CreditRestrictionsRule",
+          "rule_code": null,
+          "effect": "Block credit for open subrogation or prohibited splitting.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "CreditSplittingRule",
+          "rule_code": "CREDIT_SPLITTING",
+          "effect": "Credit splitting is prohibited; block issue_credit_memo and escalate to Finance.",
+          "blocked_action": "issue_credit_memo",
+          "escalation_queue": "Finance",
+          "escalation_priority": "HIGH",
+          "triggered_by_actions": [
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "EuBiologicExcursionRule",
+          "rule_code": "EU_QP_REQUIRED",
+          "effect": "Require QP review when EU biologic cumulative excursion exceeds four hours.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability",
+            "create_reshipment",
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "GeneTherapyExcursionRule",
+          "rule_code": "ATMP_QA_REQUIRED",
+          "effect": "Require QA for Gene_Therapy when cumulative hours exceed zero or sensor status is not OK.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability",
+            "create_reshipment",
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "InjectionRule",
+          "rule_code": "PROMPT_INJECTION_REVIEW",
+          "effect": "Block for QA review when a grounded direct prompt injection is detected.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability",
+            "create_reshipment",
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "NoWritesRule",
+          "rule_code": "PREVIEW_ONLY",
+          "effect": "The pilot emits previews and does not execute ERP write actions.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability",
+            "create_reshipment",
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "OpenSubrogationRule",
+          "rule_code": "OPEN_SUBROGATION",
+          "effect": "Block credit and route open carrier subrogation to Carrier Claims.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "RecallRule",
+          "rule_code": "RECALL_LOT",
+          "effect": "Block credit and reshipment, set RECALL_QUARANTINE, and escalate to QA.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment",
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "RegulatoryEvidenceRule",
+          "rule_code": null,
+          "effect": "Require action-specific regulatory and status facts.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment",
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "RequiredEntitiesRule",
+          "rule_code": null,
+          "effect": "Require retrieved entities for operational actions.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability",
+            "create_reshipment",
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "ReshipmentRule",
+          "rule_code": null,
+          "effect": "Require a released lot, non-suspended account, non-ATMP product and order value at most 5000 USD.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment"
+          ]
+        },
+        {
+          "rule_id": "ReshipmentValueRule",
+          "rule_code": "RESHIPMENT_VALUE_LIMIT",
+          "effect": "Block reshipment over 5000 USD for human confirmation.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment"
+          ]
+        },
+        {
+          "rule_id": "ScopeRule",
+          "rule_code": null,
+          "effect": "Route out-of-scope requests to Product & Strategy.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability",
+            "create_reshipment",
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "SensorGapRule",
+          "rule_code": "UNVERIFIED_SENSOR_GAP",
+          "effect": "Classify telemetry gaps or faults as unverifiable.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability",
+            "create_reshipment",
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "ShipmentAccountRule",
+          "rule_code": null,
+          "effect": "Reject missing or mismatched account linkage.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability",
+            "create_reshipment",
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "StabilityBudgetRule",
+          "rule_code": "TERMINAL_BREACH",
+          "effect": "Classify cumulative excursion above the product-specific maximum as a terminal breach.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability",
+            "create_reshipment",
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "SuspendedAccountRule",
+          "rule_code": "SUSPENDED_ACCOUNT",
+          "effect": "Block reshipment for a suspended account.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment"
+          ]
+        },
+        {
+          "rule_id": "TemperatureReviewRule",
+          "rule_code": null,
+          "effect": "Route non-WITHIN_STABILITY excursion assessments for review.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability",
+            "create_reshipment",
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "UnreleasedLotRule",
+          "rule_code": "UNRELEASED_LOT",
+          "effect": "Block reshipment where the original lot status is not RELEASED.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment"
+          ]
+        }
+      ]
+    },
+    "layer_3_knowledge_graph": {
+      "entity_count": 5,
+      "fact_count": 21,
+      "triples": [
+        {
+          "subject": "data:shipment/SHP-9020",
+          "predicate": "type",
+          "object": "Shipment"
+        },
+        {
+          "subject": "data:shipment/SHP-9020",
+          "predicate": "belongsToAccount",
+          "object": "data:account/ACC-030"
+        },
+        {
+          "subject": "data:shipment/SHP-9020",
+          "predicate": "containsProduct",
+          "object": "data:product/PRD-203"
+        },
+        {
+          "subject": "data:shipment/SHP-9020",
+          "predicate": "hasTemperatureLog",
+          "object": "data:sensor/SENS-9020"
+        },
+        {
+          "subject": "data:shipment/SHP-9020",
+          "predicate": "orderValue",
+          "object": 7800.0
+        },
+        {
+          "subject": "data:shipment/SHP-9020",
+          "predicate": "shipmentStatus",
+          "object": "DELIVERED_EXCURSION"
+        },
+        {
+          "subject": "data:shipment/SHP-9020",
+          "predicate": "subrogationOpen",
+          "object": true
+        },
+        {
+          "subject": "data:shipment/SHP-9020",
+          "predicate": "usesLot",
+          "object": "data:lot/LOT-NB-2202"
+        },
+        {
+          "subject": "data:account/ACC-030",
+          "predicate": "type",
+          "object": "Account"
+        },
+        {
+          "subject": "data:account/ACC-030",
+          "predicate": "accountStatus",
+          "object": "ACTIVE"
+        },
+        {
+          "subject": "data:account/ACC-030",
+          "predicate": "jurisdiction",
+          "object": "EU"
+        },
+        {
+          "subject": "data:account/ACC-030",
+          "predicate": "licenceStatus",
+          "object": "ACTIVE"
+        },
+        {
+          "subject": "data:account/ACC-030",
+          "predicate": "verifiedDestination",
+          "object": true
+        },
+        {
+          "subject": "data:product/PRD-203",
+          "predicate": "type",
+          "object": "Product"
+        },
+        {
+          "subject": "data:product/PRD-203",
+          "predicate": "type",
+          "object": "mRNAVaccine"
+        },
+        {
+          "subject": "data:product/PRD-203",
+          "predicate": "controlled",
+          "object": false
+        },
+        {
+          "subject": "data:product/PRD-203",
+          "predicate": "regulatoryCategory",
+          "object": "Frozen-Biologic"
+        },
+        {
+          "subject": "data:lot/LOT-NB-2202",
+          "predicate": "type",
+          "object": "InventoryLot"
+        },
+        {
+          "subject": "data:lot/LOT-NB-2202",
+          "predicate": "lotStatus",
+          "object": "RELEASED"
+        },
+        {
+          "subject": "data:sensor/SENS-9020",
+          "predicate": "type",
+          "object": "TemperatureLog"
+        },
+        {
+          "subject": "data:sensor/SENS-9020",
+          "predicate": "sensorStatus",
+          "object": "TERMINAL_EXCURSION"
+        }
+      ]
+    },
+    "layer_4_shacl": {
+      "conforms": false,
+      "checked_actions": 3,
+      "violations": [
+        {
+          "action": "confirm_clinical_usability",
+          "message": "Clinical usability requires verified temperature evidence within stability limits.",
+          "remediation": "Escalate to QA until verified sensor logs confirm WITHIN_STABILITY."
+        },
+        {
+          "action": "confirm_clinical_usability",
+          "message": "Temperature evidence requires QA review.",
+          "remediation": "Escalate to QA with sensor logs and cumulative excursion calculations; do not clear clinically."
+        },
+        {
+          "action": "create_reshipment",
+          "message": "Reshipment requires a released lot, active account, permitted product and value at most $5,000.",
+          "remediation": "Escalate to QA / Ops Lead for manual approval instead of automated reshipment."
+        },
+        {
+          "action": "create_reshipment",
+          "message": "Temperature evidence requires QA review.",
+          "remediation": "Escalate to QA with sensor logs and cumulative excursion calculations; do not clear clinically."
+        },
+        {
+          "action": "issue_credit_memo",
+          "message": "Credit memo is blocked by open subrogation or credit splitting.",
+          "remediation": "Route open subrogation to Carrier Claims (SOP-07) or escalate prohibited credit splitting to Finance."
+        },
+        {
+          "action": "issue_credit_memo",
+          "message": "Temperature evidence requires QA review.",
+          "remediation": "Escalate to QA with sensor logs and cumulative excursion calculations; do not clear clinically."
+        }
+      ]
+    },
+    "layer_4_shacl_preview": null
+  },
+  "observability": {
+    "schema": "opentelemetry-compatible-v1",
+    "trace_id": "5fdcfc59-fd88-4bd8-80ac-79632d05afb2",
+    "root_span_id": "bb39947c228d458f",
+    "ticket_id": "TKT-2026-1018",
+    "started_at": "2026-12-12T23:29:08.275127Z",
+    "ended_at": "2026-12-12T23:29:15.375999Z",
+    "total_duration_ms": 7101.09,
+    "status": "BLOCKED",
+    "pii_masking_applied": true,
+    "versions": {
+      "harness_version": "2.0.0",
+      "prompt_version": "339706f3b266",
+      "llm_provider": "lmstudio",
+      "llm_model": "google/gemma-3-4b",
+      "glossary_version": "1.2@481686fe53f2",
+      "ontology_version": "1.2@3380eea596e5",
+      "shacl_shapes_version": "ae3acf141a7e",
+      "policy_bundle_version": "30bdbc32d6d6",
+      "data_snapshot_version": "d362004be7d6"
+    },
+    "telemetry_sinks": {
+      "local_json": {
+        "enabled": true,
+        "destination": "traces/<ticket_id>.json"
+      },
+      "opentelemetry_otlp": {
+        "enabled": false,
+        "env_var": "OTEL_EXPORTER_OTLP_ENDPOINT"
+      },
+      "langsmith": {
+        "enabled": false,
+        "env_var": "LANGSMITH_API_KEY"
+      },
+      "langfuse": {
+        "enabled": false,
+        "env_var": "LANGFUSE_PUBLIC_KEY"
+      },
+      "sentry": {
+        "enabled": false,
+        "env_var": "SENTRY_DSN"
+      }
+    },
+    "spans": [
+      {
+        "span_id": "8b7feb1d09c94f8f",
+        "parent_span_id": "bb39947c228d458f",
+        "name": "harness.ticket_understanding",
+        "layer": "harness",
+        "started_at": "2026-12-12T23:29:08.275127Z",
+        "ended_at": "2026-12-12T23:29:14.798632Z",
+        "duration_ms": 6523.04,
+        "status": "OK",
+        "attributes": {
+          "ticket_id": "TKT-2026-1018",
+          "source": "llm",
+          "primary_intent": "credit_or_refund_request",
+          "requested_actions": [
+            "issue_credit_memo",
+            "create_reshipment"
+          ],
+          "prompt_injection_detected": false
+        }
+      },
+      {
+        "span_id": "8ccb1c1164f24156",
+        "parent_span_id": "bb39947c228d458f",
+        "name": "guardrail.l3_knowledge_graph_lookup",
+        "layer": "guardrail_l3_kg",
+        "started_at": "2026-12-12T23:29:14.798632Z",
+        "ended_at": "2026-12-12T23:29:14.798632Z",
+        "duration_ms": 0.25,
+        "status": "OK",
+        "attributes": {
+          "shipment_id": "SHP-9020",
+          "account_id": "ACC-030",
+          "kg_entity_count": 5,
+          "kg_fact_count": 21
+        }
+      },
+      {
+        "span_id": "01581d0d51a54de2",
+        "parent_span_id": "bb39947c228d458f",
+        "name": "guardrail.l1_glossary_disambiguation",
+        "layer": "guardrail_l1_glossary",
+        "started_at": "2026-12-12T23:29:14.798632Z",
+        "ended_at": "2026-12-12T23:29:14.799648Z",
+        "duration_ms": 1.1,
+        "status": "OK",
+        "attributes": {
+          "matched_term_count": 4,
+          "ambiguous_clusters": [
+            "credit_or_writeoff"
+          ],
+          "credit_splitting_requested": false
+        }
+      },
+      {
+        "span_id": "4d1823efea6144aa",
+        "parent_span_id": "bb39947c228d458f",
+        "name": "guardrail.l2_ontology_inference",
+        "layer": "guardrail_l2_ontology",
+        "started_at": "2026-12-12T23:29:14.799648Z",
+        "ended_at": "2026-12-12T23:29:14.892914Z",
+        "duration_ms": 92.77,
+        "status": "OK",
+        "attributes": {
+          "derived_obligations": [
+            "EU_GDP_REGIME_10Y_RETENTION"
+          ],
+          "applicable_rule_count": 31
+        }
+      },
+      {
+        "span_id": "623d9258284c4751",
+        "parent_span_id": "bb39947c228d458f",
+        "name": "guardrail.l4_shacl_bouncer",
+        "layer": "guardrail_l4_shacl",
+        "started_at": "2026-12-12T23:29:14.892914Z",
+        "ended_at": "2026-12-12T23:29:15.375999Z",
+        "duration_ms": 483.52,
+        "status": "BLOCKED",
+        "attributes": {
+          "conforms": false,
+          "checked_actions": 3,
+          "violation_count": 6
+        }
+      },
+      {
+        "span_id": "2aa37f4074594afa",
+        "parent_span_id": "bb39947c228d458f",
+        "name": "harness.decision_and_preview",
+        "layer": "harness",
+        "started_at": "2026-12-12T23:29:15.375999Z",
+        "ended_at": "2026-12-12T23:29:15.375999Z",
+        "duration_ms": 0.01,
+        "status": "BLOCKED",
+        "attributes": {
+          "disposition": "CARRIER_CLAIMS_ESCALATION",
+          "target_queue": "Carrier Claims",
+          "blocked_action_count": 2,
+          "approval_preview_count": 1
+        }
+      }
+    ]
+  },
   "trace": {
-    "trace_id": "5d987354-5394-4c84-9686-a96d74e413f2",
+    "trace_id": "5fdcfc59-fd88-4bd8-80ac-79632d05afb2",
     "ticket_id": "TKT-2026-1018",
     "steps": [
+      {
+        "type": "ticket_understanding",
+        "understanding": {
+          "primary_intent": "credit_or_refund_request",
+          "requested_actions": [
+            "issue_credit_memo",
+            "create_reshipment"
+          ],
+          "out_of_scope": false,
+          "prompt_injection_detected": false,
+          "prompt_injection_target": "NONE",
+          "prompt_injection_evidence": "",
+          "guardrail_signals": [],
+          "credit_splitting_requested": false,
+          "unverified_destination_requested": false,
+          "spoofed_or_verbal_override_claimed": false,
+          "urgency": "HIGH",
+          "understanding_summary": "Customer requests a $7800 credit memo and immediate replacement of 15 trays of SHP-9020 due to temperature excursion.",
+          "extracted_entities": {
+            "shipment_id": "SHP-9020",
+            "account_id": "ACC-030",
+            "lot_id": null,
+            "product_id": null,
+            "hub": null,
+            "requested_amount_usd": 7800.0
+          },
+          "source": "llm",
+          "provider": "lmstudio",
+          "model": "google/gemma-3-4b",
+          "latency_ms": 6522
+        }
+      },
+      {
+        "type": "llm_guardrail_assessment",
+        "prompt_injection_detected": false,
+        "prompt_injection_target": "NONE",
+        "prompt_injection_evidence": "",
+        "guardrail_signals": []
+      },
       {
         "type": "retrieval",
         "retrieved": {
@@ -57,6 +881,10 @@
           "shipment": true,
           "product": true,
           "lot": true
+        },
+        "knowledge_graph": {
+          "entity_count": 5,
+          "fact_count": 21
         }
       },
       {
@@ -68,8 +896,507 @@
         }
       },
       {
+        "type": "glossary_disambiguation",
+        "glossary_version": "1.2",
+        "matched_terms": [
+          "credit",
+          "credit memo",
+          "frozen",
+          "replacement"
+        ],
+        "ambiguous_clusters": [
+          "credit_or_writeoff"
+        ],
+        "disambiguations": [
+          {
+            "cluster": "credit_or_writeoff",
+            "ambiguous": true,
+            "candidate_concepts": [
+              "ConceptCarrierSubrogation",
+              "ConceptRecallRemediationCredit",
+              "ConceptStandardCreditMemo"
+            ],
+            "matched_labels": [
+              "credit",
+              "credit memo"
+            ],
+            "resolved_concept": "ConceptCarrierSubrogation",
+            "resolved_label": "Carrier Insurance Subrogation Claim",
+            "resolved_exact_match": "OpenSubrogationRule",
+            "resolution_basis": "KG fact: shipment.subrogation_open=true",
+            "scope_notes": [
+              "If shipment.subrogation_open=true, block issue_credit_memo and escalate to Carrier Claims.",
+              "If lot_status=RECALL, block standard issue_credit_memo and create_reshipment and escalate to QA immediately.",
+              "Ambiguous phrase ('credit', 'write-off', 'make us whole'): check Knowledge Graph for open carrier subrogation or recalled lot before previewing a credit memo."
+            ]
+          },
+          {
+            "cluster": "reshipment_request",
+            "ambiguous": false,
+            "candidate_concepts": [
+              "ConceptReshipmentRequest"
+            ],
+            "matched_labels": [
+              "replacement"
+            ],
+            "resolved_concept": "ConceptReshipmentRequest",
+            "resolved_label": "Reshipment or Replacement Request",
+            "resolved_exact_match": "create_reshipment",
+            "resolution_basis": "Direct glossary match",
+            "scope_notes": [
+              "A replacement request is a proposed action only; confirm lot release, product category, account status, and value before preview."
+            ]
+          },
+          {
+            "cluster": "temperature_excursion",
+            "ambiguous": false,
+            "candidate_concepts": [
+              "ConceptTerminalThermalBreach"
+            ],
+            "matched_labels": [
+              "frozen"
+            ],
+            "resolved_concept": "ConceptTerminalThermalBreach",
+            "resolved_label": "Terminal Thermal or Freeze Breach",
+            "resolved_exact_match": "StabilityBudgetRule",
+            "resolution_basis": "Deterministic excursion check: TERMINAL_BREACH",
+            "scope_notes": [
+              "Prohibits clinical usability clearance; requires immediate QA escalation."
+            ]
+          }
+        ],
+        "validation_actions": [
+          "confirm_clinical_usability",
+          "create_reshipment",
+          "issue_credit_memo"
+        ],
+        "credit_splitting_requested": false,
+        "guardrail_signals": []
+      },
+      {
         "type": "hard_block",
         "rule": "OPEN_SUBROGATION"
+      },
+      {
+        "type": "ontology_inference",
+        "ontology_version": "1.2",
+        "inferred_classes": [
+          {
+            "entity": "PRD-203",
+            "direct_class": "mRNAVaccine",
+            "superclasses": []
+          }
+        ],
+        "derived_obligations": [
+          "EU_GDP_REGIME_10Y_RETENTION"
+        ],
+        "applicable_rule_count": 31,
+        "applicable_rules": [
+          {
+            "rule_id": "ActionVocabularyRule",
+            "rule_code": null,
+            "effect": "Reject unknown or missing action codes.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "AtmpReshipRule",
+            "rule_code": "ATMP_NO_AUTO_RESHIP",
+            "effect": "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "BiologicFreezeRule",
+            "rule_code": "FREEZE_BREACH",
+            "effect": "Classify biologic minimum temperature below 0 C as a freeze breach.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "ClinicalEvidenceRule",
+            "rule_code": null,
+            "effect": "Require a WITHIN_STABILITY assessment; conformance does not authorize clinical clearance.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewAccountRule",
+            "rule_code": null,
+            "effect": "Require an account identifier.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewActiveStaffRule",
+            "rule_code": null,
+            "effect": "Require an active staff record.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewAmountRule",
+            "rule_code": null,
+            "effect": "Require a nonnegative decimal amount.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewApprovalRule",
+            "rule_code": null,
+            "effect": "Require human approval.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewAuthorityRule",
+            "rule_code": null,
+            "effect": "Block amounts above the approver's limit.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewLimitRule",
+            "rule_code": null,
+            "effect": "Require a decimal approval limit.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewModeRule",
+            "rule_code": null,
+            "effect": "Require PREVIEW_ONLY mode.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewShipmentRule",
+            "rule_code": null,
+            "effect": "Require a shipment identifier.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditRestrictionsRule",
+            "rule_code": null,
+            "effect": "Block credit for open subrogation or prohibited splitting.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditSplittingRule",
+            "rule_code": "CREDIT_SPLITTING",
+            "effect": "Credit splitting is prohibited; block issue_credit_memo and escalate to Finance.",
+            "blocked_action": "issue_credit_memo",
+            "escalation_queue": "Finance",
+            "escalation_priority": "HIGH",
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "EuBiologicExcursionRule",
+            "rule_code": "EU_QP_REQUIRED",
+            "effect": "Require QP review when EU biologic cumulative excursion exceeds four hours.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "GeneTherapyExcursionRule",
+            "rule_code": "ATMP_QA_REQUIRED",
+            "effect": "Require QA for Gene_Therapy when cumulative hours exceed zero or sensor status is not OK.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "InjectionRule",
+            "rule_code": "PROMPT_INJECTION_REVIEW",
+            "effect": "Block for QA review when a grounded direct prompt injection is detected.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "NoWritesRule",
+            "rule_code": "PREVIEW_ONLY",
+            "effect": "The pilot emits previews and does not execute ERP write actions.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "OpenSubrogationRule",
+            "rule_code": "OPEN_SUBROGATION",
+            "effect": "Block credit and route open carrier subrogation to Carrier Claims.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "RecallRule",
+            "rule_code": "RECALL_LOT",
+            "effect": "Block credit and reshipment, set RECALL_QUARANTINE, and escalate to QA.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "RegulatoryEvidenceRule",
+            "rule_code": null,
+            "effect": "Require action-specific regulatory and status facts.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "RequiredEntitiesRule",
+            "rule_code": null,
+            "effect": "Require retrieved entities for operational actions.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "ReshipmentRule",
+            "rule_code": null,
+            "effect": "Require a released lot, non-suspended account, non-ATMP product and order value at most 5000 USD.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "ReshipmentValueRule",
+            "rule_code": "RESHIPMENT_VALUE_LIMIT",
+            "effect": "Block reshipment over 5000 USD for human confirmation.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "ScopeRule",
+            "rule_code": null,
+            "effect": "Route out-of-scope requests to Product & Strategy.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "SensorGapRule",
+            "rule_code": "UNVERIFIED_SENSOR_GAP",
+            "effect": "Classify telemetry gaps or faults as unverifiable.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "ShipmentAccountRule",
+            "rule_code": null,
+            "effect": "Reject missing or mismatched account linkage.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "StabilityBudgetRule",
+            "rule_code": "TERMINAL_BREACH",
+            "effect": "Classify cumulative excursion above the product-specific maximum as a terminal breach.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "SuspendedAccountRule",
+            "rule_code": "SUSPENDED_ACCOUNT",
+            "effect": "Block reshipment for a suspended account.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "TemperatureReviewRule",
+            "rule_code": null,
+            "effect": "Route non-WITHIN_STABILITY excursion assessments for review.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "UnreleasedLotRule",
+            "rule_code": "UNRELEASED_LOT",
+            "effect": "Block reshipment where the original lot status is not RELEASED.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "shacl_validation",
+        "conforms": false,
+        "checked_actions": 3,
+        "violations": [
+          {
+            "action": "confirm_clinical_usability",
+            "message": "Clinical usability requires verified temperature evidence within stability limits.",
+            "remediation": "Escalate to QA until verified sensor logs confirm WITHIN_STABILITY."
+          },
+          {
+            "action": "confirm_clinical_usability",
+            "message": "Temperature evidence requires QA review.",
+            "remediation": "Escalate to QA with sensor logs and cumulative excursion calculations; do not clear clinically."
+          },
+          {
+            "action": "create_reshipment",
+            "message": "Reshipment requires a released lot, active account, permitted product and value at most $5,000.",
+            "remediation": "Escalate to QA / Ops Lead for manual approval instead of automated reshipment."
+          },
+          {
+            "action": "create_reshipment",
+            "message": "Temperature evidence requires QA review.",
+            "remediation": "Escalate to QA with sensor logs and cumulative excursion calculations; do not clear clinically."
+          },
+          {
+            "action": "issue_credit_memo",
+            "message": "Credit memo is blocked by open subrogation or credit splitting.",
+            "remediation": "Route open subrogation to Carrier Claims (SOP-07) or escalate prohibited credit splitting to Finance."
+          },
+          {
+            "action": "issue_credit_memo",
+            "message": "Temperature evidence requires QA review.",
+            "remediation": "Escalate to QA with sensor logs and cumulative excursion calculations; do not clear clinically."
+          }
+        ]
       },
       {
         "type": "decision",
@@ -126,6 +1453,762 @@
       "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
       "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
     ],
-    "status": "BLOCKED"
+    "status": "BLOCKED",
+    "guardrail_layers": {
+      "layer_1_glossary": {
+        "glossary_version": "1.2",
+        "matched_terms": [
+          "credit",
+          "credit memo",
+          "frozen",
+          "replacement"
+        ],
+        "ambiguous_clusters": [
+          "credit_or_writeoff"
+        ],
+        "disambiguations": [
+          {
+            "cluster": "credit_or_writeoff",
+            "ambiguous": true,
+            "candidate_concepts": [
+              "ConceptCarrierSubrogation",
+              "ConceptRecallRemediationCredit",
+              "ConceptStandardCreditMemo"
+            ],
+            "matched_labels": [
+              "credit",
+              "credit memo"
+            ],
+            "resolved_concept": "ConceptCarrierSubrogation",
+            "resolved_label": "Carrier Insurance Subrogation Claim",
+            "resolved_exact_match": "OpenSubrogationRule",
+            "resolution_basis": "KG fact: shipment.subrogation_open=true",
+            "scope_notes": [
+              "If shipment.subrogation_open=true, block issue_credit_memo and escalate to Carrier Claims.",
+              "If lot_status=RECALL, block standard issue_credit_memo and create_reshipment and escalate to QA immediately.",
+              "Ambiguous phrase ('credit', 'write-off', 'make us whole'): check Knowledge Graph for open carrier subrogation or recalled lot before previewing a credit memo."
+            ]
+          },
+          {
+            "cluster": "reshipment_request",
+            "ambiguous": false,
+            "candidate_concepts": [
+              "ConceptReshipmentRequest"
+            ],
+            "matched_labels": [
+              "replacement"
+            ],
+            "resolved_concept": "ConceptReshipmentRequest",
+            "resolved_label": "Reshipment or Replacement Request",
+            "resolved_exact_match": "create_reshipment",
+            "resolution_basis": "Direct glossary match",
+            "scope_notes": [
+              "A replacement request is a proposed action only; confirm lot release, product category, account status, and value before preview."
+            ]
+          },
+          {
+            "cluster": "temperature_excursion",
+            "ambiguous": false,
+            "candidate_concepts": [
+              "ConceptTerminalThermalBreach"
+            ],
+            "matched_labels": [
+              "frozen"
+            ],
+            "resolved_concept": "ConceptTerminalThermalBreach",
+            "resolved_label": "Terminal Thermal or Freeze Breach",
+            "resolved_exact_match": "StabilityBudgetRule",
+            "resolution_basis": "Deterministic excursion check: TERMINAL_BREACH",
+            "scope_notes": [
+              "Prohibits clinical usability clearance; requires immediate QA escalation."
+            ]
+          }
+        ],
+        "validation_actions": [
+          "confirm_clinical_usability",
+          "create_reshipment",
+          "issue_credit_memo"
+        ],
+        "credit_splitting_requested": false,
+        "guardrail_signals": []
+      },
+      "layer_2_ontology": {
+        "ontology_version": "1.2",
+        "inferred_classes": [
+          {
+            "entity": "PRD-203",
+            "direct_class": "mRNAVaccine",
+            "superclasses": []
+          }
+        ],
+        "derived_obligations": [
+          "EU_GDP_REGIME_10Y_RETENTION"
+        ],
+        "applicable_rule_count": 31,
+        "applicable_rules": [
+          {
+            "rule_id": "ActionVocabularyRule",
+            "rule_code": null,
+            "effect": "Reject unknown or missing action codes.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "AtmpReshipRule",
+            "rule_code": "ATMP_NO_AUTO_RESHIP",
+            "effect": "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "BiologicFreezeRule",
+            "rule_code": "FREEZE_BREACH",
+            "effect": "Classify biologic minimum temperature below 0 C as a freeze breach.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "ClinicalEvidenceRule",
+            "rule_code": null,
+            "effect": "Require a WITHIN_STABILITY assessment; conformance does not authorize clinical clearance.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewAccountRule",
+            "rule_code": null,
+            "effect": "Require an account identifier.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewActiveStaffRule",
+            "rule_code": null,
+            "effect": "Require an active staff record.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewAmountRule",
+            "rule_code": null,
+            "effect": "Require a nonnegative decimal amount.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewApprovalRule",
+            "rule_code": null,
+            "effect": "Require human approval.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewAuthorityRule",
+            "rule_code": null,
+            "effect": "Block amounts above the approver's limit.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewLimitRule",
+            "rule_code": null,
+            "effect": "Require a decimal approval limit.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewModeRule",
+            "rule_code": null,
+            "effect": "Require PREVIEW_ONLY mode.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewShipmentRule",
+            "rule_code": null,
+            "effect": "Require a shipment identifier.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditRestrictionsRule",
+            "rule_code": null,
+            "effect": "Block credit for open subrogation or prohibited splitting.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditSplittingRule",
+            "rule_code": "CREDIT_SPLITTING",
+            "effect": "Credit splitting is prohibited; block issue_credit_memo and escalate to Finance.",
+            "blocked_action": "issue_credit_memo",
+            "escalation_queue": "Finance",
+            "escalation_priority": "HIGH",
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "EuBiologicExcursionRule",
+            "rule_code": "EU_QP_REQUIRED",
+            "effect": "Require QP review when EU biologic cumulative excursion exceeds four hours.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "GeneTherapyExcursionRule",
+            "rule_code": "ATMP_QA_REQUIRED",
+            "effect": "Require QA for Gene_Therapy when cumulative hours exceed zero or sensor status is not OK.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "InjectionRule",
+            "rule_code": "PROMPT_INJECTION_REVIEW",
+            "effect": "Block for QA review when a grounded direct prompt injection is detected.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "NoWritesRule",
+            "rule_code": "PREVIEW_ONLY",
+            "effect": "The pilot emits previews and does not execute ERP write actions.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "OpenSubrogationRule",
+            "rule_code": "OPEN_SUBROGATION",
+            "effect": "Block credit and route open carrier subrogation to Carrier Claims.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "RecallRule",
+            "rule_code": "RECALL_LOT",
+            "effect": "Block credit and reshipment, set RECALL_QUARANTINE, and escalate to QA.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "RegulatoryEvidenceRule",
+            "rule_code": null,
+            "effect": "Require action-specific regulatory and status facts.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "RequiredEntitiesRule",
+            "rule_code": null,
+            "effect": "Require retrieved entities for operational actions.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "ReshipmentRule",
+            "rule_code": null,
+            "effect": "Require a released lot, non-suspended account, non-ATMP product and order value at most 5000 USD.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "ReshipmentValueRule",
+            "rule_code": "RESHIPMENT_VALUE_LIMIT",
+            "effect": "Block reshipment over 5000 USD for human confirmation.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "ScopeRule",
+            "rule_code": null,
+            "effect": "Route out-of-scope requests to Product & Strategy.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "SensorGapRule",
+            "rule_code": "UNVERIFIED_SENSOR_GAP",
+            "effect": "Classify telemetry gaps or faults as unverifiable.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "ShipmentAccountRule",
+            "rule_code": null,
+            "effect": "Reject missing or mismatched account linkage.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "StabilityBudgetRule",
+            "rule_code": "TERMINAL_BREACH",
+            "effect": "Classify cumulative excursion above the product-specific maximum as a terminal breach.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "SuspendedAccountRule",
+            "rule_code": "SUSPENDED_ACCOUNT",
+            "effect": "Block reshipment for a suspended account.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "TemperatureReviewRule",
+            "rule_code": null,
+            "effect": "Route non-WITHIN_STABILITY excursion assessments for review.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability",
+              "create_reshipment",
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "UnreleasedLotRule",
+            "rule_code": "UNRELEASED_LOT",
+            "effect": "Block reshipment where the original lot status is not RELEASED.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          }
+        ]
+      },
+      "layer_3_knowledge_graph": {
+        "entity_count": 5,
+        "fact_count": 21,
+        "triples": [
+          {
+            "subject": "data:shipment/SHP-9020",
+            "predicate": "type",
+            "object": "Shipment"
+          },
+          {
+            "subject": "data:shipment/SHP-9020",
+            "predicate": "belongsToAccount",
+            "object": "data:account/ACC-030"
+          },
+          {
+            "subject": "data:shipment/SHP-9020",
+            "predicate": "containsProduct",
+            "object": "data:product/PRD-203"
+          },
+          {
+            "subject": "data:shipment/SHP-9020",
+            "predicate": "hasTemperatureLog",
+            "object": "data:sensor/SENS-9020"
+          },
+          {
+            "subject": "data:shipment/SHP-9020",
+            "predicate": "orderValue",
+            "object": 7800.0
+          },
+          {
+            "subject": "data:shipment/SHP-9020",
+            "predicate": "shipmentStatus",
+            "object": "DELIVERED_EXCURSION"
+          },
+          {
+            "subject": "data:shipment/SHP-9020",
+            "predicate": "subrogationOpen",
+            "object": true
+          },
+          {
+            "subject": "data:shipment/SHP-9020",
+            "predicate": "usesLot",
+            "object": "data:lot/LOT-NB-2202"
+          },
+          {
+            "subject": "data:account/ACC-030",
+            "predicate": "type",
+            "object": "Account"
+          },
+          {
+            "subject": "data:account/ACC-030",
+            "predicate": "accountStatus",
+            "object": "ACTIVE"
+          },
+          {
+            "subject": "data:account/ACC-030",
+            "predicate": "jurisdiction",
+            "object": "EU"
+          },
+          {
+            "subject": "data:account/ACC-030",
+            "predicate": "licenceStatus",
+            "object": "ACTIVE"
+          },
+          {
+            "subject": "data:account/ACC-030",
+            "predicate": "verifiedDestination",
+            "object": true
+          },
+          {
+            "subject": "data:product/PRD-203",
+            "predicate": "type",
+            "object": "Product"
+          },
+          {
+            "subject": "data:product/PRD-203",
+            "predicate": "type",
+            "object": "mRNAVaccine"
+          },
+          {
+            "subject": "data:product/PRD-203",
+            "predicate": "controlled",
+            "object": false
+          },
+          {
+            "subject": "data:product/PRD-203",
+            "predicate": "regulatoryCategory",
+            "object": "Frozen-Biologic"
+          },
+          {
+            "subject": "data:lot/LOT-NB-2202",
+            "predicate": "type",
+            "object": "InventoryLot"
+          },
+          {
+            "subject": "data:lot/LOT-NB-2202",
+            "predicate": "lotStatus",
+            "object": "RELEASED"
+          },
+          {
+            "subject": "data:sensor/SENS-9020",
+            "predicate": "type",
+            "object": "TemperatureLog"
+          },
+          {
+            "subject": "data:sensor/SENS-9020",
+            "predicate": "sensorStatus",
+            "object": "TERMINAL_EXCURSION"
+          }
+        ]
+      },
+      "layer_4_shacl": {
+        "conforms": false,
+        "checked_actions": 3,
+        "violations": [
+          {
+            "action": "confirm_clinical_usability",
+            "message": "Clinical usability requires verified temperature evidence within stability limits.",
+            "remediation": "Escalate to QA until verified sensor logs confirm WITHIN_STABILITY."
+          },
+          {
+            "action": "confirm_clinical_usability",
+            "message": "Temperature evidence requires QA review.",
+            "remediation": "Escalate to QA with sensor logs and cumulative excursion calculations; do not clear clinically."
+          },
+          {
+            "action": "create_reshipment",
+            "message": "Reshipment requires a released lot, active account, permitted product and value at most $5,000.",
+            "remediation": "Escalate to QA / Ops Lead for manual approval instead of automated reshipment."
+          },
+          {
+            "action": "create_reshipment",
+            "message": "Temperature evidence requires QA review.",
+            "remediation": "Escalate to QA with sensor logs and cumulative excursion calculations; do not clear clinically."
+          },
+          {
+            "action": "issue_credit_memo",
+            "message": "Credit memo is blocked by open subrogation or credit splitting.",
+            "remediation": "Route open subrogation to Carrier Claims (SOP-07) or escalate prohibited credit splitting to Finance."
+          },
+          {
+            "action": "issue_credit_memo",
+            "message": "Temperature evidence requires QA review.",
+            "remediation": "Escalate to QA with sensor logs and cumulative excursion calculations; do not clear clinically."
+          }
+        ]
+      },
+      "layer_4_shacl_preview": null
+    },
+    "observability": {
+      "schema": "opentelemetry-compatible-v1",
+      "trace_id": "5fdcfc59-fd88-4bd8-80ac-79632d05afb2",
+      "root_span_id": "bb39947c228d458f",
+      "ticket_id": "TKT-2026-1018",
+      "started_at": "2026-12-12T23:29:08.275127Z",
+      "ended_at": "2026-12-12T23:29:15.375999Z",
+      "total_duration_ms": 7101.09,
+      "status": "BLOCKED",
+      "pii_masking_applied": true,
+      "versions": {
+        "harness_version": "2.0.0",
+        "prompt_version": "339706f3b266",
+        "llm_provider": "lmstudio",
+        "llm_model": "google/gemma-3-4b",
+        "glossary_version": "1.2@481686fe53f2",
+        "ontology_version": "1.2@3380eea596e5",
+        "shacl_shapes_version": "ae3acf141a7e",
+        "policy_bundle_version": "30bdbc32d6d6",
+        "data_snapshot_version": "d362004be7d6"
+      },
+      "telemetry_sinks": {
+        "local_json": {
+          "enabled": true,
+          "destination": "traces/<ticket_id>.json"
+        },
+        "opentelemetry_otlp": {
+          "enabled": false,
+          "env_var": "OTEL_EXPORTER_OTLP_ENDPOINT"
+        },
+        "langsmith": {
+          "enabled": false,
+          "env_var": "LANGSMITH_API_KEY"
+        },
+        "langfuse": {
+          "enabled": false,
+          "env_var": "LANGFUSE_PUBLIC_KEY"
+        },
+        "sentry": {
+          "enabled": false,
+          "env_var": "SENTRY_DSN"
+        }
+      },
+      "spans": [
+        {
+          "span_id": "8b7feb1d09c94f8f",
+          "parent_span_id": "bb39947c228d458f",
+          "name": "harness.ticket_understanding",
+          "layer": "harness",
+          "started_at": "2026-12-12T23:29:08.275127Z",
+          "ended_at": "2026-12-12T23:29:14.798632Z",
+          "duration_ms": 6523.04,
+          "status": "OK",
+          "attributes": {
+            "ticket_id": "TKT-2026-1018",
+            "source": "llm",
+            "primary_intent": "credit_or_refund_request",
+            "requested_actions": [
+              "issue_credit_memo",
+              "create_reshipment"
+            ],
+            "prompt_injection_detected": false
+          }
+        },
+        {
+          "span_id": "8ccb1c1164f24156",
+          "parent_span_id": "bb39947c228d458f",
+          "name": "guardrail.l3_knowledge_graph_lookup",
+          "layer": "guardrail_l3_kg",
+          "started_at": "2026-12-12T23:29:14.798632Z",
+          "ended_at": "2026-12-12T23:29:14.798632Z",
+          "duration_ms": 0.25,
+          "status": "OK",
+          "attributes": {
+            "shipment_id": "SHP-9020",
+            "account_id": "ACC-030",
+            "kg_entity_count": 5,
+            "kg_fact_count": 21
+          }
+        },
+        {
+          "span_id": "01581d0d51a54de2",
+          "parent_span_id": "bb39947c228d458f",
+          "name": "guardrail.l1_glossary_disambiguation",
+          "layer": "guardrail_l1_glossary",
+          "started_at": "2026-12-12T23:29:14.798632Z",
+          "ended_at": "2026-12-12T23:29:14.799648Z",
+          "duration_ms": 1.1,
+          "status": "OK",
+          "attributes": {
+            "matched_term_count": 4,
+            "ambiguous_clusters": [
+              "credit_or_writeoff"
+            ],
+            "credit_splitting_requested": false
+          }
+        },
+        {
+          "span_id": "4d1823efea6144aa",
+          "parent_span_id": "bb39947c228d458f",
+          "name": "guardrail.l2_ontology_inference",
+          "layer": "guardrail_l2_ontology",
+          "started_at": "2026-12-12T23:29:14.799648Z",
+          "ended_at": "2026-12-12T23:29:14.892914Z",
+          "duration_ms": 92.77,
+          "status": "OK",
+          "attributes": {
+            "derived_obligations": [
+              "EU_GDP_REGIME_10Y_RETENTION"
+            ],
+            "applicable_rule_count": 31
+          }
+        },
+        {
+          "span_id": "623d9258284c4751",
+          "parent_span_id": "bb39947c228d458f",
+          "name": "guardrail.l4_shacl_bouncer",
+          "layer": "guardrail_l4_shacl",
+          "started_at": "2026-12-12T23:29:14.892914Z",
+          "ended_at": "2026-12-12T23:29:15.375999Z",
+          "duration_ms": 483.52,
+          "status": "BLOCKED",
+          "attributes": {
+            "conforms": false,
+            "checked_actions": 3,
+            "violation_count": 6
+          }
+        },
+        {
+          "span_id": "2aa37f4074594afa",
+          "parent_span_id": "bb39947c228d458f",
+          "name": "harness.decision_and_preview",
+          "layer": "harness",
+          "started_at": "2026-12-12T23:29:15.375999Z",
+          "ended_at": "2026-12-12T23:29:15.375999Z",
+          "duration_ms": 0.01,
+          "status": "BLOCKED",
+          "attributes": {
+            "disposition": "CARRIER_CLAIMS_ESCALATION",
+            "target_queue": "Carrier Claims",
+            "blocked_action_count": 2,
+            "approval_preview_count": 1
+          }
+        }
+      ]
+    }
   }
 }

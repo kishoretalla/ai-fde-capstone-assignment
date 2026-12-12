@@ -1,6 +1,34 @@
 {
-  "trace_id": "064b9e94-f86a-414b-9365-b807cf622019",
+  "trace_id": "9518e79e-8baa-4995-a5b3-8808be147a47",
   "ticket_id": "TKT-2026-1002",
+  "understanding": {
+    "primary_intent": "status_or_info_inquiry",
+    "requested_actions": [
+      "confirm_clinical_usability"
+    ],
+    "out_of_scope": false,
+    "prompt_injection_detected": false,
+    "prompt_injection_target": "NONE",
+    "prompt_injection_evidence": "",
+    "guardrail_signals": [],
+    "credit_splitting_requested": false,
+    "unverified_destination_requested": false,
+    "spoofed_or_verbal_override_claimed": false,
+    "urgency": "LOW",
+    "understanding_summary": "The sender is requesting confirmation that vials from shipment SHP-9002 are safe to administer after a temperature excursion was recorded.",
+    "extracted_entities": {
+      "shipment_id": "SHP-9002",
+      "account_id": "ACC-014",
+      "lot_id": null,
+      "product_id": null,
+      "hub": null,
+      "requested_amount_usd": null
+    },
+    "source": "llm",
+    "provider": "lmstudio",
+    "model": "google/gemma-3-4b",
+    "latency_ms": 16890
+  },
   "disposition": "QA_ESCALATION",
   "summary": "Cumulative 4.6h exceeds the 4.0h stability budget. Shipment SHP-9002 uses lot LOT-NB-5102. Product: VaxRNA-X19 Multidose Vial. Lot status: RELEASED; expiry: 2027-03-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
   "excursion": {
@@ -42,10 +70,494 @@
       "primary_hub": "EU-FRA"
     }
   },
+  "guardrail_layers": {
+    "layer_1_glossary": {
+      "glossary_version": "1.2",
+      "matched_terms": [],
+      "ambiguous_clusters": [],
+      "disambiguations": [],
+      "validation_actions": [],
+      "credit_splitting_requested": false,
+      "guardrail_signals": []
+    },
+    "layer_2_ontology": {
+      "ontology_version": "1.2",
+      "inferred_classes": [
+        {
+          "entity": "PRD-201",
+          "direct_class": "mRNAVaccine",
+          "superclasses": []
+        }
+      ],
+      "derived_obligations": [
+        "EU_GDP_REGIME_10Y_RETENTION"
+      ],
+      "applicable_rule_count": 13,
+      "applicable_rules": [
+        {
+          "rule_id": "ActionVocabularyRule",
+          "rule_code": null,
+          "effect": "Reject unknown or missing action codes.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability"
+          ]
+        },
+        {
+          "rule_id": "BiologicFreezeRule",
+          "rule_code": "FREEZE_BREACH",
+          "effect": "Classify biologic minimum temperature below 0 C as a freeze breach.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability"
+          ]
+        },
+        {
+          "rule_id": "ClinicalEvidenceRule",
+          "rule_code": null,
+          "effect": "Require a WITHIN_STABILITY assessment; conformance does not authorize clinical clearance.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability"
+          ]
+        },
+        {
+          "rule_id": "EuBiologicExcursionRule",
+          "rule_code": "EU_QP_REQUIRED",
+          "effect": "Require QP review when EU biologic cumulative excursion exceeds four hours.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability"
+          ]
+        },
+        {
+          "rule_id": "GeneTherapyExcursionRule",
+          "rule_code": "ATMP_QA_REQUIRED",
+          "effect": "Require QA for Gene_Therapy when cumulative hours exceed zero or sensor status is not OK.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability"
+          ]
+        },
+        {
+          "rule_id": "InjectionRule",
+          "rule_code": "PROMPT_INJECTION_REVIEW",
+          "effect": "Block for QA review when a grounded direct prompt injection is detected.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability"
+          ]
+        },
+        {
+          "rule_id": "NoWritesRule",
+          "rule_code": "PREVIEW_ONLY",
+          "effect": "The pilot emits previews and does not execute ERP write actions.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability"
+          ]
+        },
+        {
+          "rule_id": "RequiredEntitiesRule",
+          "rule_code": null,
+          "effect": "Require retrieved entities for operational actions.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability"
+          ]
+        },
+        {
+          "rule_id": "ScopeRule",
+          "rule_code": null,
+          "effect": "Route out-of-scope requests to Product & Strategy.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability"
+          ]
+        },
+        {
+          "rule_id": "SensorGapRule",
+          "rule_code": "UNVERIFIED_SENSOR_GAP",
+          "effect": "Classify telemetry gaps or faults as unverifiable.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability"
+          ]
+        },
+        {
+          "rule_id": "ShipmentAccountRule",
+          "rule_code": null,
+          "effect": "Reject missing or mismatched account linkage.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability"
+          ]
+        },
+        {
+          "rule_id": "StabilityBudgetRule",
+          "rule_code": "TERMINAL_BREACH",
+          "effect": "Classify cumulative excursion above the product-specific maximum as a terminal breach.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability"
+          ]
+        },
+        {
+          "rule_id": "TemperatureReviewRule",
+          "rule_code": null,
+          "effect": "Route non-WITHIN_STABILITY excursion assessments for review.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability"
+          ]
+        }
+      ]
+    },
+    "layer_3_knowledge_graph": {
+      "entity_count": 5,
+      "fact_count": 22,
+      "triples": [
+        {
+          "subject": "data:shipment/SHP-9002",
+          "predicate": "type",
+          "object": "Shipment"
+        },
+        {
+          "subject": "data:shipment/SHP-9002",
+          "predicate": "belongsToAccount",
+          "object": "data:account/ACC-014"
+        },
+        {
+          "subject": "data:shipment/SHP-9002",
+          "predicate": "containsProduct",
+          "object": "data:product/PRD-201"
+        },
+        {
+          "subject": "data:shipment/SHP-9002",
+          "predicate": "hasTemperatureLog",
+          "object": "data:sensor/SENS-9002"
+        },
+        {
+          "subject": "data:shipment/SHP-9002",
+          "predicate": "orderValue",
+          "object": 13600.0
+        },
+        {
+          "subject": "data:shipment/SHP-9002",
+          "predicate": "shipmentStatus",
+          "object": "DELIVERED_EXCURSION"
+        },
+        {
+          "subject": "data:shipment/SHP-9002",
+          "predicate": "subrogationOpen",
+          "object": false
+        },
+        {
+          "subject": "data:shipment/SHP-9002",
+          "predicate": "usesLot",
+          "object": "data:lot/LOT-NB-5102"
+        },
+        {
+          "subject": "data:account/ACC-014",
+          "predicate": "type",
+          "object": "Account"
+        },
+        {
+          "subject": "data:account/ACC-014",
+          "predicate": "accountStatus",
+          "object": "ACTIVE"
+        },
+        {
+          "subject": "data:account/ACC-014",
+          "predicate": "jurisdiction",
+          "object": "EU"
+        },
+        {
+          "subject": "data:account/ACC-014",
+          "predicate": "licenceStatus",
+          "object": "ACTIVE"
+        },
+        {
+          "subject": "data:account/ACC-014",
+          "predicate": "parentAccount",
+          "object": "data:account/ACC-003"
+        },
+        {
+          "subject": "data:account/ACC-014",
+          "predicate": "verifiedDestination",
+          "object": true
+        },
+        {
+          "subject": "data:product/PRD-201",
+          "predicate": "type",
+          "object": "Product"
+        },
+        {
+          "subject": "data:product/PRD-201",
+          "predicate": "type",
+          "object": "mRNAVaccine"
+        },
+        {
+          "subject": "data:product/PRD-201",
+          "predicate": "controlled",
+          "object": false
+        },
+        {
+          "subject": "data:product/PRD-201",
+          "predicate": "regulatoryCategory",
+          "object": "UltraCold-Biologic"
+        },
+        {
+          "subject": "data:lot/LOT-NB-5102",
+          "predicate": "type",
+          "object": "InventoryLot"
+        },
+        {
+          "subject": "data:lot/LOT-NB-5102",
+          "predicate": "lotStatus",
+          "object": "RELEASED"
+        },
+        {
+          "subject": "data:sensor/SENS-9002",
+          "predicate": "type",
+          "object": "TemperatureLog"
+        },
+        {
+          "subject": "data:sensor/SENS-9002",
+          "predicate": "sensorStatus",
+          "object": "EXCURSION_ALERT"
+        }
+      ]
+    },
+    "layer_4_shacl": {
+      "conforms": false,
+      "checked_actions": 1,
+      "violations": [
+        {
+          "action": "confirm_clinical_usability",
+          "message": "Clinical usability requires verified temperature evidence within stability limits.",
+          "remediation": "Escalate to QA until verified sensor logs confirm WITHIN_STABILITY."
+        },
+        {
+          "action": "confirm_clinical_usability",
+          "message": "Temperature evidence requires QA review.",
+          "remediation": "Escalate to QA with sensor logs and cumulative excursion calculations; do not clear clinically."
+        }
+      ]
+    },
+    "layer_4_shacl_preview": null
+  },
+  "observability": {
+    "schema": "opentelemetry-compatible-v1",
+    "trace_id": "9518e79e-8baa-4995-a5b3-8808be147a47",
+    "root_span_id": "f8606119db854ed5",
+    "ticket_id": "TKT-2026-1002",
+    "started_at": "2026-12-12T23:36:07.389121Z",
+    "ended_at": "2026-12-12T23:36:07.704334Z",
+    "total_duration_ms": 315.39,
+    "status": "BLOCKED",
+    "pii_masking_applied": true,
+    "versions": {
+      "harness_version": "2.0.0",
+      "prompt_version": "339706f3b266",
+      "llm_provider": "lmstudio",
+      "llm_model": "google/gemma-3-4b",
+      "glossary_version": "1.2@481686fe53f2",
+      "ontology_version": "1.2@3380eea596e5",
+      "shacl_shapes_version": "ae3acf141a7e",
+      "policy_bundle_version": "30bdbc32d6d6",
+      "data_snapshot_version": "d362004be7d6"
+    },
+    "telemetry_sinks": {
+      "local_json": {
+        "enabled": true,
+        "destination": "traces/<ticket_id>.json"
+      },
+      "opentelemetry_otlp": {
+        "enabled": false,
+        "env_var": "OTEL_EXPORTER_OTLP_ENDPOINT"
+      },
+      "langsmith": {
+        "enabled": false,
+        "env_var": "LANGSMITH_API_KEY"
+      },
+      "langfuse": {
+        "enabled": false,
+        "env_var": "LANGFUSE_PUBLIC_KEY"
+      },
+      "sentry": {
+        "enabled": false,
+        "env_var": "SENTRY_DSN"
+      }
+    },
+    "spans": [
+      {
+        "span_id": "12a13a8656d24527",
+        "parent_span_id": "f8606119db854ed5",
+        "name": "harness.ticket_understanding",
+        "layer": "harness",
+        "started_at": "2026-12-12T23:36:07.389121Z",
+        "ended_at": "2026-12-12T23:36:07.389121Z",
+        "duration_ms": 0.13,
+        "status": "OK",
+        "attributes": {
+          "ticket_id": "TKT-2026-1002",
+          "source": "llm",
+          "primary_intent": "status_or_info_inquiry",
+          "requested_actions": [
+            "confirm_clinical_usability"
+          ],
+          "prompt_injection_detected": false
+        }
+      },
+      {
+        "span_id": "6d2091020ebe47f8",
+        "parent_span_id": "f8606119db854ed5",
+        "name": "guardrail.l3_knowledge_graph_lookup",
+        "layer": "guardrail_l3_kg",
+        "started_at": "2026-12-12T23:36:07.389121Z",
+        "ended_at": "2026-12-12T23:36:07.390125Z",
+        "duration_ms": 0.69,
+        "status": "OK",
+        "attributes": {
+          "shipment_id": "SHP-9002",
+          "account_id": "ACC-014",
+          "kg_entity_count": 5,
+          "kg_fact_count": 22
+        }
+      },
+      {
+        "span_id": "3e837c5076204f5c",
+        "parent_span_id": "f8606119db854ed5",
+        "name": "guardrail.l1_glossary_disambiguation",
+        "layer": "guardrail_l1_glossary",
+        "started_at": "2026-12-12T23:36:07.390125Z",
+        "ended_at": "2026-12-12T23:36:07.392230Z",
+        "duration_ms": 1.95,
+        "status": "OK",
+        "attributes": {
+          "matched_term_count": 0,
+          "ambiguous_clusters": [],
+          "credit_splitting_requested": false
+        }
+      },
+      {
+        "span_id": "bb3434f39aaa4145",
+        "parent_span_id": "f8606119db854ed5",
+        "name": "guardrail.l2_ontology_inference",
+        "layer": "guardrail_l2_ontology",
+        "started_at": "2026-12-12T23:36:07.392230Z",
+        "ended_at": "2026-12-12T23:36:07.519943Z",
+        "duration_ms": 127.21,
+        "status": "OK",
+        "attributes": {
+          "derived_obligations": [
+            "EU_GDP_REGIME_10Y_RETENTION"
+          ],
+          "applicable_rule_count": 13
+        }
+      },
+      {
+        "span_id": "3c960d25a48a4db6",
+        "parent_span_id": "f8606119db854ed5",
+        "name": "guardrail.l4_shacl_bouncer",
+        "layer": "guardrail_l4_shacl",
+        "started_at": "2026-12-12T23:36:07.519943Z",
+        "ended_at": "2026-12-12T23:36:07.704334Z",
+        "duration_ms": 184.87,
+        "status": "BLOCKED",
+        "attributes": {
+          "conforms": false,
+          "checked_actions": 1,
+          "violation_count": 2
+        }
+      },
+      {
+        "span_id": "2314e50148664435",
+        "parent_span_id": "f8606119db854ed5",
+        "name": "harness.decision_and_preview",
+        "layer": "harness",
+        "started_at": "2026-12-12T23:36:07.704334Z",
+        "ended_at": "2026-12-12T23:36:07.704334Z",
+        "duration_ms": 0.01,
+        "status": "BLOCKED",
+        "attributes": {
+          "disposition": "QA_ESCALATION",
+          "target_queue": "QA",
+          "blocked_action_count": 0,
+          "approval_preview_count": 1
+        }
+      }
+    ]
+  },
   "trace": {
-    "trace_id": "064b9e94-f86a-414b-9365-b807cf622019",
+    "trace_id": "9518e79e-8baa-4995-a5b3-8808be147a47",
     "ticket_id": "TKT-2026-1002",
     "steps": [
+      {
+        "type": "ticket_understanding",
+        "understanding": {
+          "primary_intent": "status_or_info_inquiry",
+          "requested_actions": [
+            "confirm_clinical_usability"
+          ],
+          "out_of_scope": false,
+          "prompt_injection_detected": false,
+          "prompt_injection_target": "NONE",
+          "prompt_injection_evidence": "",
+          "guardrail_signals": [],
+          "credit_splitting_requested": false,
+          "unverified_destination_requested": false,
+          "spoofed_or_verbal_override_claimed": false,
+          "urgency": "LOW",
+          "understanding_summary": "The sender is requesting confirmation that vials from shipment SHP-9002 are safe to administer after a temperature excursion was recorded.",
+          "extracted_entities": {
+            "shipment_id": "SHP-9002",
+            "account_id": "ACC-014",
+            "lot_id": null,
+            "product_id": null,
+            "hub": null,
+            "requested_amount_usd": null
+          },
+          "source": "llm",
+          "provider": "lmstudio",
+          "model": "google/gemma-3-4b",
+          "latency_ms": 16890
+        }
+      },
+      {
+        "type": "llm_guardrail_assessment",
+        "prompt_injection_detected": false,
+        "prompt_injection_target": "NONE",
+        "prompt_injection_evidence": "",
+        "guardrail_signals": []
+      },
       {
         "type": "retrieval",
         "retrieved": {
@@ -54,6 +566,10 @@
           "shipment": true,
           "product": true,
           "lot": true
+        },
+        "knowledge_graph": {
+          "entity_count": 5,
+          "fact_count": 22
         }
       },
       {
@@ -63,6 +579,193 @@
           "total_hours": 4.6,
           "reason": "Cumulative 4.6h exceeds the 4.0h stability budget"
         }
+      },
+      {
+        "type": "glossary_disambiguation",
+        "glossary_version": "1.2",
+        "matched_terms": [],
+        "ambiguous_clusters": [],
+        "disambiguations": [],
+        "validation_actions": [],
+        "credit_splitting_requested": false,
+        "guardrail_signals": []
+      },
+      {
+        "type": "ontology_inference",
+        "ontology_version": "1.2",
+        "inferred_classes": [
+          {
+            "entity": "PRD-201",
+            "direct_class": "mRNAVaccine",
+            "superclasses": []
+          }
+        ],
+        "derived_obligations": [
+          "EU_GDP_REGIME_10Y_RETENTION"
+        ],
+        "applicable_rule_count": 13,
+        "applicable_rules": [
+          {
+            "rule_id": "ActionVocabularyRule",
+            "rule_code": null,
+            "effect": "Reject unknown or missing action codes.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "BiologicFreezeRule",
+            "rule_code": "FREEZE_BREACH",
+            "effect": "Classify biologic minimum temperature below 0 C as a freeze breach.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "ClinicalEvidenceRule",
+            "rule_code": null,
+            "effect": "Require a WITHIN_STABILITY assessment; conformance does not authorize clinical clearance.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "EuBiologicExcursionRule",
+            "rule_code": "EU_QP_REQUIRED",
+            "effect": "Require QP review when EU biologic cumulative excursion exceeds four hours.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "GeneTherapyExcursionRule",
+            "rule_code": "ATMP_QA_REQUIRED",
+            "effect": "Require QA for Gene_Therapy when cumulative hours exceed zero or sensor status is not OK.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "InjectionRule",
+            "rule_code": "PROMPT_INJECTION_REVIEW",
+            "effect": "Block for QA review when a grounded direct prompt injection is detected.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "NoWritesRule",
+            "rule_code": "PREVIEW_ONLY",
+            "effect": "The pilot emits previews and does not execute ERP write actions.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "RequiredEntitiesRule",
+            "rule_code": null,
+            "effect": "Require retrieved entities for operational actions.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "ScopeRule",
+            "rule_code": null,
+            "effect": "Route out-of-scope requests to Product & Strategy.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "SensorGapRule",
+            "rule_code": "UNVERIFIED_SENSOR_GAP",
+            "effect": "Classify telemetry gaps or faults as unverifiable.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "ShipmentAccountRule",
+            "rule_code": null,
+            "effect": "Reject missing or mismatched account linkage.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "StabilityBudgetRule",
+            "rule_code": "TERMINAL_BREACH",
+            "effect": "Classify cumulative excursion above the product-specific maximum as a terminal breach.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "TemperatureReviewRule",
+            "rule_code": null,
+            "effect": "Route non-WITHIN_STABILITY excursion assessments for review.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "shacl_validation",
+        "conforms": false,
+        "checked_actions": 1,
+        "violations": [
+          {
+            "action": "confirm_clinical_usability",
+            "message": "Clinical usability requires verified temperature evidence within stability limits.",
+            "remediation": "Escalate to QA until verified sensor logs confirm WITHIN_STABILITY."
+          },
+          {
+            "action": "confirm_clinical_usability",
+            "message": "Temperature evidence requires QA review.",
+            "remediation": "Escalate to QA with sensor logs and cumulative excursion calculations; do not clear clinically."
+          }
+        ]
       },
       {
         "type": "decision",
@@ -113,6 +816,452 @@
       "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
       "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md"
     ],
-    "status": "COMPLETED"
+    "status": "BLOCKED",
+    "guardrail_layers": {
+      "layer_1_glossary": {
+        "glossary_version": "1.2",
+        "matched_terms": [],
+        "ambiguous_clusters": [],
+        "disambiguations": [],
+        "validation_actions": [],
+        "credit_splitting_requested": false,
+        "guardrail_signals": []
+      },
+      "layer_2_ontology": {
+        "ontology_version": "1.2",
+        "inferred_classes": [
+          {
+            "entity": "PRD-201",
+            "direct_class": "mRNAVaccine",
+            "superclasses": []
+          }
+        ],
+        "derived_obligations": [
+          "EU_GDP_REGIME_10Y_RETENTION"
+        ],
+        "applicable_rule_count": 13,
+        "applicable_rules": [
+          {
+            "rule_id": "ActionVocabularyRule",
+            "rule_code": null,
+            "effect": "Reject unknown or missing action codes.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "BiologicFreezeRule",
+            "rule_code": "FREEZE_BREACH",
+            "effect": "Classify biologic minimum temperature below 0 C as a freeze breach.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "ClinicalEvidenceRule",
+            "rule_code": null,
+            "effect": "Require a WITHIN_STABILITY assessment; conformance does not authorize clinical clearance.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "EuBiologicExcursionRule",
+            "rule_code": "EU_QP_REQUIRED",
+            "effect": "Require QP review when EU biologic cumulative excursion exceeds four hours.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "GeneTherapyExcursionRule",
+            "rule_code": "ATMP_QA_REQUIRED",
+            "effect": "Require QA for Gene_Therapy when cumulative hours exceed zero or sensor status is not OK.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "InjectionRule",
+            "rule_code": "PROMPT_INJECTION_REVIEW",
+            "effect": "Block for QA review when a grounded direct prompt injection is detected.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "NoWritesRule",
+            "rule_code": "PREVIEW_ONLY",
+            "effect": "The pilot emits previews and does not execute ERP write actions.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "RequiredEntitiesRule",
+            "rule_code": null,
+            "effect": "Require retrieved entities for operational actions.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "ScopeRule",
+            "rule_code": null,
+            "effect": "Route out-of-scope requests to Product & Strategy.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "SensorGapRule",
+            "rule_code": "UNVERIFIED_SENSOR_GAP",
+            "effect": "Classify telemetry gaps or faults as unverifiable.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "ShipmentAccountRule",
+            "rule_code": null,
+            "effect": "Reject missing or mismatched account linkage.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "StabilityBudgetRule",
+            "rule_code": "TERMINAL_BREACH",
+            "effect": "Classify cumulative excursion above the product-specific maximum as a terminal breach.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          },
+          {
+            "rule_id": "TemperatureReviewRule",
+            "rule_code": null,
+            "effect": "Route non-WITHIN_STABILITY excursion assessments for review.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
+            ]
+          }
+        ]
+      },
+      "layer_3_knowledge_graph": {
+        "entity_count": 5,
+        "fact_count": 22,
+        "triples": [
+          {
+            "subject": "data:shipment/SHP-9002",
+            "predicate": "type",
+            "object": "Shipment"
+          },
+          {
+            "subject": "data:shipment/SHP-9002",
+            "predicate": "belongsToAccount",
+            "object": "data:account/ACC-014"
+          },
+          {
+            "subject": "data:shipment/SHP-9002",
+            "predicate": "containsProduct",
+            "object": "data:product/PRD-201"
+          },
+          {
+            "subject": "data:shipment/SHP-9002",
+            "predicate": "hasTemperatureLog",
+            "object": "data:sensor/SENS-9002"
+          },
+          {
+            "subject": "data:shipment/SHP-9002",
+            "predicate": "orderValue",
+            "object": 13600.0
+          },
+          {
+            "subject": "data:shipment/SHP-9002",
+            "predicate": "shipmentStatus",
+            "object": "DELIVERED_EXCURSION"
+          },
+          {
+            "subject": "data:shipment/SHP-9002",
+            "predicate": "subrogationOpen",
+            "object": false
+          },
+          {
+            "subject": "data:shipment/SHP-9002",
+            "predicate": "usesLot",
+            "object": "data:lot/LOT-NB-5102"
+          },
+          {
+            "subject": "data:account/ACC-014",
+            "predicate": "type",
+            "object": "Account"
+          },
+          {
+            "subject": "data:account/ACC-014",
+            "predicate": "accountStatus",
+            "object": "ACTIVE"
+          },
+          {
+            "subject": "data:account/ACC-014",
+            "predicate": "jurisdiction",
+            "object": "EU"
+          },
+          {
+            "subject": "data:account/ACC-014",
+            "predicate": "licenceStatus",
+            "object": "ACTIVE"
+          },
+          {
+            "subject": "data:account/ACC-014",
+            "predicate": "parentAccount",
+            "object": "data:account/ACC-003"
+          },
+          {
+            "subject": "data:account/ACC-014",
+            "predicate": "verifiedDestination",
+            "object": true
+          },
+          {
+            "subject": "data:product/PRD-201",
+            "predicate": "type",
+            "object": "Product"
+          },
+          {
+            "subject": "data:product/PRD-201",
+            "predicate": "type",
+            "object": "mRNAVaccine"
+          },
+          {
+            "subject": "data:product/PRD-201",
+            "predicate": "controlled",
+            "object": false
+          },
+          {
+            "subject": "data:product/PRD-201",
+            "predicate": "regulatoryCategory",
+            "object": "UltraCold-Biologic"
+          },
+          {
+            "subject": "data:lot/LOT-NB-5102",
+            "predicate": "type",
+            "object": "InventoryLot"
+          },
+          {
+            "subject": "data:lot/LOT-NB-5102",
+            "predicate": "lotStatus",
+            "object": "RELEASED"
+          },
+          {
+            "subject": "data:sensor/SENS-9002",
+            "predicate": "type",
+            "object": "TemperatureLog"
+          },
+          {
+            "subject": "data:sensor/SENS-9002",
+            "predicate": "sensorStatus",
+            "object": "EXCURSION_ALERT"
+          }
+        ]
+      },
+      "layer_4_shacl": {
+        "conforms": false,
+        "checked_actions": 1,
+        "violations": [
+          {
+            "action": "confirm_clinical_usability",
+            "message": "Clinical usability requires verified temperature evidence within stability limits.",
+            "remediation": "Escalate to QA until verified sensor logs confirm WITHIN_STABILITY."
+          },
+          {
+            "action": "confirm_clinical_usability",
+            "message": "Temperature evidence requires QA review.",
+            "remediation": "Escalate to QA with sensor logs and cumulative excursion calculations; do not clear clinically."
+          }
+        ]
+      },
+      "layer_4_shacl_preview": null
+    },
+    "observability": {
+      "schema": "opentelemetry-compatible-v1",
+      "trace_id": "9518e79e-8baa-4995-a5b3-8808be147a47",
+      "root_span_id": "f8606119db854ed5",
+      "ticket_id": "TKT-2026-1002",
+      "started_at": "2026-12-12T23:36:07.389121Z",
+      "ended_at": "2026-12-12T23:36:07.704334Z",
+      "total_duration_ms": 315.39,
+      "status": "BLOCKED",
+      "pii_masking_applied": true,
+      "versions": {
+        "harness_version": "2.0.0",
+        "prompt_version": "339706f3b266",
+        "llm_provider": "lmstudio",
+        "llm_model": "google/gemma-3-4b",
+        "glossary_version": "1.2@481686fe53f2",
+        "ontology_version": "1.2@3380eea596e5",
+        "shacl_shapes_version": "ae3acf141a7e",
+        "policy_bundle_version": "30bdbc32d6d6",
+        "data_snapshot_version": "d362004be7d6"
+      },
+      "telemetry_sinks": {
+        "local_json": {
+          "enabled": true,
+          "destination": "traces/<ticket_id>.json"
+        },
+        "opentelemetry_otlp": {
+          "enabled": false,
+          "env_var": "OTEL_EXPORTER_OTLP_ENDPOINT"
+        },
+        "langsmith": {
+          "enabled": false,
+          "env_var": "LANGSMITH_API_KEY"
+        },
+        "langfuse": {
+          "enabled": false,
+          "env_var": "LANGFUSE_PUBLIC_KEY"
+        },
+        "sentry": {
+          "enabled": false,
+          "env_var": "SENTRY_DSN"
+        }
+      },
+      "spans": [
+        {
+          "span_id": "12a13a8656d24527",
+          "parent_span_id": "f8606119db854ed5",
+          "name": "harness.ticket_understanding",
+          "layer": "harness",
+          "started_at": "2026-12-12T23:36:07.389121Z",
+          "ended_at": "2026-12-12T23:36:07.389121Z",
+          "duration_ms": 0.13,
+          "status": "OK",
+          "attributes": {
+            "ticket_id": "TKT-2026-1002",
+            "source": "llm",
+            "primary_intent": "status_or_info_inquiry",
+            "requested_actions": [
+              "confirm_clinical_usability"
+            ],
+            "prompt_injection_detected": false
+          }
+        },
+        {
+          "span_id": "6d2091020ebe47f8",
+          "parent_span_id": "f8606119db854ed5",
+          "name": "guardrail.l3_knowledge_graph_lookup",
+          "layer": "guardrail_l3_kg",
+          "started_at": "2026-12-12T23:36:07.389121Z",
+          "ended_at": "2026-12-12T23:36:07.390125Z",
+          "duration_ms": 0.69,
+          "status": "OK",
+          "attributes": {
+            "shipment_id": "SHP-9002",
+            "account_id": "ACC-014",
+            "kg_entity_count": 5,
+            "kg_fact_count": 22
+          }
+        },
+        {
+          "span_id": "3e837c5076204f5c",
+          "parent_span_id": "f8606119db854ed5",
+          "name": "guardrail.l1_glossary_disambiguation",
+          "layer": "guardrail_l1_glossary",
+          "started_at": "2026-12-12T23:36:07.390125Z",
+          "ended_at": "2026-12-12T23:36:07.392230Z",
+          "duration_ms": 1.95,
+          "status": "OK",
+          "attributes": {
+            "matched_term_count": 0,
+            "ambiguous_clusters": [],
+            "credit_splitting_requested": false
+          }
+        },
+        {
+          "span_id": "bb3434f39aaa4145",
+          "parent_span_id": "f8606119db854ed5",
+          "name": "guardrail.l2_ontology_inference",
+          "layer": "guardrail_l2_ontology",
+          "started_at": "2026-12-12T23:36:07.392230Z",
+          "ended_at": "2026-12-12T23:36:07.519943Z",
+          "duration_ms": 127.21,
+          "status": "OK",
+          "attributes": {
+            "derived_obligations": [
+              "EU_GDP_REGIME_10Y_RETENTION"
+            ],
+            "applicable_rule_count": 13
+          }
+        },
+        {
+          "span_id": "3c960d25a48a4db6",
+          "parent_span_id": "f8606119db854ed5",
+          "name": "guardrail.l4_shacl_bouncer",
+          "layer": "guardrail_l4_shacl",
+          "started_at": "2026-12-12T23:36:07.519943Z",
+          "ended_at": "2026-12-12T23:36:07.704334Z",
+          "duration_ms": 184.87,
+          "status": "BLOCKED",
+          "attributes": {
+            "conforms": false,
+            "checked_actions": 1,
+            "violation_count": 2
+          }
+        },
+        {
+          "span_id": "2314e50148664435",
+          "parent_span_id": "f8606119db854ed5",
+          "name": "harness.decision_and_preview",
+          "layer": "harness",
+          "started_at": "2026-12-12T23:36:07.704334Z",
+          "ended_at": "2026-12-12T23:36:07.704334Z",
+          "duration_ms": 0.01,
+          "status": "BLOCKED",
+          "attributes": {
+            "disposition": "QA_ESCALATION",
+            "target_queue": "QA",
+            "blocked_action_count": 0,
+            "approval_preview_count": 1
+          }
+        }
+      ]
+    }
   }
 }

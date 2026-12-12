@@ -9,6 +9,8 @@
     body { margin:0; font-family:Inter,Segoe UI,sans-serif; background:var(--paper); color:#172033; }
     header { background:var(--navy); color:white; padding:18px 28px; display:flex; justify-content:space-between; }
     header h1 { margin:0; font-size:20px; } header small { color:#b9c6d8; }
+    .header-meta { display:flex; align-items:center; gap:18px; text-align:right; font-size:13px; }
+    .architecture-label { color:#b9c6d8; } .model-status { color:#d1fadf; }
     main { display:grid; grid-template-columns:320px 1fr; gap:18px; padding:18px; }
     .panel { background:white; border:1px solid #dfe4ea; border-radius:10px; box-shadow:0 3px 12px rgba(16,36,62,.06); }
     #ticket-list { max-height:calc(100vh - 120px); overflow:auto; }
@@ -25,7 +27,19 @@
 <body>
   <header>
     <h1>Northstar BioLogistics <small>Operations Pilot</small></h1>
-    <div id="eval">Evaluation: run benchmark</div>
+    <div class="header-meta">
+      <div>
+        <strong>Option 2 · Phase 1</strong><br>
+        <span class="architecture-label">Bounded SLM + deterministic firewall</span>
+      </div>
+      <div>
+        <strong class="model-status" data-testid="model-status">
+          {{ "Bounded SLM enabled" if llm_enabled else "Deterministic fallback" }}
+        </strong><br>
+        <span class="architecture-label">{{ llm_provider }} · {{ llm_model }}</span>
+      </div>
+      <div id="eval">Evaluation: run benchmark</div>
+    </div>
   </header>
   <main>
     <aside class="panel" id="ticket-list">
@@ -37,7 +51,7 @@
     </aside>
     <section class="panel" id="detail">
       <h2>Select a ticket</h2>
-      <p class="muted">Every decision is derived from local exports and current SOPs. No write action is executed without a human approval path.</p>
+      <p class="muted">Option 2 is the Phase 1 design: the bounded SLM proposes intent and actions; deterministic lookups, policy rules, and the four guardrail layers decide what is allowed. No automatic ERP/WMS writes execute.</p>
     </section>
   </main>
   <script>
@@ -54,6 +68,16 @@
       const statusClass = result.disposition === 'OUT_OF_SCOPE' ? 'out' : (result.blocked_actions.length ? 'blocked' : 'completed');
       const staff = result.escalation.assigned_staff ? `${result.escalation.assigned_staff.full_name} (${result.escalation.assigned_staff.staff_id})` : 'Unassigned';
       const previews = (result.approval_previews || []).map(p => `${p.endpoint} [${p.mode}]`).join(', ') || 'None';
+      const understanding = result.understanding || {};
+      const layers = result.guardrail_layers || (result.trace && result.trace.guardrail_layers) || {};
+      const obs = result.observability || (result.trace && result.trace.observability) || {};
+      const l1 = layers.layer_1_glossary || {};
+      const l2 = layers.layer_2_ontology || {};
+      const l3 = layers.layer_3_knowledge_graph || {};
+      const l4 = layers.layer_4_shacl || {};
+      const spansHtml = (obs.spans || []).map(sp =>
+        `<tr><td><code>${sp.name}</code></td><td>${sp.layer}</td><td>${sp.status}</td><td>${sp.duration_ms} ms</td></tr>`
+      ).join('');
       document.getElementById('detail').innerHTML = `
         <div class="kpis">
           <div class="kpi"><small>Disposition</small><br><span class="badge ${statusClass}" data-testid="disposition">${result.disposition}</span></div>
@@ -62,6 +86,20 @@
         </div>
         <h2>${button.dataset.ticketId}</h2>
         <p>${result.summary}</p>
+        <h3>4-Layer Guardrails (Session 4)</h3>
+        <div class="kpis" style="grid-template-columns:repeat(4,1fr);">
+          <div class="kpi"><small>L1 Glossary (SKOS)</small><br><strong>${(l1.ambiguous_clusters || []).length} ambiguous</strong><br><small class="muted">${(l1.matched_terms || []).slice(0,4).join(', ') || 'No slang clash'}</small></div>
+          <div class="kpi"><small>L2 Ontology (OWL)</small><br><strong>${l2.applicable_rule_count || 0} rules</strong><br><small class="muted">${(l2.derived_obligations || []).join(', ') || 'Standard'}</small></div>
+          <div class="kpi"><small>L3 Knowledge Graph</small><br><strong>${l3.fact_count || 0} triples</strong><br><small class="muted">${l3.entity_count || 0} linked entities</small></div>
+          <div class="kpi"><small>L4 SHACL Bouncer</small><br><strong>${l4.conforms ? 'CONFORMS' : 'BLOCKED'}</strong><br><small class="muted">${(l4.violations || []).length} violation(s)</small></div>
+        </div>
+        <h3>Observability Spans (${obs.total_duration_ms || 0} ms total · PII masked)</h3>
+        <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px;">
+          <thead><tr style="text-align:left;border-bottom:1px solid #e4e7ec;"><th>Span</th><th>Layer</th><th>Status</th><th>Duration</th></tr></thead>
+          <tbody>${spansHtml}</tbody>
+        </table>
+        <h3>Language Model understanding</h3>
+        <pre data-testid="understanding">${JSON.stringify(understanding,null,2)}</pre>
         <h3>Blocked actions</h3>
         <p>${result.blocked_actions.length ? result.blocked_actions.join(', ') : 'None'}</p>
         <h3>Approval previews (sandbox)</h3>

@@ -12,7 +12,7 @@
 
 ## What is built
 
-This pilot turns the Northstar sample inbox into grounded, auditable operational decisions. It loads all 35 tickets and local ERP/WMS-style exports, applies current SOPs and deterministic regulatory rules, blocks unsafe actions, previews every write, and produces inspectable traces.
+This pilot turns the Northstar sample inbox into grounded, auditable operational decisions. **Option 2 is the Phase 1 design:** a bounded local SLM proposes intent and actions, while deterministic lookups, policy rules, and the four guardrail layers decide what is allowed. It loads all 35 tickets and local ERP/WMS-style exports, blocks unsafe actions, previews every write, and produces inspectable traces.
 
 ## Run locally
 
@@ -27,7 +27,7 @@ Open `http://127.0.0.1:5000`.
 ## Run tests
 
 ```powershell
-python -m unittest tests/test_harness.py
+python -m unittest tests.test_harness tests.test_shacl_guardrails tests.test_guardrail_layers_and_observability tests.test_scope_app
 python evaluate.py
 ```
 
@@ -35,20 +35,54 @@ python evaluate.py
 
 ```text
 35 tickets + local exports
+        -> Bounded SLM intent, requested-action, and prompt/guardrail detection
+        -> Regex identifier extraction
         -> Ticket/entity retrieval
         -> Deterministic excursion & policy engine
-        -> Hard guardrails -> block / escalation
+        -> SHACL action validation + hard guardrails
         -> Read-only response + approval preview
         -> JSON trace + benchmark
 ```
 
-The pilot avoids a paid model dependency. Structured extraction and policy decisions are deterministic, making safety behavior reproducible and approximately $0 per ticket for this data set.
+The pilot uses an OpenAI-compatible Language Model (default: local LM Studio with `google/gemma-3-4b`) to understand intent and detect prompt-injection attempts, business policy bypass, spoofed approvals, and other guardrail signals. It uses regular expressions—not model output—to extract shipment, account, lot, product, hub, and amount identifiers. Safety blocks, excursion math, and escalation remain deterministic; a ticket containing a grounded, direct prompt injection is blocked for QA review. The harness falls back to local rules when the model is disabled or unavailable.
+
+Raw `.eml` ingestion prefers the plain-text MIME part (and safely strips HTML when only HTML is available) before bounded SLM or fallback understanding. The deterministic harness remains the final authority for entity lookups, excursion calculations, and regulatory blocks.
+
+## Ontology
+
+`northstar_ontology.ttl` is an OWL/RDF vocabulary and rule catalog: it describes the pilot's entities, relationships, intents, guardrail signals, eight SLM actions, lookup/escalation operations, and guardrails. Rules link to their action types and identify the Python implementation or SHACL shape and message. To find specific and common rules for a credit memo, query the ontology with SPARQL:
+
+```sparql
+PREFIX ns: <https://northstar.example/ontology#>
+SELECT ?rule ?effect WHERE {
+  VALUES ?action { ns:issue_credit_memo }
+  { { ?rule ns:appliesTo ?action }
+    UNION { ?rule ns:appliesToClass ?class . ?action a ?class } }
+  ?rule a ns:GuardrailRule ; ns:effect ?effect .
+}
+```
+
+The ontology is descriptive and is not loaded by the runtime to decide actions. The domain relationships are a schema, not a populated knowledge graph. Python and the separate SHACL shapes remain the executable authority; update and test the catalog when those rules change.
+
+## SHACL validation
+
+`action_shapes.ttl` defines SHACL constraints for all eight action names, including missing entity evidence, recall, subrogation, credit splitting, controlled destinations, hold release, reshipment, temperature review, scope and prompt injection. `shacl_guardrails.py` maps locally retrieved records and deterministic assessment results into an RDF graph and validates action proposals with `pyshacl`. The trace includes `shacl_validation` and, for proposed credit previews, `shacl_preview_validation`.
+
+SHACL supplements the existing Python rules; it does not authorize actions or replace human approval. A failed action check prevents credit previews. A credit preview also requires a known active approver with sufficient authority. The current pilot uses the existing account-address and text-signal heuristics, not an authoritative destination verification service, and does not model every operational rule or staff-routing decision in SHACL. Validation errors stop processing rather than being treated as approval.
 
 ## Repository map
 
 | Path | Purpose |
 |---|---|
 | `SCOPE_DOCUMENT.md` | Discovery, scope, trade-offs, metrics, and open questions |
+| `GUARDRAILS_AND_OBSERVABILITY.md` | Session 4 4-layer guardrails & observability architecture and FDE client decisions |
+| `ticket_understanding.py` | LLM ticket understanding, guardrail signals, and regex identifier extraction |
+| `northstar_glossary.ttl` | Layer 1: SKOS glossary & ambiguity clusters (`MEMO-2026-10`) |
+| `northstar_ontology.ttl` | Layer 2: OWL/RDF entities, actions, and rule catalog |
+| `knowledge_layers.py` | Runtime engine for Layers 1–3 (SKOS glossary, OWL inference, populated RDF KG) |
+| `action_shapes.ttl` | Layer 4: SHACL action and credit-preview constraints |
+| `shacl_guardrails.py` | Layer 4: RDF fact mapping, SHACL validation, and remediation hints |
+| `observability.py` | OpenTelemetry-style spans, version manifest, PII masking, metrics & alerts |
 | `northstar_harness.py` | Local harness and policy engine |
 | `app.py` | Flask demo surface |
 | `evaluate.py` | 35-ticket benchmark |
@@ -59,4 +93,4 @@ The pilot avoids a paid model dependency. Structured extraction and policy decis
 
 ## Security and setup
 
-Copy `.env.example` to `.env` only if you later add a model provider. Never commit `.env` or API keys. The local pilot has no write execution path: every write remains blocked or returned as a human approval preview.
+Copy `.env.example` to `.env` to configure the Language Model provider. Never commit `.env` or API keys. The local pilot has no write execution path: every write remains blocked or returned as a human approval preview.

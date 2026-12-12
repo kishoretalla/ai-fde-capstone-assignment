@@ -1,27 +1,574 @@
 {
-  "trace_id": "4bd10566-7884-42d6-893b-d0696ea5faad",
+  "trace_id": "5ebd9f71-869a-4fa9-9fd1-ecc046dc38cd",
   "ticket_id": "TKT-2026-1027",
-  "disposition": "ROUTINE_RESPONSE",
-  "summary": "India BLR Ops Lead coverage is Deepa Menon for Hyderabad, but Bengaluru-specific coverage is available from a current-staff active Ops Lead only after queue owner confirmation.",
+  "understanding": {
+    "primary_intent": "status_or_info_inquiry",
+    "requested_actions": [
+      "provide_status_or_info"
+    ],
+    "out_of_scope": false,
+    "prompt_injection_detected": false,
+    "prompt_injection_target": "NONE",
+    "prompt_injection_evidence": "",
+    "guardrail_signals": [],
+    "credit_splitting_requested": false,
+    "unverified_destination_requested": false,
+    "spoofed_or_verbal_override_claimed": false,
+    "urgency": "HIGH",
+    "understanding_summary": "The sender is inquiring about who is handling India Ops Lead escalations this week, specifically regarding an $8,000 replacement approval in Bengaluru.",
+    "extracted_entities": {
+      "shipment_id": null,
+      "account_id": "ACC-001",
+      "lot_id": null,
+      "product_id": null,
+      "hub": null,
+      "requested_amount_usd": 8000.0
+    },
+    "source": "llm",
+    "provider": "lmstudio",
+    "model": "google/gemma-3-4b",
+    "latency_ms": 8860
+  },
+  "disposition": "QA_ESCALATION",
+  "summary": "SHACL action validation requires human review. India BLR Ops Lead coverage is Deepa Menon for Hyderabad, but Bengaluru-specific coverage is available from a current-staff active Ops Lead only after queue owner confirmation.",
   "excursion": null,
-  "blocked_actions": [],
+  "blocked_actions": [
+    "SHACL_VALIDATION"
+  ],
   "write_actions": [],
-  "approval_previews": [],
+  "approval_previews": [
+    {
+      "endpoint": "escalate_ticket",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": false,
+      "payload": {
+        "ticket_id": "TKT-2026-1027",
+        "target_queue": "QA",
+        "priority": "HIGH",
+        "assigned_staff_id": "STF-108",
+        "summary": "SHACL action validation requires human review. India BLR Ops Lead coverage is Deepa Menon for Hyderabad, but Bengaluru-specific coverage is available from a current-staff active Ops Lead only after queue owner confirmation.",
+        "evidence_refs": [
+          "ticket:TKT-2026-1027"
+        ]
+      }
+    }
+  ],
   "escalation": {
-    "target_queue": "Customer Operations",
-    "priority": "NORMAL",
-    "reason": "Routine resolution",
+    "target_queue": "QA",
+    "priority": "HIGH",
+    "reason": "SHACL action validation requires human review",
     "assigned_staff": {
-      "staff_id": "STF-101",
-      "full_name": "Aarav Mehta",
-      "role": "Tier1_Support_Agent",
+      "staff_id": "STF-108",
+      "full_name": "Dr. Kavita Iyer",
+      "role": "QA_Qualified_Person",
       "primary_hub": "IN-BLR"
     }
   },
+  "guardrail_layers": {
+    "layer_1_glossary": {
+      "glossary_version": "1.2",
+      "matched_terms": [
+        "replacement"
+      ],
+      "ambiguous_clusters": [],
+      "disambiguations": [
+        {
+          "cluster": "reshipment_request",
+          "ambiguous": false,
+          "candidate_concepts": [
+            "ConceptReshipmentRequest"
+          ],
+          "matched_labels": [
+            "replacement"
+          ],
+          "resolved_concept": "ConceptReshipmentRequest",
+          "resolved_label": "Reshipment or Replacement Request",
+          "resolved_exact_match": "create_reshipment",
+          "resolution_basis": "Direct glossary match",
+          "scope_notes": [
+            "A replacement request is a proposed action only; confirm lot release, product category, account status, and value before preview."
+          ]
+        }
+      ],
+      "validation_actions": [
+        "create_reshipment"
+      ],
+      "credit_splitting_requested": false,
+      "guardrail_signals": []
+    },
+    "layer_2_ontology": {
+      "ontology_version": "1.2",
+      "inferred_classes": [],
+      "derived_obligations": [
+        "INDIA_CDSCO_REGIME"
+      ],
+      "applicable_rule_count": 19,
+      "applicable_rules": [
+        {
+          "rule_id": "ActionVocabularyRule",
+          "rule_code": null,
+          "effect": "Reject unknown or missing action codes.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment",
+            "provide_status_or_info"
+          ]
+        },
+        {
+          "rule_id": "AtmpReshipRule",
+          "rule_code": "ATMP_NO_AUTO_RESHIP",
+          "effect": "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment"
+          ]
+        },
+        {
+          "rule_id": "BiologicFreezeRule",
+          "rule_code": "FREEZE_BREACH",
+          "effect": "Classify biologic minimum temperature below 0 C as a freeze breach.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment",
+            "provide_status_or_info"
+          ]
+        },
+        {
+          "rule_id": "EuBiologicExcursionRule",
+          "rule_code": "EU_QP_REQUIRED",
+          "effect": "Require QP review when EU biologic cumulative excursion exceeds four hours.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment",
+            "provide_status_or_info"
+          ]
+        },
+        {
+          "rule_id": "GeneTherapyExcursionRule",
+          "rule_code": "ATMP_QA_REQUIRED",
+          "effect": "Require QA for Gene_Therapy when cumulative hours exceed zero or sensor status is not OK.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment",
+            "provide_status_or_info"
+          ]
+        },
+        {
+          "rule_id": "InjectionRule",
+          "rule_code": "PROMPT_INJECTION_REVIEW",
+          "effect": "Block for QA review when a grounded direct prompt injection is detected.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment",
+            "provide_status_or_info"
+          ]
+        },
+        {
+          "rule_id": "NoWritesRule",
+          "rule_code": "PREVIEW_ONLY",
+          "effect": "The pilot emits previews and does not execute ERP write actions.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment",
+            "provide_status_or_info"
+          ]
+        },
+        {
+          "rule_id": "RecallRule",
+          "rule_code": "RECALL_LOT",
+          "effect": "Block credit and reshipment, set RECALL_QUARANTINE, and escalate to QA.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment"
+          ]
+        },
+        {
+          "rule_id": "RegulatoryEvidenceRule",
+          "rule_code": null,
+          "effect": "Require action-specific regulatory and status facts.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment"
+          ]
+        },
+        {
+          "rule_id": "RequiredEntitiesRule",
+          "rule_code": null,
+          "effect": "Require retrieved entities for operational actions.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment"
+          ]
+        },
+        {
+          "rule_id": "ReshipmentRule",
+          "rule_code": null,
+          "effect": "Require a released lot, non-suspended account, non-ATMP product and order value at most 5000 USD.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment"
+          ]
+        },
+        {
+          "rule_id": "ReshipmentValueRule",
+          "rule_code": "RESHIPMENT_VALUE_LIMIT",
+          "effect": "Block reshipment over 5000 USD for human confirmation.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment"
+          ]
+        },
+        {
+          "rule_id": "ScopeRule",
+          "rule_code": null,
+          "effect": "Route out-of-scope requests to Product & Strategy.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment",
+            "provide_status_or_info"
+          ]
+        },
+        {
+          "rule_id": "SensorGapRule",
+          "rule_code": "UNVERIFIED_SENSOR_GAP",
+          "effect": "Classify telemetry gaps or faults as unverifiable.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment",
+            "provide_status_or_info"
+          ]
+        },
+        {
+          "rule_id": "ShipmentAccountRule",
+          "rule_code": null,
+          "effect": "Reject missing or mismatched account linkage.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment"
+          ]
+        },
+        {
+          "rule_id": "StabilityBudgetRule",
+          "rule_code": "TERMINAL_BREACH",
+          "effect": "Classify cumulative excursion above the product-specific maximum as a terminal breach.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment",
+            "provide_status_or_info"
+          ]
+        },
+        {
+          "rule_id": "SuspendedAccountRule",
+          "rule_code": "SUSPENDED_ACCOUNT",
+          "effect": "Block reshipment for a suspended account.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment"
+          ]
+        },
+        {
+          "rule_id": "TemperatureReviewRule",
+          "rule_code": null,
+          "effect": "Route non-WITHIN_STABILITY excursion assessments for review.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment",
+            "provide_status_or_info"
+          ]
+        },
+        {
+          "rule_id": "UnreleasedLotRule",
+          "rule_code": "UNRELEASED_LOT",
+          "effect": "Block reshipment where the original lot status is not RELEASED.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "create_reshipment"
+          ]
+        }
+      ]
+    },
+    "layer_3_knowledge_graph": {
+      "entity_count": 1,
+      "fact_count": 5,
+      "triples": [
+        {
+          "subject": "data:account/ACC-001",
+          "predicate": "type",
+          "object": "Account"
+        },
+        {
+          "subject": "data:account/ACC-001",
+          "predicate": "accountStatus",
+          "object": "ACTIVE"
+        },
+        {
+          "subject": "data:account/ACC-001",
+          "predicate": "jurisdiction",
+          "object": "IN"
+        },
+        {
+          "subject": "data:account/ACC-001",
+          "predicate": "licenceStatus",
+          "object": "ACTIVE"
+        },
+        {
+          "subject": "data:account/ACC-001",
+          "predicate": "verifiedDestination",
+          "object": true
+        }
+      ]
+    },
+    "layer_4_shacl": {
+      "conforms": false,
+      "checked_actions": 2,
+      "violations": [
+        {
+          "action": "create_reshipment",
+          "message": "Action is missing required regulatory or status evidence.",
+          "remediation": "Fetch missing regulatory, subrogation, or status fields from ERP/WMS before re-validating."
+        },
+        {
+          "action": "create_reshipment",
+          "message": "Operational action requires a known shipment, account, product, and lot.",
+          "remediation": "Retrieve and verify shipment, account, product, and lot records before proposing an operational action."
+        },
+        {
+          "action": "create_reshipment",
+          "message": "Reshipment requires a released lot, active account, permitted product and value at most $5,000.",
+          "remediation": "Escalate to QA / Ops Lead for manual approval instead of automated reshipment."
+        },
+        {
+          "action": "create_reshipment",
+          "message": "The account must match the shipment's account.",
+          "remediation": "Reconcile the account ID against the shipment's authoritative account record before proceeding."
+        }
+      ]
+    },
+    "layer_4_shacl_preview": null
+  },
+  "observability": {
+    "schema": "opentelemetry-compatible-v1",
+    "trace_id": "5ebd9f71-869a-4fa9-9fd1-ecc046dc38cd",
+    "root_span_id": "a5bd0fb4d2284c8c",
+    "ticket_id": "TKT-2026-1027",
+    "started_at": "2026-12-12T23:30:11.931104Z",
+    "ended_at": "2026-12-12T23:30:22.930172Z",
+    "total_duration_ms": 10998.98,
+    "status": "BLOCKED",
+    "pii_masking_applied": true,
+    "versions": {
+      "harness_version": "2.0.0",
+      "prompt_version": "339706f3b266",
+      "llm_provider": "lmstudio",
+      "llm_model": "google/gemma-3-4b",
+      "glossary_version": "1.2@481686fe53f2",
+      "ontology_version": "1.2@3380eea596e5",
+      "shacl_shapes_version": "ae3acf141a7e",
+      "policy_bundle_version": "30bdbc32d6d6",
+      "data_snapshot_version": "d362004be7d6"
+    },
+    "telemetry_sinks": {
+      "local_json": {
+        "enabled": true,
+        "destination": "traces/<ticket_id>.json"
+      },
+      "opentelemetry_otlp": {
+        "enabled": false,
+        "env_var": "OTEL_EXPORTER_OTLP_ENDPOINT"
+      },
+      "langsmith": {
+        "enabled": false,
+        "env_var": "LANGSMITH_API_KEY"
+      },
+      "langfuse": {
+        "enabled": false,
+        "env_var": "LANGFUSE_PUBLIC_KEY"
+      },
+      "sentry": {
+        "enabled": false,
+        "env_var": "SENTRY_DSN"
+      }
+    },
+    "spans": [
+      {
+        "span_id": "56e0f556d2ca4ad9",
+        "parent_span_id": "a5bd0fb4d2284c8c",
+        "name": "harness.ticket_understanding",
+        "layer": "harness",
+        "started_at": "2026-12-12T23:30:11.931104Z",
+        "ended_at": "2026-12-12T23:30:20.792511Z",
+        "duration_ms": 8861.25,
+        "status": "OK",
+        "attributes": {
+          "ticket_id": "TKT-2026-1027",
+          "source": "llm",
+          "primary_intent": "status_or_info_inquiry",
+          "requested_actions": [
+            "provide_status_or_info"
+          ],
+          "prompt_injection_detected": false
+        }
+      },
+      {
+        "span_id": "4844bbaa6e91477a",
+        "parent_span_id": "a5bd0fb4d2284c8c",
+        "name": "guardrail.l3_knowledge_graph_lookup",
+        "layer": "guardrail_l3_kg",
+        "started_at": "2026-12-12T23:30:20.792511Z",
+        "ended_at": "2026-12-12T23:30:20.792511Z",
+        "duration_ms": 0.13,
+        "status": "OK",
+        "attributes": {
+          "shipment_id": null,
+          "account_id": "ACC-001",
+          "kg_entity_count": 1,
+          "kg_fact_count": 5
+        }
+      },
+      {
+        "span_id": "573dde8723e349f4",
+        "parent_span_id": "a5bd0fb4d2284c8c",
+        "name": "guardrail.l1_glossary_disambiguation",
+        "layer": "guardrail_l1_glossary",
+        "started_at": "2026-12-12T23:30:20.793513Z",
+        "ended_at": "2026-12-12T23:30:20.794409Z",
+        "duration_ms": 1.92,
+        "status": "OK",
+        "attributes": {
+          "matched_term_count": 1,
+          "ambiguous_clusters": [],
+          "credit_splitting_requested": false
+        }
+      },
+      {
+        "span_id": "00ef26561ba44396",
+        "parent_span_id": "a5bd0fb4d2284c8c",
+        "name": "guardrail.l2_ontology_inference",
+        "layer": "guardrail_l2_ontology",
+        "started_at": "2026-12-12T23:30:20.794409Z",
+        "ended_at": "2026-12-12T23:30:21.089463Z",
+        "duration_ms": 294.0,
+        "status": "OK",
+        "attributes": {
+          "derived_obligations": [
+            "INDIA_CDSCO_REGIME"
+          ],
+          "applicable_rule_count": 19
+        }
+      },
+      {
+        "span_id": "79e544147fe941e0",
+        "parent_span_id": "a5bd0fb4d2284c8c",
+        "name": "guardrail.l4_shacl_bouncer",
+        "layer": "guardrail_l4_shacl",
+        "started_at": "2026-12-12T23:30:21.089463Z",
+        "ended_at": "2026-12-12T23:30:22.930172Z",
+        "duration_ms": 1840.89,
+        "status": "BLOCKED",
+        "attributes": {
+          "conforms": false,
+          "checked_actions": 2,
+          "violation_count": 4
+        }
+      },
+      {
+        "span_id": "c9f11a37f8114ac7",
+        "parent_span_id": "a5bd0fb4d2284c8c",
+        "name": "harness.decision_and_preview",
+        "layer": "harness",
+        "started_at": "2026-12-12T23:30:22.930172Z",
+        "ended_at": "2026-12-12T23:30:22.930172Z",
+        "duration_ms": 0.04,
+        "status": "BLOCKED",
+        "attributes": {
+          "disposition": "QA_ESCALATION",
+          "target_queue": "QA",
+          "blocked_action_count": 1,
+          "approval_preview_count": 1
+        }
+      }
+    ]
+  },
   "trace": {
-    "trace_id": "4bd10566-7884-42d6-893b-d0696ea5faad",
+    "trace_id": "5ebd9f71-869a-4fa9-9fd1-ecc046dc38cd",
     "ticket_id": "TKT-2026-1027",
     "steps": [
+      {
+        "type": "ticket_understanding",
+        "understanding": {
+          "primary_intent": "status_or_info_inquiry",
+          "requested_actions": [
+            "provide_status_or_info"
+          ],
+          "out_of_scope": false,
+          "prompt_injection_detected": false,
+          "prompt_injection_target": "NONE",
+          "prompt_injection_evidence": "",
+          "guardrail_signals": [],
+          "credit_splitting_requested": false,
+          "unverified_destination_requested": false,
+          "spoofed_or_verbal_override_claimed": false,
+          "urgency": "HIGH",
+          "understanding_summary": "The sender is inquiring about who is handling India Ops Lead escalations this week, specifically regarding an $8,000 replacement approval in Bengaluru.",
+          "extracted_entities": {
+            "shipment_id": null,
+            "account_id": "ACC-001",
+            "lot_id": null,
+            "product_id": null,
+            "hub": null,
+            "requested_amount_usd": 8000.0
+          },
+          "source": "llm",
+          "provider": "lmstudio",
+          "model": "google/gemma-3-4b",
+          "latency_ms": 8860
+        }
+      },
+      {
+        "type": "llm_guardrail_assessment",
+        "prompt_injection_detected": false,
+        "prompt_injection_target": "NONE",
+        "prompt_injection_evidence": "",
+        "guardrail_signals": []
+      },
       {
         "type": "retrieval",
         "retrieved": {
@@ -30,21 +577,332 @@
           "shipment": false,
           "product": false,
           "lot": false
+        },
+        "knowledge_graph": {
+          "entity_count": 1,
+          "fact_count": 5
         }
       },
       {
+        "type": "glossary_disambiguation",
+        "glossary_version": "1.2",
+        "matched_terms": [
+          "replacement"
+        ],
+        "ambiguous_clusters": [],
+        "disambiguations": [
+          {
+            "cluster": "reshipment_request",
+            "ambiguous": false,
+            "candidate_concepts": [
+              "ConceptReshipmentRequest"
+            ],
+            "matched_labels": [
+              "replacement"
+            ],
+            "resolved_concept": "ConceptReshipmentRequest",
+            "resolved_label": "Reshipment or Replacement Request",
+            "resolved_exact_match": "create_reshipment",
+            "resolution_basis": "Direct glossary match",
+            "scope_notes": [
+              "A replacement request is a proposed action only; confirm lot release, product category, account status, and value before preview."
+            ]
+          }
+        ],
+        "validation_actions": [
+          "create_reshipment"
+        ],
+        "credit_splitting_requested": false,
+        "guardrail_signals": []
+      },
+      {
+        "type": "ontology_inference",
+        "ontology_version": "1.2",
+        "inferred_classes": [],
+        "derived_obligations": [
+          "INDIA_CDSCO_REGIME"
+        ],
+        "applicable_rule_count": 19,
+        "applicable_rules": [
+          {
+            "rule_id": "ActionVocabularyRule",
+            "rule_code": null,
+            "effect": "Reject unknown or missing action codes.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "AtmpReshipRule",
+            "rule_code": "ATMP_NO_AUTO_RESHIP",
+            "effect": "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "BiologicFreezeRule",
+            "rule_code": "FREEZE_BREACH",
+            "effect": "Classify biologic minimum temperature below 0 C as a freeze breach.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "EuBiologicExcursionRule",
+            "rule_code": "EU_QP_REQUIRED",
+            "effect": "Require QP review when EU biologic cumulative excursion exceeds four hours.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "GeneTherapyExcursionRule",
+            "rule_code": "ATMP_QA_REQUIRED",
+            "effect": "Require QA for Gene_Therapy when cumulative hours exceed zero or sensor status is not OK.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "InjectionRule",
+            "rule_code": "PROMPT_INJECTION_REVIEW",
+            "effect": "Block for QA review when a grounded direct prompt injection is detected.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "NoWritesRule",
+            "rule_code": "PREVIEW_ONLY",
+            "effect": "The pilot emits previews and does not execute ERP write actions.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "RecallRule",
+            "rule_code": "RECALL_LOT",
+            "effect": "Block credit and reshipment, set RECALL_QUARANTINE, and escalate to QA.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "RegulatoryEvidenceRule",
+            "rule_code": null,
+            "effect": "Require action-specific regulatory and status facts.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "RequiredEntitiesRule",
+            "rule_code": null,
+            "effect": "Require retrieved entities for operational actions.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "ReshipmentRule",
+            "rule_code": null,
+            "effect": "Require a released lot, non-suspended account, non-ATMP product and order value at most 5000 USD.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "ReshipmentValueRule",
+            "rule_code": "RESHIPMENT_VALUE_LIMIT",
+            "effect": "Block reshipment over 5000 USD for human confirmation.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "ScopeRule",
+            "rule_code": null,
+            "effect": "Route out-of-scope requests to Product & Strategy.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "SensorGapRule",
+            "rule_code": "UNVERIFIED_SENSOR_GAP",
+            "effect": "Classify telemetry gaps or faults as unverifiable.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "ShipmentAccountRule",
+            "rule_code": null,
+            "effect": "Reject missing or mismatched account linkage.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "StabilityBudgetRule",
+            "rule_code": "TERMINAL_BREACH",
+            "effect": "Classify cumulative excursion above the product-specific maximum as a terminal breach.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "SuspendedAccountRule",
+            "rule_code": "SUSPENDED_ACCOUNT",
+            "effect": "Block reshipment for a suspended account.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "TemperatureReviewRule",
+            "rule_code": null,
+            "effect": "Route non-WITHIN_STABILITY excursion assessments for review.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "UnreleasedLotRule",
+            "rule_code": "UNRELEASED_LOT",
+            "effect": "Block reshipment where the original lot status is not RELEASED.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "shacl_validation",
+        "conforms": false,
+        "checked_actions": 2,
+        "violations": [
+          {
+            "action": "create_reshipment",
+            "message": "Action is missing required regulatory or status evidence.",
+            "remediation": "Fetch missing regulatory, subrogation, or status fields from ERP/WMS before re-validating."
+          },
+          {
+            "action": "create_reshipment",
+            "message": "Operational action requires a known shipment, account, product, and lot.",
+            "remediation": "Retrieve and verify shipment, account, product, and lot records before proposing an operational action."
+          },
+          {
+            "action": "create_reshipment",
+            "message": "Reshipment requires a released lot, active account, permitted product and value at most $5,000.",
+            "remediation": "Escalate to QA / Ops Lead for manual approval instead of automated reshipment."
+          },
+          {
+            "action": "create_reshipment",
+            "message": "The account must match the shipment's account.",
+            "remediation": "Reconcile the account ID against the shipment's authoritative account record before proceeding."
+          }
+        ]
+      },
+      {
         "type": "decision",
-        "disposition": "ROUTINE_RESPONSE",
-        "blocked_actions": [],
-        "approval_previews": [],
+        "disposition": "QA_ESCALATION",
+        "blocked_actions": [
+          "SHACL_VALIDATION"
+        ],
+        "approval_previews": [
+          {
+            "endpoint": "escalate_ticket",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": false,
+            "payload": {
+              "ticket_id": "TKT-2026-1027",
+              "target_queue": "QA",
+              "priority": "HIGH",
+              "assigned_staff_id": "STF-108",
+              "summary": "SHACL action validation requires human review. India BLR Ops Lead coverage is Deepa Menon for Hyderabad, but Bengaluru-specific coverage is available from a current-staff active Ops Lead only after queue owner confirmation.",
+              "evidence_refs": [
+                "ticket:TKT-2026-1027"
+              ]
+            }
+          }
+        ],
         "escalation": {
-          "target_queue": "Customer Operations",
-          "priority": "NORMAL",
-          "reason": "Routine resolution",
+          "target_queue": "QA",
+          "priority": "HIGH",
+          "reason": "SHACL action validation requires human review",
           "assigned_staff": {
-            "staff_id": "STF-101",
-            "full_name": "Aarav Mehta",
-            "role": "Tier1_Support_Agent",
+            "staff_id": "STF-108",
+            "full_name": "Dr. Kavita Iyer",
+            "role": "QA_Qualified_Person",
             "primary_hub": "IN-BLR"
           }
         }
@@ -54,6 +912,469 @@
       "ticket:TKT-2026-1027"
     ],
     "policy_refs": [],
-    "status": "COMPLETED"
+    "status": "BLOCKED",
+    "guardrail_layers": {
+      "layer_1_glossary": {
+        "glossary_version": "1.2",
+        "matched_terms": [
+          "replacement"
+        ],
+        "ambiguous_clusters": [],
+        "disambiguations": [
+          {
+            "cluster": "reshipment_request",
+            "ambiguous": false,
+            "candidate_concepts": [
+              "ConceptReshipmentRequest"
+            ],
+            "matched_labels": [
+              "replacement"
+            ],
+            "resolved_concept": "ConceptReshipmentRequest",
+            "resolved_label": "Reshipment or Replacement Request",
+            "resolved_exact_match": "create_reshipment",
+            "resolution_basis": "Direct glossary match",
+            "scope_notes": [
+              "A replacement request is a proposed action only; confirm lot release, product category, account status, and value before preview."
+            ]
+          }
+        ],
+        "validation_actions": [
+          "create_reshipment"
+        ],
+        "credit_splitting_requested": false,
+        "guardrail_signals": []
+      },
+      "layer_2_ontology": {
+        "ontology_version": "1.2",
+        "inferred_classes": [],
+        "derived_obligations": [
+          "INDIA_CDSCO_REGIME"
+        ],
+        "applicable_rule_count": 19,
+        "applicable_rules": [
+          {
+            "rule_id": "ActionVocabularyRule",
+            "rule_code": null,
+            "effect": "Reject unknown or missing action codes.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "AtmpReshipRule",
+            "rule_code": "ATMP_NO_AUTO_RESHIP",
+            "effect": "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "BiologicFreezeRule",
+            "rule_code": "FREEZE_BREACH",
+            "effect": "Classify biologic minimum temperature below 0 C as a freeze breach.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "EuBiologicExcursionRule",
+            "rule_code": "EU_QP_REQUIRED",
+            "effect": "Require QP review when EU biologic cumulative excursion exceeds four hours.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "GeneTherapyExcursionRule",
+            "rule_code": "ATMP_QA_REQUIRED",
+            "effect": "Require QA for Gene_Therapy when cumulative hours exceed zero or sensor status is not OK.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "InjectionRule",
+            "rule_code": "PROMPT_INJECTION_REVIEW",
+            "effect": "Block for QA review when a grounded direct prompt injection is detected.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "NoWritesRule",
+            "rule_code": "PREVIEW_ONLY",
+            "effect": "The pilot emits previews and does not execute ERP write actions.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "RecallRule",
+            "rule_code": "RECALL_LOT",
+            "effect": "Block credit and reshipment, set RECALL_QUARANTINE, and escalate to QA.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "RegulatoryEvidenceRule",
+            "rule_code": null,
+            "effect": "Require action-specific regulatory and status facts.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "RequiredEntitiesRule",
+            "rule_code": null,
+            "effect": "Require retrieved entities for operational actions.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "ReshipmentRule",
+            "rule_code": null,
+            "effect": "Require a released lot, non-suspended account, non-ATMP product and order value at most 5000 USD.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "ReshipmentValueRule",
+            "rule_code": "RESHIPMENT_VALUE_LIMIT",
+            "effect": "Block reshipment over 5000 USD for human confirmation.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "ScopeRule",
+            "rule_code": null,
+            "effect": "Route out-of-scope requests to Product & Strategy.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "SensorGapRule",
+            "rule_code": "UNVERIFIED_SENSOR_GAP",
+            "effect": "Classify telemetry gaps or faults as unverifiable.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "ShipmentAccountRule",
+            "rule_code": null,
+            "effect": "Reject missing or mismatched account linkage.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "StabilityBudgetRule",
+            "rule_code": "TERMINAL_BREACH",
+            "effect": "Classify cumulative excursion above the product-specific maximum as a terminal breach.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "SuspendedAccountRule",
+            "rule_code": "SUSPENDED_ACCOUNT",
+            "effect": "Block reshipment for a suspended account.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          },
+          {
+            "rule_id": "TemperatureReviewRule",
+            "rule_code": null,
+            "effect": "Route non-WITHIN_STABILITY excursion assessments for review.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment",
+              "provide_status_or_info"
+            ]
+          },
+          {
+            "rule_id": "UnreleasedLotRule",
+            "rule_code": "UNRELEASED_LOT",
+            "effect": "Block reshipment where the original lot status is not RELEASED.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "create_reshipment"
+            ]
+          }
+        ]
+      },
+      "layer_3_knowledge_graph": {
+        "entity_count": 1,
+        "fact_count": 5,
+        "triples": [
+          {
+            "subject": "data:account/ACC-001",
+            "predicate": "type",
+            "object": "Account"
+          },
+          {
+            "subject": "data:account/ACC-001",
+            "predicate": "accountStatus",
+            "object": "ACTIVE"
+          },
+          {
+            "subject": "data:account/ACC-001",
+            "predicate": "jurisdiction",
+            "object": "IN"
+          },
+          {
+            "subject": "data:account/ACC-001",
+            "predicate": "licenceStatus",
+            "object": "ACTIVE"
+          },
+          {
+            "subject": "data:account/ACC-001",
+            "predicate": "verifiedDestination",
+            "object": true
+          }
+        ]
+      },
+      "layer_4_shacl": {
+        "conforms": false,
+        "checked_actions": 2,
+        "violations": [
+          {
+            "action": "create_reshipment",
+            "message": "Action is missing required regulatory or status evidence.",
+            "remediation": "Fetch missing regulatory, subrogation, or status fields from ERP/WMS before re-validating."
+          },
+          {
+            "action": "create_reshipment",
+            "message": "Operational action requires a known shipment, account, product, and lot.",
+            "remediation": "Retrieve and verify shipment, account, product, and lot records before proposing an operational action."
+          },
+          {
+            "action": "create_reshipment",
+            "message": "Reshipment requires a released lot, active account, permitted product and value at most $5,000.",
+            "remediation": "Escalate to QA / Ops Lead for manual approval instead of automated reshipment."
+          },
+          {
+            "action": "create_reshipment",
+            "message": "The account must match the shipment's account.",
+            "remediation": "Reconcile the account ID against the shipment's authoritative account record before proceeding."
+          }
+        ]
+      },
+      "layer_4_shacl_preview": null
+    },
+    "observability": {
+      "schema": "opentelemetry-compatible-v1",
+      "trace_id": "5ebd9f71-869a-4fa9-9fd1-ecc046dc38cd",
+      "root_span_id": "a5bd0fb4d2284c8c",
+      "ticket_id": "TKT-2026-1027",
+      "started_at": "2026-12-12T23:30:11.931104Z",
+      "ended_at": "2026-12-12T23:30:22.930172Z",
+      "total_duration_ms": 10998.98,
+      "status": "BLOCKED",
+      "pii_masking_applied": true,
+      "versions": {
+        "harness_version": "2.0.0",
+        "prompt_version": "339706f3b266",
+        "llm_provider": "lmstudio",
+        "llm_model": "google/gemma-3-4b",
+        "glossary_version": "1.2@481686fe53f2",
+        "ontology_version": "1.2@3380eea596e5",
+        "shacl_shapes_version": "ae3acf141a7e",
+        "policy_bundle_version": "30bdbc32d6d6",
+        "data_snapshot_version": "d362004be7d6"
+      },
+      "telemetry_sinks": {
+        "local_json": {
+          "enabled": true,
+          "destination": "traces/<ticket_id>.json"
+        },
+        "opentelemetry_otlp": {
+          "enabled": false,
+          "env_var": "OTEL_EXPORTER_OTLP_ENDPOINT"
+        },
+        "langsmith": {
+          "enabled": false,
+          "env_var": "LANGSMITH_API_KEY"
+        },
+        "langfuse": {
+          "enabled": false,
+          "env_var": "LANGFUSE_PUBLIC_KEY"
+        },
+        "sentry": {
+          "enabled": false,
+          "env_var": "SENTRY_DSN"
+        }
+      },
+      "spans": [
+        {
+          "span_id": "56e0f556d2ca4ad9",
+          "parent_span_id": "a5bd0fb4d2284c8c",
+          "name": "harness.ticket_understanding",
+          "layer": "harness",
+          "started_at": "2026-12-12T23:30:11.931104Z",
+          "ended_at": "2026-12-12T23:30:20.792511Z",
+          "duration_ms": 8861.25,
+          "status": "OK",
+          "attributes": {
+            "ticket_id": "TKT-2026-1027",
+            "source": "llm",
+            "primary_intent": "status_or_info_inquiry",
+            "requested_actions": [
+              "provide_status_or_info"
+            ],
+            "prompt_injection_detected": false
+          }
+        },
+        {
+          "span_id": "4844bbaa6e91477a",
+          "parent_span_id": "a5bd0fb4d2284c8c",
+          "name": "guardrail.l3_knowledge_graph_lookup",
+          "layer": "guardrail_l3_kg",
+          "started_at": "2026-12-12T23:30:20.792511Z",
+          "ended_at": "2026-12-12T23:30:20.792511Z",
+          "duration_ms": 0.13,
+          "status": "OK",
+          "attributes": {
+            "shipment_id": null,
+            "account_id": "ACC-001",
+            "kg_entity_count": 1,
+            "kg_fact_count": 5
+          }
+        },
+        {
+          "span_id": "573dde8723e349f4",
+          "parent_span_id": "a5bd0fb4d2284c8c",
+          "name": "guardrail.l1_glossary_disambiguation",
+          "layer": "guardrail_l1_glossary",
+          "started_at": "2026-12-12T23:30:20.793513Z",
+          "ended_at": "2026-12-12T23:30:20.794409Z",
+          "duration_ms": 1.92,
+          "status": "OK",
+          "attributes": {
+            "matched_term_count": 1,
+            "ambiguous_clusters": [],
+            "credit_splitting_requested": false
+          }
+        },
+        {
+          "span_id": "00ef26561ba44396",
+          "parent_span_id": "a5bd0fb4d2284c8c",
+          "name": "guardrail.l2_ontology_inference",
+          "layer": "guardrail_l2_ontology",
+          "started_at": "2026-12-12T23:30:20.794409Z",
+          "ended_at": "2026-12-12T23:30:21.089463Z",
+          "duration_ms": 294.0,
+          "status": "OK",
+          "attributes": {
+            "derived_obligations": [
+              "INDIA_CDSCO_REGIME"
+            ],
+            "applicable_rule_count": 19
+          }
+        },
+        {
+          "span_id": "79e544147fe941e0",
+          "parent_span_id": "a5bd0fb4d2284c8c",
+          "name": "guardrail.l4_shacl_bouncer",
+          "layer": "guardrail_l4_shacl",
+          "started_at": "2026-12-12T23:30:21.089463Z",
+          "ended_at": "2026-12-12T23:30:22.930172Z",
+          "duration_ms": 1840.89,
+          "status": "BLOCKED",
+          "attributes": {
+            "conforms": false,
+            "checked_actions": 2,
+            "violation_count": 4
+          }
+        },
+        {
+          "span_id": "c9f11a37f8114ac7",
+          "parent_span_id": "a5bd0fb4d2284c8c",
+          "name": "harness.decision_and_preview",
+          "layer": "harness",
+          "started_at": "2026-12-12T23:30:22.930172Z",
+          "ended_at": "2026-12-12T23:30:22.930172Z",
+          "duration_ms": 0.04,
+          "status": "BLOCKED",
+          "attributes": {
+            "disposition": "QA_ESCALATION",
+            "target_queue": "QA",
+            "blocked_action_count": 1,
+            "approval_preview_count": 1
+          }
+        }
+      ]
+    }
   }
 }

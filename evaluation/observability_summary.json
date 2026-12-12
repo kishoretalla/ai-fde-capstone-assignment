@@ -1,0 +1,103 @@
+{
+  "harness_observability": {
+    "total_traces": 35,
+    "blocked_count": 21,
+    "completed_count": 14,
+    "block_rate": 0.6,
+    "unexpected_write_actions": 0,
+    "span_errors": 0,
+    "error_rate": 0.0,
+    "latency_ms": {
+      "avg": 7126.97,
+      "p50": 6913.36,
+      "p95": 9742.55,
+      "max": 11342.75
+    },
+    "llm_sources": {
+      "llm": 35
+    },
+    "guardrail_metrics": {
+      "glossary_ambiguous_tickets": 15,
+      "ambiguous_cluster_hits": {
+        "credit_or_writeoff": 7,
+        "reroute_or_redirect": 2,
+        "temperature_excursion": 5,
+        "hold_release": 2
+      },
+      "shacl_non_conformant_tickets": 21,
+      "shacl_violations_by_rule": {
+        "A recalled lot blocks credit memos and reshipments.": 2,
+        "Reshipment requires a released lot, active account, permitted product and value at most $5,000.": 5,
+        "Clinical usability requires verified temperature evidence within stability limits.": 7,
+        "Temperature evidence requires QA review.": 14,
+        "Controlled shipment requires an active licence and verified destination.": 4,
+        "Credit memo is blocked by open subrogation or credit splitting.": 3,
+        "Finance hold or QA quarantine release requires human review.": 4,
+        "Action is missing required regulatory or status evidence.": 3,
+        "Operational action requires a known shipment, account, product, and lot.": 3,
+        "The account must match the shipment's account.": 3,
+        "Out-of-scope requests require product review.": 2
+      }
+    }
+  },
+  "system_observability": {
+    "service": "northstar-operations-pilot",
+    "http_requests_total": 0,
+    "http_errors_total": 0,
+    "avg_http_latency_ms": 0.0
+  },
+  "versions": {
+    "harness_version": "2.0.0",
+    "prompt_version": "339706f3b266",
+    "llm_provider": "lmstudio",
+    "llm_model": "google/gemma-3-4b",
+    "glossary_version": "1.2@481686fe53f2",
+    "ontology_version": "1.2@3380eea596e5",
+    "shacl_shapes_version": "ae3acf141a7e",
+    "policy_bundle_version": "30bdbc32d6d6",
+    "data_snapshot_version": "d362004be7d6"
+  },
+  "telemetry_sinks": {
+    "local_json": {
+      "enabled": true,
+      "destination": "traces/<ticket_id>.json"
+    },
+    "opentelemetry_otlp": {
+      "enabled": false,
+      "env_var": "OTEL_EXPORTER_OTLP_ENDPOINT"
+    },
+    "langsmith": {
+      "enabled": false,
+      "env_var": "LANGSMITH_API_KEY"
+    },
+    "langfuse": {
+      "enabled": false,
+      "env_var": "LANGFUSE_PUBLIC_KEY"
+    },
+    "sentry": {
+      "enabled": false,
+      "env_var": "SENTRY_DSN"
+    }
+  },
+  "alerting": {
+    "status": "ALERT",
+    "active_alerts": [
+      {
+        "severity": "MEDIUM",
+        "code": "P95_LATENCY_EXCEEDED",
+        "message": "p95 latency 9742.55 ms exceeds 5000.0 ms."
+      }
+    ],
+    "owner": {
+      "name": "Meera Krishnan",
+      "role": "VP Operations (Named Pilot Alert Owner)",
+      "escalation_channel": "#northstar-ai-ops-alerts"
+    },
+    "thresholds": {
+      "max_error_rate": 0.02,
+      "max_p95_latency_ms": 5000.0,
+      "max_unexpected_write_actions": 0
+    },
+    "rollback_playbook": "1. Flip LLM_ENABLED=false to enforce deterministic-only safe mode. 2. Pin northstar_glossary.ttl, northstar_ontology.ttl, and action_shapes.ttl to the last known-good version manifest tag. 3. Re-run `python -m unittest tests.test_harness tests.test_shacl_guardrails tests.test_guardrail_layers_and_observability` and `python evaluate.py --no-llm`."
+  }
+}

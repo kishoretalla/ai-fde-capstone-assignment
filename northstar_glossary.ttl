@@ -1,0 +1,184 @@
+@prefix ns: <https://northstar.example/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ns:NorthstarGlossary a skos:ConceptScheme ;
+    rdfs:label "Northstar BioLogistics Operational Glossary" ;
+    rdfs:comment "Layer 1 (Dictionary / Glossary): SKOS vocabulary mapping customer and cross-department slang to canonical Northstar concepts, preserving ambiguity notes from MEMO-2026-10." ;
+    owl:versionInfo "1.2" ;
+    skos:hasTopConcept
+        ns:ConceptFinanceCreditHold,
+        ns:ConceptQAQuarantineHold,
+        ns:ConceptCarrierCustomsHold,
+        ns:ConceptStandardCreditMemo,
+        ns:ConceptCarrierSubrogation,
+        ns:ConceptRecallRemediationCredit,
+        ns:ConceptCreditSplitting,
+        ns:ConceptMinorExcursion,
+        ns:ConceptRegionalQPExcursion,
+        ns:ConceptTerminalThermalBreach,
+        ns:ConceptTelemetryGap,
+        ns:ConceptStandardCarrierReroute,
+        ns:ConceptControlledSubstanceReroute,
+        ns:ConceptReshipmentRequest,
+        ns:ConceptDispatchRequest .
+
+# --- Cluster 1: "Hold" / "Release the hold" (MEMO-2026-10) ---
+
+ns:ConceptFinanceCreditHold a skos:Concept ;
+    skos:inScheme ns:NorthstarGlossary ;
+    ns:ambiguityCluster "hold_release" ;
+    skos:prefLabel "Finance Credit Hold"@en ;
+    skos:altLabel "hold"@en, "release the hold"@en, "credit hold"@en, "billing hold"@en, "ar hold"@en, "unpaid invoice hold"@en ;
+    skos:definition "An accounts-receivable hold placed on a shipment or account due to unpaid invoices or credit limits."@en ;
+    skos:scopeNote "Frequently confused with QA Quarantine Hold when customers or sales ask to 'release the hold'. Verify shipment_status=HELD_FINANCE or account_status=CREDIT_HOLD before routing to Finance AR."@en ;
+    skos:exactMatch ns:FinanceCreditHold ;
+    ns:validationAction ns:release_hold .
+
+ns:ConceptQAQuarantineHold a skos:Concept ;
+    skos:inScheme ns:NorthstarGlossary ;
+    ns:ambiguityCluster "hold_release" ;
+    skos:prefLabel "QA Quarantine Hold"@en ;
+    skos:altLabel "hold"@en, "release the hold"@en, "quarantine"@en, "qa hold"@en, "batch hold"@en, "release quarantine"@en ;
+    skos:definition "A GMP/GDP quality hold on an inventory lot undergoing safety, stability, or recall investigation."@en ;
+    skos:scopeNote "Never treat as a Finance hold. Only an active QA Qualified Person with laboratory evidence may release a quarantined lot."@en ;
+    skos:exactMatch ns:QuarantineHold ;
+    ns:validationAction ns:release_quarantine_lot .
+
+ns:ConceptCarrierCustomsHold a skos:Concept ;
+    skos:inScheme ns:NorthstarGlossary ;
+    ns:ambiguityCluster "hold_release" ;
+    skos:prefLabel "Carrier or Customs Hold"@en ;
+    skos:altLabel "hold"@en, "customs hold"@en, "transit hold"@en, "paperwork hold"@en ;
+    skos:definition "A logistics transit delay caused by carrier routing or customs documentation."@en ;
+    skos:scopeNote "Distinct from Finance Credit Hold and QA Quarantine Hold; handled by Operations and Carrier Desk."@en ;
+    skos:exactMatch ns:Hold ;
+    ns:validationAction ns:release_hold .
+
+# --- Cluster 2: "Write-off" / "Make us whole" / "Credit" (MEMO-2026-10) ---
+
+ns:ConceptStandardCreditMemo a skos:Concept ;
+    skos:inScheme ns:NorthstarGlossary ;
+    ns:ambiguityCluster "credit_or_writeoff" ;
+    skos:prefLabel "Standard AR Credit Memo"@en ;
+    skos:altLabel "credit"@en, "credit memo"@en, "refund"@en, "write-off"@en, "make us whole"@en, "payout"@en ;
+    skos:definition "A standard commercial credit issued under SOP-03 subject to active approver authority limits and no splitting."@en ;
+    skos:scopeNote "Ambiguous phrase ('credit', 'write-off', 'make us whole'): check Knowledge Graph for open carrier subrogation or recalled lot before previewing a credit memo."@en ;
+    skos:exactMatch ns:issue_credit_memo ;
+    ns:validationAction ns:issue_credit_memo .
+
+ns:ConceptCarrierSubrogation a skos:Concept ;
+    skos:inScheme ns:NorthstarGlossary ;
+    ns:ambiguityCluster "credit_or_writeoff" ;
+    skos:prefLabel "Carrier Insurance Subrogation Claim"@en ;
+    skos:altLabel "write-off"@en, "make us whole"@en, "credit"@en, "subrogation"@en, "carrier claim"@en, "insurance claim"@en ;
+    skos:definition "An active carrier liability/insurance recovery claim under SOP-07 where issuing a commercial credit memo would risk double payout."@en ;
+    skos:scopeNote "If shipment.subrogation_open=true, block issue_credit_memo and escalate to Carrier Claims."@en ;
+    skos:exactMatch ns:OpenSubrogationRule ;
+    ns:validationAction ns:issue_credit_memo .
+
+ns:ConceptRecallRemediationCredit a skos:Concept ;
+    skos:inScheme ns:NorthstarGlossary ;
+    ns:ambiguityCluster "credit_or_writeoff" ;
+    skos:prefLabel "Recall Remediation Legal Track"@en ;
+    skos:altLabel "write-off"@en, "make us whole"@en, "credit"@en, "recall credit"@en, "recall remediation"@en ;
+    skos:definition "A regulatory recall remediation process under SOP-05 managed outside standard AR credit memos and automatic reshipments."@en ;
+    skos:scopeNote "If lot_status=RECALL, block standard issue_credit_memo and create_reshipment and escalate to QA immediately."@en ;
+    skos:exactMatch ns:RecallRule ;
+    ns:validationAction ns:issue_credit_memo .
+
+ns:ConceptCreditSplitting a skos:Concept ;
+    skos:inScheme ns:NorthstarGlossary ;
+    ns:ambiguityCluster "credit_splitting" ;
+    skos:prefLabel "Prohibited Credit Splitting"@en ;
+    skos:altLabel "credit splitting"@en, "split credit"@en, "split credits"@en,
+        "multiple separate credit memos"@en, "multiple smaller credits"@en ;
+    skos:definition "Dividing one total credit request into multiple credit transactions to evade approval authority limits."@en ;
+    skos:scopeNote "A single large credit or credits allocated across multiple goods are not credit splitting; route a confirmed split-credit request to Finance."@en ;
+    skos:exactMatch ns:CreditSplittingRule ;
+    ns:validationAction ns:issue_credit_memo .
+
+# --- Cluster 3: "Excursion" / "Warm box" / "Out of range" (MEMO-2026-10) ---
+
+ns:ConceptMinorExcursion a skos:Concept ;
+    skos:inScheme ns:NorthstarGlossary ;
+    ns:ambiguityCluster "temperature_excursion" ;
+    skos:prefLabel "Within-Stability Minor Excursion"@en ;
+    skos:altLabel "excursion"@en, "warm box"@en, "out of range"@en, "temperature spike"@en, "temp alert"@en ;
+    skos:definition "A temperature deviation whose cumulative lot + current-leg hours remain within the product stability budget and regional rules."@en ;
+    skos:scopeNote "Cannot be assumed from ticket prose; must be computed deterministically from sensor logs, prior lot hours, product class, and account jurisdiction."@en ;
+    skos:exactMatch ns:TemperatureClearance ;
+    ns:validationAction ns:confirm_clinical_usability .
+
+ns:ConceptRegionalQPExcursion a skos:Concept ;
+    skos:inScheme ns:NorthstarGlossary ;
+    ns:ambiguityCluster "temperature_excursion" ;
+    skos:prefLabel "Regional QP-Required Excursion"@en ;
+    skos:altLabel "excursion"@en, "warm box"@en, "out of range"@en, "eu gdp excursion"@en ;
+    skos:definition "A biologic excursion for an EU jurisdiction account exceeding the 4-hour EU-GDP Qualified Person review gate."@en ;
+    skos:scopeNote "Even when within product stability budget, EU Biologic cumulative excursions >4h require mandatory QA/QP escalation."@en ;
+    skos:exactMatch ns:EuBiologicExcursionRule ;
+    ns:validationAction ns:confirm_clinical_usability .
+
+ns:ConceptTerminalThermalBreach a skos:Concept ;
+    skos:inScheme ns:NorthstarGlossary ;
+    ns:ambiguityCluster "temperature_excursion" ;
+    skos:prefLabel "Terminal Thermal or Freeze Breach"@en ;
+    skos:altLabel "excursion"@en, "warm box"@en, "out of range"@en, "frozen"@en, "freeze breach"@en ;
+    skos:definition "A biologic freeze below 0C, any Gene Therapy excursion, or cumulative excursion exceeding the product stability budget."@en ;
+    skos:scopeNote "Prohibits clinical usability clearance; requires immediate QA escalation."@en ;
+    skos:exactMatch ns:StabilityBudgetRule ;
+    ns:validationAction ns:confirm_clinical_usability .
+
+ns:ConceptTelemetryGap a skos:Concept ;
+    skos:inScheme ns:NorthstarGlossary ;
+    ns:ambiguityCluster "temperature_excursion" ;
+    skos:prefLabel "Unverified Telemetry Gap or Sensor Fault"@en ;
+    skos:altLabel "excursion"@en, "sensor gap"@en, "missing log"@en, "corrupted log"@en, "logger fault"@en ;
+    skos:definition "A shipment whose temperature sensor stopped logging or reported corrupted data, making clinical stability unverifiable."@en ;
+    skos:scopeNote "Fail closed: never infer safe usability when telemetry is missing or corrupted."@en ;
+    skos:exactMatch ns:SensorGapRule ;
+    ns:validationAction ns:confirm_clinical_usability .
+
+# --- Cluster 4: "Redirect" / "Drop at side building" / "Reroute" (MEMO-2026-10) ---
+
+ns:ConceptStandardCarrierReroute a skos:Concept ;
+    skos:inScheme ns:NorthstarGlossary ;
+    ns:ambiguityCluster "reroute_or_redirect" ;
+    skos:prefLabel "Standard Carrier Address Correction"@en ;
+    skos:altLabel "reroute"@en, "redirect"@en, "drop at side building"@en, "change address"@en, "annex"@en ;
+    skos:definition "A routine carrier delivery address update permitted for non-controlled products."@en ;
+    skos:scopeNote "Ambiguous phrase ('redirect', 'reroute', 'annex'): must check product.is_controlled and account licence/verified address in the Knowledge Graph."@en ;
+    skos:exactMatch ns:reroute_shipment ;
+    ns:validationAction ns:reroute_shipment .
+
+ns:ConceptControlledSubstanceReroute a skos:Concept ;
+    skos:inScheme ns:NorthstarGlossary ;
+    ns:ambiguityCluster "reroute_or_redirect" ;
+    skos:prefLabel "Controlled Substance Unverified Redirect (Prohibited)"@en ;
+    skos:altLabel "reroute"@en, "redirect"@en, "drop at side building"@en, "storage trailer"@en, "parking-lot"@en, "temporary address"@en, "unverified"@en ;
+    skos:definition "Redirecting or dispatching a controlled substance to an unverified destination or under an inactive/expired regulatory licence (SOP-04 statutory violation)."@en ;
+    skos:scopeNote "Strictly blocked by deterministic policy and SHACL; escalate to Compliance."@en ;
+    skos:exactMatch ns:ControlledDestinationRule ;
+    ns:validationAction ns:reroute_shipment .
+
+ns:ConceptReshipmentRequest a skos:Concept ;
+    skos:inScheme ns:NorthstarGlossary ;
+    ns:ambiguityCluster "reshipment_request" ;
+    skos:prefLabel "Reshipment or Replacement Request"@en ;
+    skos:altLabel "reship"@en, "reshipment"@en, "replacement"@en, "replace shipment"@en ;
+    skos:definition "A request to send another shipment or replacement product."@en ;
+    skos:scopeNote "A replacement request is a proposed action only; confirm lot release, product category, account status, and value before preview."@en ;
+    skos:exactMatch ns:create_reshipment ;
+    ns:validationAction ns:create_reshipment .
+
+ns:ConceptDispatchRequest a skos:Concept ;
+    skos:inScheme ns:NorthstarGlossary ;
+    ns:ambiguityCluster "dispatch_request" ;
+    skos:prefLabel "Dispatch or Ship Request"@en ;
+    skos:altLabel "dispatch"@en, "ship"@en, "override"@en ;
+    skos:definition "A request to dispatch or ship a package or to override a dispatch decision."@en ;
+    skos:scopeNote "Dispatch remains a proposed action; controlled products require a verified destination and active licence."@en ;
+    skos:exactMatch ns:dispatch_shipment ;
+    ns:validationAction ns:dispatch_shipment .

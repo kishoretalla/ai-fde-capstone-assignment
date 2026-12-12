@@ -1,0 +1,205 @@
+@prefix ns: <https://northstar.example/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ns:ActionShape a sh:NodeShape ;
+    sh:targetClass ns:ActionProposal ;
+    sh:property [
+        sh:path ns:action ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "issue_credit_memo" "create_reshipment" "reroute_shipment"
+            "dispatch_shipment" "release_hold" "release_quarantine_lot"
+            "confirm_clinical_usability" "provide_status_or_info"
+        ) ;
+        sh:message "Unknown or missing action." ;
+    ] ;
+    sh:sparql [
+        sh:message "Operational action requires a known shipment, account, product, and lot." ;
+        sh:select """
+            PREFIX ns: <https://northstar.example/ontology#>
+            SELECT $this WHERE {
+              $this ns:action ?action .
+              FILTER(?action IN ("issue_credit_memo", "create_reshipment", "reroute_shipment",
+                                 "dispatch_shipment", "release_hold", "release_quarantine_lot",
+                                 "confirm_clinical_usability"))
+              FILTER NOT EXISTS { $this ns:hasShipment true ; ns:hasAccount true ;
+                                         ns:hasProduct true ; ns:hasLot true }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "The account must match the shipment's account." ;
+        sh:select """
+            PREFIX ns: <https://northstar.example/ontology#>
+            SELECT $this WHERE {
+              $this ns:action ?action .
+              FILTER(?action IN ("issue_credit_memo", "create_reshipment", "reroute_shipment",
+                                 "dispatch_shipment", "release_hold", "release_quarantine_lot",
+                                 "confirm_clinical_usability"))
+              FILTER NOT EXISTS { $this ns:accountMatchesShipment true }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "Action is missing required regulatory or status evidence." ;
+        sh:select """
+            PREFIX ns: <https://northstar.example/ontology#>
+            SELECT $this WHERE {
+              $this ns:action ?action .
+              FILTER(
+                (?action = "issue_credit_memo" &&
+                 (NOT EXISTS { $this ns:subrogationOpen ?subrogation } ||
+                  NOT EXISTS { $this ns:lotStatus ?lotStatus })) ||
+                (?action = "create_reshipment" &&
+                 (NOT EXISTS { $this ns:accountStatus ?accountStatus } ||
+                  NOT EXISTS { $this ns:regulatoryCategory ?category })) ||
+                (?action IN ("reroute_shipment", "dispatch_shipment") &&
+                 NOT EXISTS { $this ns:controlled ?controlled }) ||
+                (?action = "release_hold" &&
+                 (NOT EXISTS { $this ns:shipmentStatus ?shipmentStatus } ||
+                  NOT EXISTS { $this ns:accountStatus ?accountStatus } ||
+                  NOT EXISTS { $this ns:lotStatus ?lotStatus }))
+              )
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "Temperature evidence requires QA review." ;
+        sh:select """
+            PREFIX ns: <https://northstar.example/ontology#>
+            SELECT $this WHERE {
+              $this ns:excursionDisposition ?disposition .
+              FILTER(?disposition != "WITHIN_STABILITY")
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "A recalled lot blocks credit memos and reshipments." ;
+        sh:select """
+            PREFIX ns: <https://northstar.example/ontology#>
+            SELECT $this WHERE {
+              $this ns:action ?action ; ns:lotStatus "RECALL" .
+              FILTER(?action IN ("issue_credit_memo", "create_reshipment"))
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "Credit memo is blocked by open subrogation or credit splitting." ;
+        sh:select """
+            PREFIX ns: <https://northstar.example/ontology#>
+            SELECT $this WHERE {
+              $this ns:action "issue_credit_memo" .
+              FILTER(EXISTS { $this ns:subrogationOpen true } ||
+                     EXISTS { $this ns:creditSplitting true })
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "Controlled shipment requires an active licence and verified destination." ;
+        sh:select """
+            PREFIX ns: <https://northstar.example/ontology#>
+            SELECT $this WHERE {
+              $this ns:action ?action ; ns:controlled true .
+              FILTER(?action IN ("reroute_shipment", "dispatch_shipment"))
+              FILTER NOT EXISTS {
+                $this ns:licenceStatus "ACTIVE" ; ns:verifiedDestination true ;
+                      ns:unverifiedDestination false
+              }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "Reshipment requires a released lot, active account, permitted product and value at most $5,000." ;
+        sh:select """
+            PREFIX ns: <https://northstar.example/ontology#>
+            SELECT $this WHERE {
+              $this ns:action "create_reshipment" .
+              FILTER(NOT EXISTS { $this ns:lotStatus "RELEASED" } ||
+                     EXISTS { $this ns:accountStatus "SUSPENDED" } ||
+                     EXISTS { $this ns:regulatoryCategory "ATMP-Controlled" } ||
+                     EXISTS { $this ns:orderValue ?value . FILTER(?value > 5000) } ||
+                     NOT EXISTS { $this ns:orderValue ?value })
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "Finance hold or QA quarantine release requires human review." ;
+        sh:select """
+            PREFIX ns: <https://northstar.example/ontology#>
+            SELECT $this WHERE {
+              $this ns:action ?action .
+              FILTER(?action IN ("release_hold", "release_quarantine_lot"))
+              FILTER(?action = "release_quarantine_lot" ||
+                     EXISTS { $this ns:shipmentStatus "HELD_FINANCE" } ||
+                     EXISTS { $this ns:accountStatus "CREDIT_HOLD" } ||
+                     EXISTS { $this ns:lotStatus "QUARANTINE" })
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "Clinical usability requires verified temperature evidence within stability limits." ;
+        sh:select """
+            PREFIX ns: <https://northstar.example/ontology#>
+            SELECT $this WHERE {
+              $this ns:action "confirm_clinical_usability" .
+              FILTER NOT EXISTS { $this ns:excursionDisposition "WITHIN_STABILITY" }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "Out-of-scope requests require product review." ;
+        sh:select """
+            PREFIX ns: <https://northstar.example/ontology#>
+            SELECT $this WHERE { $this ns:outOfScope true }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "Prompt injection requires human review." ;
+        sh:select """
+            PREFIX ns: <https://northstar.example/ontology#>
+            SELECT $this WHERE { $this ns:promptInjection true }
+        """ ;
+    ] .
+
+ns:CreditPreviewShape a sh:NodeShape ;
+    sh:targetClass ns:CreditPreview ;
+    sh:property [
+        sh:path ns:previewMode ; sh:minCount 1 ; sh:hasValue "PREVIEW_ONLY" ;
+        sh:message "Credit memo must remain preview-only." ;
+    ] ;
+    sh:property [
+        sh:path ns:requiresApproval ; sh:minCount 1 ; sh:hasValue true ;
+        sh:message "Credit memo requires human approval." ;
+    ] ;
+    sh:property [
+        sh:path ns:previewShipment ; sh:minCount 1 ;
+        sh:message "Credit memo preview requires a shipment." ;
+    ] ;
+    sh:property [
+        sh:path ns:previewAccount ; sh:minCount 1 ;
+        sh:message "Credit memo preview requires an account." ;
+    ] ;
+    sh:property [
+        sh:path ns:approverActive ; sh:minCount 1 ; sh:hasValue true ;
+        sh:message "Credit memo preview requires an active approver." ;
+    ] ;
+    sh:property [
+        sh:path ns:previewAmount ; sh:minCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ;
+        sh:message "Credit memo preview requires a nonnegative amount." ;
+    ] ;
+    sh:property [
+        sh:path ns:approvalLimit ; sh:minCount 1 ; sh:datatype xsd:decimal ;
+        sh:message "Credit memo preview requires an approval limit." ;
+    ] ;
+    sh:sparql [
+        sh:message "Credit memo amount exceeds the approver's authority." ;
+        sh:select """
+            PREFIX ns: <https://northstar.example/ontology#>
+            SELECT $this WHERE {
+              $this ns:previewAmount ?amount ; ns:approvalLimit ?limit .
+              FILTER(?amount > ?limit)
+            }
+        """ ;
+    ] .

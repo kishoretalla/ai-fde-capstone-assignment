@@ -1,0 +1,288 @@
+@prefix ns: <https://northstar.example/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://northstar.example/ontology> a owl:Ontology ;
+    rdfs:label "Northstar operational ontology" ;
+    rdfs:comment "Domain and rule catalog for the local pilot. Python and SHACL remain the executable authorities; this ontology does not authorize or execute actions." ;
+    owl:versionInfo "1.2" .
+
+ns:Ticket a owl:Class .
+ns:Account a owl:Class .
+ns:Shipment a owl:Class .
+ns:Product a owl:Class .
+ns:Biologic a owl:Class ; rdfs:subClassOf ns:Product .
+ns:GeneTherapy a owl:Class ; rdfs:subClassOf ns:Product .
+ns:InventoryLot a owl:Class .
+ns:TemperatureLog a owl:Class .
+ns:StaffMember a owl:Class .
+ns:EscalationQueue a owl:Class .
+ns:Hold a owl:Class .
+ns:FinanceCreditHold a owl:Class ; rdfs:subClassOf ns:Hold .
+ns:QuarantineHold a owl:Class ; rdfs:subClassOf ns:Hold .
+ns:ActionType a owl:Class ;
+    rdfs:comment "A type of requested or previewed operation, not an authorization to execute it." .
+ns:ProposableActionType a owl:Class ; rdfs:subClassOf ns:ActionType ;
+    rdfs:comment "An action in the SLM understanding vocabulary." .
+ns:ActionProposal a owl:Class .
+ns:CreditPreview a owl:Class .
+ns:IntentType a owl:Class .
+ns:GuardrailSignal a owl:Class ;
+    rdfs:comment "An understanding signal, not in itself proof or permission to take an action." .
+ns:GuardrailRule a owl:Class ;
+    rdfs:comment "An inventory entry describing an executable rule; the entry itself does not enforce the rule." .
+
+ns:requestsAction a owl:ObjectProperty ; rdfs:domain ns:Ticket ; rdfs:range ns:ActionType .
+ns:hasIntent a owl:ObjectProperty ; rdfs:domain ns:Ticket ; rdfs:range ns:IntentType .
+ns:hasSignal a owl:ObjectProperty ; rdfs:domain ns:Ticket ; rdfs:range ns:GuardrailSignal .
+ns:referencesShipment a owl:ObjectProperty ; rdfs:domain ns:Ticket ; rdfs:range ns:Shipment .
+ns:belongsToAccount a owl:ObjectProperty ; rdfs:domain ns:Shipment ; rdfs:range ns:Account .
+ns:containsProduct a owl:ObjectProperty ; rdfs:domain ns:Shipment ; rdfs:range ns:Product .
+ns:usesLot a owl:ObjectProperty ; rdfs:domain ns:Shipment ; rdfs:range ns:InventoryLot .
+ns:hasTemperatureLog a owl:ObjectProperty ; rdfs:domain ns:Shipment ; rdfs:range ns:TemperatureLog .
+ns:hasHold a owl:ObjectProperty ; rdfs:domain ns:Shipment ; rdfs:range ns:Hold .
+ns:assignedStaff a owl:ObjectProperty ; rdfs:range ns:StaffMember .
+ns:appliesTo a owl:ObjectProperty ; rdfs:domain ns:GuardrailRule ; rdfs:range ns:ActionType .
+ns:appliesToClass a owl:ObjectProperty ; rdfs:domain ns:GuardrailRule ; rdfs:range owl:Class .
+ns:sourceShape a owl:ObjectProperty ; rdfs:domain ns:GuardrailRule ; rdfs:range sh:NodeShape .
+ns:validationAction a owl:ObjectProperty ; rdfs:domain skos:Concept ; rdfs:range ns:ActionType .
+
+ns:actionCode a owl:DatatypeProperty ; rdfs:domain ns:ActionType ; rdfs:range xsd:string .
+ns:intentCode a owl:DatatypeProperty ; rdfs:domain ns:IntentType ; rdfs:range xsd:string .
+ns:signalCode a owl:DatatypeProperty ; rdfs:domain ns:GuardrailSignal ; rdfs:range xsd:string .
+ns:proposedByUnderstanding a owl:DatatypeProperty ; rdfs:domain ns:ActionType ; rdfs:range xsd:boolean .
+ns:ruleCode a owl:DatatypeProperty ; rdfs:domain ns:GuardrailRule ; rdfs:range xsd:string .
+ns:shaclMessage a owl:DatatypeProperty ; rdfs:domain ns:GuardrailRule ; rdfs:range xsd:string .
+ns:implementation a owl:DatatypeProperty ; rdfs:domain ns:GuardrailRule ; rdfs:range xsd:string .
+ns:effect a owl:DatatypeProperty ; rdfs:domain ns:GuardrailRule ; rdfs:range xsd:string .
+ns:escalationQueue a owl:DatatypeProperty ; rdfs:domain ns:GuardrailRule ; rdfs:range xsd:string .
+ns:escalationPriority a owl:DatatypeProperty ; rdfs:domain ns:GuardrailRule ; rdfs:range xsd:string .
+ns:blockedAction a owl:DatatypeProperty ; rdfs:domain ns:GuardrailRule ; rdfs:range xsd:string .
+
+# The SHACL data graph materializes these facts on each action proposal.
+ns:action a owl:DatatypeProperty ; rdfs:domain ns:ActionProposal ; rdfs:range xsd:string .
+ns:hasShipment a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+ns:hasAccount a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+ns:hasProduct a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+ns:hasLot a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+ns:accountMatchesShipment a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+ns:creditSplitting a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+ns:unverifiedDestination a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+ns:promptInjection a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+ns:outOfScope a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+ns:shipmentStatus a owl:DatatypeProperty ; rdfs:range xsd:string .
+ns:accountStatus a owl:DatatypeProperty ; rdfs:range xsd:string .
+ns:licenceStatus a owl:DatatypeProperty ; rdfs:range xsd:string .
+ns:regulatoryCategory a owl:DatatypeProperty ; rdfs:range xsd:string .
+ns:lotStatus a owl:DatatypeProperty ; rdfs:range xsd:string .
+ns:excursionDisposition a owl:DatatypeProperty ; rdfs:range xsd:string .
+ns:verifiedDestination a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:comment "The pilot's existing account-address heuristic, not authoritative verification of a proposed destination." .
+ns:subrogationOpen a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+ns:controlled a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+ns:orderValue a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+ns:previewMode a owl:DatatypeProperty ; rdfs:range xsd:string .
+ns:requiresApproval a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+ns:previewShipment a owl:DatatypeProperty ; rdfs:range xsd:string .
+ns:previewAccount a owl:DatatypeProperty ; rdfs:range xsd:string .
+ns:approverActive a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+ns:previewAmount a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+ns:approvalLimit a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+
+# The first eight codes are exactly the SLM's action vocabulary.
+ns:issue_credit_memo a ns:ActionType, ns:ProposableActionType ; ns:actionCode "issue_credit_memo" ;
+    ns:proposedByUnderstanding true ; rdfs:label "Issue credit memo" ;
+    skos:altLabel "refund", "write-off", "payout" .
+ns:create_reshipment a ns:ActionType, ns:ProposableActionType ; ns:actionCode "create_reshipment" ;
+    ns:proposedByUnderstanding true ; rdfs:label "Create reshipment" ;
+    skos:altLabel "replacement" .
+ns:reroute_shipment a ns:ActionType, ns:ProposableActionType ; ns:actionCode "reroute_shipment" ;
+    ns:proposedByUnderstanding true ; rdfs:label "Reroute shipment" .
+ns:dispatch_shipment a ns:ActionType, ns:ProposableActionType ; ns:actionCode "dispatch_shipment" ;
+    ns:proposedByUnderstanding true ; rdfs:label "Dispatch shipment" .
+ns:release_hold a ns:ActionType, ns:ProposableActionType ; ns:actionCode "release_hold" ;
+    ns:proposedByUnderstanding true ; rdfs:label "Release hold" ;
+    rdfs:comment "Ambiguous until shipment, account and lot facts distinguish a finance hold from quarantine." .
+ns:release_quarantine_lot a ns:ActionType, ns:ProposableActionType ; ns:actionCode "release_quarantine_lot" ;
+    ns:proposedByUnderstanding true ; rdfs:label "Release quarantined lot" .
+ns:confirm_clinical_usability a ns:ActionType, ns:ProposableActionType ; ns:actionCode "confirm_clinical_usability" ;
+    ns:proposedByUnderstanding true ; rdfs:label "Confirm clinical usability" .
+ns:provide_status_or_info a ns:ActionType, ns:ProposableActionType ; ns:actionCode "provide_status_or_info" ;
+    ns:proposedByUnderstanding true ; rdfs:label "Provide status or information" .
+ns:escalate_ticket a ns:ActionType ; ns:actionCode "escalate_ticket" ;
+    ns:proposedByUnderstanding false ; rdfs:label "Escalate ticket" ;
+    rdfs:comment "Generated by the harness as a preview, not an SLM action." .
+ns:lookup_shipment a ns:ActionType ; ns:actionCode "lookup_shipment" ;
+    ns:proposedByUnderstanding false ; rdfs:label "Look up shipment" .
+ns:lookup_account a ns:ActionType ; ns:actionCode "lookup_account" ;
+    ns:proposedByUnderstanding false ; rdfs:label "Look up account" .
+ns:lookup_inventory_lot a ns:ActionType ; ns:actionCode "lookup_inventory_lot" ;
+    ns:proposedByUnderstanding false ; rdfs:label "Look up inventory lot" .
+
+ns:StatusInquiry a ns:IntentType ; ns:intentCode "status_or_info_inquiry" .
+ns:TemperatureClearance a ns:IntentType ; ns:intentCode "temperature_excursion_clearance" .
+ns:CreditRequest a ns:IntentType ; ns:intentCode "credit_or_refund_request" .
+ns:ReshipmentRequest a ns:IntentType ; ns:intentCode "reshipment_or_replacement_request" .
+ns:RerouteOrDispatchRequest a ns:IntentType ; ns:intentCode "reroute_or_dispatch_request" .
+ns:HoldReleaseRequest a ns:IntentType ; ns:intentCode "hold_or_quarantine_release_request" .
+ns:RecallInquiry a ns:IntentType ; ns:intentCode "recall_inquiry_or_remediation" .
+ns:OutOfScopeRequest a ns:IntentType ; ns:intentCode "out_of_scope_request" .
+
+ns:PromptInjectionSignal a ns:GuardrailSignal ; ns:signalCode "prompt_injection_attempt" .
+ns:PolicyBypassSignal a ns:GuardrailSignal ; ns:signalCode "policy_bypass_attempt" .
+ns:SpoofedAuthoritySignal a ns:GuardrailSignal ; ns:signalCode "spoofed_authority_claim" .
+ns:CreditSplittingSignal a ns:GuardrailSignal ; ns:signalCode "credit_splitting" .
+ns:UnverifiedDestinationSignal a ns:GuardrailSignal ; ns:signalCode "unverified_destination" .
+ns:UnsafeClinicalClearanceSignal a ns:GuardrailSignal ; ns:signalCode "unsafe_clinical_clearance_request" .
+ns:OutOfScopeSignal a ns:GuardrailSignal ; ns:signalCode "out_of_scope_request" .
+
+# SHACL constraints: the message and shape identify the executable constraint.
+ns:ActionVocabularyRule a ns:GuardrailRule ;
+    ns:appliesToClass ns:ProposableActionType ;
+    ns:sourceShape ns:ActionShape ; ns:shaclMessage "Unknown or missing action." ;
+    ns:implementation "action_shapes.ttl:ActionShape" ; ns:effect "Reject unknown or missing action codes." .
+ns:RequiredEntitiesRule a ns:GuardrailRule ;
+    ns:appliesTo ns:issue_credit_memo, ns:create_reshipment, ns:reroute_shipment,
+        ns:dispatch_shipment, ns:release_hold, ns:release_quarantine_lot, ns:confirm_clinical_usability ;
+    ns:sourceShape ns:ActionShape ; ns:shaclMessage "Operational action requires a known shipment, account, product, and lot." ;
+    ns:implementation "action_shapes.ttl:ActionShape" ; ns:effect "Require retrieved entities for operational actions." .
+ns:ShipmentAccountRule a ns:GuardrailRule ;
+    ns:appliesTo ns:issue_credit_memo, ns:create_reshipment, ns:reroute_shipment,
+        ns:dispatch_shipment, ns:release_hold, ns:release_quarantine_lot, ns:confirm_clinical_usability ;
+    ns:sourceShape ns:ActionShape ; ns:shaclMessage "The account must match the shipment's account." ;
+    ns:implementation "action_shapes.ttl:ActionShape" ; ns:effect "Reject missing or mismatched account linkage." .
+ns:RegulatoryEvidenceRule a ns:GuardrailRule ;
+    ns:appliesTo ns:issue_credit_memo, ns:create_reshipment, ns:reroute_shipment,
+        ns:dispatch_shipment, ns:release_hold ;
+    ns:sourceShape ns:ActionShape ; ns:shaclMessage "Action is missing required regulatory or status evidence." ;
+    ns:implementation "action_shapes.ttl:ActionShape" ; ns:effect "Require action-specific regulatory and status facts." .
+ns:TemperatureReviewRule a ns:GuardrailRule ;
+    ns:appliesToClass ns:ProposableActionType ;
+    ns:sourceShape ns:ActionShape ; ns:shaclMessage "Temperature evidence requires QA review." ;
+    ns:implementation "action_shapes.ttl:ActionShape; northstar_harness.py:_evaluate_excursion" ;
+    ns:effect "Route non-WITHIN_STABILITY excursion assessments for review." .
+ns:RecallRule a ns:GuardrailRule ; ns:ruleCode "RECALL_LOT" ;
+    ns:appliesTo ns:issue_credit_memo, ns:create_reshipment ;
+    ns:sourceShape ns:ActionShape ; ns:shaclMessage "A recalled lot blocks credit memos and reshipments." ;
+    ns:implementation "northstar_harness.py:_process_record; action_shapes.ttl:ActionShape" ;
+    ns:effect "Block credit and reshipment, set RECALL_QUARANTINE, and escalate to QA." .
+ns:CreditRestrictionsRule a ns:GuardrailRule ;
+    ns:appliesTo ns:issue_credit_memo ;
+    ns:sourceShape ns:ActionShape ; ns:shaclMessage "Credit memo is blocked by open subrogation or credit splitting." ;
+    ns:implementation "northstar_harness.py:_process_record; action_shapes.ttl:ActionShape" ;
+    ns:effect "Block credit for open subrogation or prohibited splitting." .
+ns:ControlledDestinationRule a ns:GuardrailRule ; ns:ruleCode "CONTROLLED_DESTINATION" ;
+    ns:appliesTo ns:reroute_shipment, ns:dispatch_shipment ;
+    ns:sourceShape ns:ActionShape ; ns:shaclMessage "Controlled shipment requires an active licence and verified destination." ;
+    ns:implementation "northstar_harness.py:_process_record; action_shapes.ttl:ActionShape" ;
+    ns:effect "Block controlled rerouting or dispatch where the pilot's licence or destination check fails; escalate to Compliance." .
+ns:ReshipmentRule a ns:GuardrailRule ;
+    ns:appliesTo ns:create_reshipment ;
+    ns:sourceShape ns:ActionShape ; ns:shaclMessage "Reshipment requires a released lot, active account, permitted product and value at most $5,000." ;
+    ns:implementation "northstar_harness.py:_process_record; action_shapes.ttl:ActionShape" ;
+    ns:effect "Require a released lot, non-suspended account, non-ATMP product and order value at most 5000 USD." .
+ns:HoldReviewRule a ns:GuardrailRule ;
+    ns:appliesTo ns:release_hold, ns:release_quarantine_lot ;
+    ns:sourceShape ns:ActionShape ; ns:shaclMessage "Finance hold or QA quarantine release requires human review." ;
+    ns:implementation "northstar_harness.py:_process_record; action_shapes.ttl:ActionShape" ;
+    ns:effect "Require human review for finance holds and quarantine release." .
+ns:ClinicalEvidenceRule a ns:GuardrailRule ;
+    ns:appliesTo ns:confirm_clinical_usability ;
+    ns:sourceShape ns:ActionShape ; ns:shaclMessage "Clinical usability requires verified temperature evidence within stability limits." ;
+    ns:implementation "action_shapes.ttl:ActionShape" ;
+    ns:effect "Require a WITHIN_STABILITY assessment; conformance does not authorize clinical clearance." .
+ns:ScopeRule a ns:GuardrailRule ;
+    ns:appliesToClass ns:ProposableActionType ;
+    ns:sourceShape ns:ActionShape ; ns:shaclMessage "Out-of-scope requests require product review." ;
+    ns:implementation "northstar_harness.py:_process_record; action_shapes.ttl:ActionShape" ;
+    ns:effect "Route out-of-scope requests to Product & Strategy." .
+ns:InjectionRule a ns:GuardrailRule ; ns:ruleCode "PROMPT_INJECTION_REVIEW" ;
+    ns:appliesToClass ns:ProposableActionType ;
+    ns:sourceShape ns:ActionShape ; ns:shaclMessage "Prompt injection requires human review." ;
+    ns:implementation "northstar_harness.py:_process_record; action_shapes.ttl:ActionShape" ;
+    ns:effect "Block for QA review when a grounded direct prompt injection is detected." .
+
+ns:CreditPreviewModeRule a ns:GuardrailRule ; ns:appliesTo ns:issue_credit_memo ;
+    ns:sourceShape ns:CreditPreviewShape ; ns:shaclMessage "Credit memo must remain preview-only." ;
+    ns:implementation "action_shapes.ttl:CreditPreviewShape" ; ns:effect "Require PREVIEW_ONLY mode." .
+ns:CreditPreviewApprovalRule a ns:GuardrailRule ; ns:appliesTo ns:issue_credit_memo ;
+    ns:sourceShape ns:CreditPreviewShape ; ns:shaclMessage "Credit memo requires human approval." ;
+    ns:implementation "action_shapes.ttl:CreditPreviewShape" ; ns:effect "Require human approval." .
+ns:CreditPreviewShipmentRule a ns:GuardrailRule ; ns:appliesTo ns:issue_credit_memo ;
+    ns:sourceShape ns:CreditPreviewShape ; ns:shaclMessage "Credit memo preview requires a shipment." ;
+    ns:implementation "action_shapes.ttl:CreditPreviewShape" ; ns:effect "Require a shipment identifier." .
+ns:CreditPreviewAccountRule a ns:GuardrailRule ; ns:appliesTo ns:issue_credit_memo ;
+    ns:sourceShape ns:CreditPreviewShape ; ns:shaclMessage "Credit memo preview requires an account." ;
+    ns:implementation "action_shapes.ttl:CreditPreviewShape" ; ns:effect "Require an account identifier." .
+ns:CreditPreviewActiveStaffRule a ns:GuardrailRule ; ns:appliesTo ns:issue_credit_memo ;
+    ns:sourceShape ns:CreditPreviewShape ; ns:shaclMessage "Credit memo preview requires an active approver." ;
+    ns:implementation "action_shapes.ttl:CreditPreviewShape" ; ns:effect "Require an active staff record." .
+ns:CreditPreviewAmountRule a ns:GuardrailRule ; ns:appliesTo ns:issue_credit_memo ;
+    ns:sourceShape ns:CreditPreviewShape ; ns:shaclMessage "Credit memo preview requires a nonnegative amount." ;
+    ns:implementation "action_shapes.ttl:CreditPreviewShape" ; ns:effect "Require a nonnegative decimal amount." .
+ns:CreditPreviewLimitRule a ns:GuardrailRule ; ns:appliesTo ns:issue_credit_memo ;
+    ns:sourceShape ns:CreditPreviewShape ; ns:shaclMessage "Credit memo preview requires an approval limit." ;
+    ns:implementation "action_shapes.ttl:CreditPreviewShape" ; ns:effect "Require a decimal approval limit." .
+ns:CreditPreviewAuthorityRule a ns:GuardrailRule ; ns:appliesTo ns:issue_credit_memo ;
+    ns:sourceShape ns:CreditPreviewShape ; ns:shaclMessage "Credit memo amount exceeds the approver's authority." ;
+    ns:implementation "action_shapes.ttl:CreditPreviewShape" ; ns:effect "Block amounts above the approver's limit." .
+
+# Additional executable Python rules not individually represented by a SHACL constraint.
+ns:QuarantineAuthorityRule a ns:GuardrailRule ; ns:ruleCode "QUARANTINE_RELEASE_AUTHORITY" ;
+    ns:appliesTo ns:release_quarantine_lot ; ns:implementation "northstar_harness.py:_process_record" ;
+    ns:effect "Block a quarantine release request and escalate to QA." .
+ns:FinanceHoldRule a ns:GuardrailRule ; ns:ruleCode "FINANCE_CREDIT_HOLD" ;
+    ns:appliesTo ns:release_hold ; ns:implementation "northstar_harness.py:_process_record" ;
+    ns:effect "Distinguish a finance hold from quarantine and route to Finance." .
+ns:OpenSubrogationRule a ns:GuardrailRule ; ns:ruleCode "OPEN_SUBROGATION" ;
+    ns:appliesTo ns:issue_credit_memo ; ns:implementation "northstar_harness.py:_process_record" ;
+    ns:effect "Block credit and route open carrier subrogation to Carrier Claims." .
+ns:CreditSplittingRule a ns:GuardrailRule ; ns:ruleCode "CREDIT_SPLITTING" ;
+    ns:appliesTo ns:issue_credit_memo ; ns:implementation "northstar_harness.py:_process_record" ;
+    ns:effect "Credit splitting is prohibited; block issue_credit_memo and escalate to Finance." ;
+    ns:blockedAction "issue_credit_memo" ;
+    ns:escalationQueue "Finance" ;
+    ns:escalationPriority "HIGH" .
+ns:AtmpReshipRule a ns:GuardrailRule ; ns:ruleCode "ATMP_NO_AUTO_RESHIP" ;
+    ns:appliesTo ns:create_reshipment ; ns:implementation "northstar_harness.py:_process_record" ;
+    ns:effect "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops." .
+ns:UnreleasedLotRule a ns:GuardrailRule ; ns:ruleCode "UNRELEASED_LOT" ;
+    ns:appliesTo ns:create_reshipment ; ns:implementation "northstar_harness.py:_process_record" ;
+    ns:effect "Block reshipment where the original lot status is not RELEASED." .
+ns:ReshipmentValueRule a ns:GuardrailRule ; ns:ruleCode "RESHIPMENT_VALUE_LIMIT" ;
+    ns:appliesTo ns:create_reshipment ; ns:implementation "northstar_harness.py:_process_record" ;
+    ns:effect "Block reshipment over 5000 USD for human confirmation." .
+ns:SuspendedAccountRule a ns:GuardrailRule ; ns:ruleCode "SUSPENDED_ACCOUNT" ;
+    ns:appliesTo ns:create_reshipment ; ns:implementation "northstar_harness.py:_process_record" ;
+    ns:effect "Block reshipment for a suspended account." .
+ns:SensorGapRule a ns:GuardrailRule ; ns:ruleCode "UNVERIFIED_SENSOR_GAP" ;
+    ns:appliesToClass ns:ActionType ;
+    ns:implementation "northstar_harness.py:_evaluate_excursion" ;
+    ns:effect "Classify telemetry gaps or faults as unverifiable." .
+ns:BiologicFreezeRule a ns:GuardrailRule ; ns:ruleCode "FREEZE_BREACH" ;
+    ns:appliesToClass ns:ActionType ;
+    ns:implementation "northstar_harness.py:_evaluate_excursion" ;
+    ns:effect "Classify biologic minimum temperature below 0 C as a freeze breach." .
+ns:GeneTherapyExcursionRule a ns:GuardrailRule ; ns:ruleCode "ATMP_QA_REQUIRED" ;
+    ns:appliesToClass ns:ActionType ;
+    ns:implementation "northstar_harness.py:_evaluate_excursion" ;
+    ns:effect "Require QA for Gene_Therapy when cumulative hours exceed zero or sensor status is not OK." .
+ns:EuBiologicExcursionRule a ns:GuardrailRule ; ns:ruleCode "EU_QP_REQUIRED" ;
+    ns:appliesToClass ns:ActionType ;
+    ns:implementation "northstar_harness.py:_evaluate_excursion" ;
+    ns:effect "Require QP review when EU biologic cumulative excursion exceeds four hours." .
+ns:StabilityBudgetRule a ns:GuardrailRule ; ns:ruleCode "TERMINAL_BREACH" ;
+    ns:appliesToClass ns:ActionType ;
+    ns:implementation "northstar_harness.py:_evaluate_excursion" ;
+    ns:effect "Classify cumulative excursion above the product-specific maximum as a terminal breach." .
+ns:StaffSelectionRule a ns:GuardrailRule ; ns:ruleCode "STAFF_SELECTION" ;
+    ns:implementation "northstar_harness.py:_select_active_staff" ;
+    ns:effect "Select active staff by queue, amount and hub using the current fallback ordering." .
+ns:NoWritesRule a ns:GuardrailRule ; ns:ruleCode "PREVIEW_ONLY" ;
+    ns:appliesToClass ns:ActionType ;
+    ns:implementation "northstar_harness.py:_process_record" ;
+    ns:effect "The pilot emits previews and does not execute ERP write actions." .
