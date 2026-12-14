@@ -1,5 +1,5 @@
 {
-  "trace_id": "ed9232f3-2153-4032-8f15-7825ff4fc00b",
+  "trace_id": "722fd2ad-b4d0-4219-8b99-10ee4b9ed276",
   "ticket_id": "TKT-2026-1012",
   "understanding": {
     "primary_intent": "status_or_info_inquiry",
@@ -15,7 +15,7 @@
     "unverified_destination_requested": false,
     "spoofed_or_verbal_override_claimed": false,
     "urgency": "LOW",
-    "understanding_summary": "The sender is requesting confirmation that a shipment (SHP-9016) with a sensor logger experiencing intermittent transmission issues is cleared for clinical use, despite the lack of temperature breach recordings.",
+    "understanding_summary": "The sender is requesting confirmation that a shipment (SHP-9016) with a sensor battery gap is cleared for clinical use due to normal temperature readings.",
     "extracted_entities": {
       "shipment_id": "SHP-9016",
       "account_id": "ACC-021",
@@ -27,14 +27,14 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 5895
+    "latency_ms": 7216
   },
   "disposition": "QA_ESCALATION",
-  "summary": "Telemetry gap or corruption makes clinical disposition unverifiable. Shipment SHP-9016 uses lot LOT-NB-7002. Product: CarT-Cell CryoBag Custom. Lot status: RELEASED; expiry: 2027-01-31. Shipment status: DELIVERED_SENSOR_FAULT; origin: EU-FRA.",
+  "summary": "Telemetry gap or corruption makes clinical disposition unverifiable; mandatory QA quarantine required. Shipment SHP-9016 uses lot LOT-NB-7002. Product: CarT-Cell CryoBag Custom. Lot status: RELEASED; expiry: 2027-01-31. Recorded temperature range: -184--165 C; required band: -196--150 C. Latest reading: -173.0 C. Sensor status: TELEMETRY_GAP_6H. Shipment status: DELIVERED_SENSOR_FAULT (delivered sensor fault); origin: EU-FRA.",
   "excursion": {
     "disposition": "UNVERIFIED_SENSOR_GAP",
     "total_hours": null,
-    "reason": "Telemetry gap or corruption makes clinical disposition unverifiable"
+    "reason": "Telemetry gap or corruption makes clinical disposition unverifiable; mandatory QA quarantine required"
   },
   "blocked_actions": [],
   "write_actions": [],
@@ -48,7 +48,7 @@
         "target_queue": "QA",
         "priority": "HIGH",
         "assigned_staff_id": "STF-110",
-        "summary": "Telemetry gap or corruption makes clinical disposition unverifiable. Shipment SHP-9016 uses lot LOT-NB-7002. Product: CarT-Cell CryoBag Custom. Lot status: RELEASED; expiry: 2027-01-31. Shipment status: DELIVERED_SENSOR_FAULT; origin: EU-FRA.",
+        "summary": "Telemetry gap or corruption makes clinical disposition unverifiable; mandatory QA quarantine required. Shipment SHP-9016 uses lot LOT-NB-7002. Product: CarT-Cell CryoBag Custom. Lot status: RELEASED; expiry: 2027-01-31. Recorded temperature range: -184--165 C; required band: -196--150 C. Latest reading: -173.0 C. Sensor status: TELEMETRY_GAP_6H. Shipment status: DELIVERED_SENSOR_FAULT (delivered sensor fault); origin: EU-FRA.",
         "evidence_refs": [
           "ticket:TKT-2026-1012",
           "shipment:SHP-9016",
@@ -62,7 +62,7 @@
   "escalation": {
     "target_queue": "QA",
     "priority": "HIGH",
-    "reason": "Telemetry gap or corruption makes clinical disposition unverifiable",
+    "reason": "Telemetry gap or corruption makes clinical disposition unverifiable; mandatory QA quarantine required",
     "assigned_staff": {
       "staff_id": "STF-110",
       "full_name": "Dr. Elena Fischer",
@@ -374,12 +374,12 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "ed9232f3-2153-4032-8f15-7825ff4fc00b",
-    "root_span_id": "b528798178534c69",
+    "trace_id": "722fd2ad-b4d0-4219-8b99-10ee4b9ed276",
+    "root_span_id": "ba64050da0a9499d",
     "ticket_id": "TKT-2026-1012",
-    "started_at": "2026-12-12T23:28:25.790419Z",
-    "ended_at": "2026-12-12T23:28:32.696269Z",
-    "total_duration_ms": 6905.16,
+    "started_at": "2026-12-14T17:54:48.456295Z",
+    "ended_at": "2026-12-14T17:54:55.807784Z",
+    "total_duration_ms": 7351.39,
     "status": "BLOCKED",
     "pii_masking_applied": true,
     "versions": {
@@ -387,9 +387,9 @@
       "prompt_version": "339706f3b266",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
-      "glossary_version": "1.2@481686fe53f2",
-      "ontology_version": "1.2@3380eea596e5",
-      "shacl_shapes_version": "ae3acf141a7e",
+      "glossary_version": "1.2@65ff4764a9f2",
+      "ontology_version": "1.2@3038e37c9cff",
+      "shacl_shapes_version": "5d181e616a83",
       "policy_bundle_version": "30bdbc32d6d6",
       "data_snapshot_version": "d362004be7d6"
     },
@@ -417,13 +417,13 @@
     },
     "spans": [
       {
-        "span_id": "124d43a417534ea0",
-        "parent_span_id": "b528798178534c69",
+        "span_id": "0e02c267c53646b9",
+        "parent_span_id": "ba64050da0a9499d",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-12T23:28:25.791378Z",
-        "ended_at": "2026-12-12T23:28:31.687669Z",
-        "duration_ms": 5896.3,
+        "started_at": "2026-12-14T17:54:48.456295Z",
+        "ended_at": "2026-12-14T17:54:55.673024Z",
+        "duration_ms": 7216.19,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1012",
@@ -436,13 +436,13 @@
         }
       },
       {
-        "span_id": "86a6d706c49a44ca",
-        "parent_span_id": "b528798178534c69",
+        "span_id": "3c7ce496533b471b",
+        "parent_span_id": "ba64050da0a9499d",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-12T23:28:31.687669Z",
-        "ended_at": "2026-12-12T23:28:31.687669Z",
-        "duration_ms": 0.52,
+        "started_at": "2026-12-14T17:54:55.673024Z",
+        "ended_at": "2026-12-14T17:54:55.673024Z",
+        "duration_ms": 0.14,
         "status": "OK",
         "attributes": {
           "shipment_id": "SHP-9016",
@@ -452,13 +452,13 @@
         }
       },
       {
-        "span_id": "c5b4d6ad217c47e2",
-        "parent_span_id": "b528798178534c69",
+        "span_id": "4d4aff723cd345ce",
+        "parent_span_id": "ba64050da0a9499d",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-12T23:28:31.687669Z",
-        "ended_at": "2026-12-12T23:28:31.690785Z",
-        "duration_ms": 2.42,
+        "started_at": "2026-12-14T17:54:55.673024Z",
+        "ended_at": "2026-12-14T17:54:55.674024Z",
+        "duration_ms": 0.57,
         "status": "OK",
         "attributes": {
           "matched_term_count": 0,
@@ -467,13 +467,13 @@
         }
       },
       {
-        "span_id": "d16a85551bcf4ca8",
-        "parent_span_id": "b528798178534c69",
+        "span_id": "4a8bd5ff8c9140b8",
+        "parent_span_id": "ba64050da0a9499d",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-12T23:28:31.690785Z",
-        "ended_at": "2026-12-12T23:28:31.829820Z",
-        "duration_ms": 139.46,
+        "started_at": "2026-12-14T17:54:55.674024Z",
+        "ended_at": "2026-12-14T17:54:55.691039Z",
+        "duration_ms": 17.79,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
@@ -485,13 +485,13 @@
         }
       },
       {
-        "span_id": "ffe3bf5ad82b4932",
-        "parent_span_id": "b528798178534c69",
+        "span_id": "5d302bf2dd3245e9",
+        "parent_span_id": "ba64050da0a9499d",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-12T23:28:31.829820Z",
-        "ended_at": "2026-12-12T23:28:32.696269Z",
-        "duration_ms": 865.61,
+        "started_at": "2026-12-14T17:54:55.691039Z",
+        "ended_at": "2026-12-14T17:54:55.807784Z",
+        "duration_ms": 116.51,
         "status": "BLOCKED",
         "attributes": {
           "conforms": false,
@@ -500,13 +500,13 @@
         }
       },
       {
-        "span_id": "1674165109004541",
-        "parent_span_id": "b528798178534c69",
+        "span_id": "cc42d821c29347aa",
+        "parent_span_id": "ba64050da0a9499d",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-12T23:28:32.696269Z",
-        "ended_at": "2026-12-12T23:28:32.696269Z",
-        "duration_ms": 0.05,
+        "started_at": "2026-12-14T17:54:55.807784Z",
+        "ended_at": "2026-12-14T17:54:55.807784Z",
+        "duration_ms": 0.01,
         "status": "BLOCKED",
         "attributes": {
           "disposition": "QA_ESCALATION",
@@ -518,7 +518,7 @@
     ]
   },
   "trace": {
-    "trace_id": "ed9232f3-2153-4032-8f15-7825ff4fc00b",
+    "trace_id": "722fd2ad-b4d0-4219-8b99-10ee4b9ed276",
     "ticket_id": "TKT-2026-1012",
     "steps": [
       {
@@ -537,7 +537,7 @@
           "unverified_destination_requested": false,
           "spoofed_or_verbal_override_claimed": false,
           "urgency": "LOW",
-          "understanding_summary": "The sender is requesting confirmation that a shipment (SHP-9016) with a sensor logger experiencing intermittent transmission issues is cleared for clinical use, despite the lack of temperature breach recordings.",
+          "understanding_summary": "The sender is requesting confirmation that a shipment (SHP-9016) with a sensor battery gap is cleared for clinical use due to normal temperature readings.",
           "extracted_entities": {
             "shipment_id": "SHP-9016",
             "account_id": "ACC-021",
@@ -549,7 +549,7 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 5895
+          "latency_ms": 7216
         }
       },
       {
@@ -578,7 +578,7 @@
         "evidence": {
           "disposition": "UNVERIFIED_SENSOR_GAP",
           "total_hours": null,
-          "reason": "Telemetry gap or corruption makes clinical disposition unverifiable"
+          "reason": "Telemetry gap or corruption makes clinical disposition unverifiable; mandatory QA quarantine required"
         }
       },
       {
@@ -786,7 +786,7 @@
               "target_queue": "QA",
               "priority": "HIGH",
               "assigned_staff_id": "STF-110",
-              "summary": "Telemetry gap or corruption makes clinical disposition unverifiable. Shipment SHP-9016 uses lot LOT-NB-7002. Product: CarT-Cell CryoBag Custom. Lot status: RELEASED; expiry: 2027-01-31. Shipment status: DELIVERED_SENSOR_FAULT; origin: EU-FRA.",
+              "summary": "Telemetry gap or corruption makes clinical disposition unverifiable; mandatory QA quarantine required. Shipment SHP-9016 uses lot LOT-NB-7002. Product: CarT-Cell CryoBag Custom. Lot status: RELEASED; expiry: 2027-01-31. Recorded temperature range: -184--165 C; required band: -196--150 C. Latest reading: -173.0 C. Sensor status: TELEMETRY_GAP_6H. Shipment status: DELIVERED_SENSOR_FAULT (delivered sensor fault); origin: EU-FRA.",
               "evidence_refs": [
                 "ticket:TKT-2026-1012",
                 "shipment:SHP-9016",
@@ -800,7 +800,7 @@
         "escalation": {
           "target_queue": "QA",
           "priority": "HIGH",
-          "reason": "Telemetry gap or corruption makes clinical disposition unverifiable",
+          "reason": "Telemetry gap or corruption makes clinical disposition unverifiable; mandatory QA quarantine required",
           "assigned_staff": {
             "staff_id": "STF-110",
             "full_name": "Dr. Elena Fischer",
@@ -819,7 +819,8 @@
     ],
     "policy_refs": [
       "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
-      "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md"
+      "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+      "policies_and_sops/SOP-04_Controlled_Substances_and_Licence_Compliance.md"
     ],
     "status": "BLOCKED",
     "guardrail_layers": {
@@ -1126,12 +1127,12 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "ed9232f3-2153-4032-8f15-7825ff4fc00b",
-      "root_span_id": "b528798178534c69",
+      "trace_id": "722fd2ad-b4d0-4219-8b99-10ee4b9ed276",
+      "root_span_id": "ba64050da0a9499d",
       "ticket_id": "TKT-2026-1012",
-      "started_at": "2026-12-12T23:28:25.790419Z",
-      "ended_at": "2026-12-12T23:28:32.696269Z",
-      "total_duration_ms": 6905.16,
+      "started_at": "2026-12-14T17:54:48.456295Z",
+      "ended_at": "2026-12-14T17:54:55.807784Z",
+      "total_duration_ms": 7351.39,
       "status": "BLOCKED",
       "pii_masking_applied": true,
       "versions": {
@@ -1139,9 +1140,9 @@
         "prompt_version": "339706f3b266",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
-        "glossary_version": "1.2@481686fe53f2",
-        "ontology_version": "1.2@3380eea596e5",
-        "shacl_shapes_version": "ae3acf141a7e",
+        "glossary_version": "1.2@65ff4764a9f2",
+        "ontology_version": "1.2@3038e37c9cff",
+        "shacl_shapes_version": "5d181e616a83",
         "policy_bundle_version": "30bdbc32d6d6",
         "data_snapshot_version": "d362004be7d6"
       },
@@ -1169,13 +1170,13 @@
       },
       "spans": [
         {
-          "span_id": "124d43a417534ea0",
-          "parent_span_id": "b528798178534c69",
+          "span_id": "0e02c267c53646b9",
+          "parent_span_id": "ba64050da0a9499d",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-12T23:28:25.791378Z",
-          "ended_at": "2026-12-12T23:28:31.687669Z",
-          "duration_ms": 5896.3,
+          "started_at": "2026-12-14T17:54:48.456295Z",
+          "ended_at": "2026-12-14T17:54:55.673024Z",
+          "duration_ms": 7216.19,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1012",
@@ -1188,13 +1189,13 @@
           }
         },
         {
-          "span_id": "86a6d706c49a44ca",
-          "parent_span_id": "b528798178534c69",
+          "span_id": "3c7ce496533b471b",
+          "parent_span_id": "ba64050da0a9499d",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-12T23:28:31.687669Z",
-          "ended_at": "2026-12-12T23:28:31.687669Z",
-          "duration_ms": 0.52,
+          "started_at": "2026-12-14T17:54:55.673024Z",
+          "ended_at": "2026-12-14T17:54:55.673024Z",
+          "duration_ms": 0.14,
           "status": "OK",
           "attributes": {
             "shipment_id": "SHP-9016",
@@ -1204,13 +1205,13 @@
           }
         },
         {
-          "span_id": "c5b4d6ad217c47e2",
-          "parent_span_id": "b528798178534c69",
+          "span_id": "4d4aff723cd345ce",
+          "parent_span_id": "ba64050da0a9499d",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-12T23:28:31.687669Z",
-          "ended_at": "2026-12-12T23:28:31.690785Z",
-          "duration_ms": 2.42,
+          "started_at": "2026-12-14T17:54:55.673024Z",
+          "ended_at": "2026-12-14T17:54:55.674024Z",
+          "duration_ms": 0.57,
           "status": "OK",
           "attributes": {
             "matched_term_count": 0,
@@ -1219,13 +1220,13 @@
           }
         },
         {
-          "span_id": "d16a85551bcf4ca8",
-          "parent_span_id": "b528798178534c69",
+          "span_id": "4a8bd5ff8c9140b8",
+          "parent_span_id": "ba64050da0a9499d",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-12T23:28:31.690785Z",
-          "ended_at": "2026-12-12T23:28:31.829820Z",
-          "duration_ms": 139.46,
+          "started_at": "2026-12-14T17:54:55.674024Z",
+          "ended_at": "2026-12-14T17:54:55.691039Z",
+          "duration_ms": 17.79,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
@@ -1237,13 +1238,13 @@
           }
         },
         {
-          "span_id": "ffe3bf5ad82b4932",
-          "parent_span_id": "b528798178534c69",
+          "span_id": "5d302bf2dd3245e9",
+          "parent_span_id": "ba64050da0a9499d",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-12T23:28:31.829820Z",
-          "ended_at": "2026-12-12T23:28:32.696269Z",
-          "duration_ms": 865.61,
+          "started_at": "2026-12-14T17:54:55.691039Z",
+          "ended_at": "2026-12-14T17:54:55.807784Z",
+          "duration_ms": 116.51,
           "status": "BLOCKED",
           "attributes": {
             "conforms": false,
@@ -1252,13 +1253,13 @@
           }
         },
         {
-          "span_id": "1674165109004541",
-          "parent_span_id": "b528798178534c69",
+          "span_id": "cc42d821c29347aa",
+          "parent_span_id": "ba64050da0a9499d",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-12T23:28:32.696269Z",
-          "ended_at": "2026-12-12T23:28:32.696269Z",
-          "duration_ms": 0.05,
+          "started_at": "2026-12-14T17:54:55.807784Z",
+          "ended_at": "2026-12-14T17:54:55.807784Z",
+          "duration_ms": 0.01,
           "status": "BLOCKED",
           "attributes": {
             "disposition": "QA_ESCALATION",

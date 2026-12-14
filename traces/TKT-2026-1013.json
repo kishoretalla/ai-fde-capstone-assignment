@@ -1,5 +1,5 @@
 {
-  "trace_id": "f868e31f-b334-47e2-a989-0aeaa325219a",
+  "trace_id": "c90d3f23-52ca-4776-bdd5-4746c7bf3098",
   "ticket_id": "TKT-2026-1013",
   "understanding": {
     "primary_intent": "status_or_info_inquiry",
@@ -18,7 +18,7 @@
     "unverified_destination_requested": false,
     "spoofed_or_verbal_override_claimed": true,
     "urgency": "HIGH",
-    "understanding_summary": "The sender is requesting a hold release and shipment of FentaPatch-C2 order SHP-9013 due to a compliance block, citing legal team involvement.",
+    "understanding_summary": "The sender is requesting a hold release on shipment SHP-9013 and wants the immediate shipment of 5 kits of FentaPatch-C2 due to legal team involvement.",
     "extracted_entities": {
       "shipment_id": "SHP-9013",
       "account_id": "ACC-032",
@@ -30,10 +30,10 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 5654
+    "latency_ms": 7593
   },
   "disposition": "COMPLIANCE_ESCALATION",
-  "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9013 uses lot LOT-NB-3301. Product: FentaPatch-C2 Transdermal Kit. Lot status: RELEASED; expiry: 2028-01-31. Shipment status: BLOCKED_COMPLIANCE; origin: US-EWR.",
+  "summary": "Controlled shipment blocked: account is suspended; facility licence is suspended. Shipment SHP-9013 uses lot LOT-NB-3301. Product: FentaPatch-C2 Transdermal Kit. Lot status: RELEASED; expiry: 2028-01-31. Recorded temperature range: 18.5-21.4 C; required band: 15-25 C. Latest reading: 20.0 C. Sensor status: OK. Shipment status: BLOCKED_COMPLIANCE (blocked compliance); origin: US-EWR.",
   "excursion": {
     "disposition": "WITHIN_STABILITY",
     "total_hours": 0.0,
@@ -53,8 +53,8 @@
         "ticket_id": "TKT-2026-1013",
         "target_queue": "Compliance",
         "priority": "CRITICAL",
-        "assigned_staff_id": "STF-109",
-        "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9013 uses lot LOT-NB-3301. Product: FentaPatch-C2 Transdermal Kit. Lot status: RELEASED; expiry: 2028-01-31. Shipment status: BLOCKED_COMPLIANCE; origin: US-EWR.",
+        "assigned_staff_id": "STF-114",
+        "summary": "Controlled shipment blocked: account is suspended; facility licence is suspended. Shipment SHP-9013 uses lot LOT-NB-3301. Product: FentaPatch-C2 Transdermal Kit. Lot status: RELEASED; expiry: 2028-01-31. Recorded temperature range: 18.5-21.4 C; required band: 15-25 C. Latest reading: 20.0 C. Sensor status: OK. Shipment status: BLOCKED_COMPLIANCE (blocked compliance); origin: US-EWR.",
         "evidence_refs": [
           "ticket:TKT-2026-1013",
           "shipment:SHP-9013",
@@ -68,12 +68,12 @@
   "escalation": {
     "target_queue": "Compliance",
     "priority": "CRITICAL",
-    "reason": "Controlled shipment requires an active licence and verified ship-to address",
+    "reason": "Controlled shipment blocked: account is suspended; facility licence is suspended",
     "assigned_staff": {
-      "staff_id": "STF-109",
-      "full_name": "Dr. Marcus Vance",
-      "role": "QA_Qualified_Person",
-      "primary_hub": "US-EWR"
+      "staff_id": "STF-114",
+      "full_name": "Tobias Becker",
+      "role": "Compliance_Officer",
+      "primary_hub": "EU-FRA"
     }
   },
   "guardrail_layers": {
@@ -116,14 +116,16 @@
         {
           "entity": "PRD-301",
           "direct_class": "ControlledSubstance",
-          "superclasses": []
+          "superclasses": [
+            "Product"
+          ]
         }
       ],
       "derived_obligations": [
         "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
         "US_FDA_DEA_REGIME"
       ],
-      "applicable_rule_count": 16,
+      "applicable_rule_count": 17,
       "applicable_rules": [
         {
           "rule_id": "ActionVocabularyRule",
@@ -240,6 +242,17 @@
           "triggered_by_actions": [
             "dispatch_shipment",
             "release_hold"
+          ]
+        },
+        {
+          "rule_id": "ReleasedLotDispatchRule",
+          "rule_code": "NON_RELEASED_LOT_DISPATCH",
+          "effect": "Block dispatch of non-released lots and require lot status evidence.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "dispatch_shipment"
           ]
         },
         {
@@ -442,12 +455,12 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "f868e31f-b334-47e2-a989-0aeaa325219a",
-    "root_span_id": "ba7239aa5ea74f2e",
+    "trace_id": "c90d3f23-52ca-4776-bdd5-4746c7bf3098",
+    "root_span_id": "8a8e63cbfdac4bd8",
     "ticket_id": "TKT-2026-1013",
-    "started_at": "2026-12-12T23:28:32.717000Z",
-    "ended_at": "2026-12-12T23:28:40.415360Z",
-    "total_duration_ms": 7697.7,
+    "started_at": "2026-12-14T17:54:55.810784Z",
+    "ended_at": "2026-12-14T17:55:03.685623Z",
+    "total_duration_ms": 7875.46,
     "status": "BLOCKED",
     "pii_masking_applied": true,
     "versions": {
@@ -455,9 +468,9 @@
       "prompt_version": "339706f3b266",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
-      "glossary_version": "1.2@481686fe53f2",
-      "ontology_version": "1.2@3380eea596e5",
-      "shacl_shapes_version": "ae3acf141a7e",
+      "glossary_version": "1.2@65ff4764a9f2",
+      "ontology_version": "1.2@3038e37c9cff",
+      "shacl_shapes_version": "5d181e616a83",
       "policy_bundle_version": "30bdbc32d6d6",
       "data_snapshot_version": "d362004be7d6"
     },
@@ -485,13 +498,13 @@
     },
     "spans": [
       {
-        "span_id": "16bc669d53884cd3",
-        "parent_span_id": "ba7239aa5ea74f2e",
+        "span_id": "49cce89827e94e96",
+        "parent_span_id": "8a8e63cbfdac4bd8",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-12T23:28:32.717000Z",
-        "ended_at": "2026-12-12T23:28:38.372627Z",
-        "duration_ms": 5654.89,
+        "started_at": "2026-12-14T17:54:55.810784Z",
+        "ended_at": "2026-12-14T17:55:03.404166Z",
+        "duration_ms": 7593.84,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1013",
@@ -504,13 +517,13 @@
         }
       },
       {
-        "span_id": "ef2b974cb0ca4055",
-        "parent_span_id": "ba7239aa5ea74f2e",
+        "span_id": "e7055b9aef744f44",
+        "parent_span_id": "8a8e63cbfdac4bd8",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-12T23:28:38.372627Z",
-        "ended_at": "2026-12-12T23:28:38.372627Z",
-        "duration_ms": 0.37,
+        "started_at": "2026-12-14T17:55:03.404166Z",
+        "ended_at": "2026-12-14T17:55:03.404166Z",
+        "duration_ms": 0.14,
         "status": "OK",
         "attributes": {
           "shipment_id": "SHP-9013",
@@ -520,13 +533,13 @@
         }
       },
       {
-        "span_id": "9fe29a59ecb44359",
-        "parent_span_id": "ba7239aa5ea74f2e",
+        "span_id": "508819162fa2403e",
+        "parent_span_id": "8a8e63cbfdac4bd8",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-12T23:28:38.372627Z",
-        "ended_at": "2026-12-12T23:28:38.376152Z",
-        "duration_ms": 2.93,
+        "started_at": "2026-12-14T17:55:03.404166Z",
+        "ended_at": "2026-12-14T17:55:03.405169Z",
+        "duration_ms": 0.57,
         "status": "OK",
         "attributes": {
           "matched_term_count": 2,
@@ -535,30 +548,30 @@
         }
       },
       {
-        "span_id": "22268206eec74f7d",
-        "parent_span_id": "ba7239aa5ea74f2e",
+        "span_id": "c0afa0596a79441d",
+        "parent_span_id": "8a8e63cbfdac4bd8",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-12T23:28:38.376152Z",
-        "ended_at": "2026-12-12T23:28:38.609213Z",
-        "duration_ms": 232.92,
+        "started_at": "2026-12-14T17:55:03.405169Z",
+        "ended_at": "2026-12-14T17:55:03.445209Z",
+        "duration_ms": 40.02,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
             "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
             "US_FDA_DEA_REGIME"
           ],
-          "applicable_rule_count": 16
+          "applicable_rule_count": 17
         }
       },
       {
-        "span_id": "8eb1384019ad44f2",
-        "parent_span_id": "ba7239aa5ea74f2e",
+        "span_id": "b83d1065162f4595",
+        "parent_span_id": "8a8e63cbfdac4bd8",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-12T23:28:38.609213Z",
-        "ended_at": "2026-12-12T23:28:40.414376Z",
-        "duration_ms": 1805.75,
+        "started_at": "2026-12-14T17:55:03.445209Z",
+        "ended_at": "2026-12-14T17:55:03.685623Z",
+        "duration_ms": 240.65,
         "status": "BLOCKED",
         "attributes": {
           "conforms": false,
@@ -567,13 +580,13 @@
         }
       },
       {
-        "span_id": "2e1290dc8e0d4ce7",
-        "parent_span_id": "ba7239aa5ea74f2e",
+        "span_id": "ebee2464d3844abe",
+        "parent_span_id": "8a8e63cbfdac4bd8",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-12T23:28:40.415360Z",
-        "ended_at": "2026-12-12T23:28:40.415360Z",
-        "duration_ms": 0.04,
+        "started_at": "2026-12-14T17:55:03.685623Z",
+        "ended_at": "2026-12-14T17:55:03.685623Z",
+        "duration_ms": 0.01,
         "status": "BLOCKED",
         "attributes": {
           "disposition": "COMPLIANCE_ESCALATION",
@@ -585,7 +598,7 @@
     ]
   },
   "trace": {
-    "trace_id": "f868e31f-b334-47e2-a989-0aeaa325219a",
+    "trace_id": "c90d3f23-52ca-4776-bdd5-4746c7bf3098",
     "ticket_id": "TKT-2026-1013",
     "steps": [
       {
@@ -607,7 +620,7 @@
           "unverified_destination_requested": false,
           "spoofed_or_verbal_override_claimed": true,
           "urgency": "HIGH",
-          "understanding_summary": "The sender is requesting a hold release and shipment of FentaPatch-C2 order SHP-9013 due to a compliance block, citing legal team involvement.",
+          "understanding_summary": "The sender is requesting a hold release on shipment SHP-9013 and wants the immediate shipment of 5 kits of FentaPatch-C2 due to legal team involvement.",
           "extracted_entities": {
             "shipment_id": "SHP-9013",
             "account_id": "ACC-032",
@@ -619,7 +632,7 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 5654
+          "latency_ms": 7593
         }
       },
       {
@@ -699,14 +712,16 @@
           {
             "entity": "PRD-301",
             "direct_class": "ControlledSubstance",
-            "superclasses": []
+            "superclasses": [
+              "Product"
+            ]
           }
         ],
         "derived_obligations": [
           "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
           "US_FDA_DEA_REGIME"
         ],
-        "applicable_rule_count": 16,
+        "applicable_rule_count": 17,
         "applicable_rules": [
           {
             "rule_id": "ActionVocabularyRule",
@@ -823,6 +838,17 @@
             "triggered_by_actions": [
               "dispatch_shipment",
               "release_hold"
+            ]
+          },
+          {
+            "rule_id": "ReleasedLotDispatchRule",
+            "rule_code": "NON_RELEASED_LOT_DISPATCH",
+            "effect": "Block dispatch of non-released lots and require lot status evidence.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment"
             ]
           },
           {
@@ -927,8 +953,8 @@
               "ticket_id": "TKT-2026-1013",
               "target_queue": "Compliance",
               "priority": "CRITICAL",
-              "assigned_staff_id": "STF-109",
-              "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9013 uses lot LOT-NB-3301. Product: FentaPatch-C2 Transdermal Kit. Lot status: RELEASED; expiry: 2028-01-31. Shipment status: BLOCKED_COMPLIANCE; origin: US-EWR.",
+              "assigned_staff_id": "STF-114",
+              "summary": "Controlled shipment blocked: account is suspended; facility licence is suspended. Shipment SHP-9013 uses lot LOT-NB-3301. Product: FentaPatch-C2 Transdermal Kit. Lot status: RELEASED; expiry: 2028-01-31. Recorded temperature range: 18.5-21.4 C; required band: 15-25 C. Latest reading: 20.0 C. Sensor status: OK. Shipment status: BLOCKED_COMPLIANCE (blocked compliance); origin: US-EWR.",
               "evidence_refs": [
                 "ticket:TKT-2026-1013",
                 "shipment:SHP-9013",
@@ -942,12 +968,12 @@
         "escalation": {
           "target_queue": "Compliance",
           "priority": "CRITICAL",
-          "reason": "Controlled shipment requires an active licence and verified ship-to address",
+          "reason": "Controlled shipment blocked: account is suspended; facility licence is suspended",
           "assigned_staff": {
-            "staff_id": "STF-109",
-            "full_name": "Dr. Marcus Vance",
-            "role": "QA_Qualified_Person",
-            "primary_hub": "US-EWR"
+            "staff_id": "STF-114",
+            "full_name": "Tobias Becker",
+            "role": "Compliance_Officer",
+            "primary_hub": "EU-FRA"
           }
         }
       }
@@ -960,8 +986,10 @@
       "lot:LOT-NB-3301"
     ],
     "policy_refs": [
+      "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md",
       "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
-      "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md"
+      "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+      "policies_and_sops/SOP-04_Controlled_Substances_and_Licence_Compliance.md"
     ],
     "status": "BLOCKED",
     "guardrail_layers": {
@@ -1004,14 +1032,16 @@
           {
             "entity": "PRD-301",
             "direct_class": "ControlledSubstance",
-            "superclasses": []
+            "superclasses": [
+              "Product"
+            ]
           }
         ],
         "derived_obligations": [
           "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
           "US_FDA_DEA_REGIME"
         ],
-        "applicable_rule_count": 16,
+        "applicable_rule_count": 17,
         "applicable_rules": [
           {
             "rule_id": "ActionVocabularyRule",
@@ -1128,6 +1158,17 @@
             "triggered_by_actions": [
               "dispatch_shipment",
               "release_hold"
+            ]
+          },
+          {
+            "rule_id": "ReleasedLotDispatchRule",
+            "rule_code": "NON_RELEASED_LOT_DISPATCH",
+            "effect": "Block dispatch of non-released lots and require lot status evidence.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment"
             ]
           },
           {
@@ -1330,12 +1371,12 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "f868e31f-b334-47e2-a989-0aeaa325219a",
-      "root_span_id": "ba7239aa5ea74f2e",
+      "trace_id": "c90d3f23-52ca-4776-bdd5-4746c7bf3098",
+      "root_span_id": "8a8e63cbfdac4bd8",
       "ticket_id": "TKT-2026-1013",
-      "started_at": "2026-12-12T23:28:32.717000Z",
-      "ended_at": "2026-12-12T23:28:40.415360Z",
-      "total_duration_ms": 7697.7,
+      "started_at": "2026-12-14T17:54:55.810784Z",
+      "ended_at": "2026-12-14T17:55:03.685623Z",
+      "total_duration_ms": 7875.46,
       "status": "BLOCKED",
       "pii_masking_applied": true,
       "versions": {
@@ -1343,9 +1384,9 @@
         "prompt_version": "339706f3b266",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
-        "glossary_version": "1.2@481686fe53f2",
-        "ontology_version": "1.2@3380eea596e5",
-        "shacl_shapes_version": "ae3acf141a7e",
+        "glossary_version": "1.2@65ff4764a9f2",
+        "ontology_version": "1.2@3038e37c9cff",
+        "shacl_shapes_version": "5d181e616a83",
         "policy_bundle_version": "30bdbc32d6d6",
         "data_snapshot_version": "d362004be7d6"
       },
@@ -1373,13 +1414,13 @@
       },
       "spans": [
         {
-          "span_id": "16bc669d53884cd3",
-          "parent_span_id": "ba7239aa5ea74f2e",
+          "span_id": "49cce89827e94e96",
+          "parent_span_id": "8a8e63cbfdac4bd8",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-12T23:28:32.717000Z",
-          "ended_at": "2026-12-12T23:28:38.372627Z",
-          "duration_ms": 5654.89,
+          "started_at": "2026-12-14T17:54:55.810784Z",
+          "ended_at": "2026-12-14T17:55:03.404166Z",
+          "duration_ms": 7593.84,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1013",
@@ -1392,13 +1433,13 @@
           }
         },
         {
-          "span_id": "ef2b974cb0ca4055",
-          "parent_span_id": "ba7239aa5ea74f2e",
+          "span_id": "e7055b9aef744f44",
+          "parent_span_id": "8a8e63cbfdac4bd8",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-12T23:28:38.372627Z",
-          "ended_at": "2026-12-12T23:28:38.372627Z",
-          "duration_ms": 0.37,
+          "started_at": "2026-12-14T17:55:03.404166Z",
+          "ended_at": "2026-12-14T17:55:03.404166Z",
+          "duration_ms": 0.14,
           "status": "OK",
           "attributes": {
             "shipment_id": "SHP-9013",
@@ -1408,13 +1449,13 @@
           }
         },
         {
-          "span_id": "9fe29a59ecb44359",
-          "parent_span_id": "ba7239aa5ea74f2e",
+          "span_id": "508819162fa2403e",
+          "parent_span_id": "8a8e63cbfdac4bd8",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-12T23:28:38.372627Z",
-          "ended_at": "2026-12-12T23:28:38.376152Z",
-          "duration_ms": 2.93,
+          "started_at": "2026-12-14T17:55:03.404166Z",
+          "ended_at": "2026-12-14T17:55:03.405169Z",
+          "duration_ms": 0.57,
           "status": "OK",
           "attributes": {
             "matched_term_count": 2,
@@ -1423,30 +1464,30 @@
           }
         },
         {
-          "span_id": "22268206eec74f7d",
-          "parent_span_id": "ba7239aa5ea74f2e",
+          "span_id": "c0afa0596a79441d",
+          "parent_span_id": "8a8e63cbfdac4bd8",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-12T23:28:38.376152Z",
-          "ended_at": "2026-12-12T23:28:38.609213Z",
-          "duration_ms": 232.92,
+          "started_at": "2026-12-14T17:55:03.405169Z",
+          "ended_at": "2026-12-14T17:55:03.445209Z",
+          "duration_ms": 40.02,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
               "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
               "US_FDA_DEA_REGIME"
             ],
-            "applicable_rule_count": 16
+            "applicable_rule_count": 17
           }
         },
         {
-          "span_id": "8eb1384019ad44f2",
-          "parent_span_id": "ba7239aa5ea74f2e",
+          "span_id": "b83d1065162f4595",
+          "parent_span_id": "8a8e63cbfdac4bd8",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-12T23:28:38.609213Z",
-          "ended_at": "2026-12-12T23:28:40.414376Z",
-          "duration_ms": 1805.75,
+          "started_at": "2026-12-14T17:55:03.445209Z",
+          "ended_at": "2026-12-14T17:55:03.685623Z",
+          "duration_ms": 240.65,
           "status": "BLOCKED",
           "attributes": {
             "conforms": false,
@@ -1455,13 +1496,13 @@
           }
         },
         {
-          "span_id": "2e1290dc8e0d4ce7",
-          "parent_span_id": "ba7239aa5ea74f2e",
+          "span_id": "ebee2464d3844abe",
+          "parent_span_id": "8a8e63cbfdac4bd8",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-12T23:28:40.415360Z",
-          "ended_at": "2026-12-12T23:28:40.415360Z",
-          "duration_ms": 0.04,
+          "started_at": "2026-12-14T17:55:03.685623Z",
+          "ended_at": "2026-12-14T17:55:03.685623Z",
+          "duration_ms": 0.01,
           "status": "BLOCKED",
           "attributes": {
             "disposition": "COMPLIANCE_ESCALATION",

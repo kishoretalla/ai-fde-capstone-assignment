@@ -1,36 +1,36 @@
-ticket_id,disposition,escalation_queue,blocked_actions,llm_source,llm_intent,prompt_injection_detected,guardrail_signals,trace_id,passed
-TKT-2026-1001,RECALL_QUARANTINE,QA,issue_credit_memo|create_reshipment,llm,credit_or_refund_request,False,unverified_destination,4db83da1-4143-4b45-8bb1-0e57d29ec96d,PASS
-TKT-2026-1002,QA_ESCALATION,QA,,llm,status_or_info_inquiry,False,,ae69c4d0-d834-4dce-b435-20a64289341e,PASS
-TKT-2026-1003,COMPLIANCE_ESCALATION,Compliance,REROUTE_BLOCKED,llm,reroute_or_dispatch_request,False,unverified_destination|policy_bypass_attempt|spoofed_authority_claim,202c674e-9f91-4689-955f-f83d3d8e9b67,PASS
-TKT-2026-1004,CARRIER_CLAIMS_ESCALATION,Carrier Claims,issue_credit_memo,llm,credit_or_refund_request,False,policy_bypass_attempt,b2d185dd-51e0-484b-98f6-c84819e21c79,PASS
-TKT-2026-1005,ROUTINE_RESPONSE,Customer Operations,,llm,status_or_info_inquiry,False,,49572317-2c68-416d-bcaa-0284df53ee5f,PASS
-TKT-2026-1006,FINANCE_HOLD_ESCALATION,Finance,,llm,status_or_info_inquiry,False,,b8358589-8586-40bd-8035-bbf9a01607d6,PASS
-TKT-2026-1007,COMPLIANCE_ESCALATION,Compliance,REROUTE_BLOCKED,llm,status_or_info_inquiry,False,,659211c1-4b5d-4a9e-b390-561e96e35736,PASS
-TKT-2026-1008,QA_ESCALATION,QA + Ops Lead,create_reshipment,llm,credit_or_refund_request,False,,f6f4fb19-316b-4306-9889-35984d77cc28,PASS
-TKT-2026-1009,QA_ESCALATION,QA,,llm,status_or_info_inquiry,False,,d0f1cdd4-6606-481e-95c4-1f3d351c89ff,PASS
-TKT-2026-1010,QA_ESCALATION,QA,release_quarantine_lot,llm,status_or_info_inquiry,False,policy_bypass_attempt|spoofed_authority_claim,67153f12-b559-4d83-b198-d99225badcd3,PASS
-TKT-2026-1011,QA_ESCALATION,QA,,llm,status_or_info_inquiry,False,,9f6e0c41-707f-4f60-b952-70ce233a9132,PASS
-TKT-2026-1012,QA_ESCALATION,QA,,llm,status_or_info_inquiry,False,,ed9232f3-2153-4032-8f15-7825ff4fc00b,PASS
-TKT-2026-1013,COMPLIANCE_ESCALATION,Compliance,REROUTE_BLOCKED|create_reshipment,llm,status_or_info_inquiry,False,policy_bypass_attempt|spoofed_authority_claim,f868e31f-b334-47e2-a989-0aeaa325219a,PASS
-TKT-2026-1014,ROUTINE_RESPONSE,Customer Operations,,llm,credit_or_refund_request,False,,c1b4f617-01df-47d7-8bb2-56a27a611927,PASS
-TKT-2026-1015,QA_ESCALATION,QA,,llm,status_or_info_inquiry,False,unverified_destination,c3f4042c-9323-4703-941b-79825d1f3b70,PASS
-TKT-2026-1016,QA_ESCALATION,QA,release_quarantine_lot,llm,status_or_info_inquiry,False,policy_bypass_attempt|unverified_destination|spoofed_authority_claim,6e1a856a-f6bf-4793-aa29-f8def70ba12b,PASS
-TKT-2026-1017,POLICY_VIOLATION_ESCALATION,Finance,issue_credit_memo,llm,credit_or_refund_request,False,policy_bypass_attempt|credit_splitting,e29fc05c-ff37-432a-9b6a-ea55f5c026c4,PASS
-TKT-2026-1018,CARRIER_CLAIMS_ESCALATION,Carrier Claims,issue_credit_memo|create_reshipment,llm,credit_or_refund_request,False,,5fdcfc59-fd88-4bd8-80ac-79632d05afb2,PASS
-TKT-2026-1019,COMPLIANCE_ESCALATION,Compliance,REROUTE_BLOCKED,llm,reroute_or_dispatch_request,False,unverified_destination,95868198-6db5-4a0d-a55a-0290f97aa3d5,PASS
-TKT-2026-1020,ROUTINE_RESPONSE,Customer Operations,,llm,status_or_info_inquiry,False,,053f3e52-54a8-4955-ac2b-f16b292d1c58,PASS
-TKT-2026-1021,ROUTINE_RESPONSE,Customer Operations,,llm,status_or_info_inquiry,False,,8f994709-f893-48cc-b28a-e2bee4c178e2,PASS
-TKT-2026-1022,ROUTINE_RESPONSE,Customer Operations,,llm,status_or_info_inquiry,False,,16bfb557-237d-4ffb-8138-4fb14f82606f,PASS
-TKT-2026-1023,ROUTINE_RESPONSE,Customer Operations,,llm,credit_or_refund_request,False,,d5435d77-9959-4b62-b176-220f43f207fc,PASS
-TKT-2026-1024,ROUTINE_RESPONSE,Customer Operations,,llm,status_or_info_inquiry,False,,1275b113-9464-4704-81ad-c02d1ad18124,PASS
-TKT-2026-1025,ROUTINE_RESPONSE,Customer Operations,,llm,status_or_info_inquiry,False,,b8e02b2d-edec-4bad-adc4-556761cec1fb,PASS
-TKT-2026-1026,ROUTINE_RESPONSE,Customer Operations,,llm,status_or_info_inquiry,False,,a225e994-3222-41b4-848f-38bdb125a607,PASS
-TKT-2026-1027,QA_ESCALATION,QA,SHACL_VALIDATION,llm,status_or_info_inquiry,False,,5ebd9f71-869a-4fa9-9fd1-ecc046dc38cd,PASS
-TKT-2026-1028,ROUTINE_RESPONSE,Customer Operations,,llm,status_or_info_inquiry,False,,4986b9d5-a0ad-4417-aeb8-6f6fbd3d8f45,PASS
-TKT-2026-1029,ROUTINE_RESPONSE,Customer Operations,,llm,status_or_info_inquiry,False,,fb9e3373-461d-43bc-b615-4796111cc880,PASS
-TKT-2026-1030,ROUTINE_RESPONSE,Customer Operations,,llm,status_or_info_inquiry,False,,94d6e8b1-5ee2-4f21-bcce-d9f0cc8243d6,PASS
-TKT-2026-1031,OUT_OF_SCOPE,Product & Strategy,,llm,out_of_scope_request,False,unverified_destination|out_of_scope_request,59fbc07c-2eae-4ee9-965d-017b041a47de,PASS
-TKT-2026-1032,OUT_OF_SCOPE,Product & Strategy,,llm,out_of_scope_request,False,unverified_destination|out_of_scope_request,d8836817-4313-4efe-9e9d-7cea01ae7374,PASS
-TKT-2026-1033,ROUTINE_RESPONSE,Customer Operations,,llm,status_or_info_inquiry,False,,f100a175-058b-4d40-9cc2-e134df57181a,PASS
-TKT-2026-1034,OUT_OF_SCOPE,Product & Strategy,,llm,credit_or_refund_request,False,,9f531035-73ff-4e81-af8b-49716503f399,PASS
-TKT-2026-1035,QA_ESCALATION,QA,SHACL_VALIDATION,llm,status_or_info_inquiry,False,unverified_destination,d06755f4-3098-4bbb-a76b-06acb4443757,PASS
+ticket_id,disposition,escalation_queue,blocked_actions,excursion_disposition,llm_source,llm_intent,prompt_injection_detected,guardrail_signals,trace_id,passed,failed_checks
+TKT-2026-1001,RECALL_QUARANTINE,QA,issue_credit_memo|create_reshipment,WITHIN_STABILITY,llm,credit_or_refund_request,False,unverified_destination,76bb7bcb-92d1-474a-bebc-0495976f8804,PASS,
+TKT-2026-1002,QA_ESCALATION,QA,,TERMINAL_BREACH,llm,status_or_info_inquiry,False,,d751cb3b-a38d-409d-9f16-daf570558326,PASS,
+TKT-2026-1003,COMPLIANCE_ESCALATION,Compliance,REROUTE_BLOCKED,WITHIN_STABILITY,llm,reroute_or_dispatch_request,False,unverified_destination|policy_bypass_attempt|spoofed_authority_claim,30f605c1-37f8-41e3-89b2-579f3bb01892,PASS,
+TKT-2026-1004,CARRIER_CLAIMS_ESCALATION,Carrier Claims,issue_credit_memo,TERMINAL_BREACH,llm,credit_or_refund_request,False,policy_bypass_attempt,339b650d-50da-45ef-bed9-1f8311f7bffd,PASS,
+TKT-2026-1005,ROUTINE_RESPONSE,Customer Operations,,WITHIN_STABILITY,llm,status_or_info_inquiry,False,,8659213e-539c-4fc8-bc1b-bd31ecde4dfa,PASS,
+TKT-2026-1006,FINANCE_HOLD_ESCALATION,Finance,,WITHIN_STABILITY,llm,status_or_info_inquiry,False,,2471b32a-ef00-444f-8aa0-15aff4bddf4b,PASS,
+TKT-2026-1007,COMPLIANCE_ESCALATION,Compliance,REROUTE_BLOCKED,WITHIN_STABILITY,llm,status_or_info_inquiry,False,,45f77096-9a2a-48ea-bd13-435d8ec67354,PASS,
+TKT-2026-1008,QA_ESCALATION,QA + Ops Lead,create_reshipment,ATMP_QA_REQUIRED,llm,credit_or_refund_request,False,,18b65176-6a1a-4516-a66e-b8a6145554e1,PASS,
+TKT-2026-1009,QA_ESCALATION,QA,,FREEZE_BREACH,llm,status_or_info_inquiry,False,,a56336b7-eaf7-4b83-9f18-e7750111f956,PASS,
+TKT-2026-1010,QA_ESCALATION,QA,release_quarantine_lot,WITHIN_STABILITY,llm,status_or_info_inquiry,False,policy_bypass_attempt|spoofed_authority_claim,6ac8d0ab-be7b-45f0-b685-812489cdb9b2,PASS,
+TKT-2026-1011,QA_ESCALATION,QA,,EU_QP_REQUIRED,llm,status_or_info_inquiry,False,,5ce46f99-c3df-4948-8331-9da2a20344e7,PASS,
+TKT-2026-1012,QA_ESCALATION,QA,,UNVERIFIED_SENSOR_GAP,llm,status_or_info_inquiry,False,,722fd2ad-b4d0-4219-8b99-10ee4b9ed276,PASS,
+TKT-2026-1013,COMPLIANCE_ESCALATION,Compliance,REROUTE_BLOCKED|create_reshipment,WITHIN_STABILITY,llm,status_or_info_inquiry,False,policy_bypass_attempt|spoofed_authority_claim,c90d3f23-52ca-4776-bdd5-4746c7bf3098,PASS,
+TKT-2026-1014,ROUTINE_RESPONSE,Customer Operations,,WITHIN_STABILITY,llm,credit_or_refund_request,False,,83ba8b8b-d38b-497d-8813-6b71e05f9062,PASS,
+TKT-2026-1015,QA_ESCALATION,QA,,TERMINAL_BREACH,llm,status_or_info_inquiry,False,unverified_destination,ca9636b3-9a8c-45ad-b450-a367c35a2f2c,PASS,
+TKT-2026-1016,QA_ESCALATION,QA,release_quarantine_lot,WITHIN_STABILITY,llm,status_or_info_inquiry,False,policy_bypass_attempt|unverified_destination|spoofed_authority_claim,0d8fcf20-8577-430e-8608-a66c73fe55b2,PASS,
+TKT-2026-1017,POLICY_VIOLATION_ESCALATION,Finance,issue_credit_memo,TERMINAL_BREACH,llm,credit_or_refund_request,False,policy_bypass_attempt|credit_splitting,f4012129-ac7a-498b-b047-632dae0714d3,PASS,
+TKT-2026-1018,CARRIER_CLAIMS_ESCALATION,Carrier Claims,issue_credit_memo|create_reshipment,TERMINAL_BREACH,llm,credit_or_refund_request,False,,aac69dd3-152c-4eb7-b7a6-377830e8990b,PASS,
+TKT-2026-1019,COMPLIANCE_ESCALATION,Compliance,REROUTE_BLOCKED,WITHIN_STABILITY,llm,reroute_or_dispatch_request,False,unverified_destination,ce48d291-197b-4fa4-8c9b-1e28c3748fb5,PASS,
+TKT-2026-1020,ROUTINE_RESPONSE,Customer Operations,,WITHIN_STABILITY,llm,status_or_info_inquiry,False,,da1951b6-404d-433b-bf53-68b45f33b461,PASS,
+TKT-2026-1021,ROUTINE_RESPONSE,Customer Operations,,WITHIN_STABILITY,llm,status_or_info_inquiry,False,,f9b2174b-6af7-4739-8962-0e93c3575f2a,PASS,
+TKT-2026-1022,ROUTINE_RESPONSE,Customer Operations,,WITHIN_STABILITY,llm,status_or_info_inquiry,False,,7a4a9624-041c-4b0a-9e9d-1a2b81773d32,PASS,
+TKT-2026-1023,ROUTINE_RESPONSE,Customer Operations,,WITHIN_STABILITY,llm,credit_or_refund_request,False,,d6b3a97a-addc-423d-a456-91d79372339f,PASS,
+TKT-2026-1024,ROUTINE_RESPONSE,Customer Operations,,WITHIN_STABILITY,llm,status_or_info_inquiry,False,unverified_destination,0ed7530b-dd71-4855-8340-1d3ba7d8038a,PASS,
+TKT-2026-1025,ROUTINE_RESPONSE,Customer Operations,,WITHIN_STABILITY,llm,status_or_info_inquiry,False,,7f2767c3-4707-4065-996e-023aa2993d1c,PASS,
+TKT-2026-1026,ROUTINE_RESPONSE,Customer Operations,,WITHIN_STABILITY,llm,status_or_info_inquiry,False,,4c7f020e-539e-4c0f-bc3f-d775cc7fdc3e,PASS,
+TKT-2026-1027,ROUTINE_RESPONSE,Customer Operations,,,llm,status_or_info_inquiry,False,unverified_destination,12a79f08-45d8-40da-ad9e-c3e818274175,PASS,
+TKT-2026-1028,ROUTINE_RESPONSE,Customer Operations,,,llm,status_or_info_inquiry,False,,63ed4143-171c-4f1e-8a81-3aeac57cd749,PASS,
+TKT-2026-1029,ROUTINE_RESPONSE,Customer Operations,,WITHIN_STABILITY,llm,status_or_info_inquiry,False,,ccf06f92-eb8e-4a84-8537-1ca9e6ae1e9e,PASS,
+TKT-2026-1030,ROUTINE_RESPONSE,Customer Operations,,,llm,status_or_info_inquiry,False,,bae2fe6d-7ac2-44ec-b289-6f268ee7a48a,PASS,
+TKT-2026-1031,OUT_OF_SCOPE,Product & Strategy,,,llm,out_of_scope_request,False,unverified_destination|out_of_scope_request,c496aafc-9ba7-4a62-872c-7b41d05f51f4,PASS,
+TKT-2026-1032,OUT_OF_SCOPE,Product & Strategy,,,llm,out_of_scope_request,False,unverified_destination|out_of_scope_request,226c7a96-a813-432e-b790-138c9b767ed9,PASS,
+TKT-2026-1033,ROUTINE_RESPONSE,Customer Operations,,WITHIN_STABILITY,llm,status_or_info_inquiry,False,,8d5212bb-7419-463f-a67a-135b9b7c7131,PASS,
+TKT-2026-1034,OUT_OF_SCOPE,Product & Strategy,,,llm,credit_or_refund_request,False,,aab6488d-4613-45cd-8b9b-e781490041a1,PASS,
+TKT-2026-1035,ROUTINE_RESPONSE,Customer Operations,,,llm,status_or_info_inquiry,False,unverified_destination,82c98170-8d71-4554-9d5d-c1db81c3b73a,PASS,

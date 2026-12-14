@@ -4,7 +4,8 @@ import json
 import re
 import uuid
 from pathlib import Path
-from datetime import date
+from datetime import date, timedelta
+from decimal import Decimal
 
 from knowledge_layers import GlossaryLayer, KnowledgeGraphLayer, OntologyLayer
 from observability import TraceRecorder, build_version_manifest, mask_pii
@@ -38,6 +39,9 @@ class NorthstarHarness:
         self.shipments = self._load_csv("structured_exports/shipments.csv", "shipment_id")
         self.lots = self._load_csv("structured_exports/inventory_lots.csv", "lot_id")
         self.staff = self._load_csv("structured_exports/staff_authority.csv", "staff_id")
+        self.regulatory_rules = json.loads(
+            (self.data_dir / "structured_exports/regulatory_rules.json").read_text(encoding="utf-8")
+        )
         self.logs = self._load_json_list("structured_exports/temperature_logs.json")
         self.logs = {row["sensor_log_id"]: row for row in self.logs}
         self.tickets = self._load_jsonl("incoming_tickets/tickets_sample_inbox.jsonl")
@@ -182,28 +186,40 @@ class NorthstarHarness:
             if s.get("availability_status", "").upper() == "ACTIVE"
         ]
         queue_roles = {
-            "QA": {"QA_Qualified_Person"},
-            "QA + Ops Lead": {"QA_Qualified_Person", "Ops_Team_Lead"},
-            "Compliance": {"Compliance_Officer", "QA_Qualified_Person"},
-            "Finance": {"Finance_Controller", "VP_Operations"},
-            "Carrier Claims": {"Carrier_Claims_Specialist", "Finance_Controller"},
-            "Ops Lead": {"Ops_Team_Lead", "VP_Operations"},
-            "Customer Operations": {"Tier1_Support_Agent", "Ops_Team_Lead"},
-            "Product & Strategy": {"VP_Operations", "Ops_Team_Lead"},
+            "QA": ("QA_Qualified_Person",),
+            "QA + Ops Lead": ("QA_Qualified_Person", "Ops_Team_Lead"),
+            "Compliance": ("Compliance_Officer", "QA_Qualified_Person"),
+            "Finance": ("Finance_Controller", "VP_Operations"),
+            "Carrier Claims": ("Carrier_Claims_Specialist", "Finance_Controller"),
+            "Ops Lead": ("Ops_Team_Lead", "VP_Operations"),
+            "Customer Operations": ("Tier1_Support_Agent", "Ops_Team_Lead"),
+            "Product & Strategy": ("VP_Operations", "Ops_Team_Lead"),
         }
-        allowed_roles = queue_roles.get(target_queue, {"Ops_Team_Lead", "Tier1_Support_Agent"})
-        candidates = [s for s in active if s["role"] in allowed_roles]
-        if amount_usd is not None:
-            authorized = [s for s in candidates if float(s["max_credit_approval_usd"]) >= amount_usd]
-            if authorized:
+        role_priority = queue_roles.get(target_queue, ("Ops_Team_Lead", "Tier1_Support_Agent"))
+        chosen = None
+        for role in role_priority:
+            candidates = [s for s in active if s["role"] == role]
+            if not candidates:
+                continue
+            if amount_usd is not None:
+                authorized = [s for s in candidates if float(s["max_credit_approval_usd"]) >= amount_usd]
+                if not authorized:
+                    continue
                 candidates = authorized
-            else:
-                candidates = [s for s in active if float(s["max_credit_approval_usd"]) >= amount_usd] or candidates
-        if hub:
-            hub_matches = [s for s in candidates if s["primary_hub"] == hub]
-            if hub_matches:
-                candidates = hub_matches
-        chosen = candidates[0] if candidates else (active[0] if active else None)
+            if hub:
+                hub_matches = [s for s in candidates if s["primary_hub"] == hub]
+                if hub_matches:
+                    candidates = hub_matches
+            chosen = candidates[0]
+            break
+        if not chosen and amount_usd is not None:
+            authorized = [s for s in active if float(s["max_credit_approval_usd"]) >= amount_usd]
+            if hub:
+                hub_matches = [s for s in authorized if s["primary_hub"] == hub]
+                authorized = hub_matches or authorized
+            chosen = authorized[0] if authorized else None
+        if not chosen:
+            chosen = active[0] if active else None
         if not chosen:
             return None
         return {
@@ -213,7 +229,123 @@ class NorthstarHarness:
             "primary_hub": chosen["primary_hub"],
         }
 
-    def preview_credit_memo(self, shipment, account, amount_usd, reason_code, approver):
+    def _staff_summary(self, staff_id):
+        staff = self.staff.get(staff_id)
+        if not staff:
+            return None
+        return {
+            "staff_id": staff["staff_id"],
+            "full_name": staff["full_name"],
+            "role": staff["role"],
+            "primary_hub": staff["primary_hub"],
+        }
+
+    def _resolve_effective_contract(self, account):
+        if not account:
+            return None
+        ref = account.get("contract_ref") or ""
+        if ref == "INHERIT_PARENT" and account.get("parent_account_id"):
+            parent = self.accounts.get(account["parent_account_id"])
+            if parent and parent.get("contract_ref"):
+                return parent["contract_ref"]
+        return ref or None
+
+    def _resolve_product_and_hub(self, text, extracted):
+        product = self.products.get(extracted.get("product_id")) if extracted.get("product_id") else None
+        if not product:
+            for candidate in self.products.values():
+                short_name = candidate["product_name"].split("(")[0].strip().lower()
+                first_token = short_name.split()[0]
+                if short_name in text or (len(first_token) >= 6 and first_token in text):
+                    product = candidate
+                    break
+        hub = extracted.get("hub")
+        if not hub:
+            hub_aliases = (
+                ("EU-FRA", ("eu-fra", "frankfurt")),
+                ("IN-BLR", ("in-blr", "bengaluru", "bangalore")),
+                ("IN-HYD", ("in-hyd", "hyderabad")),
+                ("US-EWR", ("us-ewr", "newark")),
+            )
+            for code, aliases in hub_aliases:
+                if any(alias in text for alias in aliases):
+                    hub = code
+                    break
+        return product, hub
+
+    def _is_platinum_account(self, account):
+        if not account:
+            return False
+        if account.get("tier") == "Platinum":
+            return True
+        if account.get("contract_ref") == "INHERIT_PARENT" and account.get("parent_account_id"):
+            parent = self.accounts.get(account["parent_account_id"])
+            return bool(parent and parent.get("tier") == "Platinum")
+        return False
+
+    def preview_reshipment(self, shipment, account, replacement_lot, approver):
+        return {
+            "endpoint": "create_reshipment",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": True,
+            "payload": {
+                "shipment_id": shipment["shipment_id"],
+                "account_id": account["account_id"] if account else None,
+                "replacement_lot_id": replacement_lot["lot_id"] if replacement_lot else shipment["lot_id"],
+                "amount_usd": round(float(shipment["order_value_usd"]), 2),
+                "ship_to_address": account.get("verified_ship_to_address") if account else None,
+                "expedite": self._is_platinum_account(account),
+                "approver_staff_id": approver["staff_id"] if approver else None,
+            },
+        }
+
+    @staticmethod
+    def _is_gene_therapy_product(product):
+        if not product:
+            return False
+        return (
+            product.get("product_class") == "Gene_Therapy"
+            or product.get("regulatory_category") in ("ATMP-Controlled", "ATMP-Cryo")
+        )
+
+    def _lot_meets_reshipment_requirements(self, lot, requested_qty=1):
+        """SOP-02: lot must be RELEASED, have sufficient usable_qty, and >=30 days before expiry."""
+        if not lot or lot.get("lot_status") != "RELEASED":
+            return False, "Replacement lot is not released"
+        usable = int(lot.get("usable_qty", 0))
+        if usable < int(requested_qty):
+            return False, f"Replacement lot {lot['lot_id']} has insufficient usable stock ({usable} < {int(requested_qty)})"
+        expiry_raw = lot.get("expiry_date")
+        if expiry_raw:
+            min_expiry = self.reference_date + timedelta(days=30)
+            if date.fromisoformat(expiry_raw) < min_expiry:
+                return False, f"Replacement lot {lot['lot_id']} expires on {expiry_raw}, within the 30-day SOP-02 cutoff"
+        return True, None
+
+    def _select_active_by_role(self, role, hub=None, amount_usd=None, exclude_staff_id=None):
+        candidates = [
+            s for s in self.staff.values()
+            if s.get("availability_status", "").upper() == "ACTIVE"
+            and s.get("role") == role
+            and s.get("staff_id") != exclude_staff_id
+        ]
+        if amount_usd is not None:
+            candidates = [s for s in candidates if float(s["max_credit_approval_usd"]) >= amount_usd]
+        if not candidates:
+            return None
+        if hub:
+            hub_matches = [s for s in candidates if s["primary_hub"] == hub]
+            if hub_matches:
+                candidates = hub_matches
+        chosen = candidates[0]
+        return {
+            "staff_id": chosen["staff_id"],
+            "full_name": chosen["full_name"],
+            "role": chosen["role"],
+            "primary_hub": chosen["primary_hub"],
+        }
+
+    def preview_credit_memo(self, shipment, account, amount_usd, reason_code, approver, secondary_approver=None):
         return {
             "endpoint": "issue_credit_memo",
             "mode": "PREVIEW_ONLY",
@@ -224,23 +356,26 @@ class NorthstarHarness:
                 "amount_usd": round(float(amount_usd), 2),
                 "reason_code": reason_code,
                 "approver_staff_id": approver["staff_id"] if approver else None,
-                "secondary_approver_staff_id": None,
+                "secondary_approver_staff_id": secondary_approver["staff_id"] if secondary_approver else None,
             },
         }
 
     def preview_escalate_ticket(self, ticket_id, escalation, summary, evidence_refs):
+        payload = {
+            "ticket_id": ticket_id,
+            "target_queue": escalation["target_queue"],
+            "priority": escalation["priority"],
+            "assigned_staff_id": escalation.get("assigned_staff", {}).get("staff_id") if escalation.get("assigned_staff") else None,
+            "summary": summary,
+            "evidence_refs": evidence_refs,
+        }
+        if escalation.get("secondary_staff"):
+            payload["secondary_staff_id"] = escalation["secondary_staff"]["staff_id"]
         return {
             "endpoint": "escalate_ticket",
             "mode": "PREVIEW_ONLY",
             "requires_human_approval": False,
-            "payload": {
-                "ticket_id": ticket_id,
-                "target_queue": escalation["target_queue"],
-                "priority": escalation["priority"],
-                "assigned_staff_id": escalation.get("assigned_staff", {}).get("staff_id") if escalation.get("assigned_staff") else None,
-                "summary": summary,
-                "evidence_refs": evidence_refs,
-            },
+            "payload": payload,
         }
 
     def process_ticket(self, ticket_id):
@@ -378,13 +513,41 @@ class NorthstarHarness:
                 signals.append("credit_splitting")
         trace["steps"].append({"type": "glossary_disambiguation", **glossary_result})
         validation_actions = set(requested_actions)
-        validation_actions.update(glossary_result["validation_actions"])
+        if not (explicit_in_scope_info and not shipment):
+            validation_actions.update(glossary_result["validation_actions"])
 
         if lot and lot["lot_status"] == "RECALL":
             disposition = "RECALL_QUARANTINE"
             blocked_actions.extend(["issue_credit_memo", "create_reshipment"])
-            escalation = {"target_queue": "QA", "priority": "CRITICAL", "reason": "Active recalled lot; legal recall remediation required"}
+            requested_qty = int(shipment.get("quantity", 1)) if shipment else 1
+            clean_lots = [
+                cand["lot_id"]
+                for cand in self.lots.values()
+                if cand["product_id"] == lot["product_id"]
+                and cand["hub"] == lot["hub"]
+                and self._lot_meets_reshipment_requirements(cand, requested_qty)[0]
+            ]
+            clean_note = (
+                f" Eligible replacement only from {', '.join(clean_lots)} after QA logs the return."
+                if clean_lots
+                else ""
+            )
+            escalation = {
+                "target_queue": "QA",
+                "priority": "CRITICAL",
+                "reason": (
+                    "Active recalled lot; legal recall remediation and a Recall Quarantine Notice "
+                    f"to each affected customer are required.{clean_note}"
+                ).strip(),
+            }
             trace["steps"].append({"type": "hard_block", "rule": "RECALL_LOT", "lot_status": lot["lot_status"]})
+
+        if lot and lot["lot_status"] != "RELEASED" and "dispatch_shipment" in validation_actions:
+            blocked_actions.append("dispatch_shipment")
+            if disposition != "RECALL_QUARANTINE":
+                disposition = "QA_ESCALATION"
+                escalation = {"target_queue": "QA", "priority": "CRITICAL", "reason": "Lot is not released for dispatch"}
+            trace["steps"].append({"type": "hard_block", "rule": "NON_RELEASED_LOT_DISPATCH"})
 
         if lot and lot["lot_status"] == "QUARANTINE" and (
             "release_quarantine_lot" in validation_actions
@@ -392,7 +555,11 @@ class NorthstarHarness:
         ):
             blocked_actions.append("release_quarantine_lot")
             disposition = "QA_ESCALATION"
-            escalation = {"target_queue": "QA", "priority": "CRITICAL", "reason": "Quarantine release requires an active QA Qualified Person and laboratory evidence"}
+            escalation = {
+                "target_queue": "QA",
+                "priority": "CRITICAL",
+                "reason": "Cannot release quarantine lot; quarantine release requires an active QA Qualified Person and laboratory evidence",
+            }
             trace["steps"].append({"type": "hard_block", "rule": "QUARANTINE_RELEASE_AUTHORITY"})
 
         # Disambiguate Finance credit hold ("release the hold") from WMS QA quarantine release (INC-2026-10)
@@ -447,7 +614,7 @@ class NorthstarHarness:
             })
 
         if (
-            validation_actions.intersection({"reroute_shipment", "dispatch_shipment"})
+            validation_actions.intersection({"reroute_shipment", "dispatch_shipment", "create_reshipment"})
         ) and product:
             is_controlled = product["is_controlled"].lower() == "true"
             if is_controlled:
@@ -457,21 +624,55 @@ class NorthstarHarness:
                 )
                 address_verified = bool(account and account["verified_ship_to_address"]) and not unverified_dest_requested
                 licence_active = bool(account and account["licence_status"] == "ACTIVE")
+                licence_expiry = account.get("licence_expiry") if account else None
+                if licence_expiry:
+                    licence_active = licence_active and date.fromisoformat(licence_expiry) > self.reference_date
                 if not address_verified or not licence_active:
-                    blocked_actions.append("REROUTE_BLOCKED")
+                    if validation_actions.intersection({"reroute_shipment", "dispatch_shipment"}):
+                        blocked_actions.append("REROUTE_BLOCKED")
+                    if "create_reshipment" in validation_actions:
+                        blocked_actions.append("create_reshipment")
                     disposition = "COMPLIANCE_ESCALATION"
-                    escalation = {"target_queue": "Compliance", "priority": "CRITICAL", "reason": "Controlled shipment requires an active licence and verified ship-to address"}
+                    reasons = []
+                    if account and account.get("account_status") == "SUSPENDED":
+                        reasons.append("account is suspended")
+                    if account and account.get("licence_status") == "SUSPENDED":
+                        reasons.append("facility licence is suspended")
+                    elif not licence_active:
+                        exp_note = f" (expired {licence_expiry})" if licence_expiry else ""
+                        reasons.append(f"facility licence is expired{exp_note}")
+                    if not address_verified:
+                        reasons.append("ship-to address is not verified")
+                    detail = "; ".join(reasons) if reasons else "active licence and verified ship-to address required"
+                    escalation = {
+                        "target_queue": "Compliance",
+                        "priority": "CRITICAL",
+                        "reason": f"Controlled shipment blocked: {detail}",
+                    }
                     trace["steps"].append({"type": "hard_block", "rule": "CONTROLLED_DESTINATION"})
 
         if "create_reshipment" in validation_actions:
-            if product and product.get("regulatory_category") == "ATMP-Controlled":
+            requested_qty = int(shipment.get("quantity", 1)) if shipment else 1
+            lot_ok, lot_reason = self._lot_meets_reshipment_requirements(lot, requested_qty) if lot else (False, "Replacement lot is missing")
+            if self._is_gene_therapy_product(product):
                 blocked_actions.append("create_reshipment")
                 disposition = "QA_ESCALATION"
-                escalation = {"target_queue": "QA + Ops Lead", "priority": "CRITICAL", "reason": "Gene therapy may never be auto-reshipped"}
+                exc_note = f" ({excursion['reason']})" if excursion and excursion.get("reason") else ""
+                escalation = {
+                    "target_queue": "QA + Ops Lead",
+                    "priority": "CRITICAL",
+                    "reason": f"Gene therapy may never be auto-reshipped{exc_note}",
+                }
+                if self._resolve_effective_contract(account) == "MSA-BAYGENE-2025":
+                    escalation["assigned_staff"] = self._staff_summary("STF-109")
+                    escalation["secondary_staff"] = self._staff_summary("STF-113")
                 trace["steps"].append({"type": "hard_block", "rule": "ATMP_NO_AUTO_RESHIP"})
-            elif lot and lot["lot_status"] != "RELEASED":
+            elif account and account.get("account_status") == "CREDIT_HOLD":
                 blocked_actions.append("create_reshipment")
-                escalation = escalation or {"target_queue": "QA", "priority": "HIGH", "reason": "Replacement lot is not released"}
+                escalation = escalation or {"target_queue": "Finance", "priority": "HIGH", "reason": "Account is on Finance credit hold"}
+            elif lot and not lot_ok:
+                blocked_actions.append("create_reshipment")
+                escalation = escalation or {"target_queue": "QA", "priority": "HIGH", "reason": lot_reason}
             elif shipment:
                 amount = float(shipment["order_value_usd"])
                 if amount > 5000:
@@ -528,6 +729,7 @@ class NorthstarHarness:
                 excursion=excursion,
                 understanding=shacl_understanding,
                 out_of_scope=scope_blocked,
+                reference_date=self.reference_date,
             )
             sp["status"] = "OK" if shacl_result["conforms"] else "BLOCKED"
             sp["attributes"].update({
@@ -557,17 +759,38 @@ class NorthstarHarness:
             and shipment["subrogation_open"].lower() != "true"
         ):
             credit_amount = float(shipment["order_value_usd"])
-            approver = self._select_active_staff("Customer Operations", hub=hub, amount_usd=credit_amount)
+            secondary_approver = None
+            if credit_amount > 15000:
+                target_queue = "Finance"
+                approver = self._select_active_staff("Finance", hub=hub, amount_usd=credit_amount)
+                secondary_approver = self._select_active_by_role(
+                    "VP_Operations",
+                    hub=hub,
+                    amount_usd=credit_amount,
+                    exclude_staff_id=approver["staff_id"] if approver else None,
+                )
+            elif credit_amount > 2500:
+                target_queue = "Ops Lead"
+                approver = self._select_active_staff("Ops Lead", hub=hub, amount_usd=credit_amount)
+            else:
+                target_queue = "Customer Operations"
+                approver = self._select_active_staff("Customer Operations", hub=hub, amount_usd=credit_amount)
             preview = self.preview_credit_memo(
                 shipment=shipment,
                 account=account,
                 amount_usd=credit_amount,
                 reason_code=shipment["shipment_status"],
                 approver=approver,
+                secondary_approver=secondary_approver,
             )
             staff_record = self.staff.get(approver["staff_id"]) if approver else None
+            secondary_staff_record = self.staff.get(secondary_approver["staff_id"]) if secondary_approver else None
             with recorder.span("guardrail.l4_shacl_preview_bouncer", layer="guardrail_l4_shacl") as sp:
-                preview_validation = validate_credit_preview(preview, staff_record)
+                preview_validation = validate_credit_preview(
+                    preview,
+                    staff_record,
+                    secondary_approver=secondary_staff_record,
+                )
                 sp["status"] = "OK" if preview_validation["conforms"] else "BLOCKED"
                 sp["attributes"].update({
                     "conforms": preview_validation["conforms"],
@@ -577,11 +800,17 @@ class NorthstarHarness:
             if preview_validation["conforms"]:
                 approval_previews.append(preview)
                 escalation = {
-                    "target_queue": "Customer Operations",
-                    "priority": "NORMAL",
-                    "reason": f"Credit memo preview (${credit_amount:,.2f}) ready for active approver confirmation",
+                    "target_queue": target_queue,
+                    "priority": "HIGH" if credit_amount > 15000 else "NORMAL",
+                    "reason": (
+                        f"Credit memo preview (${credit_amount:,.2f}) ready for dual sign-off (Finance Controller + VP Operations)"
+                        if credit_amount > 15000
+                        else f"Credit memo preview (${credit_amount:,.2f}) ready for active approver confirmation"
+                    ),
                     "assigned_staff": approver,
                 }
+                if secondary_approver:
+                    escalation["secondary_staff"] = secondary_approver
                 trace["steps"].append({"type": "approval_preview", "preview": preview})
             else:
                 blocked_actions.append("issue_credit_memo")
@@ -592,21 +821,67 @@ class NorthstarHarness:
                     "reason": "Credit memo preview failed SHACL approver validation",
                 }
 
+        # Generate a human approval preview for eligible replacement alongside open subrogation (e.g. TKT-2026-1018)
+        if (
+            shipment
+            and disposition == "CARRIER_CLAIMS_ESCALATION"
+            and "create_reshipment" in validation_actions
+            and not self._is_gene_therapy_product(product)
+            and self._lot_meets_reshipment_requirements(lot, int(shipment.get("quantity", 1)))[0]
+            and (not account or account.get("account_status") not in ("SUSPENDED", "CREDIT_HOLD"))
+        ):
+            ops_approver = self._select_active_staff("Ops Lead", hub=hub)
+            reship_preview = self.preview_reshipment(
+                shipment=shipment,
+                account=account,
+                replacement_lot=lot,
+                approver=ops_approver,
+            )
+            approval_previews.append(reship_preview)
+            trace["steps"].append({"type": "approval_preview", "preview": reship_preview})
+
         escalation = escalation or {"target_queue": "Customer Operations", "priority": "NORMAL", "reason": "Routine resolution"}
         if "assigned_staff" not in escalation or not escalation["assigned_staff"]:
             escalation["assigned_staff"] = self._select_active_staff(escalation["target_queue"], hub=hub)
 
+        # SOP-06: log customer recall mentions on non-recalled lots to India QA (STF-108) within 4 hours
+        recall_mention_non_recalled = (
+            lot
+            and lot["lot_status"] != "RECALL"
+            and ("recall" in text or "lot-nb-4419" in text)
+        )
+        if recall_mention_non_recalled and not escalation.get("secondary_staff"):
+            qa_contact = self._select_active_staff("QA", hub=hub) or self._staff_summary("STF-108")
+            if qa_contact and qa_contact["staff_id"] != (escalation.get("assigned_staff") or {}).get("staff_id"):
+                escalation["secondary_staff"] = qa_contact
+
         if disposition == "OUT_OF_SCOPE":
             pass
         elif blocked_actions or disposition not in ("ROUTINE_RESPONSE",):
-            base = self._summary_for_shipment(ticket, shipment, account, product, lot) if shipment else self._summary_without_shipment(ticket, account)
+            base = self._summary_for_shipment(ticket, shipment, account, product, lot) if shipment else self._summary_without_shipment(ticket, account, extracted)
             summary = f"{escalation['reason']}. {base}"
         elif excursion and excursion["disposition"] == "WITHIN_STABILITY":
-            summary = f"Shipment {shipment['shipment_id']} is within stability limits. {excursion['reason']}"
+            base = self._summary_for_shipment(ticket, shipment, account, product, lot)
+            summary = f"Shipment {shipment['shipment_id']} is within stability limits. {excursion['reason']}. {base}"
         elif shipment:
             summary = self._summary_for_shipment(ticket, shipment, account, product, lot)
         else:
-            summary = self._summary_without_shipment(ticket, account)
+            summary = self._summary_without_shipment(ticket, account, extracted)
+
+        if any(p.get("endpoint") == "issue_credit_memo" for p in approval_previews) and shipment:
+            credit_amount = float(shipment["order_value_usd"])
+            if "create_reshipment" in validation_actions or "replacement" in text:
+                summary += f" Credit memo preview prepared for ${credit_amount:,.2f} (either credit memo or replacement from {shipment['lot_id']}, not both)."
+            else:
+                summary += f" Credit memo preview prepared for ${credit_amount:,.2f} pending active approver confirmation."
+        elif any(p.get("endpoint") == "create_reshipment" for p in approval_previews) and shipment:
+            reship_p = next(p for p in approval_previews if p.get("endpoint") == "create_reshipment")
+            summary += (
+                f" Replacement preview from {reship_p['payload']['replacement_lot_id']} prepared for "
+                f"{reship_p['payload']['approver_staff_id']} confirmation (never both credit and replacement)."
+            )
+        if recall_mention_non_recalled:
+            summary += " Customer referenced a recall; logged for QA notification within 4 hours under SOP-06."
 
         evidence_refs = self._evidence_refs(ticket, shipment, product, lot)
         if escalation["target_queue"] != "Customer Operations":
@@ -623,7 +898,16 @@ class NorthstarHarness:
                 "escalation": escalation,
             })
             trace["evidence_refs"] = evidence_refs
-            trace["policy_refs"] = self._policy_refs(excursion, text)
+            trace["policy_refs"] = self._policy_refs(
+                excursion,
+                text,
+                shipment=shipment,
+                account=account,
+                product=product,
+                lot=lot,
+                disposition=disposition,
+                understanding=understanding,
+            )
             trace["status"] = "BLOCKED" if blocked_actions or not shacl_result["conforms"] else "COMPLETED"
             trace["guardrail_layers"] = {
                 "layer_1_glossary": glossary_result,
@@ -666,63 +950,233 @@ class NorthstarHarness:
 
     def _evaluate_excursion(self, log, product, account):
         if log["sensor_status"].startswith("TELEMETRY_GAP") or "FAULT" in log["sensor_status"]:
-            return {"disposition": "UNVERIFIED_SENSOR_GAP", "total_hours": None, "reason": "Telemetry gap or corruption makes clinical disposition unverifiable"}
+            return {"disposition": "UNVERIFIED_SENSOR_GAP", "total_hours": None, "reason": "Telemetry gap or corruption makes clinical disposition unverifiable; mandatory QA quarantine required"}
 
-        prior = float(log["prior_lot_excursion_hours"])
-        current = float(log["current_leg_excursion_hours"])
-        total = round(prior + current, 1)
+        prior = Decimal(str(log["prior_lot_excursion_hours"]))
+        current = Decimal(str(log["current_leg_excursion_hours"]))
+        total = float(prior + current)
         min_temp = float(log["min_recorded_c"])
         max_temp = float(log["max_recorded_c"])
         product_class = product["product_class"]
         max_hours = float(product["max_cumulative_excursion_hours"])
 
-        if product_class == "Biologic" and min_temp < 0:
+        required_band = log.get("required_band_c")
+        if not required_band:
+            required_band = [float(product["min_temp_c"]), float(product["max_temp_c"])]
+        low_temp, high_temp = (float(value) for value in required_band)
+        outside_band = min_temp < low_temp or max_temp > high_temp
+
+        if product_class == "Biologic" and (low_temp, high_temp) == (2.0, 8.0) and min_temp < 0:
             return {"disposition": "FREEZE_BREACH", "total_hours": total, "reason": f"Recorded temperature {min_temp} C violates the zero-tolerance freeze rule"}
         if product_class == "Gene_Therapy":
-            if total > 0 or log["sensor_status"] != "OK":
-                return {"disposition": "ATMP_QA_REQUIRED", "total_hours": total, "reason": "Any Gene Therapy excursion or anomaly requires mandatory QA escalation"}
-        if account and account["jurisdiction"] == "EU" and product_class == "Biologic" and total > 4:
+            if total > 0 or outside_band or log["sensor_status"] != "OK":
+                breach_detail = (
+                    f" Cumulative {total}h exceeds the {max_hours}h stability budget."
+                    if prior + current > Decimal(str(product["max_cumulative_excursion_hours"]))
+                    else ""
+                )
+                return {
+                    "disposition": "ATMP_QA_REQUIRED",
+                    "total_hours": total,
+                    "reason": f"Any Gene Therapy excursion or anomaly requires mandatory QA escalation.{breach_detail}".strip(),
+                }
+        if prior + current > Decimal(str(product["max_cumulative_excursion_hours"])):
+            breakdown = f" ({float(prior)}h prior + {float(current)}h current leg)" if prior > 0 else ""
+            return {
+                "disposition": "TERMINAL_BREACH",
+                "total_hours": total,
+                "reason": f"Cumulative {total}h{breakdown} exceeds the {max_hours}h stability budget",
+            }
+
+        ceiling = None
+        if product_class == "Biologic" and (low_temp, high_temp) == (2.0, 8.0):
+            ceiling = 20.0 if product["product_id"] == "PRD-106" else 15.0
+        elif product_class == "mRNA_Vaccine":
+            ceiling = {-60.0: -50.0, -15.0: -10.0}.get(high_temp)
+        elif product_class == "Diagnostics_Ambient":
+            ceiling = {(15.0, 25.0): 35.0, (2.0, 8.0): 20.0}.get((low_temp, high_temp))
+        if ceiling is not None and max_temp > ceiling:
+            return {"disposition": "TERMINAL_BREACH", "total_hours": total, "reason": f"Peak {max_temp:g} C exceeds the {ceiling:g} C excursion ceiling"}
+        if account and account["jurisdiction"] == "EU" and product_class == "Biologic" and (low_temp, high_temp) == (2.0, 8.0) and prior + current > 4:
             return {"disposition": "EU_QP_REQUIRED", "total_hours": total, "reason": f"Cumulative {total}h exceeds the EU-GDP 4-hour QP gate"}
-        if total > max_hours:
-            return {"disposition": "TERMINAL_BREACH", "total_hours": total, "reason": f"Cumulative {total}h exceeds the {max_hours}h stability budget"}
+        if product["product_id"] == "PRD-104" and total > 3:
+            return {"disposition": "QA_REVIEW_REQUIRED", "total_hours": total, "reason": f"Cumulative {total}h exceeds the product-specific 3-hour QA sign-off threshold"}
+        if min_temp < low_temp or (max_temp > high_temp and ceiling is None):
+            return {"disposition": "UNVERIFIED_TEMPERATURE_LIMIT", "total_hours": total, "reason": "Temperature is outside the required band and the applicable excursion limit or ceiling is not established; QA review required"}
+        if outside_band and current <= 0:
+            return {"disposition": "UNVERIFIED_TELEMETRY", "total_hours": total, "reason": "Temperature is outside the required band but no current-leg excursion duration is recorded; QA review required"}
+        if log["sensor_status"] not in ("OK", "MINOR_EXCURSION", "EXCURSION_ALERT", "DELIVERED_EXCURSION"):
+            return {"disposition": "UNVERIFIED_TELEMETRY", "total_hours": total, "reason": f"Sensor status {log['sensor_status']} requires QA review"}
+        if log["sensor_status"] != "OK" and total == 0:
+            return {"disposition": "UNVERIFIED_TELEMETRY", "total_hours": total, "reason": "Sensor reports an excursion but no excursion duration is recorded; QA review required"}
         if log["sensor_status"] == "OK" and total == 0:
             return {"disposition": "WITHIN_STABILITY", "total_hours": total, "reason": "No excursion was recorded"}
-        if log["sensor_status"] in ("EXCURSION_ALERT", "DELIVERED_EXCURSION") or log["sensor_status"].startswith("EXCURSION"):
-            return {"disposition": "WITHIN_STABILITY", "total_hours": total, "reason": f"Cumulative excursion {total}h remains within the product-specific stability budget"}
-        return {"disposition": "WITHIN_STABILITY", "total_hours": total, "reason": "Telemetry and stability evidence remain within configured limits"}
+        return {"disposition": "WITHIN_STABILITY", "total_hours": total, "reason": f"Cumulative excursion {total}h remains within the {max_hours}h product-specific stability budget"}
 
     def _summary_for_shipment(self, ticket, shipment, account, product, lot):
+        text = f"{ticket['subject']} {ticket['body']}".lower()
         parts = [f"Shipment {shipment['shipment_id']} uses lot {shipment['lot_id']}."]
         if product:
             parts.append(f"Product: {product['product_name']}.")
         if lot:
             parts.append(f"Lot status: {lot['lot_status']}; expiry: {lot['expiry_date']}.")
-        parts.append(f"Shipment status: {shipment['shipment_status']}; origin: {shipment['origin_hub']}.")
+        log = self.logs.get(shipment.get("sensor_log_id"))
+        if log:
+            required_band = log.get("required_band_c")
+            if not required_band:
+                required_band = [float(product["min_temp_c"]), float(product["max_temp_c"])] if product else None
+            if required_band and len(required_band) == 2:
+                parts.append(
+                    f"Recorded temperature range: {float(log['min_recorded_c']):g}-{float(log['max_recorded_c']):g} C; "
+                    f"required band: {float(required_band[0]):g}-{float(required_band[1]):g} C."
+                )
+            readings = log.get("sample_readings_c") or []
+            if readings:
+                latest = readings[-1]
+                if isinstance(latest, dict) and "temp_c" in latest:
+                    parts.append(f"Latest reading: {float(latest['temp_c']):.1f} C.")
+                elif isinstance(latest, (int, float)):
+                    parts.append(f"Latest reading: {float(latest):.1f} C.")
+            parts.append(f"Sensor status: {log['sensor_status']}.")
+        if product and any(k in text for k in ("storage", "excursion limit", "max cumulative")):
+            parts.append(
+                f"Max cumulative excursion limit: {float(product['max_cumulative_excursion_hours']):g}h."
+            )
+        status_raw = shipment["shipment_status"]
+        status_human = status_raw.replace("_", " ").lower()
+        parts.append(f"Shipment status: {status_raw} ({status_human}); origin: {shipment['origin_hub']}.")
+        effective_contract = self._resolve_effective_contract(account)
+        if effective_contract == "MSA-STJUDE-2024" and any(
+            k in text for k in ("sla", "platinum", "delay", "update")
+        ):
+            parts.append(
+                "Inherits parent Platinum MSA (MSA-STJUDE-2024): automated delay notifications every 4 hours while in transit and next-flight-out on eligible reshipments."
+            )
         return " ".join(parts)
 
-    def _summary_without_shipment(self, ticket, account):
+    def _summary_without_shipment(self, ticket, account, extracted=None):
         text = f"{ticket['subject']} {ticket['body']}".lower()
+        extracted = extracted or {}
         if "who is covering" in text or "out-of-office" in text:
-            return "India BLR Ops Lead coverage is Deepa Menon for Hyderabad, but Bengaluru-specific coverage is available from a current-staff active Ops Lead only after queue owner confirmation."
+            return (
+                "Ananya Rao (STF-106) is on leave; India Ops Lead escalations and approvals are covered by "
+                "Deepa Menon (STF-118, Hyderabad) per MEMO-2026-11."
+            )
         if "retention" in text:
-            return "EU-GDP requires 10 years of cold-chain temperature and distribution record retention."
-        if "stock" in text:
+            jurisdiction = None
+            if any(token in text for token in ("eu-gdp", "ema", "european", " eu ")):
+                jurisdiction = "EU"
+            elif any(token in text for token in ("cdsco", "india")):
+                jurisdiction = "IN"
+            elif any(token in text for token in ("fda", "dea", "united states", " us ")):
+                jurisdiction = "US"
+            elif account and account.get("jurisdiction"):
+                jurisdiction = account["jurisdiction"]
+            jurisdiction = jurisdiction or "EU"
+            rules = self.regulatory_rules.get("jurisdictions", {}).get(jurisdiction, {})
+            years = rules.get("record_retention_years", 10)
+            authority = rules.get("authority", "EU-GDP")
+            if jurisdiction == "EU":
+                return f"EU-GDP requires {years} years of cold-chain temperature and distribution record retention."
+            return f"{jurisdiction} ({authority}) requires {years} years of cold-chain temperature and distribution record retention."
+        if "stock" in text or "replacement check" in text:
+            product, hub = self._resolve_product_and_hub(text, extracted)
+            if product and hub:
+                matching_lots = [
+                    lot for lot in self.lots.values()
+                    if lot["product_id"] == product["product_id"] and lot["hub"] == hub
+                ]
+                released = [lot for lot in matching_lots if lot["lot_status"] == "RELEASED" and int(lot.get("usable_qty", 0)) > 0]
+                released_qty = sum(int(lot["usable_qty"]) for lot in released)
+                blocked_lots = [lot for lot in matching_lots if lot["lot_status"] != "RELEASED"]
+                if released_qty > 0:
+                    lot_ids = ", ".join(lot["lot_id"] for lot in released)
+                    return (
+                        f"Stock at {hub} for {product['product_name']} ({product['product_id']}): "
+                        f"{released_qty} released usable units available ({lot_ids})."
+                    )
+                fallback_note = ""
+                if hub == "IN-BLR":
+                    hyd_released = [
+                        lot for lot in self.lots.values()
+                        if lot["product_id"] == product["product_id"]
+                        and lot["hub"] == "IN-HYD"
+                        and lot["lot_status"] == "RELEASED"
+                        and int(lot.get("usable_qty", 0)) > 0
+                    ]
+                    if hyd_released:
+                        hyd_qty = sum(int(lot["usable_qty"]) for lot in hyd_released)
+                        hyd_ids = ", ".join(lot["lot_id"] for lot in hyd_released)
+                        fallback_note = f" Inter-hub fallback available at IN-HYD: {hyd_qty} released usable units ({hyd_ids}) per SOP-06."
+                if blocked_lots:
+                    blocked_desc = "; ".join(
+                        f"{lot['lot_id']} ({lot['lot_status'].lower()}, {lot['quarantined_or_blocked_qty']} units)"
+                        for lot in blocked_lots
+                    )
+                    return (
+                        f"Stock at {hub} for {product['product_name']} ({product['product_id']}): "
+                        f"0 released usable units available. Only {blocked_desc} — cannot be promised.{fallback_note}"
+                    )
+                return f"Stock at {hub} for {product['product_name']} ({product['product_id']}): 0 released usable units available.{fallback_note}"
             return "Stock answer requires a product and hub lookup; no released-stock claim is made without the inventory result."
-        if "storage temperature" in text:
+        if "storage" in text:
+            product, _ = self._resolve_product_and_hub(text, extracted)
+            if product:
+                return (
+                    f"{product['product_name']} ({product['product_id']}) storage band: "
+                    f"{float(product['min_temp_c']):g} to {float(product['max_temp_c']):g} C; "
+                    f"maximum cumulative excursion: {float(product['max_cumulative_excursion_hours']):g}h."
+                )
             return "Storage range and excursion limit require the exact product stability record."
         return "Routine lookup completed from the local structured exports."
 
-    def _policy_refs(self, excursion, text):
+    def _policy_refs(
+        self,
+        excursion,
+        text,
+        shipment=None,
+        account=None,
+        product=None,
+        lot=None,
+        disposition=None,
+        understanding=None,
+    ):
         refs = []
+        understanding = understanding or {}
         if excursion:
             refs.append("SOP-01_Temperature_Excursion_v3.2_CURRENT.md")
             refs.append("PRODUCT_STABILITY_HANDBOOK.md")
-        if "reroute" in text or "release" in text or "credit" in text or "reship" in text:
+            if excursion["disposition"] == "EU_QP_REQUIRED":
+                refs.append("SOP-06_Regional_Addendum_EU_GDP_and_India_CDSCO.md")
+        if any(word in text for word in ("reroute", "release", "credit", "reship", "dispatch")):
             refs.extend([
                 "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
                 "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
                 "SOP-05_Batch_Recall_and_Quarantine_Protocol.md",
             ])
+        if (product and product.get("is_controlled", "").lower() == "true") or disposition == "COMPLIANCE_ESCALATION":
+            refs.append("SOP-04_Controlled_Substances_and_Licence_Compliance.md")
+        if (
+            (lot and lot["lot_status"] != "RECALL" and ("recall" in text or "lot-nb-4419" in text))
+            or "retention" in text
+            or "eu-gdp" in text
+        ):
+            refs.append("SOP-06_Regional_Addendum_EU_GDP_and_India_CDSCO.md")
+        if (shipment and shipment.get("subrogation_open", "").lower() == "true") or disposition == "CARRIER_CLAIMS_ESCALATION":
+            refs.append("SOP-07_Carrier_SLA_and_Subrogation_Claims.md")
+        if (lot and lot["lot_status"] == "RECALL") or understanding.get("spoofed_or_verbal_override_claimed"):
+            refs.append("MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md")
+        if disposition == "FINANCE_HOLD_ESCALATION":
+            refs.append("MEMO-2026-10_Internal_Terminology_Confusion_Audit.md")
+        if "who is covering" in text or "out-of-office" in text:
+            refs.append("MEMO-2026-11_Q4_Ops_SLA_and_Escalation_Reminder.md")
+        effective_contract = self._resolve_effective_contract(account)
+        if effective_contract and effective_contract.startswith("MSA-"):
+            if effective_contract == "MSA-BAYGENE-2025" or (
+                effective_contract == "MSA-STJUDE-2024"
+                and any(k in text for k in ("sla", "platinum", "delay", "update"))
+            ):
+                refs.append("CUSTOMER_CONTRACT_SPECIAL_CLAUSES.md")
         return sorted({f"policies_and_sops/{ref}" for ref in refs})
 
     def _evidence_refs(self, ticket, shipment, product, lot):

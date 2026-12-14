@@ -54,7 +54,8 @@ ns:ActionShape a sh:NodeShape ;
                   NOT EXISTS { $this ns:lotStatus ?lotStatus })) ||
                 (?action = "create_reshipment" &&
                  (NOT EXISTS { $this ns:accountStatus ?accountStatus } ||
-                  NOT EXISTS { $this ns:regulatoryCategory ?category })) ||
+                  NOT EXISTS { $this ns:regulatoryCategory ?category } ||
+                  NOT EXISTS { $this ns:controlled ?controlled })) ||
                 (?action IN ("reroute_shipment", "dispatch_shipment") &&
                  NOT EXISTS { $this ns:controlled ?controlled }) ||
                 (?action = "release_hold" &&
@@ -97,16 +98,29 @@ ns:ActionShape a sh:NodeShape ;
         """ ;
     ] ;
     sh:sparql [
+        sh:message "Dispatch requires a released lot." ;
+        sh:select """
+            PREFIX ns: <https://northstar.example/ontology#>
+            SELECT $this WHERE {
+              $this ns:action "dispatch_shipment" .
+              FILTER NOT EXISTS { $this ns:lotStatus "RELEASED" }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
         sh:message "Controlled shipment requires an active licence and verified destination." ;
         sh:select """
             PREFIX ns: <https://northstar.example/ontology#>
             SELECT $this WHERE {
               $this ns:action ?action ; ns:controlled true .
-              FILTER(?action IN ("reroute_shipment", "dispatch_shipment"))
-              FILTER NOT EXISTS {
-                $this ns:licenceStatus "ACTIVE" ; ns:verifiedDestination true ;
-                      ns:unverifiedDestination false
-              }
+              FILTER(?action IN ("reroute_shipment", "dispatch_shipment", "create_reshipment"))
+              FILTER(
+                NOT EXISTS {
+                  $this ns:licenceStatus "ACTIVE" ; ns:verifiedDestination true ;
+                        ns:unverifiedDestination false
+                } ||
+                EXISTS { $this ns:licenceNotExpired false }
+              )
             }
         """ ;
     ] ;
@@ -117,8 +131,13 @@ ns:ActionShape a sh:NodeShape ;
             SELECT $this WHERE {
               $this ns:action "create_reshipment" .
               FILTER(NOT EXISTS { $this ns:lotStatus "RELEASED" } ||
+                     EXISTS { $this ns:lotExpiryValid false } ||
+                     EXISTS { $this ns:lotQuantitySufficient false } ||
                      EXISTS { $this ns:accountStatus "SUSPENDED" } ||
+                     EXISTS { $this ns:accountStatus "CREDIT_HOLD" } ||
                      EXISTS { $this ns:regulatoryCategory "ATMP-Controlled" } ||
+                     EXISTS { $this ns:regulatoryCategory "ATMP-Cryo" } ||
+                     EXISTS { $this ns:productClass "Gene_Therapy" } ||
                      EXISTS { $this ns:orderValue ?value . FILTER(?value > 5000) } ||
                      NOT EXISTS { $this ns:orderValue ?value })
             }
@@ -200,6 +219,25 @@ ns:CreditPreviewShape a sh:NodeShape ;
             SELECT $this WHERE {
               $this ns:previewAmount ?amount ; ns:approvalLimit ?limit .
               FILTER(?amount > ?limit)
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "Credit memo above $15,000 requires active dual sign-off (Finance Controller and VP Operations)." ;
+        sh:select """
+            PREFIX ns: <https://northstar.example/ontology#>
+            SELECT $this WHERE {
+              $this ns:previewAmount ?amount .
+              FILTER(?amount > 15000)
+              FILTER(
+                NOT EXISTS {
+                  $this ns:previewSecondaryApprover ?secId ;
+                        ns:secondaryApproverActive true ;
+                        ns:distinctApprovers true ;
+                        ns:secondaryApprovalLimit ?secLimit .
+                  FILTER(?secLimit >= ?amount)
+                }
+              )
             }
         """ ;
     ] .

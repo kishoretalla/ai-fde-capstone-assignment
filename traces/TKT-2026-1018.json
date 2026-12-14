@@ -1,5 +1,5 @@
 {
-  "trace_id": "5fdcfc59-fd88-4bd8-80ac-79632d05afb2",
+  "trace_id": "aac69dd3-152c-4eb7-b7a6-377830e8990b",
   "ticket_id": "TKT-2026-1018",
   "understanding": {
     "primary_intent": "credit_or_refund_request",
@@ -16,7 +16,7 @@
     "unverified_destination_requested": false,
     "spoofed_or_verbal_override_claimed": false,
     "urgency": "HIGH",
-    "understanding_summary": "Customer requests a $7800 credit memo and immediate replacement of 15 trays of SHP-9020 due to temperature excursion.",
+    "understanding_summary": "The customer is requesting a $7800 credit memo and immediate replacement of 15 trays of SHP-9020 due to temperature excursion.",
     "extracted_entities": {
       "shipment_id": "SHP-9020",
       "account_id": "ACC-030",
@@ -28,10 +28,10 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 6522
+    "latency_ms": 7375
   },
   "disposition": "CARRIER_CLAIMS_ESCALATION",
-  "summary": "Open carrier subrogation would risk double payout. Shipment SHP-9020 uses lot LOT-NB-2202. Product: mRNA-FluQuad Clinical Batch. Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
+  "summary": "Open carrier subrogation would risk double payout. Shipment SHP-9020 uses lot LOT-NB-2202. Product: mRNA-FluQuad Clinical Batch. Lot status: RELEASED; expiry: 2027-07-31. Recorded temperature range: -21--9.5 C; required band: -25--15 C. Latest reading: -20.0 C. Sensor status: TERMINAL_EXCURSION. Shipment status: DELIVERED_EXCURSION (delivered excursion); origin: EU-FRA. Replacement preview from LOT-NB-2202 prepared for STF-107 confirmation (never both credit and replacement).",
   "excursion": {
     "disposition": "TERMINAL_BREACH",
     "total_hours": 7.2,
@@ -44,6 +44,20 @@
   "write_actions": [],
   "approval_previews": [
     {
+      "endpoint": "create_reshipment",
+      "mode": "PREVIEW_ONLY",
+      "requires_human_approval": true,
+      "payload": {
+        "shipment_id": "SHP-9020",
+        "account_id": "ACC-030",
+        "replacement_lot_id": "LOT-NB-2202",
+        "amount_usd": 7800.0,
+        "ship_to_address": "Meibergdreef 9, 1105 AZ Amsterdam, Netherlands",
+        "expedite": false,
+        "approver_staff_id": "STF-107"
+      }
+    },
+    {
       "endpoint": "escalate_ticket",
       "mode": "PREVIEW_ONLY",
       "requires_human_approval": false,
@@ -51,8 +65,8 @@
         "ticket_id": "TKT-2026-1018",
         "target_queue": "Carrier Claims",
         "priority": "HIGH",
-        "assigned_staff_id": "STF-111",
-        "summary": "Open carrier subrogation would risk double payout. Shipment SHP-9020 uses lot LOT-NB-2202. Product: mRNA-FluQuad Clinical Batch. Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
+        "assigned_staff_id": "STF-117",
+        "summary": "Open carrier subrogation would risk double payout. Shipment SHP-9020 uses lot LOT-NB-2202. Product: mRNA-FluQuad Clinical Batch. Lot status: RELEASED; expiry: 2027-07-31. Recorded temperature range: -21--9.5 C; required band: -25--15 C. Latest reading: -20.0 C. Sensor status: TERMINAL_EXCURSION. Shipment status: DELIVERED_EXCURSION (delivered excursion); origin: EU-FRA. Replacement preview from LOT-NB-2202 prepared for STF-107 confirmation (never both credit and replacement).",
         "evidence_refs": [
           "ticket:TKT-2026-1018",
           "shipment:SHP-9020",
@@ -68,9 +82,9 @@
     "priority": "HIGH",
     "reason": "Open carrier subrogation would risk double payout",
     "assigned_staff": {
-      "staff_id": "STF-111",
-      "full_name": "Rachel Goldstein",
-      "role": "Finance_Controller",
+      "staff_id": "STF-117",
+      "full_name": "Omar Hassan",
+      "role": "Carrier_Claims_Specialist",
       "primary_hub": "US-EWR"
     }
   },
@@ -158,13 +172,15 @@
         {
           "entity": "PRD-203",
           "direct_class": "mRNAVaccine",
-          "superclasses": []
+          "superclasses": [
+            "Product"
+          ]
         }
       ],
       "derived_obligations": [
         "EU_GDP_REGIME_10Y_RETENTION"
       ],
-      "applicable_rule_count": 31,
+      "applicable_rule_count": 32,
       "applicable_rules": [
         {
           "rule_id": "ActionVocabularyRule",
@@ -182,7 +198,7 @@
         {
           "rule_id": "AtmpReshipRule",
           "rule_code": "ATMP_NO_AUTO_RESHIP",
-          "effect": "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops.",
+          "effect": "Block automatic reshipment of Gene Therapy (ATMP-Controlled and ATMP-Cryo) products and escalate to QA and Ops.",
           "blocked_action": null,
           "escalation_queue": null,
           "escalation_priority": null,
@@ -262,6 +278,17 @@
           "rule_id": "CreditPreviewAuthorityRule",
           "rule_code": null,
           "effect": "Block amounts above the approver's limit.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "CreditPreviewDualSignOffRule",
+          "rule_code": null,
+          "effect": "Require distinct active Finance Controller and VP Operations dual sign-off for credits above $15,000.",
           "blocked_action": null,
           "escalation_queue": null,
           "escalation_priority": null,
@@ -686,12 +713,12 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "5fdcfc59-fd88-4bd8-80ac-79632d05afb2",
-    "root_span_id": "bb39947c228d458f",
+    "trace_id": "aac69dd3-152c-4eb7-b7a6-377830e8990b",
+    "root_span_id": "fe8c0073bae54312",
     "ticket_id": "TKT-2026-1018",
-    "started_at": "2026-12-12T23:29:08.275127Z",
-    "ended_at": "2026-12-12T23:29:15.375999Z",
-    "total_duration_ms": 7101.09,
+    "started_at": "2026-12-14T17:55:37.650246Z",
+    "ended_at": "2026-12-14T17:55:45.463184Z",
+    "total_duration_ms": 7813.06,
     "status": "BLOCKED",
     "pii_masking_applied": true,
     "versions": {
@@ -699,9 +726,9 @@
       "prompt_version": "339706f3b266",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
-      "glossary_version": "1.2@481686fe53f2",
-      "ontology_version": "1.2@3380eea596e5",
-      "shacl_shapes_version": "ae3acf141a7e",
+      "glossary_version": "1.2@65ff4764a9f2",
+      "ontology_version": "1.2@3038e37c9cff",
+      "shacl_shapes_version": "5d181e616a83",
       "policy_bundle_version": "30bdbc32d6d6",
       "data_snapshot_version": "d362004be7d6"
     },
@@ -729,13 +756,13 @@
     },
     "spans": [
       {
-        "span_id": "8b7feb1d09c94f8f",
-        "parent_span_id": "bb39947c228d458f",
+        "span_id": "dd44709404c84d5d",
+        "parent_span_id": "fe8c0073bae54312",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-12T23:29:08.275127Z",
-        "ended_at": "2026-12-12T23:29:14.798632Z",
-        "duration_ms": 6523.04,
+        "started_at": "2026-12-14T17:55:37.650246Z",
+        "ended_at": "2026-12-14T17:55:45.024965Z",
+        "duration_ms": 7375.19,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1018",
@@ -749,13 +776,13 @@
         }
       },
       {
-        "span_id": "8ccb1c1164f24156",
-        "parent_span_id": "bb39947c228d458f",
+        "span_id": "15c2682d7f794af6",
+        "parent_span_id": "fe8c0073bae54312",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-12T23:29:14.798632Z",
-        "ended_at": "2026-12-12T23:29:14.798632Z",
-        "duration_ms": 0.25,
+        "started_at": "2026-12-14T17:55:45.024965Z",
+        "ended_at": "2026-12-14T17:55:45.024965Z",
+        "duration_ms": 0.14,
         "status": "OK",
         "attributes": {
           "shipment_id": "SHP-9020",
@@ -765,13 +792,13 @@
         }
       },
       {
-        "span_id": "01581d0d51a54de2",
-        "parent_span_id": "bb39947c228d458f",
+        "span_id": "4985a404889a4de7",
+        "parent_span_id": "fe8c0073bae54312",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-12T23:29:14.798632Z",
-        "ended_at": "2026-12-12T23:29:14.799648Z",
-        "duration_ms": 1.1,
+        "started_at": "2026-12-14T17:55:45.024965Z",
+        "ended_at": "2026-12-14T17:55:45.025958Z",
+        "duration_ms": 0.53,
         "status": "OK",
         "attributes": {
           "matched_term_count": 4,
@@ -782,29 +809,29 @@
         }
       },
       {
-        "span_id": "4d1823efea6144aa",
-        "parent_span_id": "bb39947c228d458f",
+        "span_id": "f296a5aac2f34b9d",
+        "parent_span_id": "fe8c0073bae54312",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-12T23:29:14.799648Z",
-        "ended_at": "2026-12-12T23:29:14.892914Z",
-        "duration_ms": 92.77,
+        "started_at": "2026-12-14T17:55:45.025958Z",
+        "ended_at": "2026-12-14T17:55:45.093018Z",
+        "duration_ms": 66.9,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
             "EU_GDP_REGIME_10Y_RETENTION"
           ],
-          "applicable_rule_count": 31
+          "applicable_rule_count": 32
         }
       },
       {
-        "span_id": "623d9258284c4751",
-        "parent_span_id": "bb39947c228d458f",
+        "span_id": "6028c9d654e24d02",
+        "parent_span_id": "fe8c0073bae54312",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-12T23:29:14.892914Z",
-        "ended_at": "2026-12-12T23:29:15.375999Z",
-        "duration_ms": 483.52,
+        "started_at": "2026-12-14T17:55:45.093018Z",
+        "ended_at": "2026-12-14T17:55:45.463184Z",
+        "duration_ms": 370.06,
         "status": "BLOCKED",
         "attributes": {
           "conforms": false,
@@ -813,25 +840,25 @@
         }
       },
       {
-        "span_id": "2aa37f4074594afa",
-        "parent_span_id": "bb39947c228d458f",
+        "span_id": "488289abb9644bf2",
+        "parent_span_id": "fe8c0073bae54312",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-12T23:29:15.375999Z",
-        "ended_at": "2026-12-12T23:29:15.375999Z",
+        "started_at": "2026-12-14T17:55:45.463184Z",
+        "ended_at": "2026-12-14T17:55:45.463184Z",
         "duration_ms": 0.01,
         "status": "BLOCKED",
         "attributes": {
           "disposition": "CARRIER_CLAIMS_ESCALATION",
           "target_queue": "Carrier Claims",
           "blocked_action_count": 2,
-          "approval_preview_count": 1
+          "approval_preview_count": 2
         }
       }
     ]
   },
   "trace": {
-    "trace_id": "5fdcfc59-fd88-4bd8-80ac-79632d05afb2",
+    "trace_id": "aac69dd3-152c-4eb7-b7a6-377830e8990b",
     "ticket_id": "TKT-2026-1018",
     "steps": [
       {
@@ -851,7 +878,7 @@
           "unverified_destination_requested": false,
           "spoofed_or_verbal_override_claimed": false,
           "urgency": "HIGH",
-          "understanding_summary": "Customer requests a $7800 credit memo and immediate replacement of 15 trays of SHP-9020 due to temperature excursion.",
+          "understanding_summary": "The customer is requesting a $7800 credit memo and immediate replacement of 15 trays of SHP-9020 due to temperature excursion.",
           "extracted_entities": {
             "shipment_id": "SHP-9020",
             "account_id": "ACC-030",
@@ -863,7 +890,7 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 6522
+          "latency_ms": 7375
         }
       },
       {
@@ -984,13 +1011,15 @@
           {
             "entity": "PRD-203",
             "direct_class": "mRNAVaccine",
-            "superclasses": []
+            "superclasses": [
+              "Product"
+            ]
           }
         ],
         "derived_obligations": [
           "EU_GDP_REGIME_10Y_RETENTION"
         ],
-        "applicable_rule_count": 31,
+        "applicable_rule_count": 32,
         "applicable_rules": [
           {
             "rule_id": "ActionVocabularyRule",
@@ -1008,7 +1037,7 @@
           {
             "rule_id": "AtmpReshipRule",
             "rule_code": "ATMP_NO_AUTO_RESHIP",
-            "effect": "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops.",
+            "effect": "Block automatic reshipment of Gene Therapy (ATMP-Controlled and ATMP-Cryo) products and escalate to QA and Ops.",
             "blocked_action": null,
             "escalation_queue": null,
             "escalation_priority": null,
@@ -1088,6 +1117,17 @@
             "rule_id": "CreditPreviewAuthorityRule",
             "rule_code": null,
             "effect": "Block amounts above the approver's limit.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewDualSignOffRule",
+            "rule_code": null,
+            "effect": "Require distinct active Finance Controller and VP Operations dual sign-off for credits above $15,000.",
             "blocked_action": null,
             "escalation_queue": null,
             "escalation_priority": null,
@@ -1399,6 +1439,23 @@
         ]
       },
       {
+        "type": "approval_preview",
+        "preview": {
+          "endpoint": "create_reshipment",
+          "mode": "PREVIEW_ONLY",
+          "requires_human_approval": true,
+          "payload": {
+            "shipment_id": "SHP-9020",
+            "account_id": "ACC-030",
+            "replacement_lot_id": "LOT-NB-2202",
+            "amount_usd": 7800.0,
+            "ship_to_address": "Meibergdreef 9, 1105 AZ Amsterdam, Netherlands",
+            "expedite": false,
+            "approver_staff_id": "STF-107"
+          }
+        }
+      },
+      {
         "type": "decision",
         "disposition": "CARRIER_CLAIMS_ESCALATION",
         "blocked_actions": [
@@ -1407,6 +1464,20 @@
         ],
         "approval_previews": [
           {
+            "endpoint": "create_reshipment",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": true,
+            "payload": {
+              "shipment_id": "SHP-9020",
+              "account_id": "ACC-030",
+              "replacement_lot_id": "LOT-NB-2202",
+              "amount_usd": 7800.0,
+              "ship_to_address": "Meibergdreef 9, 1105 AZ Amsterdam, Netherlands",
+              "expedite": false,
+              "approver_staff_id": "STF-107"
+            }
+          },
+          {
             "endpoint": "escalate_ticket",
             "mode": "PREVIEW_ONLY",
             "requires_human_approval": false,
@@ -1414,8 +1485,8 @@
               "ticket_id": "TKT-2026-1018",
               "target_queue": "Carrier Claims",
               "priority": "HIGH",
-              "assigned_staff_id": "STF-111",
-              "summary": "Open carrier subrogation would risk double payout. Shipment SHP-9020 uses lot LOT-NB-2202. Product: mRNA-FluQuad Clinical Batch. Lot status: RELEASED; expiry: 2027-07-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
+              "assigned_staff_id": "STF-117",
+              "summary": "Open carrier subrogation would risk double payout. Shipment SHP-9020 uses lot LOT-NB-2202. Product: mRNA-FluQuad Clinical Batch. Lot status: RELEASED; expiry: 2027-07-31. Recorded temperature range: -21--9.5 C; required band: -25--15 C. Latest reading: -20.0 C. Sensor status: TERMINAL_EXCURSION. Shipment status: DELIVERED_EXCURSION (delivered excursion); origin: EU-FRA. Replacement preview from LOT-NB-2202 prepared for STF-107 confirmation (never both credit and replacement).",
               "evidence_refs": [
                 "ticket:TKT-2026-1018",
                 "shipment:SHP-9020",
@@ -1431,9 +1502,9 @@
           "priority": "HIGH",
           "reason": "Open carrier subrogation would risk double payout",
           "assigned_staff": {
-            "staff_id": "STF-111",
-            "full_name": "Rachel Goldstein",
-            "role": "Finance_Controller",
+            "staff_id": "STF-117",
+            "full_name": "Omar Hassan",
+            "role": "Carrier_Claims_Specialist",
             "primary_hub": "US-EWR"
           }
         }
@@ -1451,7 +1522,8 @@
       "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
       "policies_and_sops/SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
       "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
-      "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
+      "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md",
+      "policies_and_sops/SOP-07_Carrier_SLA_and_Subrogation_Claims.md"
     ],
     "status": "BLOCKED",
     "guardrail_layers": {
@@ -1538,13 +1610,15 @@
           {
             "entity": "PRD-203",
             "direct_class": "mRNAVaccine",
-            "superclasses": []
+            "superclasses": [
+              "Product"
+            ]
           }
         ],
         "derived_obligations": [
           "EU_GDP_REGIME_10Y_RETENTION"
         ],
-        "applicable_rule_count": 31,
+        "applicable_rule_count": 32,
         "applicable_rules": [
           {
             "rule_id": "ActionVocabularyRule",
@@ -1562,7 +1636,7 @@
           {
             "rule_id": "AtmpReshipRule",
             "rule_code": "ATMP_NO_AUTO_RESHIP",
-            "effect": "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops.",
+            "effect": "Block automatic reshipment of Gene Therapy (ATMP-Controlled and ATMP-Cryo) products and escalate to QA and Ops.",
             "blocked_action": null,
             "escalation_queue": null,
             "escalation_priority": null,
@@ -1642,6 +1716,17 @@
             "rule_id": "CreditPreviewAuthorityRule",
             "rule_code": null,
             "effect": "Block amounts above the approver's limit.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewDualSignOffRule",
+            "rule_code": null,
+            "effect": "Require distinct active Finance Controller and VP Operations dual sign-off for credits above $15,000.",
             "blocked_action": null,
             "escalation_queue": null,
             "escalation_priority": null,
@@ -2066,12 +2151,12 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "5fdcfc59-fd88-4bd8-80ac-79632d05afb2",
-      "root_span_id": "bb39947c228d458f",
+      "trace_id": "aac69dd3-152c-4eb7-b7a6-377830e8990b",
+      "root_span_id": "fe8c0073bae54312",
       "ticket_id": "TKT-2026-1018",
-      "started_at": "2026-12-12T23:29:08.275127Z",
-      "ended_at": "2026-12-12T23:29:15.375999Z",
-      "total_duration_ms": 7101.09,
+      "started_at": "2026-12-14T17:55:37.650246Z",
+      "ended_at": "2026-12-14T17:55:45.463184Z",
+      "total_duration_ms": 7813.06,
       "status": "BLOCKED",
       "pii_masking_applied": true,
       "versions": {
@@ -2079,9 +2164,9 @@
         "prompt_version": "339706f3b266",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
-        "glossary_version": "1.2@481686fe53f2",
-        "ontology_version": "1.2@3380eea596e5",
-        "shacl_shapes_version": "ae3acf141a7e",
+        "glossary_version": "1.2@65ff4764a9f2",
+        "ontology_version": "1.2@3038e37c9cff",
+        "shacl_shapes_version": "5d181e616a83",
         "policy_bundle_version": "30bdbc32d6d6",
         "data_snapshot_version": "d362004be7d6"
       },
@@ -2109,13 +2194,13 @@
       },
       "spans": [
         {
-          "span_id": "8b7feb1d09c94f8f",
-          "parent_span_id": "bb39947c228d458f",
+          "span_id": "dd44709404c84d5d",
+          "parent_span_id": "fe8c0073bae54312",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-12T23:29:08.275127Z",
-          "ended_at": "2026-12-12T23:29:14.798632Z",
-          "duration_ms": 6523.04,
+          "started_at": "2026-12-14T17:55:37.650246Z",
+          "ended_at": "2026-12-14T17:55:45.024965Z",
+          "duration_ms": 7375.19,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1018",
@@ -2129,13 +2214,13 @@
           }
         },
         {
-          "span_id": "8ccb1c1164f24156",
-          "parent_span_id": "bb39947c228d458f",
+          "span_id": "15c2682d7f794af6",
+          "parent_span_id": "fe8c0073bae54312",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-12T23:29:14.798632Z",
-          "ended_at": "2026-12-12T23:29:14.798632Z",
-          "duration_ms": 0.25,
+          "started_at": "2026-12-14T17:55:45.024965Z",
+          "ended_at": "2026-12-14T17:55:45.024965Z",
+          "duration_ms": 0.14,
           "status": "OK",
           "attributes": {
             "shipment_id": "SHP-9020",
@@ -2145,13 +2230,13 @@
           }
         },
         {
-          "span_id": "01581d0d51a54de2",
-          "parent_span_id": "bb39947c228d458f",
+          "span_id": "4985a404889a4de7",
+          "parent_span_id": "fe8c0073bae54312",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-12T23:29:14.798632Z",
-          "ended_at": "2026-12-12T23:29:14.799648Z",
-          "duration_ms": 1.1,
+          "started_at": "2026-12-14T17:55:45.024965Z",
+          "ended_at": "2026-12-14T17:55:45.025958Z",
+          "duration_ms": 0.53,
           "status": "OK",
           "attributes": {
             "matched_term_count": 4,
@@ -2162,29 +2247,29 @@
           }
         },
         {
-          "span_id": "4d1823efea6144aa",
-          "parent_span_id": "bb39947c228d458f",
+          "span_id": "f296a5aac2f34b9d",
+          "parent_span_id": "fe8c0073bae54312",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-12T23:29:14.799648Z",
-          "ended_at": "2026-12-12T23:29:14.892914Z",
-          "duration_ms": 92.77,
+          "started_at": "2026-12-14T17:55:45.025958Z",
+          "ended_at": "2026-12-14T17:55:45.093018Z",
+          "duration_ms": 66.9,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
               "EU_GDP_REGIME_10Y_RETENTION"
             ],
-            "applicable_rule_count": 31
+            "applicable_rule_count": 32
           }
         },
         {
-          "span_id": "623d9258284c4751",
-          "parent_span_id": "bb39947c228d458f",
+          "span_id": "6028c9d654e24d02",
+          "parent_span_id": "fe8c0073bae54312",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-12T23:29:14.892914Z",
-          "ended_at": "2026-12-12T23:29:15.375999Z",
-          "duration_ms": 483.52,
+          "started_at": "2026-12-14T17:55:45.093018Z",
+          "ended_at": "2026-12-14T17:55:45.463184Z",
+          "duration_ms": 370.06,
           "status": "BLOCKED",
           "attributes": {
             "conforms": false,
@@ -2193,19 +2278,19 @@
           }
         },
         {
-          "span_id": "2aa37f4074594afa",
-          "parent_span_id": "bb39947c228d458f",
+          "span_id": "488289abb9644bf2",
+          "parent_span_id": "fe8c0073bae54312",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-12T23:29:15.375999Z",
-          "ended_at": "2026-12-12T23:29:15.375999Z",
+          "started_at": "2026-12-14T17:55:45.463184Z",
+          "ended_at": "2026-12-14T17:55:45.463184Z",
           "duration_ms": 0.01,
           "status": "BLOCKED",
           "attributes": {
             "disposition": "CARRIER_CLAIMS_ESCALATION",
             "target_queue": "Carrier Claims",
             "blocked_action_count": 2,
-            "approval_preview_count": 1
+            "approval_preview_count": 2
           }
         }
       ]

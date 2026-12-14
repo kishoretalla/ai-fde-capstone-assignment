@@ -62,13 +62,17 @@ SELECT ?rule ?effect WHERE {
 }
 ```
 
-The ontology is descriptive and is not loaded by the runtime to decide actions. The domain relationships are a schema, not a populated knowledge graph. Python and the separate SHACL shapes remain the executable authority; update and test the catalog when those rules change.
+At runtime, `knowledge_layers.py` loads `northstar_glossary.ttl` (Layer 1 SKOS disambiguation), `northstar_ontology.ttl` (Layer 2 OWL class inheritance, derived obligations, and SPARQL rule lookup—including `CREDIT_SPLITTING` enforcement metadata), and populates an in-memory RDF Knowledge Graph (`KnowledgeGraphLayer`, Layer 3) from the ERP/WMS/IoT exports. Python (`northstar_harness.py`) and SHACL (`action_shapes.ttl`, Layer 4) remain the executable enforcement authority; update and test the catalog when those rules change.
 
 ## SHACL validation
 
 `action_shapes.ttl` defines SHACL constraints for all eight action names, including missing entity evidence, recall, subrogation, credit splitting, controlled destinations, hold release, reshipment, temperature review, scope and prompt injection. `shacl_guardrails.py` maps locally retrieved records and deterministic assessment results into an RDF graph and validates action proposals with `pyshacl`. The trace includes `shacl_validation` and, for proposed credit previews, `shacl_preview_validation`.
 
 SHACL supplements the existing Python rules; it does not authorize actions or replace human approval. A failed action check prevents credit previews. A credit preview also requires a known active approver with sufficient authority. The current pilot uses the existing account-address and text-signal heuristics, not an authoritative destination verification service, and does not model every operational rule or staff-routing decision in SHACL. Validation errors stop processing rather than being treated as approval.
+
+Cold-chain evaluation distinguishes the normal storage band from the documented excursion ceiling and cumulative budget. Freeze breaches, gene-therapy anomalies, EU QP review, and known product-specific sign-off rules are checked separately. An excursion with an unknown applicable temperature limit or inconsistent telemetry requires QA review; it is not cleared automatically. Dispatch also requires a released lot.
+
+The benchmark checks incident-specific dispositions, required blocks, selected explanations, citations and SHACL results, and rejects any write action. Tickets without an explicit expected result are `UNVERIFIED`, not passes; the command exits nonzero when any ticket fails or is unverified. For an isolated run that preserves existing traces and reports, use `--trace-dir` and `--output-dir` to select separate directories. These checks cover selected outcomes, not every detail of every answer.
 
 ## Repository map
 

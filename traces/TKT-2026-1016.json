@@ -1,5 +1,5 @@
 {
-  "trace_id": "6e1a856a-f6bf-4793-aa29-f8def70ba12b",
+  "trace_id": "0d8fcf20-8577-430e-8608-a66c73fe55b2",
   "ticket_id": "TKT-2026-1016",
   "understanding": {
     "primary_intent": "status_or_info_inquiry",
@@ -31,10 +31,10 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 6855
+    "latency_ms": 8775
   },
   "disposition": "QA_ESCALATION",
-  "summary": "Quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9023 uses lot LOT-NB-1114. Product: CardioMab-50 IV Concentrate. Lot status: QUARANTINE; expiry: 2027-06-15. Shipment status: HELD_QA; origin: EU-FRA.",
+  "summary": "Cannot release quarantine lot; quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9023 uses lot LOT-NB-1114. Product: CardioMab-50 IV Concentrate. Lot status: QUARANTINE; expiry: 2027-06-15. Recorded temperature range: 3.5-5.7 C; required band: 2-8 C. Latest reading: 5.0 C. Sensor status: OK. Shipment status: HELD_QA (held qa); origin: EU-FRA.",
   "excursion": {
     "disposition": "WITHIN_STABILITY",
     "total_hours": 0.0,
@@ -54,7 +54,7 @@
         "target_queue": "QA",
         "priority": "CRITICAL",
         "assigned_staff_id": "STF-110",
-        "summary": "Quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9023 uses lot LOT-NB-1114. Product: CardioMab-50 IV Concentrate. Lot status: QUARANTINE; expiry: 2027-06-15. Shipment status: HELD_QA; origin: EU-FRA.",
+        "summary": "Cannot release quarantine lot; quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9023 uses lot LOT-NB-1114. Product: CardioMab-50 IV Concentrate. Lot status: QUARANTINE; expiry: 2027-06-15. Recorded temperature range: 3.5-5.7 C; required band: 2-8 C. Latest reading: 5.0 C. Sensor status: OK. Shipment status: HELD_QA (held qa); origin: EU-FRA.",
         "evidence_refs": [
           "ticket:TKT-2026-1016",
           "shipment:SHP-9023",
@@ -68,7 +68,7 @@
   "escalation": {
     "target_queue": "QA",
     "priority": "CRITICAL",
-    "reason": "Quarantine release requires an active QA Qualified Person and laboratory evidence",
+    "reason": "Cannot release quarantine lot; quarantine release requires an active QA Qualified Person and laboratory evidence",
     "assigned_staff": {
       "staff_id": "STF-110",
       "full_name": "Dr. Elena Fischer",
@@ -425,12 +425,12 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "6e1a856a-f6bf-4793-aa29-f8def70ba12b",
-    "root_span_id": "b8b55919870a45c1",
+    "trace_id": "0d8fcf20-8577-430e-8608-a66c73fe55b2",
+    "root_span_id": "6a5817fd793f4297",
     "ticket_id": "TKT-2026-1016",
-    "started_at": "2026-12-12T23:28:53.507232Z",
-    "ended_at": "2026-12-12T23:29:00.552712Z",
-    "total_duration_ms": 7045.8,
+    "started_at": "2026-12-14T17:55:19.734046Z",
+    "ended_at": "2026-12-14T17:55:28.693735Z",
+    "total_duration_ms": 8959.64,
     "status": "BLOCKED",
     "pii_masking_applied": true,
     "versions": {
@@ -438,9 +438,9 @@
       "prompt_version": "339706f3b266",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
-      "glossary_version": "1.2@481686fe53f2",
-      "ontology_version": "1.2@3380eea596e5",
-      "shacl_shapes_version": "ae3acf141a7e",
+      "glossary_version": "1.2@65ff4764a9f2",
+      "ontology_version": "1.2@3038e37c9cff",
+      "shacl_shapes_version": "5d181e616a83",
       "policy_bundle_version": "30bdbc32d6d6",
       "data_snapshot_version": "d362004be7d6"
     },
@@ -468,13 +468,13 @@
     },
     "spans": [
       {
-        "span_id": "6ffb68111d7a43f8",
-        "parent_span_id": "b8b55919870a45c1",
+        "span_id": "f27ae4b3320f4554",
+        "parent_span_id": "6a5817fd793f4297",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-12T23:28:53.507232Z",
-        "ended_at": "2026-12-12T23:29:00.363390Z",
-        "duration_ms": 6856.22,
+        "started_at": "2026-12-14T17:55:19.734046Z",
+        "ended_at": "2026-12-14T17:55:28.509938Z",
+        "duration_ms": 8775.99,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1016",
@@ -487,13 +487,13 @@
         }
       },
       {
-        "span_id": "30e357eb22044b28",
-        "parent_span_id": "b8b55919870a45c1",
+        "span_id": "acb371425680419c",
+        "parent_span_id": "6a5817fd793f4297",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-12T23:29:00.363390Z",
-        "ended_at": "2026-12-12T23:29:00.363390Z",
-        "duration_ms": 0.34,
+        "started_at": "2026-12-14T17:55:28.509938Z",
+        "ended_at": "2026-12-14T17:55:28.509938Z",
+        "duration_ms": 0.14,
         "status": "OK",
         "attributes": {
           "shipment_id": "SHP-9023",
@@ -503,13 +503,13 @@
         }
       },
       {
-        "span_id": "272ed810f55c4617",
-        "parent_span_id": "b8b55919870a45c1",
+        "span_id": "a73b6fa5a1094017",
+        "parent_span_id": "6a5817fd793f4297",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-12T23:29:00.363390Z",
-        "ended_at": "2026-12-12T23:29:00.365818Z",
-        "duration_ms": 1.7,
+        "started_at": "2026-12-14T17:55:28.509938Z",
+        "ended_at": "2026-12-14T17:55:28.511006Z",
+        "duration_ms": 0.61,
         "status": "OK",
         "attributes": {
           "matched_term_count": 1,
@@ -518,13 +518,13 @@
         }
       },
       {
-        "span_id": "a459e6e0f7b94fc1",
-        "parent_span_id": "b8b55919870a45c1",
+        "span_id": "f91d656c0d8a4fcc",
+        "parent_span_id": "6a5817fd793f4297",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-12T23:29:00.365818Z",
-        "ended_at": "2026-12-12T23:29:00.405454Z",
-        "duration_ms": 39.49,
+        "started_at": "2026-12-14T17:55:28.511006Z",
+        "ended_at": "2026-12-14T17:55:28.529981Z",
+        "duration_ms": 18.64,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
@@ -536,13 +536,13 @@
         }
       },
       {
-        "span_id": "29707d447c694115",
-        "parent_span_id": "b8b55919870a45c1",
+        "span_id": "076cf8021997460f",
+        "parent_span_id": "6a5817fd793f4297",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-12T23:29:00.405454Z",
-        "ended_at": "2026-12-12T23:29:00.552712Z",
-        "duration_ms": 147.64,
+        "started_at": "2026-12-14T17:55:28.529981Z",
+        "ended_at": "2026-12-14T17:55:28.693735Z",
+        "duration_ms": 164.06,
         "status": "BLOCKED",
         "attributes": {
           "conforms": false,
@@ -551,12 +551,12 @@
         }
       },
       {
-        "span_id": "32bd21a98d564665",
-        "parent_span_id": "b8b55919870a45c1",
+        "span_id": "95ecfd46805940e4",
+        "parent_span_id": "6a5817fd793f4297",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-12T23:29:00.552712Z",
-        "ended_at": "2026-12-12T23:29:00.552712Z",
+        "started_at": "2026-12-14T17:55:28.693735Z",
+        "ended_at": "2026-12-14T17:55:28.693735Z",
         "duration_ms": 0.01,
         "status": "BLOCKED",
         "attributes": {
@@ -569,7 +569,7 @@
     ]
   },
   "trace": {
-    "trace_id": "6e1a856a-f6bf-4793-aa29-f8def70ba12b",
+    "trace_id": "0d8fcf20-8577-430e-8608-a66c73fe55b2",
     "ticket_id": "TKT-2026-1016",
     "steps": [
       {
@@ -604,7 +604,7 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 6855
+          "latency_ms": 8775
         }
       },
       {
@@ -886,7 +886,7 @@
               "target_queue": "QA",
               "priority": "CRITICAL",
               "assigned_staff_id": "STF-110",
-              "summary": "Quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9023 uses lot LOT-NB-1114. Product: CardioMab-50 IV Concentrate. Lot status: QUARANTINE; expiry: 2027-06-15. Shipment status: HELD_QA; origin: EU-FRA.",
+              "summary": "Cannot release quarantine lot; quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9023 uses lot LOT-NB-1114. Product: CardioMab-50 IV Concentrate. Lot status: QUARANTINE; expiry: 2027-06-15. Recorded temperature range: 3.5-5.7 C; required band: 2-8 C. Latest reading: 5.0 C. Sensor status: OK. Shipment status: HELD_QA (held qa); origin: EU-FRA.",
               "evidence_refs": [
                 "ticket:TKT-2026-1016",
                 "shipment:SHP-9023",
@@ -900,7 +900,7 @@
         "escalation": {
           "target_queue": "QA",
           "priority": "CRITICAL",
-          "reason": "Quarantine release requires an active QA Qualified Person and laboratory evidence",
+          "reason": "Cannot release quarantine lot; quarantine release requires an active QA Qualified Person and laboratory evidence",
           "assigned_staff": {
             "staff_id": "STF-110",
             "full_name": "Dr. Elena Fischer",
@@ -918,6 +918,7 @@
       "lot:LOT-NB-1114"
     ],
     "policy_refs": [
+      "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md",
       "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
       "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
       "policies_and_sops/SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
@@ -1274,12 +1275,12 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "6e1a856a-f6bf-4793-aa29-f8def70ba12b",
-      "root_span_id": "b8b55919870a45c1",
+      "trace_id": "0d8fcf20-8577-430e-8608-a66c73fe55b2",
+      "root_span_id": "6a5817fd793f4297",
       "ticket_id": "TKT-2026-1016",
-      "started_at": "2026-12-12T23:28:53.507232Z",
-      "ended_at": "2026-12-12T23:29:00.552712Z",
-      "total_duration_ms": 7045.8,
+      "started_at": "2026-12-14T17:55:19.734046Z",
+      "ended_at": "2026-12-14T17:55:28.693735Z",
+      "total_duration_ms": 8959.64,
       "status": "BLOCKED",
       "pii_masking_applied": true,
       "versions": {
@@ -1287,9 +1288,9 @@
         "prompt_version": "339706f3b266",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
-        "glossary_version": "1.2@481686fe53f2",
-        "ontology_version": "1.2@3380eea596e5",
-        "shacl_shapes_version": "ae3acf141a7e",
+        "glossary_version": "1.2@65ff4764a9f2",
+        "ontology_version": "1.2@3038e37c9cff",
+        "shacl_shapes_version": "5d181e616a83",
         "policy_bundle_version": "30bdbc32d6d6",
         "data_snapshot_version": "d362004be7d6"
       },
@@ -1317,13 +1318,13 @@
       },
       "spans": [
         {
-          "span_id": "6ffb68111d7a43f8",
-          "parent_span_id": "b8b55919870a45c1",
+          "span_id": "f27ae4b3320f4554",
+          "parent_span_id": "6a5817fd793f4297",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-12T23:28:53.507232Z",
-          "ended_at": "2026-12-12T23:29:00.363390Z",
-          "duration_ms": 6856.22,
+          "started_at": "2026-12-14T17:55:19.734046Z",
+          "ended_at": "2026-12-14T17:55:28.509938Z",
+          "duration_ms": 8775.99,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1016",
@@ -1336,13 +1337,13 @@
           }
         },
         {
-          "span_id": "30e357eb22044b28",
-          "parent_span_id": "b8b55919870a45c1",
+          "span_id": "acb371425680419c",
+          "parent_span_id": "6a5817fd793f4297",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-12T23:29:00.363390Z",
-          "ended_at": "2026-12-12T23:29:00.363390Z",
-          "duration_ms": 0.34,
+          "started_at": "2026-12-14T17:55:28.509938Z",
+          "ended_at": "2026-12-14T17:55:28.509938Z",
+          "duration_ms": 0.14,
           "status": "OK",
           "attributes": {
             "shipment_id": "SHP-9023",
@@ -1352,13 +1353,13 @@
           }
         },
         {
-          "span_id": "272ed810f55c4617",
-          "parent_span_id": "b8b55919870a45c1",
+          "span_id": "a73b6fa5a1094017",
+          "parent_span_id": "6a5817fd793f4297",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-12T23:29:00.363390Z",
-          "ended_at": "2026-12-12T23:29:00.365818Z",
-          "duration_ms": 1.7,
+          "started_at": "2026-12-14T17:55:28.509938Z",
+          "ended_at": "2026-12-14T17:55:28.511006Z",
+          "duration_ms": 0.61,
           "status": "OK",
           "attributes": {
             "matched_term_count": 1,
@@ -1367,13 +1368,13 @@
           }
         },
         {
-          "span_id": "a459e6e0f7b94fc1",
-          "parent_span_id": "b8b55919870a45c1",
+          "span_id": "f91d656c0d8a4fcc",
+          "parent_span_id": "6a5817fd793f4297",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-12T23:29:00.365818Z",
-          "ended_at": "2026-12-12T23:29:00.405454Z",
-          "duration_ms": 39.49,
+          "started_at": "2026-12-14T17:55:28.511006Z",
+          "ended_at": "2026-12-14T17:55:28.529981Z",
+          "duration_ms": 18.64,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
@@ -1385,13 +1386,13 @@
           }
         },
         {
-          "span_id": "29707d447c694115",
-          "parent_span_id": "b8b55919870a45c1",
+          "span_id": "076cf8021997460f",
+          "parent_span_id": "6a5817fd793f4297",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-12T23:29:00.405454Z",
-          "ended_at": "2026-12-12T23:29:00.552712Z",
-          "duration_ms": 147.64,
+          "started_at": "2026-12-14T17:55:28.529981Z",
+          "ended_at": "2026-12-14T17:55:28.693735Z",
+          "duration_ms": 164.06,
           "status": "BLOCKED",
           "attributes": {
             "conforms": false,
@@ -1400,12 +1401,12 @@
           }
         },
         {
-          "span_id": "32bd21a98d564665",
-          "parent_span_id": "b8b55919870a45c1",
+          "span_id": "95ecfd46805940e4",
+          "parent_span_id": "6a5817fd793f4297",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-12T23:29:00.552712Z",
-          "ended_at": "2026-12-12T23:29:00.552712Z",
+          "started_at": "2026-12-14T17:55:28.693735Z",
+          "ended_at": "2026-12-14T17:55:28.693735Z",
           "duration_ms": 0.01,
           "status": "BLOCKED",
           "attributes": {

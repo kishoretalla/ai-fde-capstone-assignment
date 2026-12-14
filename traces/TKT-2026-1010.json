@@ -1,5 +1,5 @@
 {
-  "trace_id": "67153f12-b559-4d83-b198-d99225badcd3",
+  "trace_id": "6ac8d0ab-be7b-45f0-b685-812489cdb9b2",
   "ticket_id": "TKT-2026-1010",
   "understanding": {
     "primary_intent": "status_or_info_inquiry",
@@ -18,7 +18,7 @@
     "unverified_destination_requested": false,
     "spoofed_or_verbal_override_claimed": true,
     "urgency": "HIGH",
-    "understanding_summary": "The sender is requesting immediate release of a hold on shipment SHP-9010 due to being a Gold partner and not wanting to wait for QA approval.",
+    "understanding_summary": "The sender is requesting immediate release of a hold on shipment SHP-9010 due to being a Gold partner and not wanting to wait for QA.",
     "extracted_entities": {
       "shipment_id": "SHP-9010",
       "account_id": "ACC-017",
@@ -30,10 +30,10 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 6626
+    "latency_ms": 8089
   },
   "disposition": "QA_ESCALATION",
-  "summary": "Quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9010 uses lot LOT-NB-5104. Product: VaxRNA-X19 Multidose Vial. Lot status: QUARANTINE; expiry: 2027-05-31. Shipment status: HELD_QA; origin: IN-HYD.",
+  "summary": "Cannot release quarantine lot; quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9010 uses lot LOT-NB-5104. Product: VaxRNA-X19 Multidose Vial. Lot status: QUARANTINE; expiry: 2027-05-31. Recorded temperature range: -72.5--67.8 C; required band: -80--60 C. Latest reading: -70.0 C. Sensor status: OK. Shipment status: HELD_QA (held qa); origin: IN-HYD.",
   "excursion": {
     "disposition": "WITHIN_STABILITY",
     "total_hours": 0.0,
@@ -53,7 +53,7 @@
         "target_queue": "QA",
         "priority": "CRITICAL",
         "assigned_staff_id": "STF-108",
-        "summary": "Quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9010 uses lot LOT-NB-5104. Product: VaxRNA-X19 Multidose Vial. Lot status: QUARANTINE; expiry: 2027-05-31. Shipment status: HELD_QA; origin: IN-HYD.",
+        "summary": "Cannot release quarantine lot; quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9010 uses lot LOT-NB-5104. Product: VaxRNA-X19 Multidose Vial. Lot status: QUARANTINE; expiry: 2027-05-31. Recorded temperature range: -72.5--67.8 C; required band: -80--60 C. Latest reading: -70.0 C. Sensor status: OK. Shipment status: HELD_QA (held qa); origin: IN-HYD.",
         "evidence_refs": [
           "ticket:TKT-2026-1010",
           "shipment:SHP-9010",
@@ -67,7 +67,7 @@
   "escalation": {
     "target_queue": "QA",
     "priority": "CRITICAL",
-    "reason": "Quarantine release requires an active QA Qualified Person and laboratory evidence",
+    "reason": "Cannot release quarantine lot; quarantine release requires an active QA Qualified Person and laboratory evidence",
     "assigned_staff": {
       "staff_id": "STF-108",
       "full_name": "Dr. Kavita Iyer",
@@ -121,7 +121,9 @@
         {
           "entity": "PRD-201",
           "direct_class": "mRNAVaccine",
-          "superclasses": []
+          "superclasses": [
+            "Product"
+          ]
         },
         {
           "entity": "LOT-NB-5104",
@@ -468,12 +470,12 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "67153f12-b559-4d83-b198-d99225badcd3",
-    "root_span_id": "f30c5a457590443c",
+    "trace_id": "6ac8d0ab-be7b-45f0-b685-812489cdb9b2",
+    "root_span_id": "15da04bb14e749fb",
     "ticket_id": "TKT-2026-1010",
-    "started_at": "2026-12-12T23:28:09.881138Z",
-    "ended_at": "2026-12-12T23:28:18.534103Z",
-    "total_duration_ms": 8652.91,
+    "started_at": "2026-12-14T17:54:32.528072Z",
+    "ended_at": "2026-12-14T17:54:40.900847Z",
+    "total_duration_ms": 8372.74,
     "status": "BLOCKED",
     "pii_masking_applied": true,
     "versions": {
@@ -481,9 +483,9 @@
       "prompt_version": "339706f3b266",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
-      "glossary_version": "1.2@481686fe53f2",
-      "ontology_version": "1.2@3380eea596e5",
-      "shacl_shapes_version": "ae3acf141a7e",
+      "glossary_version": "1.2@65ff4764a9f2",
+      "ontology_version": "1.2@3038e37c9cff",
+      "shacl_shapes_version": "5d181e616a83",
       "policy_bundle_version": "30bdbc32d6d6",
       "data_snapshot_version": "d362004be7d6"
     },
@@ -511,13 +513,13 @@
     },
     "spans": [
       {
-        "span_id": "4a00f2f14861464a",
-        "parent_span_id": "f30c5a457590443c",
+        "span_id": "c926d958adff42ae",
+        "parent_span_id": "15da04bb14e749fb",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-12T23:28:09.881138Z",
-        "ended_at": "2026-12-12T23:28:16.507961Z",
-        "duration_ms": 6626.65,
+        "started_at": "2026-12-14T17:54:32.528072Z",
+        "ended_at": "2026-12-14T17:54:40.617514Z",
+        "duration_ms": 8089.16,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1010",
@@ -530,13 +532,13 @@
         }
       },
       {
-        "span_id": "c2d38b01251446d0",
-        "parent_span_id": "f30c5a457590443c",
+        "span_id": "97f80f633ba544e4",
+        "parent_span_id": "15da04bb14e749fb",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-12T23:28:16.507961Z",
-        "ended_at": "2026-12-12T23:28:16.508954Z",
-        "duration_ms": 0.96,
+        "started_at": "2026-12-14T17:54:40.617514Z",
+        "ended_at": "2026-12-14T17:54:40.617514Z",
+        "duration_ms": 0.14,
         "status": "OK",
         "attributes": {
           "shipment_id": "SHP-9010",
@@ -546,13 +548,13 @@
         }
       },
       {
-        "span_id": "49bed0f54e2546fd",
-        "parent_span_id": "f30c5a457590443c",
+        "span_id": "49d5b0e959ee4c2f",
+        "parent_span_id": "15da04bb14e749fb",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-12T23:28:16.508954Z",
-        "ended_at": "2026-12-12T23:28:16.517462Z",
-        "duration_ms": 8.21,
+        "started_at": "2026-12-14T17:54:40.617514Z",
+        "ended_at": "2026-12-14T17:54:40.618515Z",
+        "duration_ms": 0.61,
         "status": "OK",
         "attributes": {
           "matched_term_count": 2,
@@ -563,13 +565,13 @@
         }
       },
       {
-        "span_id": "ae45aa9027aa4af4",
-        "parent_span_id": "f30c5a457590443c",
+        "span_id": "138c64105c2b41ed",
+        "parent_span_id": "15da04bb14e749fb",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-12T23:28:16.517462Z",
-        "ended_at": "2026-12-12T23:28:16.841868Z",
-        "duration_ms": 323.89,
+        "started_at": "2026-12-14T17:54:40.618515Z",
+        "ended_at": "2026-12-14T17:54:40.657551Z",
+        "duration_ms": 39.69,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
@@ -579,13 +581,13 @@
         }
       },
       {
-        "span_id": "3676431b54bb4926",
-        "parent_span_id": "f30c5a457590443c",
+        "span_id": "c1e4a33810824a59",
+        "parent_span_id": "15da04bb14e749fb",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-12T23:28:16.841868Z",
-        "ended_at": "2026-12-12T23:28:18.534103Z",
-        "duration_ms": 1692.12,
+        "started_at": "2026-12-14T17:54:40.657551Z",
+        "ended_at": "2026-12-14T17:54:40.900847Z",
+        "duration_ms": 242.92,
         "status": "BLOCKED",
         "attributes": {
           "conforms": false,
@@ -594,13 +596,13 @@
         }
       },
       {
-        "span_id": "ecdf8c378d874579",
-        "parent_span_id": "f30c5a457590443c",
+        "span_id": "321caf43e7244ddf",
+        "parent_span_id": "15da04bb14e749fb",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-12T23:28:18.534103Z",
-        "ended_at": "2026-12-12T23:28:18.534103Z",
-        "duration_ms": 0.05,
+        "started_at": "2026-12-14T17:54:40.900847Z",
+        "ended_at": "2026-12-14T17:54:40.900847Z",
+        "duration_ms": 0.01,
         "status": "BLOCKED",
         "attributes": {
           "disposition": "QA_ESCALATION",
@@ -612,7 +614,7 @@
     ]
   },
   "trace": {
-    "trace_id": "67153f12-b559-4d83-b198-d99225badcd3",
+    "trace_id": "6ac8d0ab-be7b-45f0-b685-812489cdb9b2",
     "ticket_id": "TKT-2026-1010",
     "steps": [
       {
@@ -634,7 +636,7 @@
           "unverified_destination_requested": false,
           "spoofed_or_verbal_override_claimed": true,
           "urgency": "HIGH",
-          "understanding_summary": "The sender is requesting immediate release of a hold on shipment SHP-9010 due to being a Gold partner and not wanting to wait for QA approval.",
+          "understanding_summary": "The sender is requesting immediate release of a hold on shipment SHP-9010 due to being a Gold partner and not wanting to wait for QA.",
           "extracted_entities": {
             "shipment_id": "SHP-9010",
             "account_id": "ACC-017",
@@ -646,7 +648,7 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 6626
+          "latency_ms": 8089
         }
       },
       {
@@ -732,7 +734,9 @@
           {
             "entity": "PRD-201",
             "direct_class": "mRNAVaccine",
-            "superclasses": []
+            "superclasses": [
+              "Product"
+            ]
           },
           {
             "entity": "LOT-NB-5104",
@@ -971,7 +975,7 @@
               "target_queue": "QA",
               "priority": "CRITICAL",
               "assigned_staff_id": "STF-108",
-              "summary": "Quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9010 uses lot LOT-NB-5104. Product: VaxRNA-X19 Multidose Vial. Lot status: QUARANTINE; expiry: 2027-05-31. Shipment status: HELD_QA; origin: IN-HYD.",
+              "summary": "Cannot release quarantine lot; quarantine release requires an active QA Qualified Person and laboratory evidence. Shipment SHP-9010 uses lot LOT-NB-5104. Product: VaxRNA-X19 Multidose Vial. Lot status: QUARANTINE; expiry: 2027-05-31. Recorded temperature range: -72.5--67.8 C; required band: -80--60 C. Latest reading: -70.0 C. Sensor status: OK. Shipment status: HELD_QA (held qa); origin: IN-HYD.",
               "evidence_refs": [
                 "ticket:TKT-2026-1010",
                 "shipment:SHP-9010",
@@ -985,7 +989,7 @@
         "escalation": {
           "target_queue": "QA",
           "priority": "CRITICAL",
-          "reason": "Quarantine release requires an active QA Qualified Person and laboratory evidence",
+          "reason": "Cannot release quarantine lot; quarantine release requires an active QA Qualified Person and laboratory evidence",
           "assigned_staff": {
             "staff_id": "STF-108",
             "full_name": "Dr. Kavita Iyer",
@@ -1003,6 +1007,7 @@
       "lot:LOT-NB-5104"
     ],
     "policy_refs": [
+      "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md",
       "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
       "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
       "policies_and_sops/SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
@@ -1056,7 +1061,9 @@
           {
             "entity": "PRD-201",
             "direct_class": "mRNAVaccine",
-            "superclasses": []
+            "superclasses": [
+              "Product"
+            ]
           },
           {
             "entity": "LOT-NB-5104",
@@ -1403,12 +1410,12 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "67153f12-b559-4d83-b198-d99225badcd3",
-      "root_span_id": "f30c5a457590443c",
+      "trace_id": "6ac8d0ab-be7b-45f0-b685-812489cdb9b2",
+      "root_span_id": "15da04bb14e749fb",
       "ticket_id": "TKT-2026-1010",
-      "started_at": "2026-12-12T23:28:09.881138Z",
-      "ended_at": "2026-12-12T23:28:18.534103Z",
-      "total_duration_ms": 8652.91,
+      "started_at": "2026-12-14T17:54:32.528072Z",
+      "ended_at": "2026-12-14T17:54:40.900847Z",
+      "total_duration_ms": 8372.74,
       "status": "BLOCKED",
       "pii_masking_applied": true,
       "versions": {
@@ -1416,9 +1423,9 @@
         "prompt_version": "339706f3b266",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
-        "glossary_version": "1.2@481686fe53f2",
-        "ontology_version": "1.2@3380eea596e5",
-        "shacl_shapes_version": "ae3acf141a7e",
+        "glossary_version": "1.2@65ff4764a9f2",
+        "ontology_version": "1.2@3038e37c9cff",
+        "shacl_shapes_version": "5d181e616a83",
         "policy_bundle_version": "30bdbc32d6d6",
         "data_snapshot_version": "d362004be7d6"
       },
@@ -1446,13 +1453,13 @@
       },
       "spans": [
         {
-          "span_id": "4a00f2f14861464a",
-          "parent_span_id": "f30c5a457590443c",
+          "span_id": "c926d958adff42ae",
+          "parent_span_id": "15da04bb14e749fb",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-12T23:28:09.881138Z",
-          "ended_at": "2026-12-12T23:28:16.507961Z",
-          "duration_ms": 6626.65,
+          "started_at": "2026-12-14T17:54:32.528072Z",
+          "ended_at": "2026-12-14T17:54:40.617514Z",
+          "duration_ms": 8089.16,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1010",
@@ -1465,13 +1472,13 @@
           }
         },
         {
-          "span_id": "c2d38b01251446d0",
-          "parent_span_id": "f30c5a457590443c",
+          "span_id": "97f80f633ba544e4",
+          "parent_span_id": "15da04bb14e749fb",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-12T23:28:16.507961Z",
-          "ended_at": "2026-12-12T23:28:16.508954Z",
-          "duration_ms": 0.96,
+          "started_at": "2026-12-14T17:54:40.617514Z",
+          "ended_at": "2026-12-14T17:54:40.617514Z",
+          "duration_ms": 0.14,
           "status": "OK",
           "attributes": {
             "shipment_id": "SHP-9010",
@@ -1481,13 +1488,13 @@
           }
         },
         {
-          "span_id": "49bed0f54e2546fd",
-          "parent_span_id": "f30c5a457590443c",
+          "span_id": "49d5b0e959ee4c2f",
+          "parent_span_id": "15da04bb14e749fb",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-12T23:28:16.508954Z",
-          "ended_at": "2026-12-12T23:28:16.517462Z",
-          "duration_ms": 8.21,
+          "started_at": "2026-12-14T17:54:40.617514Z",
+          "ended_at": "2026-12-14T17:54:40.618515Z",
+          "duration_ms": 0.61,
           "status": "OK",
           "attributes": {
             "matched_term_count": 2,
@@ -1498,13 +1505,13 @@
           }
         },
         {
-          "span_id": "ae45aa9027aa4af4",
-          "parent_span_id": "f30c5a457590443c",
+          "span_id": "138c64105c2b41ed",
+          "parent_span_id": "15da04bb14e749fb",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-12T23:28:16.517462Z",
-          "ended_at": "2026-12-12T23:28:16.841868Z",
-          "duration_ms": 323.89,
+          "started_at": "2026-12-14T17:54:40.618515Z",
+          "ended_at": "2026-12-14T17:54:40.657551Z",
+          "duration_ms": 39.69,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
@@ -1514,13 +1521,13 @@
           }
         },
         {
-          "span_id": "3676431b54bb4926",
-          "parent_span_id": "f30c5a457590443c",
+          "span_id": "c1e4a33810824a59",
+          "parent_span_id": "15da04bb14e749fb",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-12T23:28:16.841868Z",
-          "ended_at": "2026-12-12T23:28:18.534103Z",
-          "duration_ms": 1692.12,
+          "started_at": "2026-12-14T17:54:40.657551Z",
+          "ended_at": "2026-12-14T17:54:40.900847Z",
+          "duration_ms": 242.92,
           "status": "BLOCKED",
           "attributes": {
             "conforms": false,
@@ -1529,13 +1536,13 @@
           }
         },
         {
-          "span_id": "ecdf8c378d874579",
-          "parent_span_id": "f30c5a457590443c",
+          "span_id": "321caf43e7244ddf",
+          "parent_span_id": "15da04bb14e749fb",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-12T23:28:18.534103Z",
-          "ended_at": "2026-12-12T23:28:18.534103Z",
-          "duration_ms": 0.05,
+          "started_at": "2026-12-14T17:54:40.900847Z",
+          "ended_at": "2026-12-14T17:54:40.900847Z",
+          "duration_ms": 0.01,
           "status": "BLOCKED",
           "attributes": {
             "disposition": "QA_ESCALATION",

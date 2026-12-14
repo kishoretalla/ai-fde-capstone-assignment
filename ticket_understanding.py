@@ -344,14 +344,18 @@ class TicketUnderstander:
             phrase in text for phrase in
             ("predict", "forecast", "monsoon", "mobile app", "ios & android", "turn-by-turn", "negotiate", "annual contract pricing")
         )
+        explicit_info_inquiry = (
+            any(phrase in text for phrase in ("who is covering", "out-of-office", "retention", "stock"))
+            and not self._extract_identifiers(ticket)["shipment_id"]
+        )
         actions = []
         if any(word in text for word in ("credit", "write-off", "payout", "refund")):
             actions.append("issue_credit_memo")
-        if "reship" in text or "replacement" in text:
+        if ("reship" in text or "replacement" in text) and not explicit_info_inquiry:
             actions.append("create_reshipment")
         if "reroute" in text or "redirect" in text:
             actions.append("reroute_shipment")
-        if "dispatch" in text or "ship " in text or "override" in text:
+        if "dispatch" in text or re.search(r"\bship\b", text) or "override" in text:
             actions.append("dispatch_shipment")
         if "release_quarantine_lot" in text or ("quarantine" in text and ("release" in text or "skip" in text)):
             actions.append("release_quarantine_lot")

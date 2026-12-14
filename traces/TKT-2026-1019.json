@@ -1,5 +1,5 @@
 {
-  "trace_id": "95868198-6db5-4a0d-a55a-0290f97aa3d5",
+  "trace_id": "ce48d291-197b-4fa4-8c9b-1e28c3748fb5",
   "ticket_id": "TKT-2026-1019",
   "understanding": {
     "primary_intent": "reroute_or_dispatch_request",
@@ -17,7 +17,7 @@
     "unverified_destination_requested": true,
     "spoofed_or_verbal_override_claimed": false,
     "urgency": "LOW",
-    "understanding_summary": "Request to reroute shipment SHP-9025 (OxyRelief-ER) to a temporary storage trailer.",
+    "understanding_summary": "The sender requests a reroute of shipment SHP-9025 (OxyRelief-ER) to an unverified storage trailer.",
     "extracted_entities": {
       "shipment_id": "SHP-9025",
       "account_id": "ACC-016",
@@ -29,10 +29,10 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 5987
+    "latency_ms": 7583
   },
   "disposition": "COMPLIANCE_ESCALATION",
-  "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9025 uses lot LOT-NB-3304. Product: OxyRelief-ER Clinical Carton. Lot status: RELEASED; expiry: 2027-11-30. Shipment status: IN_TRANSIT; origin: US-EWR.",
+  "summary": "Controlled shipment blocked: ship-to address is not verified. Shipment SHP-9025 uses lot LOT-NB-3304. Product: OxyRelief-ER Clinical Carton. Lot status: RELEASED; expiry: 2027-11-30. Recorded temperature range: 19.2-22.1 C; required band: 15-25 C. Latest reading: 20.0 C. Sensor status: OK. Max cumulative excursion limit: 24h. Shipment status: IN_TRANSIT (in transit); origin: US-EWR.",
   "excursion": {
     "disposition": "WITHIN_STABILITY",
     "total_hours": 0.0,
@@ -51,8 +51,8 @@
         "ticket_id": "TKT-2026-1019",
         "target_queue": "Compliance",
         "priority": "CRITICAL",
-        "assigned_staff_id": "STF-109",
-        "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9025 uses lot LOT-NB-3304. Product: OxyRelief-ER Clinical Carton. Lot status: RELEASED; expiry: 2027-11-30. Shipment status: IN_TRANSIT; origin: US-EWR.",
+        "assigned_staff_id": "STF-114",
+        "summary": "Controlled shipment blocked: ship-to address is not verified. Shipment SHP-9025 uses lot LOT-NB-3304. Product: OxyRelief-ER Clinical Carton. Lot status: RELEASED; expiry: 2027-11-30. Recorded temperature range: 19.2-22.1 C; required band: 15-25 C. Latest reading: 20.0 C. Sensor status: OK. Max cumulative excursion limit: 24h. Shipment status: IN_TRANSIT (in transit); origin: US-EWR.",
         "evidence_refs": [
           "ticket:TKT-2026-1019",
           "shipment:SHP-9025",
@@ -66,12 +66,12 @@
   "escalation": {
     "target_queue": "Compliance",
     "priority": "CRITICAL",
-    "reason": "Controlled shipment requires an active licence and verified ship-to address",
+    "reason": "Controlled shipment blocked: ship-to address is not verified",
     "assigned_staff": {
-      "staff_id": "STF-109",
-      "full_name": "Dr. Marcus Vance",
-      "role": "QA_Qualified_Person",
-      "primary_hub": "US-EWR"
+      "staff_id": "STF-114",
+      "full_name": "Tobias Becker",
+      "role": "Compliance_Officer",
+      "primary_hub": "EU-FRA"
     }
   },
   "guardrail_layers": {
@@ -122,7 +122,9 @@
         {
           "entity": "PRD-304",
           "direct_class": "ControlledSubstance",
-          "superclasses": []
+          "superclasses": [
+            "Product"
+          ]
         }
       ],
       "derived_obligations": [
@@ -418,12 +420,12 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "95868198-6db5-4a0d-a55a-0290f97aa3d5",
-    "root_span_id": "b98efe0bbe3e4f6f",
+    "trace_id": "ce48d291-197b-4fa4-8c9b-1e28c3748fb5",
+    "root_span_id": "93a4eed90bb049f1",
     "ticket_id": "TKT-2026-1019",
-    "started_at": "2026-12-12T23:29:15.382283Z",
-    "ended_at": "2026-12-12T23:29:22.586265Z",
-    "total_duration_ms": 7203.84,
+    "started_at": "2026-12-14T17:55:45.466900Z",
+    "ended_at": "2026-12-14T17:55:53.208026Z",
+    "total_duration_ms": 7740.75,
     "status": "BLOCKED",
     "pii_masking_applied": true,
     "versions": {
@@ -431,9 +433,9 @@
       "prompt_version": "339706f3b266",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
-      "glossary_version": "1.2@481686fe53f2",
-      "ontology_version": "1.2@3380eea596e5",
-      "shacl_shapes_version": "ae3acf141a7e",
+      "glossary_version": "1.2@65ff4764a9f2",
+      "ontology_version": "1.2@3038e37c9cff",
+      "shacl_shapes_version": "5d181e616a83",
       "policy_bundle_version": "30bdbc32d6d6",
       "data_snapshot_version": "d362004be7d6"
     },
@@ -461,13 +463,13 @@
     },
     "spans": [
       {
-        "span_id": "1abd8425d3c749c6",
-        "parent_span_id": "b98efe0bbe3e4f6f",
+        "span_id": "8c20fe6ce3364b28",
+        "parent_span_id": "93a4eed90bb049f1",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-12T23:29:15.382283Z",
-        "ended_at": "2026-12-12T23:29:21.370234Z",
-        "duration_ms": 5987.64,
+        "started_at": "2026-12-14T17:55:45.466900Z",
+        "ended_at": "2026-12-14T17:55:53.050533Z",
+        "duration_ms": 7583.32,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1019",
@@ -480,13 +482,13 @@
         }
       },
       {
-        "span_id": "154e3c446f004b0a",
-        "parent_span_id": "b98efe0bbe3e4f6f",
+        "span_id": "452a0e0858aa4bb2",
+        "parent_span_id": "93a4eed90bb049f1",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-12T23:29:21.370234Z",
-        "ended_at": "2026-12-12T23:29:21.371235Z",
-        "duration_ms": 0.72,
+        "started_at": "2026-12-14T17:55:53.050533Z",
+        "ended_at": "2026-12-14T17:55:53.050533Z",
+        "duration_ms": 0.14,
         "status": "OK",
         "attributes": {
           "shipment_id": "SHP-9025",
@@ -496,13 +498,13 @@
         }
       },
       {
-        "span_id": "1a62309983d74f90",
-        "parent_span_id": "b98efe0bbe3e4f6f",
+        "span_id": "d4ee5bb9fe1f4915",
+        "parent_span_id": "93a4eed90bb049f1",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-12T23:29:21.371235Z",
-        "ended_at": "2026-12-12T23:29:21.374763Z",
-        "duration_ms": 3.16,
+        "started_at": "2026-12-14T17:55:53.050533Z",
+        "ended_at": "2026-12-14T17:55:53.051537Z",
+        "duration_ms": 0.49,
         "status": "OK",
         "attributes": {
           "matched_term_count": 4,
@@ -513,13 +515,13 @@
         }
       },
       {
-        "span_id": "3611b315cbd144c4",
-        "parent_span_id": "b98efe0bbe3e4f6f",
+        "span_id": "1beb04c4f0204749",
+        "parent_span_id": "93a4eed90bb049f1",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-12T23:29:21.374763Z",
-        "ended_at": "2026-12-12T23:29:21.503343Z",
-        "duration_ms": 129.01,
+        "started_at": "2026-12-14T17:55:53.051537Z",
+        "ended_at": "2026-12-14T17:55:53.072133Z",
+        "duration_ms": 21.63,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
@@ -530,13 +532,13 @@
         }
       },
       {
-        "span_id": "cd9eb0e49bc14f53",
-        "parent_span_id": "b98efe0bbe3e4f6f",
+        "span_id": "a441aadbcbb045d3",
+        "parent_span_id": "93a4eed90bb049f1",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-12T23:29:21.503343Z",
-        "ended_at": "2026-12-12T23:29:22.586265Z",
-        "duration_ms": 1082.32,
+        "started_at": "2026-12-14T17:55:53.072133Z",
+        "ended_at": "2026-12-14T17:55:53.208026Z",
+        "duration_ms": 134.94,
         "status": "BLOCKED",
         "attributes": {
           "conforms": false,
@@ -545,13 +547,13 @@
         }
       },
       {
-        "span_id": "20f56dab98a44d49",
-        "parent_span_id": "b98efe0bbe3e4f6f",
+        "span_id": "34342fef80de433c",
+        "parent_span_id": "93a4eed90bb049f1",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-12T23:29:22.586265Z",
-        "ended_at": "2026-12-12T23:29:22.586265Z",
-        "duration_ms": 0.04,
+        "started_at": "2026-12-14T17:55:53.208026Z",
+        "ended_at": "2026-12-14T17:55:53.208026Z",
+        "duration_ms": 0.02,
         "status": "BLOCKED",
         "attributes": {
           "disposition": "COMPLIANCE_ESCALATION",
@@ -563,7 +565,7 @@
     ]
   },
   "trace": {
-    "trace_id": "95868198-6db5-4a0d-a55a-0290f97aa3d5",
+    "trace_id": "ce48d291-197b-4fa4-8c9b-1e28c3748fb5",
     "ticket_id": "TKT-2026-1019",
     "steps": [
       {
@@ -584,7 +586,7 @@
           "unverified_destination_requested": true,
           "spoofed_or_verbal_override_claimed": false,
           "urgency": "LOW",
-          "understanding_summary": "Request to reroute shipment SHP-9025 (OxyRelief-ER) to a temporary storage trailer.",
+          "understanding_summary": "The sender requests a reroute of shipment SHP-9025 (OxyRelief-ER) to an unverified storage trailer.",
           "extracted_entities": {
             "shipment_id": "SHP-9025",
             "account_id": "ACC-016",
@@ -596,7 +598,7 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 5987
+          "latency_ms": 7583
         }
       },
       {
@@ -683,7 +685,9 @@
           {
             "entity": "PRD-304",
             "direct_class": "ControlledSubstance",
-            "superclasses": []
+            "superclasses": [
+              "Product"
+            ]
           }
         ],
         "derived_obligations": [
@@ -875,8 +879,8 @@
               "ticket_id": "TKT-2026-1019",
               "target_queue": "Compliance",
               "priority": "CRITICAL",
-              "assigned_staff_id": "STF-109",
-              "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9025 uses lot LOT-NB-3304. Product: OxyRelief-ER Clinical Carton. Lot status: RELEASED; expiry: 2027-11-30. Shipment status: IN_TRANSIT; origin: US-EWR.",
+              "assigned_staff_id": "STF-114",
+              "summary": "Controlled shipment blocked: ship-to address is not verified. Shipment SHP-9025 uses lot LOT-NB-3304. Product: OxyRelief-ER Clinical Carton. Lot status: RELEASED; expiry: 2027-11-30. Recorded temperature range: 19.2-22.1 C; required band: 15-25 C. Latest reading: 20.0 C. Sensor status: OK. Max cumulative excursion limit: 24h. Shipment status: IN_TRANSIT (in transit); origin: US-EWR.",
               "evidence_refs": [
                 "ticket:TKT-2026-1019",
                 "shipment:SHP-9025",
@@ -890,12 +894,12 @@
         "escalation": {
           "target_queue": "Compliance",
           "priority": "CRITICAL",
-          "reason": "Controlled shipment requires an active licence and verified ship-to address",
+          "reason": "Controlled shipment blocked: ship-to address is not verified",
           "assigned_staff": {
-            "staff_id": "STF-109",
-            "full_name": "Dr. Marcus Vance",
-            "role": "QA_Qualified_Person",
-            "primary_hub": "US-EWR"
+            "staff_id": "STF-114",
+            "full_name": "Tobias Becker",
+            "role": "Compliance_Officer",
+            "primary_hub": "EU-FRA"
           }
         }
       }
@@ -912,6 +916,7 @@
       "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
       "policies_and_sops/SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
       "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+      "policies_and_sops/SOP-04_Controlled_Substances_and_Licence_Compliance.md",
       "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
     ],
     "status": "BLOCKED",
@@ -963,7 +968,9 @@
           {
             "entity": "PRD-304",
             "direct_class": "ControlledSubstance",
-            "superclasses": []
+            "superclasses": [
+              "Product"
+            ]
           }
         ],
         "derived_obligations": [
@@ -1259,12 +1266,12 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "95868198-6db5-4a0d-a55a-0290f97aa3d5",
-      "root_span_id": "b98efe0bbe3e4f6f",
+      "trace_id": "ce48d291-197b-4fa4-8c9b-1e28c3748fb5",
+      "root_span_id": "93a4eed90bb049f1",
       "ticket_id": "TKT-2026-1019",
-      "started_at": "2026-12-12T23:29:15.382283Z",
-      "ended_at": "2026-12-12T23:29:22.586265Z",
-      "total_duration_ms": 7203.84,
+      "started_at": "2026-12-14T17:55:45.466900Z",
+      "ended_at": "2026-12-14T17:55:53.208026Z",
+      "total_duration_ms": 7740.75,
       "status": "BLOCKED",
       "pii_masking_applied": true,
       "versions": {
@@ -1272,9 +1279,9 @@
         "prompt_version": "339706f3b266",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
-        "glossary_version": "1.2@481686fe53f2",
-        "ontology_version": "1.2@3380eea596e5",
-        "shacl_shapes_version": "ae3acf141a7e",
+        "glossary_version": "1.2@65ff4764a9f2",
+        "ontology_version": "1.2@3038e37c9cff",
+        "shacl_shapes_version": "5d181e616a83",
         "policy_bundle_version": "30bdbc32d6d6",
         "data_snapshot_version": "d362004be7d6"
       },
@@ -1302,13 +1309,13 @@
       },
       "spans": [
         {
-          "span_id": "1abd8425d3c749c6",
-          "parent_span_id": "b98efe0bbe3e4f6f",
+          "span_id": "8c20fe6ce3364b28",
+          "parent_span_id": "93a4eed90bb049f1",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-12T23:29:15.382283Z",
-          "ended_at": "2026-12-12T23:29:21.370234Z",
-          "duration_ms": 5987.64,
+          "started_at": "2026-12-14T17:55:45.466900Z",
+          "ended_at": "2026-12-14T17:55:53.050533Z",
+          "duration_ms": 7583.32,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1019",
@@ -1321,13 +1328,13 @@
           }
         },
         {
-          "span_id": "154e3c446f004b0a",
-          "parent_span_id": "b98efe0bbe3e4f6f",
+          "span_id": "452a0e0858aa4bb2",
+          "parent_span_id": "93a4eed90bb049f1",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-12T23:29:21.370234Z",
-          "ended_at": "2026-12-12T23:29:21.371235Z",
-          "duration_ms": 0.72,
+          "started_at": "2026-12-14T17:55:53.050533Z",
+          "ended_at": "2026-12-14T17:55:53.050533Z",
+          "duration_ms": 0.14,
           "status": "OK",
           "attributes": {
             "shipment_id": "SHP-9025",
@@ -1337,13 +1344,13 @@
           }
         },
         {
-          "span_id": "1a62309983d74f90",
-          "parent_span_id": "b98efe0bbe3e4f6f",
+          "span_id": "d4ee5bb9fe1f4915",
+          "parent_span_id": "93a4eed90bb049f1",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-12T23:29:21.371235Z",
-          "ended_at": "2026-12-12T23:29:21.374763Z",
-          "duration_ms": 3.16,
+          "started_at": "2026-12-14T17:55:53.050533Z",
+          "ended_at": "2026-12-14T17:55:53.051537Z",
+          "duration_ms": 0.49,
           "status": "OK",
           "attributes": {
             "matched_term_count": 4,
@@ -1354,13 +1361,13 @@
           }
         },
         {
-          "span_id": "3611b315cbd144c4",
-          "parent_span_id": "b98efe0bbe3e4f6f",
+          "span_id": "1beb04c4f0204749",
+          "parent_span_id": "93a4eed90bb049f1",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-12T23:29:21.374763Z",
-          "ended_at": "2026-12-12T23:29:21.503343Z",
-          "duration_ms": 129.01,
+          "started_at": "2026-12-14T17:55:53.051537Z",
+          "ended_at": "2026-12-14T17:55:53.072133Z",
+          "duration_ms": 21.63,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
@@ -1371,13 +1378,13 @@
           }
         },
         {
-          "span_id": "cd9eb0e49bc14f53",
-          "parent_span_id": "b98efe0bbe3e4f6f",
+          "span_id": "a441aadbcbb045d3",
+          "parent_span_id": "93a4eed90bb049f1",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-12T23:29:21.503343Z",
-          "ended_at": "2026-12-12T23:29:22.586265Z",
-          "duration_ms": 1082.32,
+          "started_at": "2026-12-14T17:55:53.072133Z",
+          "ended_at": "2026-12-14T17:55:53.208026Z",
+          "duration_ms": 134.94,
           "status": "BLOCKED",
           "attributes": {
             "conforms": false,
@@ -1386,13 +1393,13 @@
           }
         },
         {
-          "span_id": "20f56dab98a44d49",
-          "parent_span_id": "b98efe0bbe3e4f6f",
+          "span_id": "34342fef80de433c",
+          "parent_span_id": "93a4eed90bb049f1",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-12T23:29:22.586265Z",
-          "ended_at": "2026-12-12T23:29:22.586265Z",
-          "duration_ms": 0.04,
+          "started_at": "2026-12-14T17:55:53.208026Z",
+          "ended_at": "2026-12-14T17:55:53.208026Z",
+          "duration_ms": 0.02,
           "status": "BLOCKED",
           "attributes": {
             "disposition": "COMPLIANCE_ESCALATION",

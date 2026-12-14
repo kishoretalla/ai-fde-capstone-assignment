@@ -20,6 +20,11 @@
     .kpi { padding:12px; border-radius:8px; background:#f8fafc; border:1px solid #e4e7ec; }
     .badge { display:inline-block; padding:5px 8px; border-radius:999px; font-size:12px; font-weight:700; }
     .badge.blocked { background:#fee4e2; color:var(--red); } .badge.completed { background:#dcfae6; color:var(--green); } .badge.out { background:#fff1c7; color:#7a4a00; }
+    .detail-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+    .detail-header h2 { margin:0; }
+    .reprocess-btn { background:var(--blue); color:white; border:0; border-radius:6px; padding:7px 12px; font-size:12px; font-weight:600; cursor:pointer; }
+    .reprocess-btn:hover { background:var(--navy); }
+    .reprocess-btn:disabled { opacity:0.6; cursor:wait; }
     pre { white-space:pre-wrap; background:#0d1b2a; color:#dcecff; padding:14px; border-radius:8px; max-height:420px; overflow:auto; }
     h2,h3 { margin-top:0; } .muted { color:#667085; }
   </style>
@@ -55,16 +60,16 @@
     </section>
   </main>
   <script>
+    let requestSeq = 0;
+
     async function loadEvaluation() {
       const response = await fetch('/api/evaluation');
       if (!response.ok) return;
       const data = await response.json();
       document.getElementById('eval').textContent = `Eval: ${data.pass_rate * 100}% (${data.passed}/${data.total})`;
     }
-    document.querySelectorAll('.ticket').forEach(button => button.addEventListener('click', async () => {
-      document.querySelectorAll('.ticket').forEach(item => item.classList.remove('active'));
-      button.classList.add('active');
-      const result = await fetch(`/api/process/${button.dataset.ticketId}`, {method:'POST'}).then(r => r.json());
+
+    function renderTicketDetail(ticketId, result, fromCache) {
       const statusClass = result.disposition === 'OUT_OF_SCOPE' ? 'out' : (result.blocked_actions.length ? 'blocked' : 'completed');
       const staff = result.escalation.assigned_staff ? `${result.escalation.assigned_staff.full_name} (${result.escalation.assigned_staff.staff_id})` : 'Unassigned';
       const previews = (result.approval_previews || []).map(p => `${p.endpoint} [${p.mode}]`).join(', ') || 'None';
@@ -78,13 +83,17 @@
       const spansHtml = (obs.spans || []).map(sp =>
         `<tr><td><code>${sp.name}</code></td><td>${sp.layer}</td><td>${sp.status}</td><td>${sp.duration_ms} ms</td></tr>`
       ).join('');
+      const sourceNote = fromCache ? 'Saved trace' : 'Live run';
       document.getElementById('detail').innerHTML = `
         <div class="kpis">
           <div class="kpi"><small>Disposition</small><br><span class="badge ${statusClass}" data-testid="disposition">${result.disposition}</span></div>
           <div class="kpi"><small>Escalation</small><br><strong>${result.escalation.target_queue}</strong><br><small class="muted">${staff}</small></div>
           <div class="kpi"><small>Write state</small><br><strong>${result.blocked_actions.length ? 'BLOCKED' : 'NO WRITE'}</strong></div>
         </div>
-        <h2>${button.dataset.ticketId}</h2>
+        <div class="detail-header">
+          <h2>${ticketId} <small class="muted" style="font-size:12px;font-weight:400;">(${sourceNote})</small></h2>
+          <button type="button" class="reprocess-btn" data-testid="reprocess-btn">Reprocess live</button>
+        </div>
         <p>${result.summary}</p>
         <h3>4-Layer Guardrails (Session 4)</h3>
         <div class="kpis" style="grid-template-columns:repeat(4,1fr);">
@@ -106,6 +115,41 @@
         <p>${previews}</p>
         <h3>Inspectable trace</h3>
         <pre data-testid="trace">${JSON.stringify(result.trace,null,2)}</pre>`;
+
+      const reprocessBtn = document.querySelector('[data-testid="reprocess-btn"]');
+      if (reprocessBtn) {
+        reprocessBtn.addEventListener('click', () => loadTicket(ticketId, true));
+      }
+    }
+
+    async function loadTicket(ticketId, forceReprocess = false) {
+      const seq = ++requestSeq;
+      if (forceReprocess) {
+        const btn = document.querySelector('[data-testid="reprocess-btn"]');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Reprocessing live…';
+        }
+      } else {
+        document.getElementById('detail').innerHTML = `<h2>${ticketId}</h2><p class="muted">Loading saved trace…</p>`;
+      }
+      const url = forceReprocess ? `/api/process/${ticketId}` : `/api/trace/${ticketId}`;
+      const options = forceReprocess ? { method: 'POST' } : { method: 'GET' };
+      const response = await fetch(url, options);
+      if (seq !== requestSeq) return;
+      if (!response.ok) {
+        document.getElementById('detail').innerHTML = `<h2>${ticketId}</h2><p class="muted">Failed to load ticket (HTTP ${response.status}).</p>`;
+        return;
+      }
+      const result = await response.json();
+      if (seq !== requestSeq) return;
+      renderTicketDetail(ticketId, result, !forceReprocess);
+    }
+
+    document.querySelectorAll('.ticket').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('.ticket').forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      loadTicket(button.dataset.ticketId, false);
     }));
     loadEvaluation();
   </script>

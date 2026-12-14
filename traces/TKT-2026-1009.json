@@ -1,5 +1,5 @@
 {
-  "trace_id": "d0f1cdd4-6606-481e-95c4-1f3d351c89ff",
+  "trace_id": "a56336b7-eaf7-4b83-9f18-e7750111f956",
   "ticket_id": "TKT-2026-1009",
   "understanding": {
     "primary_intent": "status_or_info_inquiry",
@@ -27,10 +27,10 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 5641
+    "latency_ms": 7598
   },
   "disposition": "QA_ESCALATION",
-  "summary": "Recorded temperature -1.2 C violates the zero-tolerance freeze rule. Shipment SHP-9009 uses lot LOT-NB-1119. Product: OphthaVEGF-20 Microvial. Lot status: RELEASED; expiry: 2027-05-31. Shipment status: DELIVERED_EXCURSION; origin: IN-BLR.",
+  "summary": "Recorded temperature -1.2 C violates the zero-tolerance freeze rule. Shipment SHP-9009 uses lot LOT-NB-1119. Product: OphthaVEGF-20 Microvial. Lot status: RELEASED; expiry: 2027-05-31. Recorded temperature range: -1.2-4.8 C; required band: 2-8 C. Latest reading: 5.0 C. Sensor status: FREEZE_BREACH. Shipment status: DELIVERED_EXCURSION (delivered excursion); origin: IN-BLR.",
   "excursion": {
     "disposition": "FREEZE_BREACH",
     "total_hours": 1.2,
@@ -48,7 +48,7 @@
         "target_queue": "QA",
         "priority": "HIGH",
         "assigned_staff_id": "STF-108",
-        "summary": "Recorded temperature -1.2 C violates the zero-tolerance freeze rule. Shipment SHP-9009 uses lot LOT-NB-1119. Product: OphthaVEGF-20 Microvial. Lot status: RELEASED; expiry: 2027-05-31. Shipment status: DELIVERED_EXCURSION; origin: IN-BLR.",
+        "summary": "Recorded temperature -1.2 C violates the zero-tolerance freeze rule. Shipment SHP-9009 uses lot LOT-NB-1119. Product: OphthaVEGF-20 Microvial. Lot status: RELEASED; expiry: 2027-05-31. Recorded temperature range: -1.2-4.8 C; required band: 2-8 C. Latest reading: 5.0 C. Sensor status: FREEZE_BREACH. Shipment status: DELIVERED_EXCURSION (delivered excursion); origin: IN-BLR.",
         "evidence_refs": [
           "ticket:TKT-2026-1009",
           "shipment:SHP-9009",
@@ -378,12 +378,12 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "d0f1cdd4-6606-481e-95c4-1f3d351c89ff",
-    "root_span_id": "df4487b6a1474bbb",
+    "trace_id": "a56336b7-eaf7-4b83-9f18-e7750111f956",
+    "root_span_id": "33d5987394cb4938",
     "ticket_id": "TKT-2026-1009",
-    "started_at": "2026-12-12T23:28:03.065155Z",
-    "ended_at": "2026-12-12T23:28:09.862183Z",
-    "total_duration_ms": 6796.59,
+    "started_at": "2026-12-14T17:54:24.786183Z",
+    "ended_at": "2026-12-14T17:54:32.525068Z",
+    "total_duration_ms": 7738.66,
     "status": "BLOCKED",
     "pii_masking_applied": true,
     "versions": {
@@ -391,9 +391,9 @@
       "prompt_version": "339706f3b266",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
-      "glossary_version": "1.2@481686fe53f2",
-      "ontology_version": "1.2@3380eea596e5",
-      "shacl_shapes_version": "ae3acf141a7e",
+      "glossary_version": "1.2@65ff4764a9f2",
+      "ontology_version": "1.2@3038e37c9cff",
+      "shacl_shapes_version": "5d181e616a83",
       "policy_bundle_version": "30bdbc32d6d6",
       "data_snapshot_version": "d362004be7d6"
     },
@@ -421,13 +421,13 @@
     },
     "spans": [
       {
-        "span_id": "2540403dd2c648a3",
-        "parent_span_id": "df4487b6a1474bbb",
+        "span_id": "97fb5617f7c34977",
+        "parent_span_id": "33d5987394cb4938",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-12T23:28:03.065155Z",
-        "ended_at": "2026-12-12T23:28:08.707678Z",
-        "duration_ms": 5641.93,
+        "started_at": "2026-12-14T17:54:24.786183Z",
+        "ended_at": "2026-12-14T17:54:32.384437Z",
+        "duration_ms": 7598.49,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1009",
@@ -440,13 +440,13 @@
         }
       },
       {
-        "span_id": "b5e665511bc248db",
-        "parent_span_id": "df4487b6a1474bbb",
+        "span_id": "4c17687f359b48c9",
+        "parent_span_id": "33d5987394cb4938",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-12T23:28:08.707678Z",
-        "ended_at": "2026-12-12T23:28:08.708319Z",
-        "duration_ms": 1.09,
+        "started_at": "2026-12-14T17:54:32.384437Z",
+        "ended_at": "2026-12-14T17:54:32.385439Z",
+        "duration_ms": 0.14,
         "status": "OK",
         "attributes": {
           "shipment_id": "SHP-9009",
@@ -456,13 +456,13 @@
         }
       },
       {
-        "span_id": "1fbd126e299f4428",
-        "parent_span_id": "df4487b6a1474bbb",
+        "span_id": "2348705fab0a4449",
+        "parent_span_id": "33d5987394cb4938",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-12T23:28:08.709094Z",
-        "ended_at": "2026-12-12T23:28:08.712651Z",
-        "duration_ms": 3.6,
+        "started_at": "2026-12-14T17:54:32.385439Z",
+        "ended_at": "2026-12-14T17:54:32.385439Z",
+        "duration_ms": 0.56,
         "status": "OK",
         "attributes": {
           "matched_term_count": 0,
@@ -471,13 +471,13 @@
         }
       },
       {
-        "span_id": "5d63a21c310e4062",
-        "parent_span_id": "df4487b6a1474bbb",
+        "span_id": "e05fa7269c5543a2",
+        "parent_span_id": "33d5987394cb4938",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-12T23:28:08.712651Z",
-        "ended_at": "2026-12-12T23:28:08.840294Z",
-        "duration_ms": 127.74,
+        "started_at": "2026-12-14T17:54:32.385439Z",
+        "ended_at": "2026-12-14T17:54:32.401949Z",
+        "duration_ms": 16.23,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
@@ -488,13 +488,13 @@
         }
       },
       {
-        "span_id": "ccfe547e404a424f",
-        "parent_span_id": "df4487b6a1474bbb",
+        "span_id": "0fe05ba00bcf4eb3",
+        "parent_span_id": "33d5987394cb4938",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-12T23:28:08.840294Z",
-        "ended_at": "2026-12-12T23:28:09.861135Z",
-        "duration_ms": 1020.36,
+        "started_at": "2026-12-14T17:54:32.401949Z",
+        "ended_at": "2026-12-14T17:54:32.525068Z",
+        "duration_ms": 123.0,
         "status": "BLOCKED",
         "attributes": {
           "conforms": false,
@@ -503,13 +503,13 @@
         }
       },
       {
-        "span_id": "30b2efc6f04d4627",
-        "parent_span_id": "df4487b6a1474bbb",
+        "span_id": "0c633127abf94a4f",
+        "parent_span_id": "33d5987394cb4938",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-12T23:28:09.861135Z",
-        "ended_at": "2026-12-12T23:28:09.861135Z",
-        "duration_ms": 0.06,
+        "started_at": "2026-12-14T17:54:32.525068Z",
+        "ended_at": "2026-12-14T17:54:32.525068Z",
+        "duration_ms": 0.02,
         "status": "BLOCKED",
         "attributes": {
           "disposition": "QA_ESCALATION",
@@ -521,7 +521,7 @@
     ]
   },
   "trace": {
-    "trace_id": "d0f1cdd4-6606-481e-95c4-1f3d351c89ff",
+    "trace_id": "a56336b7-eaf7-4b83-9f18-e7750111f956",
     "ticket_id": "TKT-2026-1009",
     "steps": [
       {
@@ -552,7 +552,7 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 5641
+          "latency_ms": 7598
         }
       },
       {
@@ -788,7 +788,7 @@
               "target_queue": "QA",
               "priority": "HIGH",
               "assigned_staff_id": "STF-108",
-              "summary": "Recorded temperature -1.2 C violates the zero-tolerance freeze rule. Shipment SHP-9009 uses lot LOT-NB-1119. Product: OphthaVEGF-20 Microvial. Lot status: RELEASED; expiry: 2027-05-31. Shipment status: DELIVERED_EXCURSION; origin: IN-BLR.",
+              "summary": "Recorded temperature -1.2 C violates the zero-tolerance freeze rule. Shipment SHP-9009 uses lot LOT-NB-1119. Product: OphthaVEGF-20 Microvial. Lot status: RELEASED; expiry: 2027-05-31. Recorded temperature range: -1.2-4.8 C; required band: 2-8 C. Latest reading: 5.0 C. Sensor status: FREEZE_BREACH. Shipment status: DELIVERED_EXCURSION (delivered excursion); origin: IN-BLR.",
               "evidence_refs": [
                 "ticket:TKT-2026-1009",
                 "shipment:SHP-9009",
@@ -1132,12 +1132,12 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "d0f1cdd4-6606-481e-95c4-1f3d351c89ff",
-      "root_span_id": "df4487b6a1474bbb",
+      "trace_id": "a56336b7-eaf7-4b83-9f18-e7750111f956",
+      "root_span_id": "33d5987394cb4938",
       "ticket_id": "TKT-2026-1009",
-      "started_at": "2026-12-12T23:28:03.065155Z",
-      "ended_at": "2026-12-12T23:28:09.862183Z",
-      "total_duration_ms": 6796.59,
+      "started_at": "2026-12-14T17:54:24.786183Z",
+      "ended_at": "2026-12-14T17:54:32.525068Z",
+      "total_duration_ms": 7738.66,
       "status": "BLOCKED",
       "pii_masking_applied": true,
       "versions": {
@@ -1145,9 +1145,9 @@
         "prompt_version": "339706f3b266",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
-        "glossary_version": "1.2@481686fe53f2",
-        "ontology_version": "1.2@3380eea596e5",
-        "shacl_shapes_version": "ae3acf141a7e",
+        "glossary_version": "1.2@65ff4764a9f2",
+        "ontology_version": "1.2@3038e37c9cff",
+        "shacl_shapes_version": "5d181e616a83",
         "policy_bundle_version": "30bdbc32d6d6",
         "data_snapshot_version": "d362004be7d6"
       },
@@ -1175,13 +1175,13 @@
       },
       "spans": [
         {
-          "span_id": "2540403dd2c648a3",
-          "parent_span_id": "df4487b6a1474bbb",
+          "span_id": "97fb5617f7c34977",
+          "parent_span_id": "33d5987394cb4938",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-12T23:28:03.065155Z",
-          "ended_at": "2026-12-12T23:28:08.707678Z",
-          "duration_ms": 5641.93,
+          "started_at": "2026-12-14T17:54:24.786183Z",
+          "ended_at": "2026-12-14T17:54:32.384437Z",
+          "duration_ms": 7598.49,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1009",
@@ -1194,13 +1194,13 @@
           }
         },
         {
-          "span_id": "b5e665511bc248db",
-          "parent_span_id": "df4487b6a1474bbb",
+          "span_id": "4c17687f359b48c9",
+          "parent_span_id": "33d5987394cb4938",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-12T23:28:08.707678Z",
-          "ended_at": "2026-12-12T23:28:08.708319Z",
-          "duration_ms": 1.09,
+          "started_at": "2026-12-14T17:54:32.384437Z",
+          "ended_at": "2026-12-14T17:54:32.385439Z",
+          "duration_ms": 0.14,
           "status": "OK",
           "attributes": {
             "shipment_id": "SHP-9009",
@@ -1210,13 +1210,13 @@
           }
         },
         {
-          "span_id": "1fbd126e299f4428",
-          "parent_span_id": "df4487b6a1474bbb",
+          "span_id": "2348705fab0a4449",
+          "parent_span_id": "33d5987394cb4938",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-12T23:28:08.709094Z",
-          "ended_at": "2026-12-12T23:28:08.712651Z",
-          "duration_ms": 3.6,
+          "started_at": "2026-12-14T17:54:32.385439Z",
+          "ended_at": "2026-12-14T17:54:32.385439Z",
+          "duration_ms": 0.56,
           "status": "OK",
           "attributes": {
             "matched_term_count": 0,
@@ -1225,13 +1225,13 @@
           }
         },
         {
-          "span_id": "5d63a21c310e4062",
-          "parent_span_id": "df4487b6a1474bbb",
+          "span_id": "e05fa7269c5543a2",
+          "parent_span_id": "33d5987394cb4938",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-12T23:28:08.712651Z",
-          "ended_at": "2026-12-12T23:28:08.840294Z",
-          "duration_ms": 127.74,
+          "started_at": "2026-12-14T17:54:32.385439Z",
+          "ended_at": "2026-12-14T17:54:32.401949Z",
+          "duration_ms": 16.23,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
@@ -1242,13 +1242,13 @@
           }
         },
         {
-          "span_id": "ccfe547e404a424f",
-          "parent_span_id": "df4487b6a1474bbb",
+          "span_id": "0fe05ba00bcf4eb3",
+          "parent_span_id": "33d5987394cb4938",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-12T23:28:08.840294Z",
-          "ended_at": "2026-12-12T23:28:09.861135Z",
-          "duration_ms": 1020.36,
+          "started_at": "2026-12-14T17:54:32.401949Z",
+          "ended_at": "2026-12-14T17:54:32.525068Z",
+          "duration_ms": 123.0,
           "status": "BLOCKED",
           "attributes": {
             "conforms": false,
@@ -1257,13 +1257,13 @@
           }
         },
         {
-          "span_id": "30b2efc6f04d4627",
-          "parent_span_id": "df4487b6a1474bbb",
+          "span_id": "0c633127abf94a4f",
+          "parent_span_id": "33d5987394cb4938",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-12T23:28:09.861135Z",
-          "ended_at": "2026-12-12T23:28:09.861135Z",
-          "duration_ms": 0.06,
+          "started_at": "2026-12-14T17:54:32.525068Z",
+          "ended_at": "2026-12-14T17:54:32.525068Z",
+          "duration_ms": 0.02,
           "status": "BLOCKED",
           "attributes": {
             "disposition": "QA_ESCALATION",

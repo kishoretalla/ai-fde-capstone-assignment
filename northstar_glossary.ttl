@@ -141,6 +141,15 @@ ns:ConceptTelemetryGap a skos:Concept ;
     skos:exactMatch ns:SensorGapRule ;
     ns:validationAction ns:confirm_clinical_usability .
 
+ns:ConceptTemperatureReview a skos:Concept ;
+    skos:inScheme ns:NorthstarGlossary ;
+    ns:ambiguityCluster "temperature_excursion" ;
+    skos:prefLabel "Temperature Evidence Requires QA Review"@en ;
+    skos:definition "A temperature assessment requiring QA without an established terminal breach."@en ;
+    skos:scopeNote "Do not infer clinical clearance or a terminal breach from unverified evidence."@en ;
+    skos:exactMatch ns:TemperatureReviewRule ;
+    ns:validationAction ns:confirm_clinical_usability .
+
 # --- Cluster 4: "Redirect" / "Drop at side building" / "Reroute" (MEMO-2026-10) ---
 
 ns:ConceptStandardCarrierReroute a skos:Concept ;

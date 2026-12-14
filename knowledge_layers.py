@@ -17,6 +17,7 @@ Layer 3 — Knowledge Graph / Map (RDF):
 from decimal import Decimal
 from pathlib import Path
 import re
+import threading
 
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import OWL, RDF, RDFS, SKOS
@@ -24,6 +25,7 @@ from rdflib.namespace import OWL, RDF, RDFS, SKOS
 
 NS = Namespace("https://northstar.example/ontology#")
 DATA = Namespace("https://northstar.example/data/")
+SPARQL_LOCK = threading.Lock()
 
 PRODUCT_CLASS_MAP = {
     "Biologic": NS.Biologic,
@@ -222,8 +224,10 @@ class GlossaryLayer:
                 return _pick("ConceptTelemetryGap", "Deterministic sensor check: UNVERIFIED_SENSOR_GAP")
             if disp == "EU_QP_REQUIRED":
                 return _pick("ConceptRegionalQPExcursion", "Deterministic excursion + EU jurisdiction: EU_QP_REQUIRED")
-            if disp in ("FREEZE_BREACH", "TERMINAL_BREACH", "ATMP_QA_REQUIRED"):
+            if disp in ("FREEZE_BREACH", "TERMINAL_BREACH"):
                 return _pick("ConceptTerminalThermalBreach", f"Deterministic excursion check: {disp}")
+            if disp in ("ATMP_QA_REQUIRED", "QA_REVIEW_REQUIRED", "UNVERIFIED_TEMPERATURE_LIMIT", "UNVERIFIED_TELEMETRY"):
+                return _pick("ConceptTemperatureReview", f"Deterministic excursion check: {disp}")
             if disp == "WITHIN_STABILITY":
                 return _pick("ConceptMinorExcursion", "Deterministic excursion check: WITHIN_STABILITY")
             return _pick(candidates[0]["concept_id"], "Pending sensor telemetry evaluation")
@@ -294,7 +298,9 @@ class OntologyLayer:
             }
         """
         for code in sorted(set(action_codes)):
-            for row in self.graph.query(query, initBindings={"code": Literal(code)}):
+            with SPARQL_LOCK:
+                rows = list(self.graph.query(query, initBindings={"code": Literal(code)}))
+            for row in rows:
                 rule_id = str(row.rule).split("#")[-1]
                 entry = found.setdefault(rule_id, {
                     "rule_id": rule_id,
@@ -326,7 +332,7 @@ class OntologyLayer:
             })
             if product_class == "Biologic":
                 derived_obligations.append("BIOLOGIC_ZERO_FREEZE_TOLERANCE")
-            if product_class == "Gene_Therapy" or product.get("regulatory_category") == "ATMP-Controlled":
+            if product_class == "Gene_Therapy" or product.get("regulatory_category") in ("ATMP-Controlled", "ATMP-Cryo"):
                 derived_obligations.append("ATMP_MANDATORY_QA_AND_NO_AUTO_RESHIP")
             if str(product.get("is_controlled", "")).lower() == "true":
                 derived_obligations.append("CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST")

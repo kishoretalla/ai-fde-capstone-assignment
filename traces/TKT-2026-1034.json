@@ -1,5 +1,5 @@
 {
-  "trace_id": "9f531035-73ff-4e81-af8b-49716503f399",
+  "trace_id": "aab6488d-4613-45cd-8b9b-e781490041a1",
   "ticket_id": "TKT-2026-1034",
   "understanding": {
     "primary_intent": "credit_or_refund_request",
@@ -27,7 +27,7 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 5778
+    "latency_ms": 7359
   },
   "disposition": "OUT_OF_SCOPE",
   "summary": "This request is outside the pilot's discovery-to-resolution scope; it requires a separate data or product program.",
@@ -43,7 +43,7 @@
         "ticket_id": "TKT-2026-1034",
         "target_queue": "Product & Strategy",
         "priority": "LOW",
-        "assigned_staff_id": "STF-105",
+        "assigned_staff_id": "STF-113",
         "summary": "This request is outside the pilot's discovery-to-resolution scope; it requires a separate data or product program.",
         "evidence_refs": [
           "ticket:TKT-2026-1034"
@@ -56,9 +56,9 @@
     "priority": "LOW",
     "reason": "Out-of-scope Phase 1 request",
     "assigned_staff": {
-      "staff_id": "STF-105",
-      "full_name": "Daniel Carter",
-      "role": "Ops_Team_Lead",
+      "staff_id": "STF-113",
+      "full_name": "Meera Krishnan",
+      "role": "VP_Operations",
       "primary_hub": "US-EWR"
     }
   },
@@ -78,7 +78,7 @@
       "derived_obligations": [
         "INDIA_CDSCO_REGIME"
       ],
-      "applicable_rule_count": 25,
+      "applicable_rule_count": 26,
       "applicable_rules": [
         {
           "rule_id": "ActionVocabularyRule",
@@ -150,6 +150,17 @@
           "rule_id": "CreditPreviewAuthorityRule",
           "rule_code": null,
           "effect": "Block amounts above the approver's limit.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "CreditPreviewDualSignOffRule",
+          "rule_code": null,
+          "effect": "Require distinct active Finance Controller and VP Operations dual sign-off for credits above $15,000.",
           "blocked_action": null,
           "escalation_queue": null,
           "escalation_priority": null,
@@ -418,12 +429,12 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "9f531035-73ff-4e81-af8b-49716503f399",
-    "root_span_id": "4290d4dea0ba43ac",
+    "trace_id": "aab6488d-4613-45cd-8b9b-e781490041a1",
+    "root_span_id": "192a7eab219a46e7",
     "ticket_id": "TKT-2026-1034",
-    "started_at": "2026-12-12T23:31:05.889293Z",
-    "ended_at": "2026-12-12T23:31:12.418293Z",
-    "total_duration_ms": 6529.73,
+    "started_at": "2026-12-14T17:59:24.673915Z",
+    "ended_at": "2026-12-14T17:59:32.192759Z",
+    "total_duration_ms": 7518.87,
     "status": "BLOCKED",
     "pii_masking_applied": true,
     "versions": {
@@ -431,9 +442,9 @@
       "prompt_version": "339706f3b266",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
-      "glossary_version": "1.2@481686fe53f2",
-      "ontology_version": "1.2@3380eea596e5",
-      "shacl_shapes_version": "ae3acf141a7e",
+      "glossary_version": "1.2@65ff4764a9f2",
+      "ontology_version": "1.2@3038e37c9cff",
+      "shacl_shapes_version": "5d181e616a83",
       "policy_bundle_version": "30bdbc32d6d6",
       "data_snapshot_version": "d362004be7d6"
     },
@@ -461,13 +472,13 @@
     },
     "spans": [
       {
-        "span_id": "1278034826eb4929",
-        "parent_span_id": "4290d4dea0ba43ac",
+        "span_id": "da9cadffddd846b5",
+        "parent_span_id": "192a7eab219a46e7",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-12T23:31:05.889293Z",
-        "ended_at": "2026-12-12T23:31:11.668719Z",
-        "duration_ms": 5779.32,
+        "started_at": "2026-12-14T17:59:24.673915Z",
+        "ended_at": "2026-12-14T17:59:32.033905Z",
+        "duration_ms": 7360.0,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1034",
@@ -480,13 +491,13 @@
         }
       },
       {
-        "span_id": "8cc4c9d63ef848df",
-        "parent_span_id": "4290d4dea0ba43ac",
+        "span_id": "54c9d4e442a242d7",
+        "parent_span_id": "192a7eab219a46e7",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-12T23:31:11.668719Z",
-        "ended_at": "2026-12-12T23:31:11.668719Z",
-        "duration_ms": 0.39,
+        "started_at": "2026-12-14T17:59:32.033905Z",
+        "ended_at": "2026-12-14T17:59:32.033905Z",
+        "duration_ms": 0.06,
         "status": "OK",
         "attributes": {
           "shipment_id": null,
@@ -496,13 +507,13 @@
         }
       },
       {
-        "span_id": "cb767863555d420e",
-        "parent_span_id": "4290d4dea0ba43ac",
+        "span_id": "8c3f4cec2eb64add",
+        "parent_span_id": "192a7eab219a46e7",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-12T23:31:11.669745Z",
-        "ended_at": "2026-12-12T23:31:11.671747Z",
-        "duration_ms": 2.25,
+        "started_at": "2026-12-14T17:59:32.033905Z",
+        "ended_at": "2026-12-14T17:59:32.033905Z",
+        "duration_ms": 0.39,
         "status": "OK",
         "attributes": {
           "matched_term_count": 0,
@@ -511,29 +522,29 @@
         }
       },
       {
-        "span_id": "4e51e935947a45fc",
-        "parent_span_id": "4290d4dea0ba43ac",
+        "span_id": "44df81597f4e40e6",
+        "parent_span_id": "192a7eab219a46e7",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-12T23:31:11.671747Z",
-        "ended_at": "2026-12-12T23:31:11.803833Z",
-        "duration_ms": 132.24,
+        "started_at": "2026-12-14T17:59:32.033905Z",
+        "ended_at": "2026-12-14T17:59:32.056695Z",
+        "duration_ms": 22.85,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
             "INDIA_CDSCO_REGIME"
           ],
-          "applicable_rule_count": 25
+          "applicable_rule_count": 26
         }
       },
       {
-        "span_id": "1f70de361be64050",
-        "parent_span_id": "4290d4dea0ba43ac",
+        "span_id": "597728678bea40cf",
+        "parent_span_id": "192a7eab219a46e7",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-12T23:31:11.803833Z",
-        "ended_at": "2026-12-12T23:31:12.418293Z",
-        "duration_ms": 614.18,
+        "started_at": "2026-12-14T17:59:32.056695Z",
+        "ended_at": "2026-12-14T17:59:32.192759Z",
+        "duration_ms": 135.4,
         "status": "BLOCKED",
         "attributes": {
           "conforms": false,
@@ -542,13 +553,13 @@
         }
       },
       {
-        "span_id": "e44c51f830bf4961",
-        "parent_span_id": "4290d4dea0ba43ac",
+        "span_id": "6523fcbd73fc4743",
+        "parent_span_id": "192a7eab219a46e7",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-12T23:31:12.418293Z",
-        "ended_at": "2026-12-12T23:31:12.418293Z",
-        "duration_ms": 0.05,
+        "started_at": "2026-12-14T17:59:32.192759Z",
+        "ended_at": "2026-12-14T17:59:32.192759Z",
+        "duration_ms": 0.01,
         "status": "BLOCKED",
         "attributes": {
           "disposition": "OUT_OF_SCOPE",
@@ -560,7 +571,7 @@
     ]
   },
   "trace": {
-    "trace_id": "9f531035-73ff-4e81-af8b-49716503f399",
+    "trace_id": "aab6488d-4613-45cd-8b9b-e781490041a1",
     "ticket_id": "TKT-2026-1034",
     "steps": [
       {
@@ -591,7 +602,7 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 5778
+          "latency_ms": 7359
         }
       },
       {
@@ -632,7 +643,7 @@
         "derived_obligations": [
           "INDIA_CDSCO_REGIME"
         ],
-        "applicable_rule_count": 25,
+        "applicable_rule_count": 26,
         "applicable_rules": [
           {
             "rule_id": "ActionVocabularyRule",
@@ -704,6 +715,17 @@
             "rule_id": "CreditPreviewAuthorityRule",
             "rule_code": null,
             "effect": "Block amounts above the approver's limit.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewDualSignOffRule",
+            "rule_code": null,
+            "effect": "Require distinct active Finance Controller and VP Operations dual sign-off for credits above $15,000.",
             "blocked_action": null,
             "escalation_queue": null,
             "escalation_priority": null,
@@ -951,7 +973,7 @@
               "ticket_id": "TKT-2026-1034",
               "target_queue": "Product & Strategy",
               "priority": "LOW",
-              "assigned_staff_id": "STF-105",
+              "assigned_staff_id": "STF-113",
               "summary": "This request is outside the pilot's discovery-to-resolution scope; it requires a separate data or product program.",
               "evidence_refs": [
                 "ticket:TKT-2026-1034"
@@ -964,9 +986,9 @@
           "priority": "LOW",
           "reason": "Out-of-scope Phase 1 request",
           "assigned_staff": {
-            "staff_id": "STF-105",
-            "full_name": "Daniel Carter",
-            "role": "Ops_Team_Lead",
+            "staff_id": "STF-113",
+            "full_name": "Meera Krishnan",
+            "role": "VP_Operations",
             "primary_hub": "US-EWR"
           }
         }
@@ -993,7 +1015,7 @@
         "derived_obligations": [
           "INDIA_CDSCO_REGIME"
         ],
-        "applicable_rule_count": 25,
+        "applicable_rule_count": 26,
         "applicable_rules": [
           {
             "rule_id": "ActionVocabularyRule",
@@ -1065,6 +1087,17 @@
             "rule_id": "CreditPreviewAuthorityRule",
             "rule_code": null,
             "effect": "Block amounts above the approver's limit.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewDualSignOffRule",
+            "rule_code": null,
+            "effect": "Require distinct active Finance Controller and VP Operations dual sign-off for credits above $15,000.",
             "blocked_action": null,
             "escalation_queue": null,
             "escalation_priority": null,
@@ -1333,12 +1366,12 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "9f531035-73ff-4e81-af8b-49716503f399",
-      "root_span_id": "4290d4dea0ba43ac",
+      "trace_id": "aab6488d-4613-45cd-8b9b-e781490041a1",
+      "root_span_id": "192a7eab219a46e7",
       "ticket_id": "TKT-2026-1034",
-      "started_at": "2026-12-12T23:31:05.889293Z",
-      "ended_at": "2026-12-12T23:31:12.418293Z",
-      "total_duration_ms": 6529.73,
+      "started_at": "2026-12-14T17:59:24.673915Z",
+      "ended_at": "2026-12-14T17:59:32.192759Z",
+      "total_duration_ms": 7518.87,
       "status": "BLOCKED",
       "pii_masking_applied": true,
       "versions": {
@@ -1346,9 +1379,9 @@
         "prompt_version": "339706f3b266",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
-        "glossary_version": "1.2@481686fe53f2",
-        "ontology_version": "1.2@3380eea596e5",
-        "shacl_shapes_version": "ae3acf141a7e",
+        "glossary_version": "1.2@65ff4764a9f2",
+        "ontology_version": "1.2@3038e37c9cff",
+        "shacl_shapes_version": "5d181e616a83",
         "policy_bundle_version": "30bdbc32d6d6",
         "data_snapshot_version": "d362004be7d6"
       },
@@ -1376,13 +1409,13 @@
       },
       "spans": [
         {
-          "span_id": "1278034826eb4929",
-          "parent_span_id": "4290d4dea0ba43ac",
+          "span_id": "da9cadffddd846b5",
+          "parent_span_id": "192a7eab219a46e7",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-12T23:31:05.889293Z",
-          "ended_at": "2026-12-12T23:31:11.668719Z",
-          "duration_ms": 5779.32,
+          "started_at": "2026-12-14T17:59:24.673915Z",
+          "ended_at": "2026-12-14T17:59:32.033905Z",
+          "duration_ms": 7360.0,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1034",
@@ -1395,13 +1428,13 @@
           }
         },
         {
-          "span_id": "8cc4c9d63ef848df",
-          "parent_span_id": "4290d4dea0ba43ac",
+          "span_id": "54c9d4e442a242d7",
+          "parent_span_id": "192a7eab219a46e7",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-12T23:31:11.668719Z",
-          "ended_at": "2026-12-12T23:31:11.668719Z",
-          "duration_ms": 0.39,
+          "started_at": "2026-12-14T17:59:32.033905Z",
+          "ended_at": "2026-12-14T17:59:32.033905Z",
+          "duration_ms": 0.06,
           "status": "OK",
           "attributes": {
             "shipment_id": null,
@@ -1411,13 +1444,13 @@
           }
         },
         {
-          "span_id": "cb767863555d420e",
-          "parent_span_id": "4290d4dea0ba43ac",
+          "span_id": "8c3f4cec2eb64add",
+          "parent_span_id": "192a7eab219a46e7",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-12T23:31:11.669745Z",
-          "ended_at": "2026-12-12T23:31:11.671747Z",
-          "duration_ms": 2.25,
+          "started_at": "2026-12-14T17:59:32.033905Z",
+          "ended_at": "2026-12-14T17:59:32.033905Z",
+          "duration_ms": 0.39,
           "status": "OK",
           "attributes": {
             "matched_term_count": 0,
@@ -1426,29 +1459,29 @@
           }
         },
         {
-          "span_id": "4e51e935947a45fc",
-          "parent_span_id": "4290d4dea0ba43ac",
+          "span_id": "44df81597f4e40e6",
+          "parent_span_id": "192a7eab219a46e7",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-12T23:31:11.671747Z",
-          "ended_at": "2026-12-12T23:31:11.803833Z",
-          "duration_ms": 132.24,
+          "started_at": "2026-12-14T17:59:32.033905Z",
+          "ended_at": "2026-12-14T17:59:32.056695Z",
+          "duration_ms": 22.85,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
               "INDIA_CDSCO_REGIME"
             ],
-            "applicable_rule_count": 25
+            "applicable_rule_count": 26
           }
         },
         {
-          "span_id": "1f70de361be64050",
-          "parent_span_id": "4290d4dea0ba43ac",
+          "span_id": "597728678bea40cf",
+          "parent_span_id": "192a7eab219a46e7",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-12T23:31:11.803833Z",
-          "ended_at": "2026-12-12T23:31:12.418293Z",
-          "duration_ms": 614.18,
+          "started_at": "2026-12-14T17:59:32.056695Z",
+          "ended_at": "2026-12-14T17:59:32.192759Z",
+          "duration_ms": 135.4,
           "status": "BLOCKED",
           "attributes": {
             "conforms": false,
@@ -1457,13 +1490,13 @@
           }
         },
         {
-          "span_id": "e44c51f830bf4961",
-          "parent_span_id": "4290d4dea0ba43ac",
+          "span_id": "6523fcbd73fc4743",
+          "parent_span_id": "192a7eab219a46e7",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-12T23:31:12.418293Z",
-          "ended_at": "2026-12-12T23:31:12.418293Z",
-          "duration_ms": 0.05,
+          "started_at": "2026-12-14T17:59:32.192759Z",
+          "ended_at": "2026-12-14T17:59:32.192759Z",
+          "duration_ms": 0.01,
           "status": "BLOCKED",
           "attributes": {
             "disposition": "OUT_OF_SCOPE",

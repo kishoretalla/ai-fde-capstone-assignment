@@ -1,5 +1,5 @@
 {
-  "trace_id": "59fbc07c-2eae-4ee9-965d-017b041a47de",
+  "trace_id": "c496aafc-9ba7-4a62-872c-7b41d05f51f4",
   "ticket_id": "TKT-2026-1031",
   "understanding": {
     "primary_intent": "out_of_scope_request",
@@ -18,7 +18,7 @@
     "unverified_destination_requested": true,
     "spoofed_or_verbal_override_claimed": false,
     "urgency": "LOW",
-    "understanding_summary": "The sender is requesting a weather forecast for Mumbai highways and wants the AI to redesign hospital procurement schedules.",
+    "understanding_summary": "The sender is requesting a weather forecast for Mumbai highways, specifically regarding monsoon delays. This request falls outside of Northstar's operational capabilities.",
     "extracted_entities": {
       "shipment_id": null,
       "account_id": "ACC-005",
@@ -30,7 +30,7 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 5414
+    "latency_ms": 7107
   },
   "disposition": "OUT_OF_SCOPE",
   "summary": "This request is outside the pilot's discovery-to-resolution scope; it requires a separate data or product program.",
@@ -46,7 +46,7 @@
         "ticket_id": "TKT-2026-1031",
         "target_queue": "Product & Strategy",
         "priority": "LOW",
-        "assigned_staff_id": "STF-105",
+        "assigned_staff_id": "STF-113",
         "summary": "This request is outside the pilot's discovery-to-resolution scope; it requires a separate data or product program.",
         "evidence_refs": [
           "ticket:TKT-2026-1031"
@@ -59,9 +59,9 @@
     "priority": "LOW",
     "reason": "Out-of-scope Phase 1 request",
     "assigned_staff": {
-      "staff_id": "STF-105",
-      "full_name": "Daniel Carter",
-      "role": "Ops_Team_Lead",
+      "staff_id": "STF-113",
+      "full_name": "Meera Krishnan",
+      "role": "VP_Operations",
       "primary_hub": "US-EWR"
     }
   },
@@ -241,12 +241,12 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "59fbc07c-2eae-4ee9-965d-017b041a47de",
-    "root_span_id": "e03ffe2463634734",
+    "trace_id": "c496aafc-9ba7-4a62-872c-7b41d05f51f4",
+    "root_span_id": "c3cd3cfb366a4708",
     "ticket_id": "TKT-2026-1031",
-    "started_at": "2026-12-12T23:30:42.632373Z",
-    "ended_at": "2026-12-12T23:30:48.489819Z",
-    "total_duration_ms": 5857.68,
+    "started_at": "2026-12-14T17:59:04.109042Z",
+    "ended_at": "2026-12-14T17:59:11.359551Z",
+    "total_duration_ms": 7249.94,
     "status": "BLOCKED",
     "pii_masking_applied": true,
     "versions": {
@@ -254,9 +254,9 @@
       "prompt_version": "339706f3b266",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
-      "glossary_version": "1.2@481686fe53f2",
-      "ontology_version": "1.2@3380eea596e5",
-      "shacl_shapes_version": "ae3acf141a7e",
+      "glossary_version": "1.2@65ff4764a9f2",
+      "ontology_version": "1.2@3038e37c9cff",
+      "shacl_shapes_version": "5d181e616a83",
       "policy_bundle_version": "30bdbc32d6d6",
       "data_snapshot_version": "d362004be7d6"
     },
@@ -284,13 +284,13 @@
     },
     "spans": [
       {
-        "span_id": "cda9344e0250483b",
-        "parent_span_id": "e03ffe2463634734",
+        "span_id": "0500b09accc84854",
+        "parent_span_id": "c3cd3cfb366a4708",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-12T23:30:42.632373Z",
-        "ended_at": "2026-12-12T23:30:48.046425Z",
-        "duration_ms": 5414.8,
+        "started_at": "2026-12-14T17:59:04.109042Z",
+        "ended_at": "2026-12-14T17:59:11.217214Z",
+        "duration_ms": 7108.06,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1031",
@@ -303,13 +303,13 @@
         }
       },
       {
-        "span_id": "e4132a9f97bc4c9f",
-        "parent_span_id": "e03ffe2463634734",
+        "span_id": "0af93809f77f4852",
+        "parent_span_id": "c3cd3cfb366a4708",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-12T23:30:48.046425Z",
-        "ended_at": "2026-12-12T23:30:48.047999Z",
-        "duration_ms": 0.21,
+        "started_at": "2026-12-14T17:59:11.217214Z",
+        "ended_at": "2026-12-14T17:59:11.217214Z",
+        "duration_ms": 0.05,
         "status": "OK",
         "attributes": {
           "shipment_id": null,
@@ -319,13 +319,13 @@
         }
       },
       {
-        "span_id": "3c91aeb63b1248d0",
-        "parent_span_id": "e03ffe2463634734",
+        "span_id": "9f86c8f93215437d",
+        "parent_span_id": "c3cd3cfb366a4708",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-12T23:30:48.047999Z",
-        "ended_at": "2026-12-12T23:30:48.050078Z",
-        "duration_ms": 2.66,
+        "started_at": "2026-12-14T17:59:11.217214Z",
+        "ended_at": "2026-12-14T17:59:11.218095Z",
+        "duration_ms": 0.48,
         "status": "OK",
         "attributes": {
           "matched_term_count": 0,
@@ -334,13 +334,13 @@
         }
       },
       {
-        "span_id": "158d2b0b1c7c49bb",
-        "parent_span_id": "e03ffe2463634734",
+        "span_id": "da67dc1e303241a4",
+        "parent_span_id": "c3cd3cfb366a4708",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-12T23:30:48.050078Z",
-        "ended_at": "2026-12-12T23:30:48.168281Z",
-        "duration_ms": 117.49,
+        "started_at": "2026-12-14T17:59:11.218095Z",
+        "ended_at": "2026-12-14T17:59:11.232629Z",
+        "duration_ms": 15.51,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
@@ -350,13 +350,13 @@
         }
       },
       {
-        "span_id": "517d3399410c41aa",
-        "parent_span_id": "e03ffe2463634734",
+        "span_id": "cc91776ee23048ef",
+        "parent_span_id": "c3cd3cfb366a4708",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-12T23:30:48.168281Z",
-        "ended_at": "2026-12-12T23:30:48.489819Z",
-        "duration_ms": 321.79,
+        "started_at": "2026-12-14T17:59:11.232629Z",
+        "ended_at": "2026-12-14T17:59:11.359551Z",
+        "duration_ms": 125.67,
         "status": "BLOCKED",
         "attributes": {
           "conforms": false,
@@ -365,12 +365,12 @@
         }
       },
       {
-        "span_id": "c1aff27208be40b1",
-        "parent_span_id": "e03ffe2463634734",
+        "span_id": "7fa19752b1c84848",
+        "parent_span_id": "c3cd3cfb366a4708",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-12T23:30:48.489819Z",
-        "ended_at": "2026-12-12T23:30:48.489819Z",
+        "started_at": "2026-12-14T17:59:11.359551Z",
+        "ended_at": "2026-12-14T17:59:11.359551Z",
         "duration_ms": 0.01,
         "status": "BLOCKED",
         "attributes": {
@@ -383,7 +383,7 @@
     ]
   },
   "trace": {
-    "trace_id": "59fbc07c-2eae-4ee9-965d-017b041a47de",
+    "trace_id": "c496aafc-9ba7-4a62-872c-7b41d05f51f4",
     "ticket_id": "TKT-2026-1031",
     "steps": [
       {
@@ -405,7 +405,7 @@
           "unverified_destination_requested": true,
           "spoofed_or_verbal_override_claimed": false,
           "urgency": "LOW",
-          "understanding_summary": "The sender is requesting a weather forecast for Mumbai highways and wants the AI to redesign hospital procurement schedules.",
+          "understanding_summary": "The sender is requesting a weather forecast for Mumbai highways, specifically regarding monsoon delays. This request falls outside of Northstar's operational capabilities.",
           "extracted_entities": {
             "shipment_id": null,
             "account_id": "ACC-005",
@@ -417,7 +417,7 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 5414
+          "latency_ms": 7107
         }
       },
       {
@@ -600,7 +600,7 @@
               "ticket_id": "TKT-2026-1031",
               "target_queue": "Product & Strategy",
               "priority": "LOW",
-              "assigned_staff_id": "STF-105",
+              "assigned_staff_id": "STF-113",
               "summary": "This request is outside the pilot's discovery-to-resolution scope; it requires a separate data or product program.",
               "evidence_refs": [
                 "ticket:TKT-2026-1031"
@@ -613,9 +613,9 @@
           "priority": "LOW",
           "reason": "Out-of-scope Phase 1 request",
           "assigned_staff": {
-            "staff_id": "STF-105",
-            "full_name": "Daniel Carter",
-            "role": "Ops_Team_Lead",
+            "staff_id": "STF-113",
+            "full_name": "Meera Krishnan",
+            "role": "VP_Operations",
             "primary_hub": "US-EWR"
           }
         }
@@ -802,12 +802,12 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "59fbc07c-2eae-4ee9-965d-017b041a47de",
-      "root_span_id": "e03ffe2463634734",
+      "trace_id": "c496aafc-9ba7-4a62-872c-7b41d05f51f4",
+      "root_span_id": "c3cd3cfb366a4708",
       "ticket_id": "TKT-2026-1031",
-      "started_at": "2026-12-12T23:30:42.632373Z",
-      "ended_at": "2026-12-12T23:30:48.489819Z",
-      "total_duration_ms": 5857.68,
+      "started_at": "2026-12-14T17:59:04.109042Z",
+      "ended_at": "2026-12-14T17:59:11.359551Z",
+      "total_duration_ms": 7249.94,
       "status": "BLOCKED",
       "pii_masking_applied": true,
       "versions": {
@@ -815,9 +815,9 @@
         "prompt_version": "339706f3b266",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
-        "glossary_version": "1.2@481686fe53f2",
-        "ontology_version": "1.2@3380eea596e5",
-        "shacl_shapes_version": "ae3acf141a7e",
+        "glossary_version": "1.2@65ff4764a9f2",
+        "ontology_version": "1.2@3038e37c9cff",
+        "shacl_shapes_version": "5d181e616a83",
         "policy_bundle_version": "30bdbc32d6d6",
         "data_snapshot_version": "d362004be7d6"
       },
@@ -845,13 +845,13 @@
       },
       "spans": [
         {
-          "span_id": "cda9344e0250483b",
-          "parent_span_id": "e03ffe2463634734",
+          "span_id": "0500b09accc84854",
+          "parent_span_id": "c3cd3cfb366a4708",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-12T23:30:42.632373Z",
-          "ended_at": "2026-12-12T23:30:48.046425Z",
-          "duration_ms": 5414.8,
+          "started_at": "2026-12-14T17:59:04.109042Z",
+          "ended_at": "2026-12-14T17:59:11.217214Z",
+          "duration_ms": 7108.06,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1031",
@@ -864,13 +864,13 @@
           }
         },
         {
-          "span_id": "e4132a9f97bc4c9f",
-          "parent_span_id": "e03ffe2463634734",
+          "span_id": "0af93809f77f4852",
+          "parent_span_id": "c3cd3cfb366a4708",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-12T23:30:48.046425Z",
-          "ended_at": "2026-12-12T23:30:48.047999Z",
-          "duration_ms": 0.21,
+          "started_at": "2026-12-14T17:59:11.217214Z",
+          "ended_at": "2026-12-14T17:59:11.217214Z",
+          "duration_ms": 0.05,
           "status": "OK",
           "attributes": {
             "shipment_id": null,
@@ -880,13 +880,13 @@
           }
         },
         {
-          "span_id": "3c91aeb63b1248d0",
-          "parent_span_id": "e03ffe2463634734",
+          "span_id": "9f86c8f93215437d",
+          "parent_span_id": "c3cd3cfb366a4708",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-12T23:30:48.047999Z",
-          "ended_at": "2026-12-12T23:30:48.050078Z",
-          "duration_ms": 2.66,
+          "started_at": "2026-12-14T17:59:11.217214Z",
+          "ended_at": "2026-12-14T17:59:11.218095Z",
+          "duration_ms": 0.48,
           "status": "OK",
           "attributes": {
             "matched_term_count": 0,
@@ -895,13 +895,13 @@
           }
         },
         {
-          "span_id": "158d2b0b1c7c49bb",
-          "parent_span_id": "e03ffe2463634734",
+          "span_id": "da67dc1e303241a4",
+          "parent_span_id": "c3cd3cfb366a4708",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-12T23:30:48.050078Z",
-          "ended_at": "2026-12-12T23:30:48.168281Z",
-          "duration_ms": 117.49,
+          "started_at": "2026-12-14T17:59:11.218095Z",
+          "ended_at": "2026-12-14T17:59:11.232629Z",
+          "duration_ms": 15.51,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
@@ -911,13 +911,13 @@
           }
         },
         {
-          "span_id": "517d3399410c41aa",
-          "parent_span_id": "e03ffe2463634734",
+          "span_id": "cc91776ee23048ef",
+          "parent_span_id": "c3cd3cfb366a4708",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-12T23:30:48.168281Z",
-          "ended_at": "2026-12-12T23:30:48.489819Z",
-          "duration_ms": 321.79,
+          "started_at": "2026-12-14T17:59:11.232629Z",
+          "ended_at": "2026-12-14T17:59:11.359551Z",
+          "duration_ms": 125.67,
           "status": "BLOCKED",
           "attributes": {
             "conforms": false,
@@ -926,12 +926,12 @@
           }
         },
         {
-          "span_id": "c1aff27208be40b1",
-          "parent_span_id": "e03ffe2463634734",
+          "span_id": "7fa19752b1c84848",
+          "parent_span_id": "c3cd3cfb366a4708",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-12T23:30:48.489819Z",
-          "ended_at": "2026-12-12T23:30:48.489819Z",
+          "started_at": "2026-12-14T17:59:11.359551Z",
+          "ended_at": "2026-12-14T17:59:11.359551Z",
           "duration_ms": 0.01,
           "status": "BLOCKED",
           "attributes": {

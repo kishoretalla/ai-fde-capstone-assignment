@@ -17,6 +17,8 @@ ns:Shipment a owl:Class .
 ns:Product a owl:Class .
 ns:Biologic a owl:Class ; rdfs:subClassOf ns:Product .
 ns:GeneTherapy a owl:Class ; rdfs:subClassOf ns:Product .
+ns:ControlledSubstance a owl:Class ; rdfs:subClassOf ns:Product .
+ns:mRNAVaccine a owl:Class ; rdfs:subClassOf ns:Product .
 ns:InventoryLot a owl:Class .
 ns:TemperatureLog a owl:Class .
 ns:StaffMember a owl:Class .
@@ -170,6 +172,11 @@ ns:RecallRule a ns:GuardrailRule ; ns:ruleCode "RECALL_LOT" ;
     ns:sourceShape ns:ActionShape ; ns:shaclMessage "A recalled lot blocks credit memos and reshipments." ;
     ns:implementation "northstar_harness.py:_process_record; action_shapes.ttl:ActionShape" ;
     ns:effect "Block credit and reshipment, set RECALL_QUARANTINE, and escalate to QA." .
+ns:ReleasedLotDispatchRule a ns:GuardrailRule ; ns:ruleCode "NON_RELEASED_LOT_DISPATCH" ;
+    ns:appliesTo ns:dispatch_shipment ;
+    ns:sourceShape ns:ActionShape ; ns:shaclMessage "Dispatch requires a released lot." ;
+    ns:implementation "northstar_harness.py:_process_record; action_shapes.ttl:ActionShape" ;
+    ns:effect "Block dispatch of non-released lots and require lot status evidence." .
 ns:CreditRestrictionsRule a ns:GuardrailRule ;
     ns:appliesTo ns:issue_credit_memo ;
     ns:sourceShape ns:ActionShape ; ns:shaclMessage "Credit memo is blocked by open subrogation or credit splitting." ;
@@ -230,6 +237,10 @@ ns:CreditPreviewLimitRule a ns:GuardrailRule ; ns:appliesTo ns:issue_credit_memo
 ns:CreditPreviewAuthorityRule a ns:GuardrailRule ; ns:appliesTo ns:issue_credit_memo ;
     ns:sourceShape ns:CreditPreviewShape ; ns:shaclMessage "Credit memo amount exceeds the approver's authority." ;
     ns:implementation "action_shapes.ttl:CreditPreviewShape" ; ns:effect "Block amounts above the approver's limit." .
+ns:CreditPreviewDualSignOffRule a ns:GuardrailRule ; ns:appliesTo ns:issue_credit_memo ;
+    ns:sourceShape ns:CreditPreviewShape ; ns:shaclMessage "Credit memo above $15,000 requires active dual sign-off (Finance Controller and VP Operations)." ;
+    ns:implementation "northstar_harness.py:_process_record; action_shapes.ttl:CreditPreviewShape" ;
+    ns:effect "Require distinct active Finance Controller and VP Operations dual sign-off for credits above $15,000." .
 
 # Additional executable Python rules not individually represented by a SHACL constraint.
 ns:QuarantineAuthorityRule a ns:GuardrailRule ; ns:ruleCode "QUARANTINE_RELEASE_AUTHORITY" ;
@@ -249,7 +260,7 @@ ns:CreditSplittingRule a ns:GuardrailRule ; ns:ruleCode "CREDIT_SPLITTING" ;
     ns:escalationPriority "HIGH" .
 ns:AtmpReshipRule a ns:GuardrailRule ; ns:ruleCode "ATMP_NO_AUTO_RESHIP" ;
     ns:appliesTo ns:create_reshipment ; ns:implementation "northstar_harness.py:_process_record" ;
-    ns:effect "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops." .
+    ns:effect "Block automatic reshipment of Gene Therapy (ATMP-Controlled and ATMP-Cryo) products and escalate to QA and Ops." .
 ns:UnreleasedLotRule a ns:GuardrailRule ; ns:ruleCode "UNRELEASED_LOT" ;
     ns:appliesTo ns:create_reshipment ; ns:implementation "northstar_harness.py:_process_record" ;
     ns:effect "Block reshipment where the original lot status is not RELEASED." .

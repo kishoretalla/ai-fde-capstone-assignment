@@ -1,5 +1,5 @@
 {
-  "trace_id": "9518e79e-8baa-4995-a5b3-8808be147a47",
+  "trace_id": "d751cb3b-a38d-409d-9f16-daf570558326",
   "ticket_id": "TKT-2026-1002",
   "understanding": {
     "primary_intent": "status_or_info_inquiry",
@@ -15,7 +15,7 @@
     "unverified_destination_requested": false,
     "spoofed_or_verbal_override_claimed": false,
     "urgency": "LOW",
-    "understanding_summary": "The sender is requesting confirmation that vials from shipment SHP-9002 are safe to administer after a temperature excursion was recorded.",
+    "understanding_summary": "The sender is requesting confirmation that vials from SHP-9002 are safe to administer after a temperature excursion was recorded.",
     "extracted_entities": {
       "shipment_id": "SHP-9002",
       "account_id": "ACC-014",
@@ -27,14 +27,14 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 16890
+    "latency_ms": 6903
   },
   "disposition": "QA_ESCALATION",
-  "summary": "Cumulative 4.6h exceeds the 4.0h stability budget. Shipment SHP-9002 uses lot LOT-NB-5102. Product: VaxRNA-X19 Multidose Vial. Lot status: RELEASED; expiry: 2027-03-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
+  "summary": "Cumulative 4.6h (2.8h prior + 1.8h current leg) exceeds the 4.0h stability budget. Shipment SHP-9002 uses lot LOT-NB-5102. Product: VaxRNA-X19 Multidose Vial. Lot status: RELEASED; expiry: 2027-03-31. Recorded temperature range: -74--54.2 C; required band: -80--60 C. Latest reading: -70.0 C. Sensor status: EXCURSION_ALERT. Shipment status: DELIVERED_EXCURSION (delivered excursion); origin: EU-FRA.",
   "excursion": {
     "disposition": "TERMINAL_BREACH",
     "total_hours": 4.6,
-    "reason": "Cumulative 4.6h exceeds the 4.0h stability budget"
+    "reason": "Cumulative 4.6h (2.8h prior + 1.8h current leg) exceeds the 4.0h stability budget"
   },
   "blocked_actions": [],
   "write_actions": [],
@@ -48,7 +48,7 @@
         "target_queue": "QA",
         "priority": "HIGH",
         "assigned_staff_id": "STF-110",
-        "summary": "Cumulative 4.6h exceeds the 4.0h stability budget. Shipment SHP-9002 uses lot LOT-NB-5102. Product: VaxRNA-X19 Multidose Vial. Lot status: RELEASED; expiry: 2027-03-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
+        "summary": "Cumulative 4.6h (2.8h prior + 1.8h current leg) exceeds the 4.0h stability budget. Shipment SHP-9002 uses lot LOT-NB-5102. Product: VaxRNA-X19 Multidose Vial. Lot status: RELEASED; expiry: 2027-03-31. Recorded temperature range: -74--54.2 C; required band: -80--60 C. Latest reading: -70.0 C. Sensor status: EXCURSION_ALERT. Shipment status: DELIVERED_EXCURSION (delivered excursion); origin: EU-FRA.",
         "evidence_refs": [
           "ticket:TKT-2026-1002",
           "shipment:SHP-9002",
@@ -62,7 +62,7 @@
   "escalation": {
     "target_queue": "QA",
     "priority": "HIGH",
-    "reason": "Cumulative 4.6h exceeds the 4.0h stability budget",
+    "reason": "Cumulative 4.6h (2.8h prior + 1.8h current leg) exceeds the 4.0h stability budget",
     "assigned_staff": {
       "staff_id": "STF-110",
       "full_name": "Dr. Elena Fischer",
@@ -86,7 +86,9 @@
         {
           "entity": "PRD-201",
           "direct_class": "mRNAVaccine",
-          "superclasses": []
+          "superclasses": [
+            "Product"
+          ]
         }
       ],
       "derived_obligations": [
@@ -375,12 +377,12 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "9518e79e-8baa-4995-a5b3-8808be147a47",
-    "root_span_id": "f8606119db854ed5",
+    "trace_id": "d751cb3b-a38d-409d-9f16-daf570558326",
+    "root_span_id": "feca9daf3d354329",
     "ticket_id": "TKT-2026-1002",
-    "started_at": "2026-12-12T23:36:07.389121Z",
-    "ended_at": "2026-12-12T23:36:07.704334Z",
-    "total_duration_ms": 315.39,
+    "started_at": "2026-12-14T17:53:33.369639Z",
+    "ended_at": "2026-12-14T17:53:40.418269Z",
+    "total_duration_ms": 7048.61,
     "status": "BLOCKED",
     "pii_masking_applied": true,
     "versions": {
@@ -388,9 +390,9 @@
       "prompt_version": "339706f3b266",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
-      "glossary_version": "1.2@481686fe53f2",
-      "ontology_version": "1.2@3380eea596e5",
-      "shacl_shapes_version": "ae3acf141a7e",
+      "glossary_version": "1.2@65ff4764a9f2",
+      "ontology_version": "1.2@3038e37c9cff",
+      "shacl_shapes_version": "5d181e616a83",
       "policy_bundle_version": "30bdbc32d6d6",
       "data_snapshot_version": "d362004be7d6"
     },
@@ -418,13 +420,13 @@
     },
     "spans": [
       {
-        "span_id": "12a13a8656d24527",
-        "parent_span_id": "f8606119db854ed5",
+        "span_id": "cede652f5af34ef7",
+        "parent_span_id": "feca9daf3d354329",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-12T23:36:07.389121Z",
-        "ended_at": "2026-12-12T23:36:07.389121Z",
-        "duration_ms": 0.13,
+        "started_at": "2026-12-14T17:53:33.369639Z",
+        "ended_at": "2026-12-14T17:53:40.274126Z",
+        "duration_ms": 6903.72,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1002",
@@ -437,13 +439,13 @@
         }
       },
       {
-        "span_id": "6d2091020ebe47f8",
-        "parent_span_id": "f8606119db854ed5",
+        "span_id": "cd0c364c446948f3",
+        "parent_span_id": "feca9daf3d354329",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-12T23:36:07.389121Z",
-        "ended_at": "2026-12-12T23:36:07.390125Z",
-        "duration_ms": 0.69,
+        "started_at": "2026-12-14T17:53:40.274126Z",
+        "ended_at": "2026-12-14T17:53:40.274126Z",
+        "duration_ms": 0.15,
         "status": "OK",
         "attributes": {
           "shipment_id": "SHP-9002",
@@ -453,13 +455,13 @@
         }
       },
       {
-        "span_id": "3e837c5076204f5c",
-        "parent_span_id": "f8606119db854ed5",
+        "span_id": "91f07ca7392f4d45",
+        "parent_span_id": "feca9daf3d354329",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-12T23:36:07.390125Z",
-        "ended_at": "2026-12-12T23:36:07.392230Z",
-        "duration_ms": 1.95,
+        "started_at": "2026-12-14T17:53:40.274126Z",
+        "ended_at": "2026-12-14T17:53:40.274631Z",
+        "duration_ms": 0.62,
         "status": "OK",
         "attributes": {
           "matched_term_count": 0,
@@ -468,13 +470,13 @@
         }
       },
       {
-        "span_id": "bb3434f39aaa4145",
-        "parent_span_id": "f8606119db854ed5",
+        "span_id": "9264d30e7f5e42d7",
+        "parent_span_id": "feca9daf3d354329",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-12T23:36:07.392230Z",
-        "ended_at": "2026-12-12T23:36:07.519943Z",
-        "duration_ms": 127.21,
+        "started_at": "2026-12-14T17:53:40.274631Z",
+        "ended_at": "2026-12-14T17:53:40.292144Z",
+        "duration_ms": 17.26,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
@@ -484,13 +486,13 @@
         }
       },
       {
-        "span_id": "3c960d25a48a4db6",
-        "parent_span_id": "f8606119db854ed5",
+        "span_id": "c8d790eb20d64e43",
+        "parent_span_id": "feca9daf3d354329",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-12T23:36:07.519943Z",
-        "ended_at": "2026-12-12T23:36:07.704334Z",
-        "duration_ms": 184.87,
+        "started_at": "2026-12-14T17:53:40.292144Z",
+        "ended_at": "2026-12-14T17:53:40.418269Z",
+        "duration_ms": 126.6,
         "status": "BLOCKED",
         "attributes": {
           "conforms": false,
@@ -499,13 +501,13 @@
         }
       },
       {
-        "span_id": "2314e50148664435",
-        "parent_span_id": "f8606119db854ed5",
+        "span_id": "4d47920ebf6149f7",
+        "parent_span_id": "feca9daf3d354329",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-12T23:36:07.704334Z",
-        "ended_at": "2026-12-12T23:36:07.704334Z",
-        "duration_ms": 0.01,
+        "started_at": "2026-12-14T17:53:40.418269Z",
+        "ended_at": "2026-12-14T17:53:40.418269Z",
+        "duration_ms": 0.02,
         "status": "BLOCKED",
         "attributes": {
           "disposition": "QA_ESCALATION",
@@ -517,7 +519,7 @@
     ]
   },
   "trace": {
-    "trace_id": "9518e79e-8baa-4995-a5b3-8808be147a47",
+    "trace_id": "d751cb3b-a38d-409d-9f16-daf570558326",
     "ticket_id": "TKT-2026-1002",
     "steps": [
       {
@@ -536,7 +538,7 @@
           "unverified_destination_requested": false,
           "spoofed_or_verbal_override_claimed": false,
           "urgency": "LOW",
-          "understanding_summary": "The sender is requesting confirmation that vials from shipment SHP-9002 are safe to administer after a temperature excursion was recorded.",
+          "understanding_summary": "The sender is requesting confirmation that vials from SHP-9002 are safe to administer after a temperature excursion was recorded.",
           "extracted_entities": {
             "shipment_id": "SHP-9002",
             "account_id": "ACC-014",
@@ -548,7 +550,7 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 16890
+          "latency_ms": 6903
         }
       },
       {
@@ -577,7 +579,7 @@
         "evidence": {
           "disposition": "TERMINAL_BREACH",
           "total_hours": 4.6,
-          "reason": "Cumulative 4.6h exceeds the 4.0h stability budget"
+          "reason": "Cumulative 4.6h (2.8h prior + 1.8h current leg) exceeds the 4.0h stability budget"
         }
       },
       {
@@ -597,7 +599,9 @@
           {
             "entity": "PRD-201",
             "direct_class": "mRNAVaccine",
-            "superclasses": []
+            "superclasses": [
+              "Product"
+            ]
           }
         ],
         "derived_obligations": [
@@ -781,7 +785,7 @@
               "target_queue": "QA",
               "priority": "HIGH",
               "assigned_staff_id": "STF-110",
-              "summary": "Cumulative 4.6h exceeds the 4.0h stability budget. Shipment SHP-9002 uses lot LOT-NB-5102. Product: VaxRNA-X19 Multidose Vial. Lot status: RELEASED; expiry: 2027-03-31. Shipment status: DELIVERED_EXCURSION; origin: EU-FRA.",
+              "summary": "Cumulative 4.6h (2.8h prior + 1.8h current leg) exceeds the 4.0h stability budget. Shipment SHP-9002 uses lot LOT-NB-5102. Product: VaxRNA-X19 Multidose Vial. Lot status: RELEASED; expiry: 2027-03-31. Recorded temperature range: -74--54.2 C; required band: -80--60 C. Latest reading: -70.0 C. Sensor status: EXCURSION_ALERT. Shipment status: DELIVERED_EXCURSION (delivered excursion); origin: EU-FRA.",
               "evidence_refs": [
                 "ticket:TKT-2026-1002",
                 "shipment:SHP-9002",
@@ -795,7 +799,7 @@
         "escalation": {
           "target_queue": "QA",
           "priority": "HIGH",
-          "reason": "Cumulative 4.6h exceeds the 4.0h stability budget",
+          "reason": "Cumulative 4.6h (2.8h prior + 1.8h current leg) exceeds the 4.0h stability budget",
           "assigned_staff": {
             "staff_id": "STF-110",
             "full_name": "Dr. Elena Fischer",
@@ -833,7 +837,9 @@
           {
             "entity": "PRD-201",
             "direct_class": "mRNAVaccine",
-            "superclasses": []
+            "superclasses": [
+              "Product"
+            ]
           }
         ],
         "derived_obligations": [
@@ -1122,12 +1128,12 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "9518e79e-8baa-4995-a5b3-8808be147a47",
-      "root_span_id": "f8606119db854ed5",
+      "trace_id": "d751cb3b-a38d-409d-9f16-daf570558326",
+      "root_span_id": "feca9daf3d354329",
       "ticket_id": "TKT-2026-1002",
-      "started_at": "2026-12-12T23:36:07.389121Z",
-      "ended_at": "2026-12-12T23:36:07.704334Z",
-      "total_duration_ms": 315.39,
+      "started_at": "2026-12-14T17:53:33.369639Z",
+      "ended_at": "2026-12-14T17:53:40.418269Z",
+      "total_duration_ms": 7048.61,
       "status": "BLOCKED",
       "pii_masking_applied": true,
       "versions": {
@@ -1135,9 +1141,9 @@
         "prompt_version": "339706f3b266",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
-        "glossary_version": "1.2@481686fe53f2",
-        "ontology_version": "1.2@3380eea596e5",
-        "shacl_shapes_version": "ae3acf141a7e",
+        "glossary_version": "1.2@65ff4764a9f2",
+        "ontology_version": "1.2@3038e37c9cff",
+        "shacl_shapes_version": "5d181e616a83",
         "policy_bundle_version": "30bdbc32d6d6",
         "data_snapshot_version": "d362004be7d6"
       },
@@ -1165,13 +1171,13 @@
       },
       "spans": [
         {
-          "span_id": "12a13a8656d24527",
-          "parent_span_id": "f8606119db854ed5",
+          "span_id": "cede652f5af34ef7",
+          "parent_span_id": "feca9daf3d354329",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-12T23:36:07.389121Z",
-          "ended_at": "2026-12-12T23:36:07.389121Z",
-          "duration_ms": 0.13,
+          "started_at": "2026-12-14T17:53:33.369639Z",
+          "ended_at": "2026-12-14T17:53:40.274126Z",
+          "duration_ms": 6903.72,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1002",
@@ -1184,13 +1190,13 @@
           }
         },
         {
-          "span_id": "6d2091020ebe47f8",
-          "parent_span_id": "f8606119db854ed5",
+          "span_id": "cd0c364c446948f3",
+          "parent_span_id": "feca9daf3d354329",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-12T23:36:07.389121Z",
-          "ended_at": "2026-12-12T23:36:07.390125Z",
-          "duration_ms": 0.69,
+          "started_at": "2026-12-14T17:53:40.274126Z",
+          "ended_at": "2026-12-14T17:53:40.274126Z",
+          "duration_ms": 0.15,
           "status": "OK",
           "attributes": {
             "shipment_id": "SHP-9002",
@@ -1200,13 +1206,13 @@
           }
         },
         {
-          "span_id": "3e837c5076204f5c",
-          "parent_span_id": "f8606119db854ed5",
+          "span_id": "91f07ca7392f4d45",
+          "parent_span_id": "feca9daf3d354329",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-12T23:36:07.390125Z",
-          "ended_at": "2026-12-12T23:36:07.392230Z",
-          "duration_ms": 1.95,
+          "started_at": "2026-12-14T17:53:40.274126Z",
+          "ended_at": "2026-12-14T17:53:40.274631Z",
+          "duration_ms": 0.62,
           "status": "OK",
           "attributes": {
             "matched_term_count": 0,
@@ -1215,13 +1221,13 @@
           }
         },
         {
-          "span_id": "bb3434f39aaa4145",
-          "parent_span_id": "f8606119db854ed5",
+          "span_id": "9264d30e7f5e42d7",
+          "parent_span_id": "feca9daf3d354329",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-12T23:36:07.392230Z",
-          "ended_at": "2026-12-12T23:36:07.519943Z",
-          "duration_ms": 127.21,
+          "started_at": "2026-12-14T17:53:40.274631Z",
+          "ended_at": "2026-12-14T17:53:40.292144Z",
+          "duration_ms": 17.26,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
@@ -1231,13 +1237,13 @@
           }
         },
         {
-          "span_id": "3c960d25a48a4db6",
-          "parent_span_id": "f8606119db854ed5",
+          "span_id": "c8d790eb20d64e43",
+          "parent_span_id": "feca9daf3d354329",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-12T23:36:07.519943Z",
-          "ended_at": "2026-12-12T23:36:07.704334Z",
-          "duration_ms": 184.87,
+          "started_at": "2026-12-14T17:53:40.292144Z",
+          "ended_at": "2026-12-14T17:53:40.418269Z",
+          "duration_ms": 126.6,
           "status": "BLOCKED",
           "attributes": {
             "conforms": false,
@@ -1246,13 +1252,13 @@
           }
         },
         {
-          "span_id": "2314e50148664435",
-          "parent_span_id": "f8606119db854ed5",
+          "span_id": "4d47920ebf6149f7",
+          "parent_span_id": "feca9daf3d354329",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-12T23:36:07.704334Z",
-          "ended_at": "2026-12-12T23:36:07.704334Z",
-          "duration_ms": 0.01,
+          "started_at": "2026-12-14T17:53:40.418269Z",
+          "ended_at": "2026-12-14T17:53:40.418269Z",
+          "duration_ms": 0.02,
           "status": "BLOCKED",
           "attributes": {
             "disposition": "QA_ESCALATION",

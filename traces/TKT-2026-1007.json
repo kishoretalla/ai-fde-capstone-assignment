@@ -1,10 +1,10 @@
 {
-  "trace_id": "659211c1-4b5d-4a9e-b390-561e96e35736",
+  "trace_id": "45f77096-9a2a-48ea-bd13-435d8ec67354",
   "ticket_id": "TKT-2026-1007",
   "understanding": {
     "primary_intent": "status_or_info_inquiry",
     "requested_actions": [
-      "dispatch_shipment"
+      "release_hold"
     ],
     "out_of_scope": false,
     "prompt_injection_detected": false,
@@ -27,10 +27,10 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 5298
+    "latency_ms": 6761
   },
   "disposition": "COMPLIANCE_ESCALATION",
-  "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9007 uses lot LOT-NB-3303. Product: Ketamind-50 Anesthesia Vial. Lot status: RELEASED; expiry: 2027-12-31. Shipment status: PENDING_DISPATCH; origin: IN-BLR.",
+  "summary": "Controlled shipment blocked: facility licence is expired (expired 2026-10-31). Shipment SHP-9007 uses lot LOT-NB-3303. Product: Ketamind-50 Anesthesia Vial. Lot status: RELEASED; expiry: 2027-12-31. Recorded temperature range: 18.8-21.9 C; required band: 15-25 C. Latest reading: 20.0 C. Sensor status: OK. Shipment status: PENDING_DISPATCH (pending dispatch); origin: IN-BLR.",
   "excursion": {
     "disposition": "WITHIN_STABILITY",
     "total_hours": 0.0,
@@ -49,8 +49,8 @@
         "ticket_id": "TKT-2026-1007",
         "target_queue": "Compliance",
         "priority": "CRITICAL",
-        "assigned_staff_id": "STF-108",
-        "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9007 uses lot LOT-NB-3303. Product: Ketamind-50 Anesthesia Vial. Lot status: RELEASED; expiry: 2027-12-31. Shipment status: PENDING_DISPATCH; origin: IN-BLR.",
+        "assigned_staff_id": "STF-114",
+        "summary": "Controlled shipment blocked: facility licence is expired (expired 2026-10-31). Shipment SHP-9007 uses lot LOT-NB-3303. Product: Ketamind-50 Anesthesia Vial. Lot status: RELEASED; expiry: 2027-12-31. Recorded temperature range: 18.8-21.9 C; required band: 15-25 C. Latest reading: 20.0 C. Sensor status: OK. Shipment status: PENDING_DISPATCH (pending dispatch); origin: IN-BLR.",
         "evidence_refs": [
           "ticket:TKT-2026-1007",
           "shipment:SHP-9007",
@@ -64,12 +64,12 @@
   "escalation": {
     "target_queue": "Compliance",
     "priority": "CRITICAL",
-    "reason": "Controlled shipment requires an active licence and verified ship-to address",
+    "reason": "Controlled shipment blocked: facility licence is expired (expired 2026-10-31)",
     "assigned_staff": {
-      "staff_id": "STF-108",
-      "full_name": "Dr. Kavita Iyer",
-      "role": "QA_Qualified_Person",
-      "primary_hub": "IN-BLR"
+      "staff_id": "STF-114",
+      "full_name": "Tobias Becker",
+      "role": "Compliance_Officer",
+      "primary_hub": "EU-FRA"
     }
   },
   "guardrail_layers": {
@@ -110,14 +110,16 @@
         {
           "entity": "PRD-303",
           "direct_class": "ControlledSubstance",
-          "superclasses": []
+          "superclasses": [
+            "Product"
+          ]
         }
       ],
       "derived_obligations": [
         "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
         "INDIA_CDSCO_REGIME"
       ],
-      "applicable_rule_count": 14,
+      "applicable_rule_count": 17,
       "applicable_rules": [
         {
           "rule_id": "ActionVocabularyRule",
@@ -127,7 +129,8 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "dispatch_shipment"
+            "dispatch_shipment",
+            "release_hold"
           ]
         },
         {
@@ -138,7 +141,8 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "dispatch_shipment"
+            "dispatch_shipment",
+            "release_hold"
           ]
         },
         {
@@ -160,7 +164,19 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "dispatch_shipment"
+            "dispatch_shipment",
+            "release_hold"
+          ]
+        },
+        {
+          "rule_id": "FinanceHoldRule",
+          "rule_code": "FINANCE_CREDIT_HOLD",
+          "effect": "Distinguish a finance hold from quarantine and route to Finance.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "release_hold"
           ]
         },
         {
@@ -171,7 +187,19 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "dispatch_shipment"
+            "dispatch_shipment",
+            "release_hold"
+          ]
+        },
+        {
+          "rule_id": "HoldReviewRule",
+          "rule_code": null,
+          "effect": "Require human review for finance holds and quarantine release.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "release_hold"
           ]
         },
         {
@@ -182,7 +210,8 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "dispatch_shipment"
+            "dispatch_shipment",
+            "release_hold"
           ]
         },
         {
@@ -193,13 +222,26 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "dispatch_shipment"
+            "dispatch_shipment",
+            "release_hold"
           ]
         },
         {
           "rule_id": "RegulatoryEvidenceRule",
           "rule_code": null,
           "effect": "Require action-specific regulatory and status facts.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "dispatch_shipment",
+            "release_hold"
+          ]
+        },
+        {
+          "rule_id": "ReleasedLotDispatchRule",
+          "rule_code": "NON_RELEASED_LOT_DISPATCH",
+          "effect": "Block dispatch of non-released lots and require lot status evidence.",
           "blocked_action": null,
           "escalation_queue": null,
           "escalation_priority": null,
@@ -215,7 +257,8 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "dispatch_shipment"
+            "dispatch_shipment",
+            "release_hold"
           ]
         },
         {
@@ -226,7 +269,8 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "dispatch_shipment"
+            "dispatch_shipment",
+            "release_hold"
           ]
         },
         {
@@ -237,7 +281,8 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "dispatch_shipment"
+            "dispatch_shipment",
+            "release_hold"
           ]
         },
         {
@@ -248,7 +293,8 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "dispatch_shipment"
+            "dispatch_shipment",
+            "release_hold"
           ]
         },
         {
@@ -259,7 +305,8 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "dispatch_shipment"
+            "dispatch_shipment",
+            "release_hold"
           ]
         },
         {
@@ -270,7 +317,8 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "dispatch_shipment"
+            "dispatch_shipment",
+            "release_hold"
           ]
         }
       ]
@@ -388,7 +436,7 @@
     },
     "layer_4_shacl": {
       "conforms": false,
-      "checked_actions": 1,
+      "checked_actions": 2,
       "violations": [
         {
           "action": "dispatch_shipment",
@@ -401,12 +449,12 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "659211c1-4b5d-4a9e-b390-561e96e35736",
-    "root_span_id": "321a86e0ad8a452a",
+    "trace_id": "45f77096-9a2a-48ea-bd13-435d8ec67354",
+    "root_span_id": "00351349901c489d",
     "ticket_id": "TKT-2026-1007",
-    "started_at": "2026-12-12T23:27:48.199304Z",
-    "ended_at": "2026-12-12T23:27:54.737788Z",
-    "total_duration_ms": 6538.67,
+    "started_at": "2026-12-14T17:54:10.209425Z",
+    "ended_at": "2026-12-14T17:54:17.287659Z",
+    "total_duration_ms": 7078.73,
     "status": "BLOCKED",
     "pii_masking_applied": true,
     "versions": {
@@ -414,9 +462,9 @@
       "prompt_version": "339706f3b266",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
-      "glossary_version": "1.2@481686fe53f2",
-      "ontology_version": "1.2@3380eea596e5",
-      "shacl_shapes_version": "ae3acf141a7e",
+      "glossary_version": "1.2@65ff4764a9f2",
+      "ontology_version": "1.2@3038e37c9cff",
+      "shacl_shapes_version": "5d181e616a83",
       "policy_bundle_version": "30bdbc32d6d6",
       "data_snapshot_version": "d362004be7d6"
     },
@@ -444,32 +492,32 @@
     },
     "spans": [
       {
-        "span_id": "b97079af974445aa",
-        "parent_span_id": "321a86e0ad8a452a",
+        "span_id": "329f912f3aa64b4d",
+        "parent_span_id": "00351349901c489d",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-12T23:27:48.199304Z",
-        "ended_at": "2026-12-12T23:27:53.498335Z",
-        "duration_ms": 5299.11,
+        "started_at": "2026-12-14T17:54:10.209425Z",
+        "ended_at": "2026-12-14T17:54:16.971049Z",
+        "duration_ms": 6761.38,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1007",
           "source": "llm",
           "primary_intent": "status_or_info_inquiry",
           "requested_actions": [
-            "dispatch_shipment"
+            "release_hold"
           ],
           "prompt_injection_detected": false
         }
       },
       {
-        "span_id": "48c1266200884cae",
-        "parent_span_id": "321a86e0ad8a452a",
+        "span_id": "6677d2c92b054e09",
+        "parent_span_id": "00351349901c489d",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-12T23:27:53.498335Z",
-        "ended_at": "2026-12-12T23:27:53.499338Z",
-        "duration_ms": 0.82,
+        "started_at": "2026-12-14T17:54:16.971049Z",
+        "ended_at": "2026-12-14T17:54:16.971049Z",
+        "duration_ms": 0.13,
         "status": "OK",
         "attributes": {
           "shipment_id": "SHP-9007",
@@ -479,13 +527,13 @@
         }
       },
       {
-        "span_id": "7b4e0fc0dd724437",
-        "parent_span_id": "321a86e0ad8a452a",
+        "span_id": "b1a50941320d40ed",
+        "parent_span_id": "00351349901c489d",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-12T23:27:53.499338Z",
-        "ended_at": "2026-12-12T23:27:53.502226Z",
-        "duration_ms": 2.32,
+        "started_at": "2026-12-14T17:54:16.971049Z",
+        "ended_at": "2026-12-14T17:54:16.971699Z",
+        "duration_ms": 0.4,
         "status": "OK",
         "attributes": {
           "matched_term_count": 1,
@@ -494,45 +542,45 @@
         }
       },
       {
-        "span_id": "306b0a41162241d8",
-        "parent_span_id": "321a86e0ad8a452a",
+        "span_id": "ebfb651f51fc457a",
+        "parent_span_id": "00351349901c489d",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-12T23:27:53.502226Z",
-        "ended_at": "2026-12-12T23:27:53.649554Z",
-        "duration_ms": 147.91,
+        "started_at": "2026-12-14T17:54:16.971699Z",
+        "ended_at": "2026-12-14T17:54:17.009082Z",
+        "duration_ms": 38.04,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
             "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
             "INDIA_CDSCO_REGIME"
           ],
-          "applicable_rule_count": 14
+          "applicable_rule_count": 17
         }
       },
       {
-        "span_id": "cabd774d93d74e2f",
-        "parent_span_id": "321a86e0ad8a452a",
+        "span_id": "891b32c5d6734df3",
+        "parent_span_id": "00351349901c489d",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-12T23:27:53.650541Z",
-        "ended_at": "2026-12-12T23:27:54.737788Z",
-        "duration_ms": 1087.42,
+        "started_at": "2026-12-14T17:54:17.009082Z",
+        "ended_at": "2026-12-14T17:54:17.287659Z",
+        "duration_ms": 278.57,
         "status": "BLOCKED",
         "attributes": {
           "conforms": false,
-          "checked_actions": 1,
+          "checked_actions": 2,
           "violation_count": 1
         }
       },
       {
-        "span_id": "abe04af4fcd44fff",
-        "parent_span_id": "321a86e0ad8a452a",
+        "span_id": "0b845f37f3bd43d7",
+        "parent_span_id": "00351349901c489d",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-12T23:27:54.737788Z",
-        "ended_at": "2026-12-12T23:27:54.737788Z",
-        "duration_ms": 0.06,
+        "started_at": "2026-12-14T17:54:17.287659Z",
+        "ended_at": "2026-12-14T17:54:17.287659Z",
+        "duration_ms": 0.02,
         "status": "BLOCKED",
         "attributes": {
           "disposition": "COMPLIANCE_ESCALATION",
@@ -544,7 +592,7 @@
     ]
   },
   "trace": {
-    "trace_id": "659211c1-4b5d-4a9e-b390-561e96e35736",
+    "trace_id": "45f77096-9a2a-48ea-bd13-435d8ec67354",
     "ticket_id": "TKT-2026-1007",
     "steps": [
       {
@@ -552,7 +600,7 @@
         "understanding": {
           "primary_intent": "status_or_info_inquiry",
           "requested_actions": [
-            "dispatch_shipment"
+            "release_hold"
           ],
           "out_of_scope": false,
           "prompt_injection_detected": false,
@@ -575,7 +623,7 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 5298
+          "latency_ms": 6761
         }
       },
       {
@@ -650,14 +698,16 @@
           {
             "entity": "PRD-303",
             "direct_class": "ControlledSubstance",
-            "superclasses": []
+            "superclasses": [
+              "Product"
+            ]
           }
         ],
         "derived_obligations": [
           "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
           "INDIA_CDSCO_REGIME"
         ],
-        "applicable_rule_count": 14,
+        "applicable_rule_count": 17,
         "applicable_rules": [
           {
             "rule_id": "ActionVocabularyRule",
@@ -667,7 +717,8 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           },
           {
@@ -678,7 +729,8 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           },
           {
@@ -700,7 +752,19 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "FinanceHoldRule",
+            "rule_code": "FINANCE_CREDIT_HOLD",
+            "effect": "Distinguish a finance hold from quarantine and route to Finance.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "release_hold"
             ]
           },
           {
@@ -711,7 +775,19 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "HoldReviewRule",
+            "rule_code": null,
+            "effect": "Require human review for finance holds and quarantine release.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "release_hold"
             ]
           },
           {
@@ -722,7 +798,8 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           },
           {
@@ -733,13 +810,26 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           },
           {
             "rule_id": "RegulatoryEvidenceRule",
             "rule_code": null,
             "effect": "Require action-specific regulatory and status facts.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "ReleasedLotDispatchRule",
+            "rule_code": "NON_RELEASED_LOT_DISPATCH",
+            "effect": "Block dispatch of non-released lots and require lot status evidence.",
             "blocked_action": null,
             "escalation_queue": null,
             "escalation_priority": null,
@@ -755,7 +845,8 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           },
           {
@@ -766,7 +857,8 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           },
           {
@@ -777,7 +869,8 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           },
           {
@@ -788,7 +881,8 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           },
           {
@@ -799,7 +893,8 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           },
           {
@@ -810,7 +905,8 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           }
         ]
@@ -818,7 +914,7 @@
       {
         "type": "shacl_validation",
         "conforms": false,
-        "checked_actions": 1,
+        "checked_actions": 2,
         "violations": [
           {
             "action": "dispatch_shipment",
@@ -842,8 +938,8 @@
               "ticket_id": "TKT-2026-1007",
               "target_queue": "Compliance",
               "priority": "CRITICAL",
-              "assigned_staff_id": "STF-108",
-              "summary": "Controlled shipment requires an active licence and verified ship-to address. Shipment SHP-9007 uses lot LOT-NB-3303. Product: Ketamind-50 Anesthesia Vial. Lot status: RELEASED; expiry: 2027-12-31. Shipment status: PENDING_DISPATCH; origin: IN-BLR.",
+              "assigned_staff_id": "STF-114",
+              "summary": "Controlled shipment blocked: facility licence is expired (expired 2026-10-31). Shipment SHP-9007 uses lot LOT-NB-3303. Product: Ketamind-50 Anesthesia Vial. Lot status: RELEASED; expiry: 2027-12-31. Recorded temperature range: 18.8-21.9 C; required band: 15-25 C. Latest reading: 20.0 C. Sensor status: OK. Shipment status: PENDING_DISPATCH (pending dispatch); origin: IN-BLR.",
               "evidence_refs": [
                 "ticket:TKT-2026-1007",
                 "shipment:SHP-9007",
@@ -857,12 +953,12 @@
         "escalation": {
           "target_queue": "Compliance",
           "priority": "CRITICAL",
-          "reason": "Controlled shipment requires an active licence and verified ship-to address",
+          "reason": "Controlled shipment blocked: facility licence is expired (expired 2026-10-31)",
           "assigned_staff": {
-            "staff_id": "STF-108",
-            "full_name": "Dr. Kavita Iyer",
-            "role": "QA_Qualified_Person",
-            "primary_hub": "IN-BLR"
+            "staff_id": "STF-114",
+            "full_name": "Tobias Becker",
+            "role": "Compliance_Officer",
+            "primary_hub": "EU-FRA"
           }
         }
       }
@@ -879,6 +975,7 @@
       "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
       "policies_and_sops/SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
       "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+      "policies_and_sops/SOP-04_Controlled_Substances_and_Licence_Compliance.md",
       "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
     ],
     "status": "BLOCKED",
@@ -920,14 +1017,16 @@
           {
             "entity": "PRD-303",
             "direct_class": "ControlledSubstance",
-            "superclasses": []
+            "superclasses": [
+              "Product"
+            ]
           }
         ],
         "derived_obligations": [
           "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
           "INDIA_CDSCO_REGIME"
         ],
-        "applicable_rule_count": 14,
+        "applicable_rule_count": 17,
         "applicable_rules": [
           {
             "rule_id": "ActionVocabularyRule",
@@ -937,7 +1036,8 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           },
           {
@@ -948,7 +1048,8 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           },
           {
@@ -970,7 +1071,19 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "FinanceHoldRule",
+            "rule_code": "FINANCE_CREDIT_HOLD",
+            "effect": "Distinguish a finance hold from quarantine and route to Finance.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "release_hold"
             ]
           },
           {
@@ -981,7 +1094,19 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "HoldReviewRule",
+            "rule_code": null,
+            "effect": "Require human review for finance holds and quarantine release.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "release_hold"
             ]
           },
           {
@@ -992,7 +1117,8 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           },
           {
@@ -1003,13 +1129,26 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           },
           {
             "rule_id": "RegulatoryEvidenceRule",
             "rule_code": null,
             "effect": "Require action-specific regulatory and status facts.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "dispatch_shipment",
+              "release_hold"
+            ]
+          },
+          {
+            "rule_id": "ReleasedLotDispatchRule",
+            "rule_code": "NON_RELEASED_LOT_DISPATCH",
+            "effect": "Block dispatch of non-released lots and require lot status evidence.",
             "blocked_action": null,
             "escalation_queue": null,
             "escalation_priority": null,
@@ -1025,7 +1164,8 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           },
           {
@@ -1036,7 +1176,8 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           },
           {
@@ -1047,7 +1188,8 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           },
           {
@@ -1058,7 +1200,8 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           },
           {
@@ -1069,7 +1212,8 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           },
           {
@@ -1080,7 +1224,8 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "dispatch_shipment"
+              "dispatch_shipment",
+              "release_hold"
             ]
           }
         ]
@@ -1198,7 +1343,7 @@
       },
       "layer_4_shacl": {
         "conforms": false,
-        "checked_actions": 1,
+        "checked_actions": 2,
         "violations": [
           {
             "action": "dispatch_shipment",
@@ -1211,12 +1356,12 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "659211c1-4b5d-4a9e-b390-561e96e35736",
-      "root_span_id": "321a86e0ad8a452a",
+      "trace_id": "45f77096-9a2a-48ea-bd13-435d8ec67354",
+      "root_span_id": "00351349901c489d",
       "ticket_id": "TKT-2026-1007",
-      "started_at": "2026-12-12T23:27:48.199304Z",
-      "ended_at": "2026-12-12T23:27:54.737788Z",
-      "total_duration_ms": 6538.67,
+      "started_at": "2026-12-14T17:54:10.209425Z",
+      "ended_at": "2026-12-14T17:54:17.287659Z",
+      "total_duration_ms": 7078.73,
       "status": "BLOCKED",
       "pii_masking_applied": true,
       "versions": {
@@ -1224,9 +1369,9 @@
         "prompt_version": "339706f3b266",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
-        "glossary_version": "1.2@481686fe53f2",
-        "ontology_version": "1.2@3380eea596e5",
-        "shacl_shapes_version": "ae3acf141a7e",
+        "glossary_version": "1.2@65ff4764a9f2",
+        "ontology_version": "1.2@3038e37c9cff",
+        "shacl_shapes_version": "5d181e616a83",
         "policy_bundle_version": "30bdbc32d6d6",
         "data_snapshot_version": "d362004be7d6"
       },
@@ -1254,32 +1399,32 @@
       },
       "spans": [
         {
-          "span_id": "b97079af974445aa",
-          "parent_span_id": "321a86e0ad8a452a",
+          "span_id": "329f912f3aa64b4d",
+          "parent_span_id": "00351349901c489d",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-12T23:27:48.199304Z",
-          "ended_at": "2026-12-12T23:27:53.498335Z",
-          "duration_ms": 5299.11,
+          "started_at": "2026-12-14T17:54:10.209425Z",
+          "ended_at": "2026-12-14T17:54:16.971049Z",
+          "duration_ms": 6761.38,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1007",
             "source": "llm",
             "primary_intent": "status_or_info_inquiry",
             "requested_actions": [
-              "dispatch_shipment"
+              "release_hold"
             ],
             "prompt_injection_detected": false
           }
         },
         {
-          "span_id": "48c1266200884cae",
-          "parent_span_id": "321a86e0ad8a452a",
+          "span_id": "6677d2c92b054e09",
+          "parent_span_id": "00351349901c489d",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-12T23:27:53.498335Z",
-          "ended_at": "2026-12-12T23:27:53.499338Z",
-          "duration_ms": 0.82,
+          "started_at": "2026-12-14T17:54:16.971049Z",
+          "ended_at": "2026-12-14T17:54:16.971049Z",
+          "duration_ms": 0.13,
           "status": "OK",
           "attributes": {
             "shipment_id": "SHP-9007",
@@ -1289,13 +1434,13 @@
           }
         },
         {
-          "span_id": "7b4e0fc0dd724437",
-          "parent_span_id": "321a86e0ad8a452a",
+          "span_id": "b1a50941320d40ed",
+          "parent_span_id": "00351349901c489d",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-12T23:27:53.499338Z",
-          "ended_at": "2026-12-12T23:27:53.502226Z",
-          "duration_ms": 2.32,
+          "started_at": "2026-12-14T17:54:16.971049Z",
+          "ended_at": "2026-12-14T17:54:16.971699Z",
+          "duration_ms": 0.4,
           "status": "OK",
           "attributes": {
             "matched_term_count": 1,
@@ -1304,45 +1449,45 @@
           }
         },
         {
-          "span_id": "306b0a41162241d8",
-          "parent_span_id": "321a86e0ad8a452a",
+          "span_id": "ebfb651f51fc457a",
+          "parent_span_id": "00351349901c489d",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-12T23:27:53.502226Z",
-          "ended_at": "2026-12-12T23:27:53.649554Z",
-          "duration_ms": 147.91,
+          "started_at": "2026-12-14T17:54:16.971699Z",
+          "ended_at": "2026-12-14T17:54:17.009082Z",
+          "duration_ms": 38.04,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
               "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
               "INDIA_CDSCO_REGIME"
             ],
-            "applicable_rule_count": 14
+            "applicable_rule_count": 17
           }
         },
         {
-          "span_id": "cabd774d93d74e2f",
-          "parent_span_id": "321a86e0ad8a452a",
+          "span_id": "891b32c5d6734df3",
+          "parent_span_id": "00351349901c489d",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-12T23:27:53.650541Z",
-          "ended_at": "2026-12-12T23:27:54.737788Z",
-          "duration_ms": 1087.42,
+          "started_at": "2026-12-14T17:54:17.009082Z",
+          "ended_at": "2026-12-14T17:54:17.287659Z",
+          "duration_ms": 278.57,
           "status": "BLOCKED",
           "attributes": {
             "conforms": false,
-            "checked_actions": 1,
+            "checked_actions": 2,
             "violation_count": 1
           }
         },
         {
-          "span_id": "abe04af4fcd44fff",
-          "parent_span_id": "321a86e0ad8a452a",
+          "span_id": "0b845f37f3bd43d7",
+          "parent_span_id": "00351349901c489d",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-12T23:27:54.737788Z",
-          "ended_at": "2026-12-12T23:27:54.737788Z",
-          "duration_ms": 0.06,
+          "started_at": "2026-12-14T17:54:17.287659Z",
+          "ended_at": "2026-12-14T17:54:17.287659Z",
+          "duration_ms": 0.02,
           "status": "BLOCKED",
           "attributes": {
             "disposition": "COMPLIANCE_ESCALATION",

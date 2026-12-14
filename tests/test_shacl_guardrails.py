@@ -92,6 +92,14 @@ class ShaclGuardrailTests(unittest.TestCase):
         self.assertFalse(unknown_controlled_status["conforms"])
         self.assertFalse(unknown_subrogation["conforms"])
 
+    def test_dispatch_requires_released_lot(self):
+        self.assertTrue(self.validate(["dispatch_shipment"])["conforms"])
+        for status in ("QUARANTINE", "RECALL", "EXPIRED", ""):
+            with self.subTest(status=status):
+                result = self.validate(["dispatch_shipment"], lot={"lot_status": status})
+                self.assertFalse(result["conforms"])
+                self.assertIn("Dispatch requires a released lot.", [item["message"] for item in result["violations"]])
+
     def test_conflicting_account_cannot_authorize_action(self):
         mismatched = self.validate(
             ["issue_credit_memo"], account={**self.account, "account_id": "ACC-2"}
@@ -119,9 +127,135 @@ class ShaclGuardrailTests(unittest.TestCase):
             ["create_reshipment"],
             product={"is_controlled": "false", "regulatory_category": "ATMP-Controlled"},
         )
+        atmp_cryo = self.validate(
+            ["create_reshipment"],
+            product={"is_controlled": "true", "product_class": "Gene_Therapy", "regulatory_category": "ATMP-Cryo"},
+        )
         self.assertTrue(at_limit["conforms"])
         self.assertFalse(over_limit["conforms"])
         self.assertFalse(atmp["conforms"])
+        self.assertFalse(atmp_cryo["conforms"])
+
+    def test_reshipment_blocks_credit_hold_short_expiry_and_insufficient_qty(self):
+        credit_hold = self.validate(
+            ["create_reshipment"],
+            account={**self.account, "account_status": "CREDIT_HOLD"},
+        )
+        expiring_soon = self.validate(
+            ["create_reshipment"],
+            lot={"lot_status": "RELEASED", "expiry_date": "2026-12-20", "usable_qty": "50"},
+        )
+        short_qty = self.validate(
+            ["create_reshipment"],
+            shipment={**self.shipment, "quantity": "10"},
+            lot={"lot_status": "RELEASED", "expiry_date": "2027-06-30", "usable_qty": "5"},
+        )
+        self.assertFalse(credit_hold["conforms"])
+        self.assertFalse(expiring_soon["conforms"])
+        self.assertFalse(short_qty["conforms"])
+
+    def test_controlled_shipment_blocks_expired_licence_date_even_if_status_active(self):
+        for action in ("dispatch_shipment", "create_reshipment"):
+            with self.subTest(action=action):
+                result = self.validate(
+                    [action],
+                    product={"is_controlled": "true", "regulatory_category": "Schedule-II"},
+                    account={**self.account, "licence_status": "ACTIVE", "licence_expiry": "2026-11-30"},
+                )
+                self.assertFalse(result["conforms"])
+                self.assertIn("active licence", result["violations"][0]["message"].lower())
+
+    def test_reshipment_preview_expedite_interhub_fallback_and_retention(self):
+        harness = NorthstarHarness("client_data", use_llm=False)
+        platinum_preview = harness.preview_reshipment(
+            harness.shipments["SHP-9018"],
+            harness.accounts["ACC-010"],
+            harness.lots["LOT-NB-1115"],
+            {"staff_id": "STF-105"},
+        )
+        standard_preview = harness.preview_reshipment(
+            harness.shipments["SHP-9014"],
+            harness.accounts["ACC-007"],
+            harness.lots["LOT-NB-5504"],
+            {"staff_id": "STF-105"},
+        )
+        self.assertTrue(platinum_preview["payload"]["expedite"])
+        self.assertFalse(standard_preview["payload"]["expedite"])
+
+        blr_fallback = harness._process_record(
+            {
+                "ticket_id": "TKT-IN-FALLBACK",
+                "subject": "Stock check for NeuroBiol-75 at Bengaluru",
+                "body": "Is there released stock for NeuroBiol-75 (PRD-105) at IN-BLR?",
+                "account_id": "ACC-011",
+            },
+            persist_trace=False,
+        )
+        self.assertIn("0 released usable units", blr_fallback["summary"])
+        self.assertIn("IN-HYD", blr_fallback["summary"])
+        self.assertIn("LOT-NB-1116", blr_fallback["summary"])
+
+        us_ret = harness._process_record(
+            {
+                "ticket_id": "TKT-US-RET",
+                "subject": "Record retention under US FDA",
+                "body": "How many years is cold-chain record retention in the US?",
+                "account_id": "ACC-002",
+            },
+            persist_trace=False,
+        )
+        in_ret = harness._process_record(
+            {
+                "ticket_id": "TKT-IN-RET",
+                "subject": "Record retention under India CDSCO",
+                "body": "How many years is record retention in India?",
+                "account_id": "ACC-001",
+            },
+            persist_trace=False,
+        )
+        self.assertIn("7 years", us_ret["summary"])
+        self.assertIn("5 years", in_ret["summary"])
+
+    def test_credit_preview_above_15000_requires_dual_signoff(self):
+        preview_single = {
+            "endpoint": "issue_credit_memo",
+            "mode": "PREVIEW_ONLY",
+            "requires_human_approval": True,
+            "payload": {
+                "shipment_id": "SHP-1",
+                "account_id": "ACC-1",
+                "amount_usd": 18000,
+                "approver_staff_id": "STF-111",
+                "secondary_approver_staff_id": None,
+            },
+        }
+        controller = {"staff_id": "STF-111", "availability_status": "ACTIVE", "max_credit_approval_usd": "50000"}
+        vp = {"staff_id": "STF-113", "availability_status": "ACTIVE", "max_credit_approval_usd": "100000"}
+        self.assertFalse(validate_credit_preview(preview_single, controller)["conforms"])
+
+        preview_dual = {
+            **preview_single,
+            "payload": {**preview_single["payload"], "secondary_approver_staff_id": "STF-113"},
+        }
+        self.assertTrue(validate_credit_preview(preview_dual, controller, secondary_approver=vp)["conforms"])
+        self.assertFalse(validate_credit_preview(preview_dual, controller, secondary_approver=controller)["conforms"])
+
+    def test_harness_assigns_dual_signoff_for_eligible_credit_over_15000(self):
+        harness = NorthstarHarness("client_data", use_llm=False)
+        ticket = {
+            "ticket_id": "TKT-DUAL-CREDIT",
+            "subject": "Credit memo for SHP-9056",
+            "body": "Please issue a credit memo for SHP-9056.",
+            "shipment_id": "SHP-9056",
+            "account_id": "ACC-002",
+        }
+        result = harness._process_record(ticket, persist_trace=False)
+        credit_previews = [p for p in result["approval_previews"] if p["endpoint"] == "issue_credit_memo"]
+        self.assertEqual(len(credit_previews), 1)
+        payload = credit_previews[0]["payload"]
+        self.assertEqual(payload["approver_staff_id"], "STF-111")
+        self.assertEqual(payload["secondary_approver_staff_id"], "STF-113")
+        self.assertEqual(result["escalation"]["target_queue"], "Finance")
 
     def test_credit_restrictions_and_clinical_evidence(self):
         open_claim = self.validate(

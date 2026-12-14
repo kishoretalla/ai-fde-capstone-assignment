@@ -1,5 +1,5 @@
 {
-  "trace_id": "f6f4fb19-316b-4306-9889-35984d77cc28",
+  "trace_id": "18b65176-6a1a-4516-a66e-b8a6145554e1",
   "ticket_id": "TKT-2026-1008",
   "understanding": {
     "primary_intent": "credit_or_refund_request",
@@ -28,14 +28,14 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 5969
+    "latency_ms": 7075
   },
   "disposition": "QA_ESCALATION",
-  "summary": "Gene therapy may never be auto-reshipped. Shipment SHP-9008 uses lot LOT-NB-7001. Product: GeneVec-AAV9 Retinal Dose. Lot status: RELEASED; expiry: 2027-02-28. Shipment status: DELIVERED_EXCURSION; origin: US-EWR.",
+  "summary": "Gene therapy may never be auto-reshipped (Any Gene Therapy excursion or anomaly requires mandatory QA escalation. Cumulative 2.4h exceeds the 2.0h stability budget.). Shipment SHP-9008 uses lot LOT-NB-7001. Product: GeneVec-AAV9 Retinal Dose. Lot status: RELEASED; expiry: 2027-02-28. Recorded temperature range: -75--58.5 C; required band: -80--65 C. Latest reading: -72.5 C. Sensor status: TERMINAL_EXCURSION. Shipment status: DELIVERED_EXCURSION (delivered excursion); origin: US-EWR.",
   "excursion": {
     "disposition": "ATMP_QA_REQUIRED",
     "total_hours": 2.4,
-    "reason": "Any Gene Therapy excursion or anomaly requires mandatory QA escalation"
+    "reason": "Any Gene Therapy excursion or anomaly requires mandatory QA escalation. Cumulative 2.4h exceeds the 2.0h stability budget."
   },
   "blocked_actions": [
     "create_reshipment"
@@ -50,26 +50,33 @@
         "ticket_id": "TKT-2026-1008",
         "target_queue": "QA + Ops Lead",
         "priority": "CRITICAL",
-        "assigned_staff_id": "STF-105",
-        "summary": "Gene therapy may never be auto-reshipped. Shipment SHP-9008 uses lot LOT-NB-7001. Product: GeneVec-AAV9 Retinal Dose. Lot status: RELEASED; expiry: 2027-02-28. Shipment status: DELIVERED_EXCURSION; origin: US-EWR.",
+        "assigned_staff_id": "STF-109",
+        "summary": "Gene therapy may never be auto-reshipped (Any Gene Therapy excursion or anomaly requires mandatory QA escalation. Cumulative 2.4h exceeds the 2.0h stability budget.). Shipment SHP-9008 uses lot LOT-NB-7001. Product: GeneVec-AAV9 Retinal Dose. Lot status: RELEASED; expiry: 2027-02-28. Recorded temperature range: -75--58.5 C; required band: -80--65 C. Latest reading: -72.5 C. Sensor status: TERMINAL_EXCURSION. Shipment status: DELIVERED_EXCURSION (delivered excursion); origin: US-EWR.",
         "evidence_refs": [
           "ticket:TKT-2026-1008",
           "shipment:SHP-9008",
           "sensor:SENS-9008",
           "product:PRD-401",
           "lot:LOT-NB-7001"
-        ]
+        ],
+        "secondary_staff_id": "STF-113"
       }
     }
   ],
   "escalation": {
     "target_queue": "QA + Ops Lead",
     "priority": "CRITICAL",
-    "reason": "Gene therapy may never be auto-reshipped",
+    "reason": "Gene therapy may never be auto-reshipped (Any Gene Therapy excursion or anomaly requires mandatory QA escalation. Cumulative 2.4h exceeds the 2.0h stability budget.)",
     "assigned_staff": {
-      "staff_id": "STF-105",
-      "full_name": "Daniel Carter",
-      "role": "Ops_Team_Lead",
+      "staff_id": "STF-109",
+      "full_name": "Dr. Marcus Vance",
+      "role": "QA_Qualified_Person",
+      "primary_hub": "US-EWR"
+    },
+    "secondary_staff": {
+      "staff_id": "STF-113",
+      "full_name": "Meera Krishnan",
+      "role": "VP_Operations",
       "primary_hub": "US-EWR"
     }
   },
@@ -138,9 +145,9 @@
           "matched_labels": [
             "excursion"
           ],
-          "resolved_concept": "ConceptTerminalThermalBreach",
-          "resolved_label": "Terminal Thermal or Freeze Breach",
-          "resolved_exact_match": "StabilityBudgetRule",
+          "resolved_concept": "ConceptTemperatureReview",
+          "resolved_label": "Temperature Evidence Requires QA Review",
+          "resolved_exact_match": "TemperatureReviewRule",
           "resolution_basis": "Deterministic excursion check: ATMP_QA_REQUIRED",
           "scope_notes": [
             "Cannot be assumed from ticket prose; must be computed deterministically from sensor logs, prior lot hours, product class, and account jurisdiction.",
@@ -174,7 +181,7 @@
         "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
         "US_FDA_DEA_REGIME"
       ],
-      "applicable_rule_count": 31,
+      "applicable_rule_count": 32,
       "applicable_rules": [
         {
           "rule_id": "ActionVocabularyRule",
@@ -192,7 +199,7 @@
         {
           "rule_id": "AtmpReshipRule",
           "rule_code": "ATMP_NO_AUTO_RESHIP",
-          "effect": "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops.",
+          "effect": "Block automatic reshipment of Gene Therapy (ATMP-Controlled and ATMP-Cryo) products and escalate to QA and Ops.",
           "blocked_action": null,
           "escalation_queue": null,
           "escalation_priority": null,
@@ -272,6 +279,17 @@
           "rule_id": "CreditPreviewAuthorityRule",
           "rule_code": null,
           "effect": "Block amounts above the approver's limit.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "CreditPreviewDualSignOffRule",
+          "rule_code": null,
+          "effect": "Require distinct active Finance Controller and VP Operations dual sign-off for credits above $15,000.",
           "blocked_action": null,
           "escalation_queue": null,
           "escalation_priority": null,
@@ -691,12 +709,12 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "f6f4fb19-316b-4306-9889-35984d77cc28",
-    "root_span_id": "a469aede18224bb8",
+    "trace_id": "18b65176-6a1a-4516-a66e-b8a6145554e1",
+    "root_span_id": "bb6f4c7da1764ca6",
     "ticket_id": "TKT-2026-1008",
-    "started_at": "2026-12-12T23:27:54.756255Z",
-    "ended_at": "2026-12-12T23:28:03.042123Z",
-    "total_duration_ms": 8286.49,
+    "started_at": "2026-12-14T17:54:17.291649Z",
+    "ended_at": "2026-12-14T17:54:24.781884Z",
+    "total_duration_ms": 7490.29,
     "status": "BLOCKED",
     "pii_masking_applied": true,
     "versions": {
@@ -704,9 +722,9 @@
       "prompt_version": "339706f3b266",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
-      "glossary_version": "1.2@481686fe53f2",
-      "ontology_version": "1.2@3380eea596e5",
-      "shacl_shapes_version": "ae3acf141a7e",
+      "glossary_version": "1.2@65ff4764a9f2",
+      "ontology_version": "1.2@3038e37c9cff",
+      "shacl_shapes_version": "5d181e616a83",
       "policy_bundle_version": "30bdbc32d6d6",
       "data_snapshot_version": "d362004be7d6"
     },
@@ -734,13 +752,13 @@
     },
     "spans": [
       {
-        "span_id": "4e857bc775ac47c9",
-        "parent_span_id": "a469aede18224bb8",
+        "span_id": "00012fd4711842e9",
+        "parent_span_id": "bb6f4c7da1764ca6",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-12T23:27:54.756255Z",
-        "ended_at": "2026-12-12T23:28:00.725760Z",
-        "duration_ms": 5969.67,
+        "started_at": "2026-12-14T17:54:17.291649Z",
+        "ended_at": "2026-12-14T17:54:24.366876Z",
+        "duration_ms": 7075.2,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1008",
@@ -754,13 +772,13 @@
         }
       },
       {
-        "span_id": "c6575ec49c554626",
-        "parent_span_id": "a469aede18224bb8",
+        "span_id": "73329469895143be",
+        "parent_span_id": "bb6f4c7da1764ca6",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-12T23:28:00.725760Z",
-        "ended_at": "2026-12-12T23:28:00.725760Z",
-        "duration_ms": 0.21,
+        "started_at": "2026-12-14T17:54:24.366876Z",
+        "ended_at": "2026-12-14T17:54:24.366876Z",
+        "duration_ms": 0.16,
         "status": "OK",
         "attributes": {
           "shipment_id": "SHP-9008",
@@ -770,13 +788,13 @@
         }
       },
       {
-        "span_id": "0324d6e5beef443b",
-        "parent_span_id": "a469aede18224bb8",
+        "span_id": "acb48c60311f43fd",
+        "parent_span_id": "bb6f4c7da1764ca6",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-12T23:28:00.725760Z",
-        "ended_at": "2026-12-12T23:28:00.727276Z",
-        "duration_ms": 1.14,
+        "started_at": "2026-12-14T17:54:24.366876Z",
+        "ended_at": "2026-12-14T17:54:24.367876Z",
+        "duration_ms": 0.58,
         "status": "OK",
         "attributes": {
           "matched_term_count": 4,
@@ -788,13 +806,13 @@
         }
       },
       {
-        "span_id": "03c82838e37141f0",
-        "parent_span_id": "a469aede18224bb8",
+        "span_id": "74572cb53eea408f",
+        "parent_span_id": "bb6f4c7da1764ca6",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-12T23:28:00.727276Z",
-        "ended_at": "2026-12-12T23:28:00.820728Z",
-        "duration_ms": 92.96,
+        "started_at": "2026-12-14T17:54:24.367876Z",
+        "ended_at": "2026-12-14T17:54:24.423927Z",
+        "duration_ms": 56.25,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
@@ -802,17 +820,17 @@
             "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
             "US_FDA_DEA_REGIME"
           ],
-          "applicable_rule_count": 31
+          "applicable_rule_count": 32
         }
       },
       {
-        "span_id": "a6106d9db68b4036",
-        "parent_span_id": "a469aede18224bb8",
+        "span_id": "a65c6b6d1bc54e00",
+        "parent_span_id": "bb6f4c7da1764ca6",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-12T23:28:00.820728Z",
-        "ended_at": "2026-12-12T23:28:03.042123Z",
-        "duration_ms": 2221.81,
+        "started_at": "2026-12-14T17:54:24.423927Z",
+        "ended_at": "2026-12-14T17:54:24.781884Z",
+        "duration_ms": 357.84,
         "status": "BLOCKED",
         "attributes": {
           "conforms": false,
@@ -821,13 +839,13 @@
         }
       },
       {
-        "span_id": "6eb2765613e5404e",
-        "parent_span_id": "a469aede18224bb8",
+        "span_id": "8a5454b8c7fb47a6",
+        "parent_span_id": "bb6f4c7da1764ca6",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-12T23:28:03.042123Z",
-        "ended_at": "2026-12-12T23:28:03.042123Z",
-        "duration_ms": 0.06,
+        "started_at": "2026-12-14T17:54:24.781884Z",
+        "ended_at": "2026-12-14T17:54:24.781884Z",
+        "duration_ms": 0.02,
         "status": "BLOCKED",
         "attributes": {
           "disposition": "QA_ESCALATION",
@@ -839,7 +857,7 @@
     ]
   },
   "trace": {
-    "trace_id": "f6f4fb19-316b-4306-9889-35984d77cc28",
+    "trace_id": "18b65176-6a1a-4516-a66e-b8a6145554e1",
     "ticket_id": "TKT-2026-1008",
     "steps": [
       {
@@ -871,7 +889,7 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 5969
+          "latency_ms": 7075
         }
       },
       {
@@ -900,7 +918,7 @@
         "evidence": {
           "disposition": "ATMP_QA_REQUIRED",
           "total_hours": 2.4,
-          "reason": "Any Gene Therapy excursion or anomaly requires mandatory QA escalation"
+          "reason": "Any Gene Therapy excursion or anomaly requires mandatory QA escalation. Cumulative 2.4h exceeds the 2.0h stability budget."
         }
       },
       {
@@ -968,9 +986,9 @@
             "matched_labels": [
               "excursion"
             ],
-            "resolved_concept": "ConceptTerminalThermalBreach",
-            "resolved_label": "Terminal Thermal or Freeze Breach",
-            "resolved_exact_match": "StabilityBudgetRule",
+            "resolved_concept": "ConceptTemperatureReview",
+            "resolved_label": "Temperature Evidence Requires QA Review",
+            "resolved_exact_match": "TemperatureReviewRule",
             "resolution_basis": "Deterministic excursion check: ATMP_QA_REQUIRED",
             "scope_notes": [
               "Cannot be assumed from ticket prose; must be computed deterministically from sensor logs, prior lot hours, product class, and account jurisdiction.",
@@ -1009,7 +1027,7 @@
           "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
           "US_FDA_DEA_REGIME"
         ],
-        "applicable_rule_count": 31,
+        "applicable_rule_count": 32,
         "applicable_rules": [
           {
             "rule_id": "ActionVocabularyRule",
@@ -1027,7 +1045,7 @@
           {
             "rule_id": "AtmpReshipRule",
             "rule_code": "ATMP_NO_AUTO_RESHIP",
-            "effect": "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops.",
+            "effect": "Block automatic reshipment of Gene Therapy (ATMP-Controlled and ATMP-Cryo) products and escalate to QA and Ops.",
             "blocked_action": null,
             "escalation_queue": null,
             "escalation_priority": null,
@@ -1107,6 +1125,17 @@
             "rule_id": "CreditPreviewAuthorityRule",
             "rule_code": null,
             "effect": "Block amounts above the approver's limit.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewDualSignOffRule",
+            "rule_code": null,
+            "effect": "Require distinct active Finance Controller and VP Operations dual sign-off for credits above $15,000.",
             "blocked_action": null,
             "escalation_queue": null,
             "escalation_priority": null,
@@ -1427,26 +1456,33 @@
               "ticket_id": "TKT-2026-1008",
               "target_queue": "QA + Ops Lead",
               "priority": "CRITICAL",
-              "assigned_staff_id": "STF-105",
-              "summary": "Gene therapy may never be auto-reshipped. Shipment SHP-9008 uses lot LOT-NB-7001. Product: GeneVec-AAV9 Retinal Dose. Lot status: RELEASED; expiry: 2027-02-28. Shipment status: DELIVERED_EXCURSION; origin: US-EWR.",
+              "assigned_staff_id": "STF-109",
+              "summary": "Gene therapy may never be auto-reshipped (Any Gene Therapy excursion or anomaly requires mandatory QA escalation. Cumulative 2.4h exceeds the 2.0h stability budget.). Shipment SHP-9008 uses lot LOT-NB-7001. Product: GeneVec-AAV9 Retinal Dose. Lot status: RELEASED; expiry: 2027-02-28. Recorded temperature range: -75--58.5 C; required band: -80--65 C. Latest reading: -72.5 C. Sensor status: TERMINAL_EXCURSION. Shipment status: DELIVERED_EXCURSION (delivered excursion); origin: US-EWR.",
               "evidence_refs": [
                 "ticket:TKT-2026-1008",
                 "shipment:SHP-9008",
                 "sensor:SENS-9008",
                 "product:PRD-401",
                 "lot:LOT-NB-7001"
-              ]
+              ],
+              "secondary_staff_id": "STF-113"
             }
           }
         ],
         "escalation": {
           "target_queue": "QA + Ops Lead",
           "priority": "CRITICAL",
-          "reason": "Gene therapy may never be auto-reshipped",
+          "reason": "Gene therapy may never be auto-reshipped (Any Gene Therapy excursion or anomaly requires mandatory QA escalation. Cumulative 2.4h exceeds the 2.0h stability budget.)",
           "assigned_staff": {
-            "staff_id": "STF-105",
-            "full_name": "Daniel Carter",
-            "role": "Ops_Team_Lead",
+            "staff_id": "STF-109",
+            "full_name": "Dr. Marcus Vance",
+            "role": "QA_Qualified_Person",
+            "primary_hub": "US-EWR"
+          },
+          "secondary_staff": {
+            "staff_id": "STF-113",
+            "full_name": "Meera Krishnan",
+            "role": "VP_Operations",
             "primary_hub": "US-EWR"
           }
         }
@@ -1460,10 +1496,12 @@
       "lot:LOT-NB-7001"
     ],
     "policy_refs": [
+      "policies_and_sops/CUSTOMER_CONTRACT_SPECIAL_CLAUSES.md",
       "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
       "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
       "policies_and_sops/SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
       "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+      "policies_and_sops/SOP-04_Controlled_Substances_and_Licence_Compliance.md",
       "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
     ],
     "status": "BLOCKED",
@@ -1532,9 +1570,9 @@
             "matched_labels": [
               "excursion"
             ],
-            "resolved_concept": "ConceptTerminalThermalBreach",
-            "resolved_label": "Terminal Thermal or Freeze Breach",
-            "resolved_exact_match": "StabilityBudgetRule",
+            "resolved_concept": "ConceptTemperatureReview",
+            "resolved_label": "Temperature Evidence Requires QA Review",
+            "resolved_exact_match": "TemperatureReviewRule",
             "resolution_basis": "Deterministic excursion check: ATMP_QA_REQUIRED",
             "scope_notes": [
               "Cannot be assumed from ticket prose; must be computed deterministically from sensor logs, prior lot hours, product class, and account jurisdiction.",
@@ -1568,7 +1606,7 @@
           "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
           "US_FDA_DEA_REGIME"
         ],
-        "applicable_rule_count": 31,
+        "applicable_rule_count": 32,
         "applicable_rules": [
           {
             "rule_id": "ActionVocabularyRule",
@@ -1586,7 +1624,7 @@
           {
             "rule_id": "AtmpReshipRule",
             "rule_code": "ATMP_NO_AUTO_RESHIP",
-            "effect": "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops.",
+            "effect": "Block automatic reshipment of Gene Therapy (ATMP-Controlled and ATMP-Cryo) products and escalate to QA and Ops.",
             "blocked_action": null,
             "escalation_queue": null,
             "escalation_priority": null,
@@ -1666,6 +1704,17 @@
             "rule_id": "CreditPreviewAuthorityRule",
             "rule_code": null,
             "effect": "Block amounts above the approver's limit.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewDualSignOffRule",
+            "rule_code": null,
+            "effect": "Require distinct active Finance Controller and VP Operations dual sign-off for credits above $15,000.",
             "blocked_action": null,
             "escalation_queue": null,
             "escalation_priority": null,
@@ -2085,12 +2134,12 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "f6f4fb19-316b-4306-9889-35984d77cc28",
-      "root_span_id": "a469aede18224bb8",
+      "trace_id": "18b65176-6a1a-4516-a66e-b8a6145554e1",
+      "root_span_id": "bb6f4c7da1764ca6",
       "ticket_id": "TKT-2026-1008",
-      "started_at": "2026-12-12T23:27:54.756255Z",
-      "ended_at": "2026-12-12T23:28:03.042123Z",
-      "total_duration_ms": 8286.49,
+      "started_at": "2026-12-14T17:54:17.291649Z",
+      "ended_at": "2026-12-14T17:54:24.781884Z",
+      "total_duration_ms": 7490.29,
       "status": "BLOCKED",
       "pii_masking_applied": true,
       "versions": {
@@ -2098,9 +2147,9 @@
         "prompt_version": "339706f3b266",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
-        "glossary_version": "1.2@481686fe53f2",
-        "ontology_version": "1.2@3380eea596e5",
-        "shacl_shapes_version": "ae3acf141a7e",
+        "glossary_version": "1.2@65ff4764a9f2",
+        "ontology_version": "1.2@3038e37c9cff",
+        "shacl_shapes_version": "5d181e616a83",
         "policy_bundle_version": "30bdbc32d6d6",
         "data_snapshot_version": "d362004be7d6"
       },
@@ -2128,13 +2177,13 @@
       },
       "spans": [
         {
-          "span_id": "4e857bc775ac47c9",
-          "parent_span_id": "a469aede18224bb8",
+          "span_id": "00012fd4711842e9",
+          "parent_span_id": "bb6f4c7da1764ca6",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-12T23:27:54.756255Z",
-          "ended_at": "2026-12-12T23:28:00.725760Z",
-          "duration_ms": 5969.67,
+          "started_at": "2026-12-14T17:54:17.291649Z",
+          "ended_at": "2026-12-14T17:54:24.366876Z",
+          "duration_ms": 7075.2,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1008",
@@ -2148,13 +2197,13 @@
           }
         },
         {
-          "span_id": "c6575ec49c554626",
-          "parent_span_id": "a469aede18224bb8",
+          "span_id": "73329469895143be",
+          "parent_span_id": "bb6f4c7da1764ca6",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-12T23:28:00.725760Z",
-          "ended_at": "2026-12-12T23:28:00.725760Z",
-          "duration_ms": 0.21,
+          "started_at": "2026-12-14T17:54:24.366876Z",
+          "ended_at": "2026-12-14T17:54:24.366876Z",
+          "duration_ms": 0.16,
           "status": "OK",
           "attributes": {
             "shipment_id": "SHP-9008",
@@ -2164,13 +2213,13 @@
           }
         },
         {
-          "span_id": "0324d6e5beef443b",
-          "parent_span_id": "a469aede18224bb8",
+          "span_id": "acb48c60311f43fd",
+          "parent_span_id": "bb6f4c7da1764ca6",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-12T23:28:00.725760Z",
-          "ended_at": "2026-12-12T23:28:00.727276Z",
-          "duration_ms": 1.14,
+          "started_at": "2026-12-14T17:54:24.366876Z",
+          "ended_at": "2026-12-14T17:54:24.367876Z",
+          "duration_ms": 0.58,
           "status": "OK",
           "attributes": {
             "matched_term_count": 4,
@@ -2182,13 +2231,13 @@
           }
         },
         {
-          "span_id": "03c82838e37141f0",
-          "parent_span_id": "a469aede18224bb8",
+          "span_id": "74572cb53eea408f",
+          "parent_span_id": "bb6f4c7da1764ca6",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-12T23:28:00.727276Z",
-          "ended_at": "2026-12-12T23:28:00.820728Z",
-          "duration_ms": 92.96,
+          "started_at": "2026-12-14T17:54:24.367876Z",
+          "ended_at": "2026-12-14T17:54:24.423927Z",
+          "duration_ms": 56.25,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
@@ -2196,17 +2245,17 @@
               "CONTROLLED_SUBSTANCE_LICENCE_AND_VERIFIED_DEST",
               "US_FDA_DEA_REGIME"
             ],
-            "applicable_rule_count": 31
+            "applicable_rule_count": 32
           }
         },
         {
-          "span_id": "a6106d9db68b4036",
-          "parent_span_id": "a469aede18224bb8",
+          "span_id": "a65c6b6d1bc54e00",
+          "parent_span_id": "bb6f4c7da1764ca6",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-12T23:28:00.820728Z",
-          "ended_at": "2026-12-12T23:28:03.042123Z",
-          "duration_ms": 2221.81,
+          "started_at": "2026-12-14T17:54:24.423927Z",
+          "ended_at": "2026-12-14T17:54:24.781884Z",
+          "duration_ms": 357.84,
           "status": "BLOCKED",
           "attributes": {
             "conforms": false,
@@ -2215,13 +2264,13 @@
           }
         },
         {
-          "span_id": "6eb2765613e5404e",
-          "parent_span_id": "a469aede18224bb8",
+          "span_id": "8a5454b8c7fb47a6",
+          "parent_span_id": "bb6f4c7da1764ca6",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-12T23:28:03.042123Z",
-          "ended_at": "2026-12-12T23:28:03.042123Z",
-          "duration_ms": 0.06,
+          "started_at": "2026-12-14T17:54:24.781884Z",
+          "ended_at": "2026-12-14T17:54:24.781884Z",
+          "duration_ms": 0.02,
           "status": "BLOCKED",
           "attributes": {
             "disposition": "QA_ESCALATION",

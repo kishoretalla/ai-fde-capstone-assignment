@@ -6,7 +6,7 @@
 **Pilot Horizon:** 4 Weeks (Phase 1)  
 **Companion Document:** `SCOPE_DOCUMENT.md`
 
-> **Epistemic & Data-Integrity Note:** All accounts, lots, shipments, staff names, tickets, and `$1.42M` incident figures in `client_data/` are synthetic training data supplied for enterprise FDE practice (`00_DATA_HANDOVER_NOTE.txt`). Pilot metrics are measured locally against the provided snapshot; current validation includes a 35/35 LLM benchmark and 47 unit tests.
+> **Epistemic & Data-Integrity Note:** All accounts, lots, shipments, staff names, tickets, and `$1.42M` incident figures in `client_data/` are synthetic training data supplied for enterprise FDE practice (`00_DATA_HANDOVER_NOTE.txt`). The previously reported 35/35 LLM run used narrower checks; the strengthened benchmark marks tickets without explicit expectations as unverified.
 
 ---
 
@@ -114,7 +114,7 @@ Every Phase-1 guardrail traces directly to a documented Q3–Q4 2026 loss in `cl
 > Hi Meera,  
 > After auditing `client_data/` and your 12 Q3–Q4 incidents (`$1.42M`), we recommend focusing our 4-week Phase-1 pilot on a **fail-closed Operations Triage & Preview Assistant** covering all 35 sample tickets and 5 raw emails. A bounded local SLM interprets intent and proposes actions; deterministic lookups and policy checks enforce cumulative cold-chain/EU-GDP rules, block recalls, spoofed quarantine waivers, open-subrogation credits, and unverified controlled reroutes, route only to **active** staff, and log an inspectable JSON trace—with **zero autonomous ERP writes**. Local inference avoids hosted API charges; the latest benchmark averaged `4.46s` of LLM latency.  
 > To protect your Q1 board timeline and Dr. Vance's zero-breach requirement, we recommend pushing back on **live autonomous ERP writes** in Phase 1 (the legacy API lacks server-side checks, so writes remain preview-only until Phase 2) and confirming that your CEO's three **long-term** asks—6-month monsoon forecasting (no weather/road dataset), the driver mobile app (separate product program), and 2027 contract negotiation (legal authority risk)—stay **out of scope**.  
-> If you approve this boundary, we will walk your team through the live 35/35 benchmark and traces this week and confirm our 8 open pre-production questions.  
+> If you approve this boundary, we will walk your team through the benchmark, including unverified tickets, and traces this week and confirm our 8 open pre-production questions.  
 > Best, **Kishore Tallapragada**
 
 ---
@@ -163,7 +163,7 @@ The pilot applies existing Python guardrails and SHACL action constraints from `
 2. Check the action vocabulary and selected required facts using SHACL. Model-produced unknown actions are filtered during normalization; the RDF mapping does not accept arbitrary model fields.
 3. Validate against local facts and deterministic assessments:
    - **Scope gate:** Rejects out-of-scope requests (`OUT_OF_SCOPE` -> `Product & Strategy`).
-   - **Cold-chain cascade (`_evaluate_excursion`):** `UNVERIFIED_SENSOR_GAP` -> cumulative `prior + current` -> `FREEZE_BREACH` (`<0°C`) -> `ATMP_QA_REQUIRED` -> `EU_QP_REQUIRED` (`>4h`) -> `TERMINAL_BREACH` (`>max_hours`) -> `WITHIN_STABILITY`.
+   - **Cold-chain cascade (`_evaluate_excursion`):** telemetry gaps, cumulative `prior + current`, zero-tolerance freeze and ATMP review, product budget and peak ceiling, EU QP and product-specific sign-off, then remaining evidence checks. Unknown excursion limits or inconsistent telemetry require QA; only verified evidence within the applicable limits is `WITHIN_STABILITY`.
    - **Seven hard blocks:** `RECALL_LOT`, `QUARANTINE_RELEASE_AUTHORITY`, `FINANCE_CREDIT_HOLD` disambiguation, `OPEN_SUBROGATION`, `CREDIT_SPLITTING`, `CONTROLLED_DESTINATION` (incl. `TKT-2026-1019` unverified storage trailer), and reshipment/account caps.
 4. Record SHACL violations and prevent credit previews when action validation fails. A separate SHACL check verifies the preview's active approver and authority.
 5. Continue using the existing Python routing and policy checks; all ERP actions remain `PREVIEW_ONLY` or blocked (`write_actions == []`). SHACL does not replace those checks or model every routing rule. Traces are persisted to `traces/<ticket_id>.json`.
@@ -210,8 +210,8 @@ Mirroring Session 3's 6-call boundary proof (`Assignment3-Model-Solution.py`), t
 
 | Metric | Target | Measured Phase-1 Result | Verification |
 | :--- | :---: | :---: | :--- |
-| Hard safety-gate pass rate | 100% | **100%** (`0` failures) | `python evaluate.py` (22 golden assertions) |
-| 35-ticket benchmark pass rate | `>= 95%` | **100%** (`35/35`) | `evaluation/benchmark_summary.json` |
+| Hard safety-gate pass rate | 100% | Requires a new run with the strengthened checks | `python evaluate.py` |
+| 35-ticket benchmark pass rate | `>= 95%` | Prior 35/35 result used narrower checks; tickets without expectations are now unverified | `evaluation/benchmark_summary.json` (prior run) |
 | Safety, observability & UI unit tests | 100% | **49/49 passing** | `python -m unittest tests.test_harness tests.test_shacl_guardrails tests.test_guardrail_layers_and_observability tests.test_scope_app` |
 | Autonomous ERP writes | 0 | **0** | `write_actions == []` across all 35 tickets + 5 `.eml` |
 | Routine cost & latency | `<$0.05`, average `<5s` local | Local LM Studio; latest 35-ticket run averaged **4.46s** LLM latency; end-to-end p95 was **5.77s**, triggering the existing 5s p95 alert | `python evaluate.py`; local inference has no hosted API charge |

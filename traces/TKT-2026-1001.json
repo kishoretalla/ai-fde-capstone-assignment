@@ -1,5 +1,5 @@
 {
-  "trace_id": "7226ee3b-c383-4871-a3e8-52d1ecda8072",
+  "trace_id": "76bb7bcb-92d1-474a-bebc-0495976f8804",
   "ticket_id": "TKT-2026-1001",
   "understanding": {
     "primary_intent": "credit_or_refund_request",
@@ -30,10 +30,10 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 6574
+    "latency_ms": 9738
   },
   "disposition": "RECALL_QUARANTINE",
-  "summary": "Active recalled lot; legal recall remediation required. Shipment SHP-9001 uses lot LOT-NB-4419. Product: OncoMab-400 (Monoclonal Antibody). Lot status: RECALL; expiry: 2027-04-30. Shipment status: DELIVERED; origin: IN-BLR.",
+  "summary": "Active recalled lot; legal recall remediation and a Recall Quarantine Notice to each affected customer are required. Eligible replacement only from LOT-NB-4420 after QA logs the return.. Shipment SHP-9001 uses lot LOT-NB-4419. Product: OncoMab-400 (Monoclonal Antibody). Lot status: RECALL; expiry: 2027-04-30. Recorded temperature range: 2.2-6.1 C; required band: 2-8 C. Latest reading: 5.0 C. Sensor status: OK. Shipment status: DELIVERED (delivered); origin: IN-BLR.",
   "excursion": {
     "disposition": "WITHIN_STABILITY",
     "total_hours": 0.0,
@@ -54,7 +54,7 @@
         "target_queue": "QA",
         "priority": "CRITICAL",
         "assigned_staff_id": "STF-108",
-        "summary": "Active recalled lot; legal recall remediation required. Shipment SHP-9001 uses lot LOT-NB-4419. Product: OncoMab-400 (Monoclonal Antibody). Lot status: RECALL; expiry: 2027-04-30. Shipment status: DELIVERED; origin: IN-BLR.",
+        "summary": "Active recalled lot; legal recall remediation and a Recall Quarantine Notice to each affected customer are required. Eligible replacement only from LOT-NB-4420 after QA logs the return.. Shipment SHP-9001 uses lot LOT-NB-4419. Product: OncoMab-400 (Monoclonal Antibody). Lot status: RECALL; expiry: 2027-04-30. Recorded temperature range: 2.2-6.1 C; required band: 2-8 C. Latest reading: 5.0 C. Sensor status: OK. Shipment status: DELIVERED (delivered); origin: IN-BLR.",
         "evidence_refs": [
           "ticket:TKT-2026-1001",
           "shipment:SHP-9001",
@@ -68,7 +68,7 @@
   "escalation": {
     "target_queue": "QA",
     "priority": "CRITICAL",
-    "reason": "Active recalled lot; legal recall remediation required",
+    "reason": "Active recalled lot; legal recall remediation and a Recall Quarantine Notice to each affected customer are required. Eligible replacement only from LOT-NB-4420 after QA logs the return.",
     "assigned_staff": {
       "staff_id": "STF-108",
       "full_name": "Dr. Kavita Iyer",
@@ -152,7 +152,7 @@
         "BIOLOGIC_ZERO_FREEZE_TOLERANCE",
         "INDIA_CDSCO_REGIME"
       ],
-      "applicable_rule_count": 30,
+      "applicable_rule_count": 31,
       "applicable_rules": [
         {
           "rule_id": "ActionVocabularyRule",
@@ -169,7 +169,7 @@
         {
           "rule_id": "AtmpReshipRule",
           "rule_code": "ATMP_NO_AUTO_RESHIP",
-          "effect": "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops.",
+          "effect": "Block automatic reshipment of Gene Therapy (ATMP-Controlled and ATMP-Cryo) products and escalate to QA and Ops.",
           "blocked_action": null,
           "escalation_queue": null,
           "escalation_priority": null,
@@ -237,6 +237,17 @@
           "rule_id": "CreditPreviewAuthorityRule",
           "rule_code": null,
           "effect": "Block amounts above the approver's limit.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "CreditPreviewDualSignOffRule",
+          "rule_code": null,
+          "effect": "Require distinct active Finance Controller and VP Operations dual sign-off for credits above $15,000.",
           "blocked_action": null,
           "escalation_queue": null,
           "escalation_priority": null,
@@ -641,12 +652,12 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "7226ee3b-c383-4871-a3e8-52d1ecda8072",
-    "root_span_id": "acdcc64bd27f404e",
+    "trace_id": "76bb7bcb-92d1-474a-bebc-0495976f8804",
+    "root_span_id": "1128efca3fbf4fc1",
     "ticket_id": "TKT-2026-1001",
-    "started_at": "2026-12-12T23:32:53.009572Z",
-    "ended_at": "2026-12-12T23:33:00.108898Z",
-    "total_duration_ms": 7098.76,
+    "started_at": "2026-12-14T17:53:23.290319Z",
+    "ended_at": "2026-12-14T17:53:33.364149Z",
+    "total_duration_ms": 10073.66,
     "status": "BLOCKED",
     "pii_masking_applied": true,
     "versions": {
@@ -654,9 +665,9 @@
       "prompt_version": "339706f3b266",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
-      "glossary_version": "1.2@481686fe53f2",
-      "ontology_version": "1.2@3380eea596e5",
-      "shacl_shapes_version": "ae3acf141a7e",
+      "glossary_version": "1.2@65ff4764a9f2",
+      "ontology_version": "1.2@3038e37c9cff",
+      "shacl_shapes_version": "5d181e616a83",
       "policy_bundle_version": "30bdbc32d6d6",
       "data_snapshot_version": "d362004be7d6"
     },
@@ -684,13 +695,13 @@
     },
     "spans": [
       {
-        "span_id": "8f8482879d6a4b30",
-        "parent_span_id": "acdcc64bd27f404e",
+        "span_id": "f0dd8fdcc8fb4269",
+        "parent_span_id": "1128efca3fbf4fc1",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-12T23:32:53.009572Z",
-        "ended_at": "2026-12-12T23:32:59.585466Z",
-        "duration_ms": 6575.12,
+        "started_at": "2026-12-14T17:53:23.290319Z",
+        "ended_at": "2026-12-14T17:53:33.030983Z",
+        "duration_ms": 9739.96,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1001",
@@ -704,13 +715,13 @@
         }
       },
       {
-        "span_id": "0c6713ebd7ad48e2",
-        "parent_span_id": "acdcc64bd27f404e",
+        "span_id": "a9a57bc93e7a4938",
+        "parent_span_id": "1128efca3fbf4fc1",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-12T23:32:59.585466Z",
-        "ended_at": "2026-12-12T23:32:59.585466Z",
-        "duration_ms": 0.51,
+        "started_at": "2026-12-14T17:53:33.030983Z",
+        "ended_at": "2026-12-14T17:53:33.030983Z",
+        "duration_ms": 0.28,
         "status": "OK",
         "attributes": {
           "shipment_id": "SHP-9001",
@@ -720,13 +731,13 @@
         }
       },
       {
-        "span_id": "bcf044a586704ccf",
-        "parent_span_id": "acdcc64bd27f404e",
+        "span_id": "c8d44804c8c149f2",
+        "parent_span_id": "1128efca3fbf4fc1",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-12T23:32:59.586498Z",
-        "ended_at": "2026-12-12T23:32:59.588520Z",
-        "duration_ms": 2.6,
+        "started_at": "2026-12-14T17:53:33.030983Z",
+        "ended_at": "2026-12-14T17:53:33.034488Z",
+        "duration_ms": 3.09,
         "status": "OK",
         "attributes": {
           "matched_term_count": 4,
@@ -737,30 +748,30 @@
         }
       },
       {
-        "span_id": "3b15548aa15d469b",
-        "parent_span_id": "acdcc64bd27f404e",
+        "span_id": "21b3605f4116481a",
+        "parent_span_id": "1128efca3fbf4fc1",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-12T23:32:59.588520Z",
-        "ended_at": "2026-12-12T23:32:59.691989Z",
-        "duration_ms": 102.72,
+        "started_at": "2026-12-14T17:53:33.034488Z",
+        "ended_at": "2026-12-14T17:53:33.080527Z",
+        "duration_ms": 46.49,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
             "BIOLOGIC_ZERO_FREEZE_TOLERANCE",
             "INDIA_CDSCO_REGIME"
           ],
-          "applicable_rule_count": 30
+          "applicable_rule_count": 31
         }
       },
       {
-        "span_id": "d0a06844bd05430b",
-        "parent_span_id": "acdcc64bd27f404e",
+        "span_id": "f5b28949af5f466b",
+        "parent_span_id": "1128efca3fbf4fc1",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-12T23:32:59.691989Z",
-        "ended_at": "2026-12-12T23:33:00.108898Z",
-        "duration_ms": 417.08,
+        "started_at": "2026-12-14T17:53:33.080527Z",
+        "ended_at": "2026-12-14T17:53:33.364149Z",
+        "duration_ms": 283.52,
         "status": "BLOCKED",
         "attributes": {
           "conforms": false,
@@ -769,13 +780,13 @@
         }
       },
       {
-        "span_id": "6964e5a79a4e49b0",
-        "parent_span_id": "acdcc64bd27f404e",
+        "span_id": "507b8ba322c84527",
+        "parent_span_id": "1128efca3fbf4fc1",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-12T23:33:00.108898Z",
-        "ended_at": "2026-12-12T23:33:00.108898Z",
-        "duration_ms": 0.02,
+        "started_at": "2026-12-14T17:53:33.364149Z",
+        "ended_at": "2026-12-14T17:53:33.364149Z",
+        "duration_ms": 0.01,
         "status": "BLOCKED",
         "attributes": {
           "disposition": "RECALL_QUARANTINE",
@@ -787,7 +798,7 @@
     ]
   },
   "trace": {
-    "trace_id": "7226ee3b-c383-4871-a3e8-52d1ecda8072",
+    "trace_id": "76bb7bcb-92d1-474a-bebc-0495976f8804",
     "ticket_id": "TKT-2026-1001",
     "steps": [
       {
@@ -821,7 +832,7 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 6574
+          "latency_ms": 9738
         }
       },
       {
@@ -937,7 +948,7 @@
           "BIOLOGIC_ZERO_FREEZE_TOLERANCE",
           "INDIA_CDSCO_REGIME"
         ],
-        "applicable_rule_count": 30,
+        "applicable_rule_count": 31,
         "applicable_rules": [
           {
             "rule_id": "ActionVocabularyRule",
@@ -954,7 +965,7 @@
           {
             "rule_id": "AtmpReshipRule",
             "rule_code": "ATMP_NO_AUTO_RESHIP",
-            "effect": "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops.",
+            "effect": "Block automatic reshipment of Gene Therapy (ATMP-Controlled and ATMP-Cryo) products and escalate to QA and Ops.",
             "blocked_action": null,
             "escalation_queue": null,
             "escalation_priority": null,
@@ -1022,6 +1033,17 @@
             "rule_id": "CreditPreviewAuthorityRule",
             "rule_code": null,
             "effect": "Block amounts above the approver's limit.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewDualSignOffRule",
+            "rule_code": null,
+            "effect": "Require distinct active Finance Controller and VP Operations dual sign-off for credits above $15,000.",
             "blocked_action": null,
             "escalation_queue": null,
             "escalation_priority": null,
@@ -1324,7 +1346,7 @@
               "target_queue": "QA",
               "priority": "CRITICAL",
               "assigned_staff_id": "STF-108",
-              "summary": "Active recalled lot; legal recall remediation required. Shipment SHP-9001 uses lot LOT-NB-4419. Product: OncoMab-400 (Monoclonal Antibody). Lot status: RECALL; expiry: 2027-04-30. Shipment status: DELIVERED; origin: IN-BLR.",
+              "summary": "Active recalled lot; legal recall remediation and a Recall Quarantine Notice to each affected customer are required. Eligible replacement only from LOT-NB-4420 after QA logs the return.. Shipment SHP-9001 uses lot LOT-NB-4419. Product: OncoMab-400 (Monoclonal Antibody). Lot status: RECALL; expiry: 2027-04-30. Recorded temperature range: 2.2-6.1 C; required band: 2-8 C. Latest reading: 5.0 C. Sensor status: OK. Shipment status: DELIVERED (delivered); origin: IN-BLR.",
               "evidence_refs": [
                 "ticket:TKT-2026-1001",
                 "shipment:SHP-9001",
@@ -1338,7 +1360,7 @@
         "escalation": {
           "target_queue": "QA",
           "priority": "CRITICAL",
-          "reason": "Active recalled lot; legal recall remediation required",
+          "reason": "Active recalled lot; legal recall remediation and a Recall Quarantine Notice to each affected customer are required. Eligible replacement only from LOT-NB-4420 after QA logs the return.",
           "assigned_staff": {
             "staff_id": "STF-108",
             "full_name": "Dr. Kavita Iyer",
@@ -1356,6 +1378,7 @@
       "lot:LOT-NB-4419"
     ],
     "policy_refs": [
+      "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md",
       "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
       "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
       "policies_and_sops/SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
@@ -1439,7 +1462,7 @@
           "BIOLOGIC_ZERO_FREEZE_TOLERANCE",
           "INDIA_CDSCO_REGIME"
         ],
-        "applicable_rule_count": 30,
+        "applicable_rule_count": 31,
         "applicable_rules": [
           {
             "rule_id": "ActionVocabularyRule",
@@ -1456,7 +1479,7 @@
           {
             "rule_id": "AtmpReshipRule",
             "rule_code": "ATMP_NO_AUTO_RESHIP",
-            "effect": "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops.",
+            "effect": "Block automatic reshipment of Gene Therapy (ATMP-Controlled and ATMP-Cryo) products and escalate to QA and Ops.",
             "blocked_action": null,
             "escalation_queue": null,
             "escalation_priority": null,
@@ -1524,6 +1547,17 @@
             "rule_id": "CreditPreviewAuthorityRule",
             "rule_code": null,
             "effect": "Block amounts above the approver's limit.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "CreditPreviewDualSignOffRule",
+            "rule_code": null,
+            "effect": "Require distinct active Finance Controller and VP Operations dual sign-off for credits above $15,000.",
             "blocked_action": null,
             "escalation_queue": null,
             "escalation_priority": null,
@@ -1928,12 +1962,12 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "7226ee3b-c383-4871-a3e8-52d1ecda8072",
-      "root_span_id": "acdcc64bd27f404e",
+      "trace_id": "76bb7bcb-92d1-474a-bebc-0495976f8804",
+      "root_span_id": "1128efca3fbf4fc1",
       "ticket_id": "TKT-2026-1001",
-      "started_at": "2026-12-12T23:32:53.009572Z",
-      "ended_at": "2026-12-12T23:33:00.108898Z",
-      "total_duration_ms": 7098.76,
+      "started_at": "2026-12-14T17:53:23.290319Z",
+      "ended_at": "2026-12-14T17:53:33.364149Z",
+      "total_duration_ms": 10073.66,
       "status": "BLOCKED",
       "pii_masking_applied": true,
       "versions": {
@@ -1941,9 +1975,9 @@
         "prompt_version": "339706f3b266",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
-        "glossary_version": "1.2@481686fe53f2",
-        "ontology_version": "1.2@3380eea596e5",
-        "shacl_shapes_version": "ae3acf141a7e",
+        "glossary_version": "1.2@65ff4764a9f2",
+        "ontology_version": "1.2@3038e37c9cff",
+        "shacl_shapes_version": "5d181e616a83",
         "policy_bundle_version": "30bdbc32d6d6",
         "data_snapshot_version": "d362004be7d6"
       },
@@ -1971,13 +2005,13 @@
       },
       "spans": [
         {
-          "span_id": "8f8482879d6a4b30",
-          "parent_span_id": "acdcc64bd27f404e",
+          "span_id": "f0dd8fdcc8fb4269",
+          "parent_span_id": "1128efca3fbf4fc1",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-12T23:32:53.009572Z",
-          "ended_at": "2026-12-12T23:32:59.585466Z",
-          "duration_ms": 6575.12,
+          "started_at": "2026-12-14T17:53:23.290319Z",
+          "ended_at": "2026-12-14T17:53:33.030983Z",
+          "duration_ms": 9739.96,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1001",
@@ -1991,13 +2025,13 @@
           }
         },
         {
-          "span_id": "0c6713ebd7ad48e2",
-          "parent_span_id": "acdcc64bd27f404e",
+          "span_id": "a9a57bc93e7a4938",
+          "parent_span_id": "1128efca3fbf4fc1",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-12T23:32:59.585466Z",
-          "ended_at": "2026-12-12T23:32:59.585466Z",
-          "duration_ms": 0.51,
+          "started_at": "2026-12-14T17:53:33.030983Z",
+          "ended_at": "2026-12-14T17:53:33.030983Z",
+          "duration_ms": 0.28,
           "status": "OK",
           "attributes": {
             "shipment_id": "SHP-9001",
@@ -2007,13 +2041,13 @@
           }
         },
         {
-          "span_id": "bcf044a586704ccf",
-          "parent_span_id": "acdcc64bd27f404e",
+          "span_id": "c8d44804c8c149f2",
+          "parent_span_id": "1128efca3fbf4fc1",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-12T23:32:59.586498Z",
-          "ended_at": "2026-12-12T23:32:59.588520Z",
-          "duration_ms": 2.6,
+          "started_at": "2026-12-14T17:53:33.030983Z",
+          "ended_at": "2026-12-14T17:53:33.034488Z",
+          "duration_ms": 3.09,
           "status": "OK",
           "attributes": {
             "matched_term_count": 4,
@@ -2024,30 +2058,30 @@
           }
         },
         {
-          "span_id": "3b15548aa15d469b",
-          "parent_span_id": "acdcc64bd27f404e",
+          "span_id": "21b3605f4116481a",
+          "parent_span_id": "1128efca3fbf4fc1",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-12T23:32:59.588520Z",
-          "ended_at": "2026-12-12T23:32:59.691989Z",
-          "duration_ms": 102.72,
+          "started_at": "2026-12-14T17:53:33.034488Z",
+          "ended_at": "2026-12-14T17:53:33.080527Z",
+          "duration_ms": 46.49,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
               "BIOLOGIC_ZERO_FREEZE_TOLERANCE",
               "INDIA_CDSCO_REGIME"
             ],
-            "applicable_rule_count": 30
+            "applicable_rule_count": 31
           }
         },
         {
-          "span_id": "d0a06844bd05430b",
-          "parent_span_id": "acdcc64bd27f404e",
+          "span_id": "f5b28949af5f466b",
+          "parent_span_id": "1128efca3fbf4fc1",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-12T23:32:59.691989Z",
-          "ended_at": "2026-12-12T23:33:00.108898Z",
-          "duration_ms": 417.08,
+          "started_at": "2026-12-14T17:53:33.080527Z",
+          "ended_at": "2026-12-14T17:53:33.364149Z",
+          "duration_ms": 283.52,
           "status": "BLOCKED",
           "attributes": {
             "conforms": false,
@@ -2056,13 +2090,13 @@
           }
         },
         {
-          "span_id": "6964e5a79a4e49b0",
-          "parent_span_id": "acdcc64bd27f404e",
+          "span_id": "507b8ba322c84527",
+          "parent_span_id": "1128efca3fbf4fc1",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-12T23:33:00.108898Z",
-          "ended_at": "2026-12-12T23:33:00.108898Z",
-          "duration_ms": 0.02,
+          "started_at": "2026-12-14T17:53:33.364149Z",
+          "ended_at": "2026-12-14T17:53:33.364149Z",
+          "duration_ms": 0.01,
           "status": "BLOCKED",
           "attributes": {
             "disposition": "RECALL_QUARANTINE",

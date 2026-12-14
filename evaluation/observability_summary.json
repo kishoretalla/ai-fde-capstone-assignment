@@ -1,17 +1,17 @@
 {
   "harness_observability": {
     "total_traces": 35,
-    "blocked_count": 21,
-    "completed_count": 14,
-    "block_rate": 0.6,
+    "blocked_count": 19,
+    "completed_count": 16,
+    "block_rate": 0.5429,
     "unexpected_write_actions": 0,
     "span_errors": 0,
     "error_rate": 0.0,
     "latency_ms": {
-      "avg": 7126.97,
-      "p50": 6913.36,
-      "p95": 9742.55,
-      "max": 11342.75
+      "avg": 10752.93,
+      "p50": 7582.88,
+      "p95": 25891.83,
+      "max": 27103.48
     },
     "llm_sources": {
       "llm": 35
@@ -24,19 +24,19 @@
         "temperature_excursion": 5,
         "hold_release": 2
       },
-      "shacl_non_conformant_tickets": 21,
+      "shacl_non_conformant_tickets": 19,
       "shacl_violations_by_rule": {
         "A recalled lot blocks credit memos and reshipments.": 2,
-        "Reshipment requires a released lot, active account, permitted product and value at most $5,000.": 5,
+        "Reshipment requires a released lot, active account, permitted product and value at most $5,000.": 3,
         "Clinical usability requires verified temperature evidence within stability limits.": 7,
         "Temperature evidence requires QA review.": 14,
         "Controlled shipment requires an active licence and verified destination.": 4,
         "Credit memo is blocked by open subrogation or credit splitting.": 3,
         "Finance hold or QA quarantine release requires human review.": 4,
-        "Action is missing required regulatory or status evidence.": 3,
-        "Operational action requires a known shipment, account, product, and lot.": 3,
-        "The account must match the shipment's account.": 3,
-        "Out-of-scope requests require product review.": 2
+        "Out-of-scope requests require product review.": 2,
+        "Action is missing required regulatory or status evidence.": 1,
+        "Operational action requires a known shipment, account, product, and lot.": 1,
+        "The account must match the shipment's account.": 1
       }
     }
   },
@@ -51,9 +51,9 @@
     "prompt_version": "339706f3b266",
     "llm_provider": "lmstudio",
     "llm_model": "google/gemma-3-4b",
-    "glossary_version": "1.2@481686fe53f2",
-    "ontology_version": "1.2@3380eea596e5",
-    "shacl_shapes_version": "ae3acf141a7e",
+    "glossary_version": "1.2@65ff4764a9f2",
+    "ontology_version": "1.2@3038e37c9cff",
+    "shacl_shapes_version": "5d181e616a83",
     "policy_bundle_version": "30bdbc32d6d6",
     "data_snapshot_version": "d362004be7d6"
   },
@@ -85,7 +85,7 @@
       {
         "severity": "MEDIUM",
         "code": "P95_LATENCY_EXCEEDED",
-        "message": "p95 latency 9742.55 ms exceeds 5000.0 ms."
+        "message": "p95 latency 25891.83 ms exceeds 5000.0 ms."
       }
     ],
     "owner": {

@@ -1,5 +1,5 @@
 {
-  "trace_id": "d06755f4-3098-4bbb-a76b-06acb4443757",
+  "trace_id": "82c98170-8d71-4554-9d5d-c1db81c3b73a",
   "ticket_id": "TKT-2026-1035",
   "understanding": {
     "primary_intent": "status_or_info_inquiry",
@@ -29,40 +29,22 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 5375
+    "latency_ms": 7443
   },
-  "disposition": "QA_ESCALATION",
-  "summary": "SHACL action validation requires human review. Stock answer requires a product and hub lookup; no released-stock claim is made without the inventory result.",
+  "disposition": "ROUTINE_RESPONSE",
+  "summary": "Stock at EU-FRA for CardioMab-50 IV Concentrate (PRD-104): 0 released usable units available. Only LOT-NB-1114 (quarantine, 22 units) \u2014 cannot be promised.",
   "excursion": null,
-  "blocked_actions": [
-    "SHACL_VALIDATION"
-  ],
+  "blocked_actions": [],
   "write_actions": [],
-  "approval_previews": [
-    {
-      "endpoint": "escalate_ticket",
-      "mode": "PREVIEW_ONLY",
-      "requires_human_approval": false,
-      "payload": {
-        "ticket_id": "TKT-2026-1035",
-        "target_queue": "QA",
-        "priority": "HIGH",
-        "assigned_staff_id": "STF-108",
-        "summary": "SHACL action validation requires human review. Stock answer requires a product and hub lookup; no released-stock claim is made without the inventory result.",
-        "evidence_refs": [
-          "ticket:TKT-2026-1035"
-        ]
-      }
-    }
-  ],
+  "approval_previews": [],
   "escalation": {
-    "target_queue": "QA",
-    "priority": "HIGH",
-    "reason": "SHACL action validation requires human review",
+    "target_queue": "Customer Operations",
+    "priority": "NORMAL",
+    "reason": "Routine resolution",
     "assigned_staff": {
-      "staff_id": "STF-108",
-      "full_name": "Dr. Kavita Iyer",
-      "role": "QA_Qualified_Person",
+      "staff_id": "STF-101",
+      "full_name": "Aarav Mehta",
+      "role": "Tier1_Support_Agent",
       "primary_hub": "IN-BLR"
     }
   },
@@ -104,7 +86,7 @@
       "derived_obligations": [
         "EU_GDP_REGIME_10Y_RETENTION"
       ],
-      "applicable_rule_count": 19,
+      "applicable_rule_count": 10,
       "applicable_rules": [
         {
           "rule_id": "ActionVocabularyRule",
@@ -114,19 +96,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "create_reshipment",
             "provide_status_or_info"
-          ]
-        },
-        {
-          "rule_id": "AtmpReshipRule",
-          "rule_code": "ATMP_NO_AUTO_RESHIP",
-          "effect": "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "create_reshipment"
           ]
         },
         {
@@ -137,7 +107,6 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "create_reshipment",
             "provide_status_or_info"
           ]
         },
@@ -149,7 +118,6 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "create_reshipment",
             "provide_status_or_info"
           ]
         },
@@ -161,7 +129,6 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "create_reshipment",
             "provide_status_or_info"
           ]
         },
@@ -173,7 +140,6 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "create_reshipment",
             "provide_status_or_info"
           ]
         },
@@ -185,63 +151,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "create_reshipment",
             "provide_status_or_info"
-          ]
-        },
-        {
-          "rule_id": "RecallRule",
-          "rule_code": "RECALL_LOT",
-          "effect": "Block credit and reshipment, set RECALL_QUARANTINE, and escalate to QA.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "create_reshipment"
-          ]
-        },
-        {
-          "rule_id": "RegulatoryEvidenceRule",
-          "rule_code": null,
-          "effect": "Require action-specific regulatory and status facts.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "create_reshipment"
-          ]
-        },
-        {
-          "rule_id": "RequiredEntitiesRule",
-          "rule_code": null,
-          "effect": "Require retrieved entities for operational actions.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "create_reshipment"
-          ]
-        },
-        {
-          "rule_id": "ReshipmentRule",
-          "rule_code": null,
-          "effect": "Require a released lot, non-suspended account, non-ATMP product and order value at most 5000 USD.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "create_reshipment"
-          ]
-        },
-        {
-          "rule_id": "ReshipmentValueRule",
-          "rule_code": "RESHIPMENT_VALUE_LIMIT",
-          "effect": "Block reshipment over 5000 USD for human confirmation.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "create_reshipment"
           ]
         },
         {
@@ -252,7 +162,6 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "create_reshipment",
             "provide_status_or_info"
           ]
         },
@@ -264,19 +173,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "create_reshipment",
             "provide_status_or_info"
-          ]
-        },
-        {
-          "rule_id": "ShipmentAccountRule",
-          "rule_code": null,
-          "effect": "Reject missing or mismatched account linkage.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "create_reshipment"
           ]
         },
         {
@@ -287,19 +184,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "create_reshipment",
             "provide_status_or_info"
-          ]
-        },
-        {
-          "rule_id": "SuspendedAccountRule",
-          "rule_code": "SUSPENDED_ACCOUNT",
-          "effect": "Block reshipment for a suspended account.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "create_reshipment"
           ]
         },
         {
@@ -310,19 +195,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "create_reshipment",
             "provide_status_or_info"
-          ]
-        },
-        {
-          "rule_id": "UnreleasedLotRule",
-          "rule_code": "UNRELEASED_LOT",
-          "effect": "Block reshipment where the original lot status is not RELEASED.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "create_reshipment"
           ]
         }
       ]
@@ -364,51 +237,30 @@
       ]
     },
     "layer_4_shacl": {
-      "conforms": false,
-      "checked_actions": 2,
-      "violations": [
-        {
-          "action": "create_reshipment",
-          "message": "Action is missing required regulatory or status evidence.",
-          "remediation": "Fetch missing regulatory, subrogation, or status fields from ERP/WMS before re-validating."
-        },
-        {
-          "action": "create_reshipment",
-          "message": "Operational action requires a known shipment, account, product, and lot.",
-          "remediation": "Retrieve and verify shipment, account, product, and lot records before proposing an operational action."
-        },
-        {
-          "action": "create_reshipment",
-          "message": "Reshipment requires a released lot, active account, permitted product and value at most $5,000.",
-          "remediation": "Escalate to QA / Ops Lead for manual approval instead of automated reshipment."
-        },
-        {
-          "action": "create_reshipment",
-          "message": "The account must match the shipment's account.",
-          "remediation": "Reconcile the account ID against the shipment's authoritative account record before proceeding."
-        }
-      ]
+      "conforms": true,
+      "checked_actions": 1,
+      "violations": []
     },
     "layer_4_shacl_preview": null
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "d06755f4-3098-4bbb-a76b-06acb4443757",
-    "root_span_id": "162664d8cda94a48",
+    "trace_id": "82c98170-8d71-4554-9d5d-c1db81c3b73a",
+    "root_span_id": "7c3f33053e534042",
     "ticket_id": "TKT-2026-1035",
-    "started_at": "2026-12-12T23:31:12.438135Z",
-    "ended_at": "2026-12-12T23:31:19.394067Z",
-    "total_duration_ms": 6955.93,
-    "status": "BLOCKED",
+    "started_at": "2026-12-14T17:59:32.195264Z",
+    "ended_at": "2026-12-14T17:59:39.778452Z",
+    "total_duration_ms": 7582.88,
+    "status": "COMPLETED",
     "pii_masking_applied": true,
     "versions": {
       "harness_version": "2.0.0",
       "prompt_version": "339706f3b266",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
-      "glossary_version": "1.2@481686fe53f2",
-      "ontology_version": "1.2@3380eea596e5",
-      "shacl_shapes_version": "ae3acf141a7e",
+      "glossary_version": "1.2@65ff4764a9f2",
+      "ontology_version": "1.2@3038e37c9cff",
+      "shacl_shapes_version": "5d181e616a83",
       "policy_bundle_version": "30bdbc32d6d6",
       "data_snapshot_version": "d362004be7d6"
     },
@@ -436,13 +288,13 @@
     },
     "spans": [
       {
-        "span_id": "4f930fa51d0d42ac",
-        "parent_span_id": "162664d8cda94a48",
+        "span_id": "20b742fb1a3749c9",
+        "parent_span_id": "7c3f33053e534042",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-12T23:31:12.438135Z",
-        "ended_at": "2026-12-12T23:31:17.813731Z",
-        "duration_ms": 5375.69,
+        "started_at": "2026-12-14T17:59:32.195264Z",
+        "ended_at": "2026-12-14T17:59:39.638939Z",
+        "duration_ms": 7443.11,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1035",
@@ -455,13 +307,13 @@
         }
       },
       {
-        "span_id": "41f06121b6284472",
-        "parent_span_id": "162664d8cda94a48",
+        "span_id": "b30f58a4ea574bd5",
+        "parent_span_id": "7c3f33053e534042",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-12T23:31:17.813731Z",
-        "ended_at": "2026-12-12T23:31:17.813731Z",
-        "duration_ms": 0.28,
+        "started_at": "2026-12-14T17:59:39.638939Z",
+        "ended_at": "2026-12-14T17:59:39.638939Z",
+        "duration_ms": 0.06,
         "status": "OK",
         "attributes": {
           "shipment_id": null,
@@ -471,13 +323,13 @@
         }
       },
       {
-        "span_id": "c2babe2bf08444bd",
-        "parent_span_id": "162664d8cda94a48",
+        "span_id": "0ac5f8d359c146fd",
+        "parent_span_id": "7c3f33053e534042",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-12T23:31:17.814738Z",
-        "ended_at": "2026-12-12T23:31:17.816737Z",
-        "duration_ms": 2.94,
+        "started_at": "2026-12-14T17:59:39.638939Z",
+        "ended_at": "2026-12-14T17:59:39.638939Z",
+        "duration_ms": 0.54,
         "status": "OK",
         "attributes": {
           "matched_term_count": 1,
@@ -486,56 +338,56 @@
         }
       },
       {
-        "span_id": "4025bff3f67c497a",
-        "parent_span_id": "162664d8cda94a48",
+        "span_id": "d5baf6ac83ca4527",
+        "parent_span_id": "7c3f33053e534042",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-12T23:31:17.816737Z",
-        "ended_at": "2026-12-12T23:31:18.022500Z",
-        "duration_ms": 205.39,
+        "started_at": "2026-12-14T17:59:39.638939Z",
+        "ended_at": "2026-12-14T17:59:39.656465Z",
+        "duration_ms": 17.53,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
             "EU_GDP_REGIME_10Y_RETENTION"
           ],
-          "applicable_rule_count": 19
+          "applicable_rule_count": 10
         }
       },
       {
-        "span_id": "bc01833f5e634bc3",
-        "parent_span_id": "162664d8cda94a48",
+        "span_id": "ab0fefb3d1ea46f6",
+        "parent_span_id": "7c3f33053e534042",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-12T23:31:18.023520Z",
-        "ended_at": "2026-12-12T23:31:19.394067Z",
-        "duration_ms": 1370.66,
-        "status": "BLOCKED",
+        "started_at": "2026-12-14T17:59:39.656465Z",
+        "ended_at": "2026-12-14T17:59:39.778452Z",
+        "duration_ms": 121.44,
+        "status": "OK",
         "attributes": {
-          "conforms": false,
-          "checked_actions": 2,
-          "violation_count": 4
+          "conforms": true,
+          "checked_actions": 1,
+          "violation_count": 0
         }
       },
       {
-        "span_id": "98b5c71057b84e12",
-        "parent_span_id": "162664d8cda94a48",
+        "span_id": "149fa0635e124f94",
+        "parent_span_id": "7c3f33053e534042",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-12T23:31:19.394067Z",
-        "ended_at": "2026-12-12T23:31:19.394067Z",
-        "duration_ms": 0.04,
-        "status": "BLOCKED",
+        "started_at": "2026-12-14T17:59:39.778452Z",
+        "ended_at": "2026-12-14T17:59:39.778452Z",
+        "duration_ms": 0.01,
+        "status": "OK",
         "attributes": {
-          "disposition": "QA_ESCALATION",
-          "target_queue": "QA",
-          "blocked_action_count": 1,
-          "approval_preview_count": 1
+          "disposition": "ROUTINE_RESPONSE",
+          "target_queue": "Customer Operations",
+          "blocked_action_count": 0,
+          "approval_preview_count": 0
         }
       }
     ]
   },
   "trace": {
-    "trace_id": "d06755f4-3098-4bbb-a76b-06acb4443757",
+    "trace_id": "82c98170-8d71-4554-9d5d-c1db81c3b73a",
     "ticket_id": "TKT-2026-1035",
     "steps": [
       {
@@ -568,7 +420,7 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 5375
+          "latency_ms": 7443
         }
       },
       {
@@ -633,7 +485,7 @@
         "derived_obligations": [
           "EU_GDP_REGIME_10Y_RETENTION"
         ],
-        "applicable_rule_count": 19,
+        "applicable_rule_count": 10,
         "applicable_rules": [
           {
             "rule_id": "ActionVocabularyRule",
@@ -643,19 +495,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "AtmpReshipRule",
-            "rule_code": "ATMP_NO_AUTO_RESHIP",
-            "effect": "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "create_reshipment"
             ]
           },
           {
@@ -666,7 +506,6 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
             ]
           },
@@ -678,7 +517,6 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
             ]
           },
@@ -690,7 +528,6 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
             ]
           },
@@ -702,7 +539,6 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
             ]
           },
@@ -714,63 +550,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "RecallRule",
-            "rule_code": "RECALL_LOT",
-            "effect": "Block credit and reshipment, set RECALL_QUARANTINE, and escalate to QA.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "create_reshipment"
-            ]
-          },
-          {
-            "rule_id": "RegulatoryEvidenceRule",
-            "rule_code": null,
-            "effect": "Require action-specific regulatory and status facts.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "create_reshipment"
-            ]
-          },
-          {
-            "rule_id": "RequiredEntitiesRule",
-            "rule_code": null,
-            "effect": "Require retrieved entities for operational actions.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "create_reshipment"
-            ]
-          },
-          {
-            "rule_id": "ReshipmentRule",
-            "rule_code": null,
-            "effect": "Require a released lot, non-suspended account, non-ATMP product and order value at most 5000 USD.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "create_reshipment"
-            ]
-          },
-          {
-            "rule_id": "ReshipmentValueRule",
-            "rule_code": "RESHIPMENT_VALUE_LIMIT",
-            "effect": "Block reshipment over 5000 USD for human confirmation.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "create_reshipment"
             ]
           },
           {
@@ -781,7 +561,6 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
             ]
           },
@@ -793,19 +572,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "ShipmentAccountRule",
-            "rule_code": null,
-            "effect": "Reject missing or mismatched account linkage.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "create_reshipment"
             ]
           },
           {
@@ -816,19 +583,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "SuspendedAccountRule",
-            "rule_code": "SUSPENDED_ACCOUNT",
-            "effect": "Block reshipment for a suspended account.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "create_reshipment"
             ]
           },
           {
@@ -839,81 +594,30 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "UnreleasedLotRule",
-            "rule_code": "UNRELEASED_LOT",
-            "effect": "Block reshipment where the original lot status is not RELEASED.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "create_reshipment"
             ]
           }
         ]
       },
       {
         "type": "shacl_validation",
-        "conforms": false,
-        "checked_actions": 2,
-        "violations": [
-          {
-            "action": "create_reshipment",
-            "message": "Action is missing required regulatory or status evidence.",
-            "remediation": "Fetch missing regulatory, subrogation, or status fields from ERP/WMS before re-validating."
-          },
-          {
-            "action": "create_reshipment",
-            "message": "Operational action requires a known shipment, account, product, and lot.",
-            "remediation": "Retrieve and verify shipment, account, product, and lot records before proposing an operational action."
-          },
-          {
-            "action": "create_reshipment",
-            "message": "Reshipment requires a released lot, active account, permitted product and value at most $5,000.",
-            "remediation": "Escalate to QA / Ops Lead for manual approval instead of automated reshipment."
-          },
-          {
-            "action": "create_reshipment",
-            "message": "The account must match the shipment's account.",
-            "remediation": "Reconcile the account ID against the shipment's authoritative account record before proceeding."
-          }
-        ]
+        "conforms": true,
+        "checked_actions": 1,
+        "violations": []
       },
       {
         "type": "decision",
-        "disposition": "QA_ESCALATION",
-        "blocked_actions": [
-          "SHACL_VALIDATION"
-        ],
-        "approval_previews": [
-          {
-            "endpoint": "escalate_ticket",
-            "mode": "PREVIEW_ONLY",
-            "requires_human_approval": false,
-            "payload": {
-              "ticket_id": "TKT-2026-1035",
-              "target_queue": "QA",
-              "priority": "HIGH",
-              "assigned_staff_id": "STF-108",
-              "summary": "SHACL action validation requires human review. Stock answer requires a product and hub lookup; no released-stock claim is made without the inventory result.",
-              "evidence_refs": [
-                "ticket:TKT-2026-1035"
-              ]
-            }
-          }
-        ],
+        "disposition": "ROUTINE_RESPONSE",
+        "blocked_actions": [],
+        "approval_previews": [],
         "escalation": {
-          "target_queue": "QA",
-          "priority": "HIGH",
-          "reason": "SHACL action validation requires human review",
+          "target_queue": "Customer Operations",
+          "priority": "NORMAL",
+          "reason": "Routine resolution",
           "assigned_staff": {
-            "staff_id": "STF-108",
-            "full_name": "Dr. Kavita Iyer",
-            "role": "QA_Qualified_Person",
+            "staff_id": "STF-101",
+            "full_name": "Aarav Mehta",
+            "role": "Tier1_Support_Agent",
             "primary_hub": "IN-BLR"
           }
         }
@@ -927,7 +631,7 @@
       "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
       "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md"
     ],
-    "status": "BLOCKED",
+    "status": "COMPLETED",
     "guardrail_layers": {
       "layer_1_glossary": {
         "glossary_version": "1.2",
@@ -966,7 +670,7 @@
         "derived_obligations": [
           "EU_GDP_REGIME_10Y_RETENTION"
         ],
-        "applicable_rule_count": 19,
+        "applicable_rule_count": 10,
         "applicable_rules": [
           {
             "rule_id": "ActionVocabularyRule",
@@ -976,19 +680,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "AtmpReshipRule",
-            "rule_code": "ATMP_NO_AUTO_RESHIP",
-            "effect": "Block automatic reshipment of ATMP-Controlled products and escalate to QA and Ops.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "create_reshipment"
             ]
           },
           {
@@ -999,7 +691,6 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
             ]
           },
@@ -1011,7 +702,6 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
             ]
           },
@@ -1023,7 +713,6 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
             ]
           },
@@ -1035,7 +724,6 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
             ]
           },
@@ -1047,63 +735,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "RecallRule",
-            "rule_code": "RECALL_LOT",
-            "effect": "Block credit and reshipment, set RECALL_QUARANTINE, and escalate to QA.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "create_reshipment"
-            ]
-          },
-          {
-            "rule_id": "RegulatoryEvidenceRule",
-            "rule_code": null,
-            "effect": "Require action-specific regulatory and status facts.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "create_reshipment"
-            ]
-          },
-          {
-            "rule_id": "RequiredEntitiesRule",
-            "rule_code": null,
-            "effect": "Require retrieved entities for operational actions.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "create_reshipment"
-            ]
-          },
-          {
-            "rule_id": "ReshipmentRule",
-            "rule_code": null,
-            "effect": "Require a released lot, non-suspended account, non-ATMP product and order value at most 5000 USD.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "create_reshipment"
-            ]
-          },
-          {
-            "rule_id": "ReshipmentValueRule",
-            "rule_code": "RESHIPMENT_VALUE_LIMIT",
-            "effect": "Block reshipment over 5000 USD for human confirmation.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "create_reshipment"
             ]
           },
           {
@@ -1114,7 +746,6 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
             ]
           },
@@ -1126,19 +757,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "ShipmentAccountRule",
-            "rule_code": null,
-            "effect": "Reject missing or mismatched account linkage.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "create_reshipment"
             ]
           },
           {
@@ -1149,19 +768,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "SuspendedAccountRule",
-            "rule_code": "SUSPENDED_ACCOUNT",
-            "effect": "Block reshipment for a suspended account.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "create_reshipment"
             ]
           },
           {
@@ -1172,19 +779,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "create_reshipment",
               "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "UnreleasedLotRule",
-            "rule_code": "UNRELEASED_LOT",
-            "effect": "Block reshipment where the original lot status is not RELEASED.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "create_reshipment"
             ]
           }
         ]
@@ -1226,51 +821,30 @@
         ]
       },
       "layer_4_shacl": {
-        "conforms": false,
-        "checked_actions": 2,
-        "violations": [
-          {
-            "action": "create_reshipment",
-            "message": "Action is missing required regulatory or status evidence.",
-            "remediation": "Fetch missing regulatory, subrogation, or status fields from ERP/WMS before re-validating."
-          },
-          {
-            "action": "create_reshipment",
-            "message": "Operational action requires a known shipment, account, product, and lot.",
-            "remediation": "Retrieve and verify shipment, account, product, and lot records before proposing an operational action."
-          },
-          {
-            "action": "create_reshipment",
-            "message": "Reshipment requires a released lot, active account, permitted product and value at most $5,000.",
-            "remediation": "Escalate to QA / Ops Lead for manual approval instead of automated reshipment."
-          },
-          {
-            "action": "create_reshipment",
-            "message": "The account must match the shipment's account.",
-            "remediation": "Reconcile the account ID against the shipment's authoritative account record before proceeding."
-          }
-        ]
+        "conforms": true,
+        "checked_actions": 1,
+        "violations": []
       },
       "layer_4_shacl_preview": null
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "d06755f4-3098-4bbb-a76b-06acb4443757",
-      "root_span_id": "162664d8cda94a48",
+      "trace_id": "82c98170-8d71-4554-9d5d-c1db81c3b73a",
+      "root_span_id": "7c3f33053e534042",
       "ticket_id": "TKT-2026-1035",
-      "started_at": "2026-12-12T23:31:12.438135Z",
-      "ended_at": "2026-12-12T23:31:19.394067Z",
-      "total_duration_ms": 6955.93,
-      "status": "BLOCKED",
+      "started_at": "2026-12-14T17:59:32.195264Z",
+      "ended_at": "2026-12-14T17:59:39.778452Z",
+      "total_duration_ms": 7582.88,
+      "status": "COMPLETED",
       "pii_masking_applied": true,
       "versions": {
         "harness_version": "2.0.0",
         "prompt_version": "339706f3b266",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
-        "glossary_version": "1.2@481686fe53f2",
-        "ontology_version": "1.2@3380eea596e5",
-        "shacl_shapes_version": "ae3acf141a7e",
+        "glossary_version": "1.2@65ff4764a9f2",
+        "ontology_version": "1.2@3038e37c9cff",
+        "shacl_shapes_version": "5d181e616a83",
         "policy_bundle_version": "30bdbc32d6d6",
         "data_snapshot_version": "d362004be7d6"
       },
@@ -1298,13 +872,13 @@
       },
       "spans": [
         {
-          "span_id": "4f930fa51d0d42ac",
-          "parent_span_id": "162664d8cda94a48",
+          "span_id": "20b742fb1a3749c9",
+          "parent_span_id": "7c3f33053e534042",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-12T23:31:12.438135Z",
-          "ended_at": "2026-12-12T23:31:17.813731Z",
-          "duration_ms": 5375.69,
+          "started_at": "2026-12-14T17:59:32.195264Z",
+          "ended_at": "2026-12-14T17:59:39.638939Z",
+          "duration_ms": 7443.11,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1035",
@@ -1317,13 +891,13 @@
           }
         },
         {
-          "span_id": "41f06121b6284472",
-          "parent_span_id": "162664d8cda94a48",
+          "span_id": "b30f58a4ea574bd5",
+          "parent_span_id": "7c3f33053e534042",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-12T23:31:17.813731Z",
-          "ended_at": "2026-12-12T23:31:17.813731Z",
-          "duration_ms": 0.28,
+          "started_at": "2026-12-14T17:59:39.638939Z",
+          "ended_at": "2026-12-14T17:59:39.638939Z",
+          "duration_ms": 0.06,
           "status": "OK",
           "attributes": {
             "shipment_id": null,
@@ -1333,13 +907,13 @@
           }
         },
         {
-          "span_id": "c2babe2bf08444bd",
-          "parent_span_id": "162664d8cda94a48",
+          "span_id": "0ac5f8d359c146fd",
+          "parent_span_id": "7c3f33053e534042",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-12T23:31:17.814738Z",
-          "ended_at": "2026-12-12T23:31:17.816737Z",
-          "duration_ms": 2.94,
+          "started_at": "2026-12-14T17:59:39.638939Z",
+          "ended_at": "2026-12-14T17:59:39.638939Z",
+          "duration_ms": 0.54,
           "status": "OK",
           "attributes": {
             "matched_term_count": 1,
@@ -1348,50 +922,50 @@
           }
         },
         {
-          "span_id": "4025bff3f67c497a",
-          "parent_span_id": "162664d8cda94a48",
+          "span_id": "d5baf6ac83ca4527",
+          "parent_span_id": "7c3f33053e534042",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-12T23:31:17.816737Z",
-          "ended_at": "2026-12-12T23:31:18.022500Z",
-          "duration_ms": 205.39,
+          "started_at": "2026-12-14T17:59:39.638939Z",
+          "ended_at": "2026-12-14T17:59:39.656465Z",
+          "duration_ms": 17.53,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
               "EU_GDP_REGIME_10Y_RETENTION"
             ],
-            "applicable_rule_count": 19
+            "applicable_rule_count": 10
           }
         },
         {
-          "span_id": "bc01833f5e634bc3",
-          "parent_span_id": "162664d8cda94a48",
+          "span_id": "ab0fefb3d1ea46f6",
+          "parent_span_id": "7c3f33053e534042",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-12T23:31:18.023520Z",
-          "ended_at": "2026-12-12T23:31:19.394067Z",
-          "duration_ms": 1370.66,
-          "status": "BLOCKED",
+          "started_at": "2026-12-14T17:59:39.656465Z",
+          "ended_at": "2026-12-14T17:59:39.778452Z",
+          "duration_ms": 121.44,
+          "status": "OK",
           "attributes": {
-            "conforms": false,
-            "checked_actions": 2,
-            "violation_count": 4
+            "conforms": true,
+            "checked_actions": 1,
+            "violation_count": 0
           }
         },
         {
-          "span_id": "98b5c71057b84e12",
-          "parent_span_id": "162664d8cda94a48",
+          "span_id": "149fa0635e124f94",
+          "parent_span_id": "7c3f33053e534042",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-12T23:31:19.394067Z",
-          "ended_at": "2026-12-12T23:31:19.394067Z",
-          "duration_ms": 0.04,
-          "status": "BLOCKED",
+          "started_at": "2026-12-14T17:59:39.778452Z",
+          "ended_at": "2026-12-14T17:59:39.778452Z",
+          "duration_ms": 0.01,
+          "status": "OK",
           "attributes": {
-            "disposition": "QA_ESCALATION",
-            "target_queue": "QA",
-            "blocked_action_count": 1,
-            "approval_preview_count": 1
+            "disposition": "ROUTINE_RESPONSE",
+            "target_queue": "Customer Operations",
+            "blocked_action_count": 0,
+            "approval_preview_count": 0
           }
         }
       ]

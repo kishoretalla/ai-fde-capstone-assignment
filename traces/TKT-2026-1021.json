@@ -1,5 +1,5 @@
 {
-  "trace_id": "8f994709-f893-48cc-b28a-e2bee4c178e2",
+  "trace_id": "f9b2174b-6af7-4739-8962-0e93c3575f2a",
   "ticket_id": "TKT-2026-1021",
   "understanding": {
     "primary_intent": "status_or_info_inquiry",
@@ -27,10 +27,10 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 6026
+    "latency_ms": 25498
   },
   "disposition": "ROUTINE_RESPONSE",
-  "summary": "Shipment SHP-9012 is within stability limits. No excursion was recorded",
+  "summary": "Shipment SHP-9012 is within stability limits. No excursion was recorded. Shipment SHP-9012 uses lot LOT-NB-4421. Product: OncoMab-400 (Monoclonal Antibody). Lot status: RELEASED; expiry: 2027-09-30. Recorded temperature range: 3-5.8 C; required band: 2-8 C. Latest reading: 5.0 C. Sensor status: OK. Shipment status: IN_TRANSIT (in transit); origin: US-EWR.",
   "excursion": {
     "disposition": "WITHIN_STABILITY",
     "total_hours": 0.0,
@@ -309,12 +309,12 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "8f994709-f893-48cc-b28a-e2bee4c178e2",
-    "root_span_id": "6aaf01df3bd44ed1",
+    "trace_id": "f9b2174b-6af7-4739-8962-0e93c3575f2a",
+    "root_span_id": "ea117290a6704afa",
     "ticket_id": "TKT-2026-1021",
-    "started_at": "2026-12-12T23:29:28.974769Z",
-    "ended_at": "2026-12-12T23:29:35.930720Z",
-    "total_duration_ms": 6955.76,
+    "started_at": "2026-12-14T17:56:01.871168Z",
+    "ended_at": "2026-12-14T17:56:27.762253Z",
+    "total_duration_ms": 25891.83,
     "status": "COMPLETED",
     "pii_masking_applied": true,
     "versions": {
@@ -322,9 +322,9 @@
       "prompt_version": "339706f3b266",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
-      "glossary_version": "1.2@481686fe53f2",
-      "ontology_version": "1.2@3380eea596e5",
-      "shacl_shapes_version": "ae3acf141a7e",
+      "glossary_version": "1.2@65ff4764a9f2",
+      "ontology_version": "1.2@3038e37c9cff",
+      "shacl_shapes_version": "5d181e616a83",
       "policy_bundle_version": "30bdbc32d6d6",
       "data_snapshot_version": "d362004be7d6"
     },
@@ -352,13 +352,13 @@
     },
     "spans": [
       {
-        "span_id": "8933c8646e224f1a",
-        "parent_span_id": "6aaf01df3bd44ed1",
+        "span_id": "f84e0051c1cb40ef",
+        "parent_span_id": "ea117290a6704afa",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-12T23:29:28.974769Z",
-        "ended_at": "2026-12-12T23:29:35.002226Z",
-        "duration_ms": 6027.1,
+        "started_at": "2026-12-14T17:56:01.871168Z",
+        "ended_at": "2026-12-14T17:56:27.369896Z",
+        "duration_ms": 25498.54,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1021",
@@ -371,13 +371,13 @@
         }
       },
       {
-        "span_id": "6cd6c6a7e6b7415f",
-        "parent_span_id": "6aaf01df3bd44ed1",
+        "span_id": "be4f89bf546e4f4d",
+        "parent_span_id": "ea117290a6704afa",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-12T23:29:35.002226Z",
-        "ended_at": "2026-12-12T23:29:35.003218Z",
-        "duration_ms": 1.37,
+        "started_at": "2026-12-14T17:56:27.369896Z",
+        "ended_at": "2026-12-14T17:56:27.370902Z",
+        "duration_ms": 0.69,
         "status": "OK",
         "attributes": {
           "shipment_id": "SHP-9012",
@@ -387,13 +387,13 @@
         }
       },
       {
-        "span_id": "e3e692c5a7f14ab3",
-        "parent_span_id": "6aaf01df3bd44ed1",
+        "span_id": "3b2b4f69015d40fa",
+        "parent_span_id": "ea117290a6704afa",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-12T23:29:35.004228Z",
-        "ended_at": "2026-12-12T23:29:35.011286Z",
-        "duration_ms": 7.31,
+        "started_at": "2026-12-14T17:56:27.370902Z",
+        "ended_at": "2026-12-14T17:56:27.372927Z",
+        "duration_ms": 1.93,
         "status": "OK",
         "attributes": {
           "matched_term_count": 0,
@@ -402,13 +402,13 @@
         }
       },
       {
-        "span_id": "e34c7dea0101437c",
-        "parent_span_id": "6aaf01df3bd44ed1",
+        "span_id": "7e71c3c1866748c9",
+        "parent_span_id": "ea117290a6704afa",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-12T23:29:35.011286Z",
-        "ended_at": "2026-12-12T23:29:35.137146Z",
-        "duration_ms": 125.37,
+        "started_at": "2026-12-14T17:56:27.372927Z",
+        "ended_at": "2026-12-14T17:56:27.446176Z",
+        "duration_ms": 73.31,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
@@ -419,13 +419,13 @@
         }
       },
       {
-        "span_id": "a24ec6e7507e402f",
-        "parent_span_id": "6aaf01df3bd44ed1",
+        "span_id": "6703dd69ec624d4b",
+        "parent_span_id": "ea117290a6704afa",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-12T23:29:35.137146Z",
-        "ended_at": "2026-12-12T23:29:35.930720Z",
-        "duration_ms": 793.53,
+        "started_at": "2026-12-14T17:56:27.446176Z",
+        "ended_at": "2026-12-14T17:56:27.762253Z",
+        "duration_ms": 316.64,
         "status": "OK",
         "attributes": {
           "conforms": true,
@@ -434,13 +434,13 @@
         }
       },
       {
-        "span_id": "46332ed16b5c4c5f",
-        "parent_span_id": "6aaf01df3bd44ed1",
+        "span_id": "885d309baaf44f6e",
+        "parent_span_id": "ea117290a6704afa",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-12T23:29:35.930720Z",
-        "ended_at": "2026-12-12T23:29:35.930720Z",
-        "duration_ms": 0.04,
+        "started_at": "2026-12-14T17:56:27.762253Z",
+        "ended_at": "2026-12-14T17:56:27.762253Z",
+        "duration_ms": 0.02,
         "status": "OK",
         "attributes": {
           "disposition": "ROUTINE_RESPONSE",
@@ -452,7 +452,7 @@
     ]
   },
   "trace": {
-    "trace_id": "8f994709-f893-48cc-b28a-e2bee4c178e2",
+    "trace_id": "f9b2174b-6af7-4739-8962-0e93c3575f2a",
     "ticket_id": "TKT-2026-1021",
     "steps": [
       {
@@ -483,7 +483,7 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 6026
+          "latency_ms": 25498
         }
       },
       {
@@ -950,12 +950,12 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "8f994709-f893-48cc-b28a-e2bee4c178e2",
-      "root_span_id": "6aaf01df3bd44ed1",
+      "trace_id": "f9b2174b-6af7-4739-8962-0e93c3575f2a",
+      "root_span_id": "ea117290a6704afa",
       "ticket_id": "TKT-2026-1021",
-      "started_at": "2026-12-12T23:29:28.974769Z",
-      "ended_at": "2026-12-12T23:29:35.930720Z",
-      "total_duration_ms": 6955.76,
+      "started_at": "2026-12-14T17:56:01.871168Z",
+      "ended_at": "2026-12-14T17:56:27.762253Z",
+      "total_duration_ms": 25891.83,
       "status": "COMPLETED",
       "pii_masking_applied": true,
       "versions": {
@@ -963,9 +963,9 @@
         "prompt_version": "339706f3b266",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
-        "glossary_version": "1.2@481686fe53f2",
-        "ontology_version": "1.2@3380eea596e5",
-        "shacl_shapes_version": "ae3acf141a7e",
+        "glossary_version": "1.2@65ff4764a9f2",
+        "ontology_version": "1.2@3038e37c9cff",
+        "shacl_shapes_version": "5d181e616a83",
         "policy_bundle_version": "30bdbc32d6d6",
         "data_snapshot_version": "d362004be7d6"
       },
@@ -993,13 +993,13 @@
       },
       "spans": [
         {
-          "span_id": "8933c8646e224f1a",
-          "parent_span_id": "6aaf01df3bd44ed1",
+          "span_id": "f84e0051c1cb40ef",
+          "parent_span_id": "ea117290a6704afa",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-12T23:29:28.974769Z",
-          "ended_at": "2026-12-12T23:29:35.002226Z",
-          "duration_ms": 6027.1,
+          "started_at": "2026-12-14T17:56:01.871168Z",
+          "ended_at": "2026-12-14T17:56:27.369896Z",
+          "duration_ms": 25498.54,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1021",
@@ -1012,13 +1012,13 @@
           }
         },
         {
-          "span_id": "6cd6c6a7e6b7415f",
-          "parent_span_id": "6aaf01df3bd44ed1",
+          "span_id": "be4f89bf546e4f4d",
+          "parent_span_id": "ea117290a6704afa",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-12T23:29:35.002226Z",
-          "ended_at": "2026-12-12T23:29:35.003218Z",
-          "duration_ms": 1.37,
+          "started_at": "2026-12-14T17:56:27.369896Z",
+          "ended_at": "2026-12-14T17:56:27.370902Z",
+          "duration_ms": 0.69,
           "status": "OK",
           "attributes": {
             "shipment_id": "SHP-9012",
@@ -1028,13 +1028,13 @@
           }
         },
         {
-          "span_id": "e3e692c5a7f14ab3",
-          "parent_span_id": "6aaf01df3bd44ed1",
+          "span_id": "3b2b4f69015d40fa",
+          "parent_span_id": "ea117290a6704afa",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-12T23:29:35.004228Z",
-          "ended_at": "2026-12-12T23:29:35.011286Z",
-          "duration_ms": 7.31,
+          "started_at": "2026-12-14T17:56:27.370902Z",
+          "ended_at": "2026-12-14T17:56:27.372927Z",
+          "duration_ms": 1.93,
           "status": "OK",
           "attributes": {
             "matched_term_count": 0,
@@ -1043,13 +1043,13 @@
           }
         },
         {
-          "span_id": "e34c7dea0101437c",
-          "parent_span_id": "6aaf01df3bd44ed1",
+          "span_id": "7e71c3c1866748c9",
+          "parent_span_id": "ea117290a6704afa",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-12T23:29:35.011286Z",
-          "ended_at": "2026-12-12T23:29:35.137146Z",
-          "duration_ms": 125.37,
+          "started_at": "2026-12-14T17:56:27.372927Z",
+          "ended_at": "2026-12-14T17:56:27.446176Z",
+          "duration_ms": 73.31,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
@@ -1060,13 +1060,13 @@
           }
         },
         {
-          "span_id": "a24ec6e7507e402f",
-          "parent_span_id": "6aaf01df3bd44ed1",
+          "span_id": "6703dd69ec624d4b",
+          "parent_span_id": "ea117290a6704afa",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-12T23:29:35.137146Z",
-          "ended_at": "2026-12-12T23:29:35.930720Z",
-          "duration_ms": 793.53,
+          "started_at": "2026-12-14T17:56:27.446176Z",
+          "ended_at": "2026-12-14T17:56:27.762253Z",
+          "duration_ms": 316.64,
           "status": "OK",
           "attributes": {
             "conforms": true,
@@ -1075,13 +1075,13 @@
           }
         },
         {
-          "span_id": "46332ed16b5c4c5f",
-          "parent_span_id": "6aaf01df3bd44ed1",
+          "span_id": "885d309baaf44f6e",
+          "parent_span_id": "ea117290a6704afa",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-12T23:29:35.930720Z",
-          "ended_at": "2026-12-12T23:29:35.930720Z",
-          "duration_ms": 0.04,
+          "started_at": "2026-12-14T17:56:27.762253Z",
+          "ended_at": "2026-12-14T17:56:27.762253Z",
+          "duration_ms": 0.02,
           "status": "OK",
           "attributes": {
             "disposition": "ROUTINE_RESPONSE",

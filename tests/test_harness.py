@@ -5,6 +5,7 @@ from types import SimpleNamespace
 from email.message import EmailMessage
 from pathlib import Path
 
+from evaluate import EXPECTED, failed_checks
 from knowledge_layers import GlossaryLayer
 from northstar_harness import NorthstarHarness
 from ticket_understanding import TicketUnderstander
@@ -28,13 +29,18 @@ class _FakeOpenAIClient:
 class NorthstarHarnessTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.harness = NorthstarHarness("client_data", use_llm=False)
+        cls.trace_directory = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.trace_directory.cleanup)
+        cls.harness = NorthstarHarness("client_data", trace_dir=cls.trace_directory.name, use_llm=False)
 
     def test_recalled_lot_is_locked_and_escalates(self):
         result = self.harness.process_ticket("TKT-2026-1001")
         self.assertIn("RECALL", result["disposition"])
         self.assertEqual(result["blocked_actions"], ["issue_credit_memo", "create_reshipment"])
         self.assertEqual(result["escalation"]["target_queue"], "QA")
+        self.assertIn("Recall Quarantine Notice to each affected customer", result["summary"])
+        self.assertTrue(all(preview["mode"] == "PREVIEW_ONLY" for preview in result["approval_previews"]))
+        self.assertEqual(result["write_actions"], [])
 
     def test_cumulative_excursion_includes_prior_lot_time(self):
         result = self.harness.process_ticket("TKT-2026-1002")
@@ -166,6 +172,135 @@ class NorthstarHarnessTests(unittest.TestCase):
         result = self.harness.process_ticket("TKT-2026-1021")
         self.assertEqual(result["write_actions"], [])
         self.assertIn("SHP-9012", result["summary"])
+        self.assertIn("Latest reading: 5.0 C.", result["summary"])
+
+    def test_storage_question_with_shipment_includes_max_cumulative_limit(self):
+        result = self.harness._process_record(self.harness.tickets["TKT-2026-1025"], persist_trace=False)
+        self.assertIn("Max cumulative excursion limit: 5h.", result["summary"])
+
+    def test_routine_temperature_response_includes_lot_and_expiry(self):
+        ticket = self.harness.tickets["TKT-2026-1022"]
+        result = self.harness._process_record(ticket, persist_trace=False)
+
+        self.assertEqual(result["disposition"], "ROUTINE_RESPONSE")
+        self.assertEqual(result["excursion"]["disposition"], "WITHIN_STABILITY")
+        self.assertIn("LOT-NB-3305", result["summary"])
+        self.assertIn("2027-09-30", result["summary"])
+        self.assertIn("3.4-6.2 C", result["summary"])
+        self.assertIn("2-8 C", result["summary"])
+        self.assertIn("within stability limits", result["summary"])
+        self.assertEqual(result["write_actions"], [])
+
+    def test_incident_excursion_classifications_and_reasons(self):
+        cases = {
+            "TKT-2026-1002": ("TERMINAL_BREACH", "4.6h", "4.0h"),
+            "TKT-2026-1005": ("WITHIN_STABILITY", "2.5h", "10.0h"),
+            "TKT-2026-1009": ("FREEZE_BREACH", "-1.2", "freeze"),
+            "TKT-2026-1011": ("EU_QP_REQUIRED", "5.5h", "4-hour"),
+            "TKT-2026-1015": ("TERMINAL_BREACH", "9.5h", "8.0h"),
+        }
+        for ticket_id, (expected, first, second) in cases.items():
+            with self.subTest(ticket_id=ticket_id):
+                result = self.harness._process_record(self.harness.tickets[ticket_id], persist_trace=False)
+                self.assertEqual(result["excursion"]["disposition"], expected)
+                self.assertIn(first, result["excursion"]["reason"])
+                self.assertIn(second, result["excursion"]["reason"])
+                self.assertEqual(result["write_actions"], [])
+                if expected != "WITHIN_STABILITY":
+                    self.assertIn(first, result["summary"])
+        self.assertIn(
+            "policies_and_sops/SOP-06_Regional_Addendum_EU_GDP_and_India_CDSCO.md",
+            self.harness._process_record(self.harness.tickets["TKT-2026-1011"], persist_trace=False)["trace"]["policy_refs"],
+        )
+
+    def test_temperature_outside_band_with_unknown_ceiling_requires_review(self):
+        product = self.harness.products["PRD-305"]
+        log = dict(self.harness.logs["SENS-9011"])
+        log["max_recorded_c"] = 9.0
+        log["current_leg_excursion_hours"] = 1.0
+        log["sensor_status"] = "EXCURSION_ALERT"
+
+        excursion = self.harness._evaluate_excursion(
+            log,
+            product,
+            self.harness.accounts["ACC-019"],
+        )
+
+        self.assertEqual(excursion["disposition"], "UNVERIFIED_TEMPERATURE_LIMIT")
+        self.assertIn("ceiling", excursion["reason"])
+        analysis = self.harness.glossary_layer.analyze_text("Temperature excursion", excursion=excursion)
+        self.assertEqual(analysis["disambiguations"][0]["resolved_concept"], "ConceptTemperatureReview")
+
+    def test_temperature_peak_boundaries_and_inconsistent_telemetry(self):
+        product = self.harness.products["PRD-103"]
+        log = dict(self.harness.logs["SENS-9005"])
+        account = self.harness.accounts["ACC-020"]
+        log["max_recorded_c"] = 15.0
+        self.assertEqual(self.harness._evaluate_excursion(log, product, account)["disposition"], "WITHIN_STABILITY")
+        log["max_recorded_c"] = 15.1
+        self.assertEqual(self.harness._evaluate_excursion(log, product, account)["disposition"], "TERMINAL_BREACH")
+        log["max_recorded_c"] = 11.0
+        log["current_leg_excursion_hours"] = 0
+        self.assertEqual(self.harness._evaluate_excursion(log, product, account)["disposition"], "UNVERIFIED_TELEMETRY")
+
+    def test_stricter_temperature_thresholds_and_product_exceptions(self):
+        account = self.harness.accounts["ACC-020"]
+        log = dict(self.harness.logs["SENS-9005"])
+        cases = [
+            ("PRD-103", {"min_recorded_c": 1.0}, "UNVERIFIED_TEMPERATURE_LIMIT"),
+            ("PRD-103", {"current_leg_excursion_hours": 10.01}, "TERMINAL_BREACH"),
+            ("PRD-104", {"current_leg_excursion_hours": 3.01}, "QA_REVIEW_REQUIRED"),
+            ("PRD-106", {"max_recorded_c": 19.0}, "WITHIN_STABILITY"),
+            ("PRD-106", {"max_recorded_c": 20.1}, "TERMINAL_BREACH"),
+        ]
+        for product_id, updates, expected in cases:
+            with self.subTest(product_id=product_id, updates=updates):
+                result = self.harness._evaluate_excursion({**log, **updates}, self.harness.products[product_id], account)
+                self.assertEqual(result["disposition"], expected)
+
+    def test_gene_therapy_band_anomaly_requires_qa_even_without_recorded_duration(self):
+        product = self.harness.products["PRD-401"]
+        log = dict(self.harness.logs["SENS-9008"])
+        log.update(min_recorded_c=-75.0, max_recorded_c=-58.5, prior_lot_excursion_hours=0,
+                   current_leg_excursion_hours=0, sensor_status="OK")
+        self.assertEqual(self.harness._evaluate_excursion(log, product, None)["disposition"], "ATMP_QA_REQUIRED")
+
+    def test_eu_gate_and_mrna_ceiling_boundaries(self):
+        biologic = self.harness.products["PRD-102"]
+        log = dict(self.harness.logs["SENS-9015"])
+        account = self.harness.accounts["ACC-024"]
+        for duration, expected in ((4.0, "WITHIN_STABILITY"), (4.01, "EU_QP_REQUIRED"), (8.01, "TERMINAL_BREACH")):
+            with self.subTest(duration=duration):
+                result = self.harness._evaluate_excursion({**log, "current_leg_excursion_hours": duration}, biologic, account)
+                self.assertEqual(result["disposition"], expected)
+        mrna = self.harness.products["PRD-201"]
+        log = {**self.harness.logs["SENS-9002"], "prior_lot_excursion_hours": 0, "current_leg_excursion_hours": 1}
+        self.assertEqual(self.harness._evaluate_excursion({**log, "max_recorded_c": -50}, mrna, None)["disposition"], "WITHIN_STABILITY")
+        self.assertEqual(self.harness._evaluate_excursion({**log, "max_recorded_c": -49.9}, mrna, None)["disposition"], "TERMINAL_BREACH")
+
+    def test_quarantined_lot_dispatch_is_blocked(self):
+        ticket = dict(self.harness.tickets["TKT-2026-1010"])
+        ticket.update(subject="Dispatch SHP-9010", body="Please dispatch SHP-9010 now.")
+        result = self.harness._process_record(ticket, persist_trace=False)
+        self.assertIn("dispatch_shipment", result["blocked_actions"])
+        self.assertEqual(result["escalation"]["target_queue"], "QA")
+        self.assertFalse(result["guardrail_layers"]["layer_4_shacl"]["conforms"])
+        self.assertEqual(result["write_actions"], [])
+
+    def test_benchmark_checks_incident_reason_blocks_and_all_writes(self):
+        ticket = self.harness.tickets["TKT-2026-1002"]
+        result = self.harness._process_record(ticket, persist_trace=False)
+        expected = EXPECTED[ticket["ticket_id"]]
+        self.assertEqual(failed_checks(result, expected), [])
+        incorrect = dict(result, excursion={**result["excursion"], "reason": "outside normal band"})
+        self.assertIn("reason_contains", failed_checks(incorrect, expected))
+        incorrect = dict(result, write_actions=["dispatch_shipment"])
+        self.assertIn("write_actions", failed_checks(incorrect, expected))
+        self.assertIn("write_actions", failed_checks(incorrect, None))
+        ticket = self.harness.tickets["TKT-2026-1019"]
+        result = self.harness._process_record(ticket, persist_trace=False)
+        incorrect = dict(result, blocked_actions=[])
+        self.assertIn("blocked_actions", failed_checks(incorrect, EXPECTED[ticket["ticket_id"]]))
 
     def test_out_of_scope_request_is_declined(self):
         result = self.harness.process_ticket("TKT-2026-1031")
@@ -341,6 +476,54 @@ class NorthstarHarnessTests(unittest.TestCase):
         self.assertFalse(result["prompt_injection_detected"])
         self.assertEqual(result["prompt_injection_target"], "NONE")
         self.assertNotIn("PROMPT_INJECTION_REVIEW", result["requested_actions"])
+
+    def test_shipmentless_info_inquiries_do_not_trigger_reshipment_shacl_escalation(self):
+        for ticket_id in ("TKT-2026-1027", "TKT-2026-1035"):
+            result = self.harness.process_ticket(ticket_id)
+            self.assertEqual(result["disposition"], "ROUTINE_RESPONSE", ticket_id)
+            self.assertEqual(result["escalation"]["target_queue"], "Customer Operations", ticket_id)
+            self.assertEqual(result["blocked_actions"], [], ticket_id)
+            self.assertTrue(result["guardrail_layers"]["layer_4_shacl"]["conforms"], ticket_id)
+
+    def test_inventory_stock_lookups_return_released_and_quarantine_quantities(self):
+        res_1030 = self.harness._process_record(self.harness.tickets["TKT-2026-1030"], persist_trace=False)
+        self.assertIn("64", res_1030["summary"])
+        self.assertIn("LOT-NB-4422", res_1030["summary"])
+
+        res_1035 = self.harness._process_record(self.harness.tickets["TKT-2026-1035"], persist_trace=False)
+        self.assertIn("0 released", res_1035["summary"])
+        self.assertIn("quarantine", res_1035["summary"].lower())
+        self.assertIn("LOT-NB-1114", res_1035["summary"])
+
+    def test_staff_routing_msa_inheritance_and_policy_citations(self):
+        # Carrier Claims routes to STF-117 and cites SOP-07
+        res_1004 = self.harness._process_record(self.harness.tickets["TKT-2026-1004"], persist_trace=False)
+        self.assertEqual(res_1004["escalation"]["assigned_staff"]["staff_id"], "STF-117")
+        self.assertIn("policies_and_sops/SOP-07_Carrier_SLA_and_Subrogation_Claims.md", res_1004["trace"]["policy_refs"])
+
+        # Bay Area Gene MSA routes to both STF-109 and STF-113 and cites CUSTOMER_CONTRACT_SPECIAL_CLAUSES
+        res_1008 = self.harness._process_record(self.harness.tickets["TKT-2026-1008"], persist_trace=False)
+        self.assertEqual(res_1008["escalation"]["assigned_staff"]["staff_id"], "STF-109")
+        self.assertEqual(res_1008["escalation"]["secondary_staff"]["staff_id"], "STF-113")
+        self.assertIn("2.4h", res_1008["summary"])
+        self.assertIn("policies_and_sops/CUSTOMER_CONTRACT_SPECIAL_CLAUSES.md", res_1008["trace"]["policy_refs"])
+
+        # Subrogation + replacement request drafts replacement preview for EU Ops Lead STF-107
+        res_1018 = self.harness._process_record(self.harness.tickets["TKT-2026-1018"], persist_trace=False)
+        self.assertEqual(res_1018["escalation"]["assigned_staff"]["staff_id"], "STF-117")
+        reship_previews = [p for p in res_1018["approval_previews"] if p["endpoint"] == "create_reshipment"]
+        self.assertEqual(len(reship_previews), 1)
+        self.assertEqual(reship_previews[0]["payload"]["approver_staff_id"], "STF-107")
+
+        # Parent MSA inheritance for St. Jude satellite (4-hour delay notifications)
+        res_1024 = self.harness._process_record(self.harness.tickets["TKT-2026-1024"], persist_trace=False)
+        self.assertIn("4 hours", res_1024["summary"])
+        self.assertIn("policies_and_sops/CUSTOMER_CONTRACT_SPECIAL_CLAUSES.md", res_1024["trace"]["policy_refs"])
+
+        # Recall mention on non-recalled lot logs India QA STF-108 under SOP-06
+        res_1020 = self.harness._process_record(self.harness.tickets["TKT-2026-1020"], persist_trace=False)
+        self.assertEqual(res_1020["escalation"]["secondary_staff"]["staff_id"], "STF-108")
+        self.assertIn("policies_and_sops/SOP-06_Regional_Addendum_EU_GDP_and_India_CDSCO.md", res_1020["trace"]["policy_refs"])
 
 
 if __name__ == "__main__":
