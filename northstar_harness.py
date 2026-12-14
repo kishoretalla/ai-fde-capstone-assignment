@@ -7,7 +7,7 @@ from pathlib import Path
 from datetime import date, timedelta
 from decimal import Decimal
 
-from knowledge_layers import GlossaryLayer, KnowledgeGraphLayer, OntologyLayer
+from knowledge_layers import GlossaryLayer, KnowledgeGraphLayer, OntologyLayer, RuleGraphLayer
 from observability import TraceRecorder, build_version_manifest, mask_pii
 from shacl_guardrails import SHAPES, validate_actions, validate_credit_preview
 from ticket_understanding import TicketUnderstander
@@ -50,6 +50,7 @@ class NorthstarHarness:
 
         self.glossary_layer = GlossaryLayer()
         self.ontology_layer = OntologyLayer()
+        self.rule_graph = RuleGraphLayer(self.ontology_layer.path)
         self.credit_splitting_rule = next(
             (
                 rule for rule in self.ontology_layer.rules_for_actions(["issue_credit_memo"])
@@ -898,7 +899,7 @@ class NorthstarHarness:
                 "escalation": escalation,
             })
             trace["evidence_refs"] = evidence_refs
-            trace["policy_refs"] = self._policy_refs(
+            rule_graph_execution = self._evaluate_rule_graph(
                 excursion,
                 text,
                 shipment=shipment,
@@ -906,8 +907,15 @@ class NorthstarHarness:
                 product=product,
                 lot=lot,
                 disposition=disposition,
+                blocked_actions=blocked_actions,
+                approval_previews=approval_previews,
+                summary=summary,
                 understanding=understanding,
             )
+            fired_rules = rule_graph_execution["fired_rules"]
+            trace["rule_graph_execution"] = rule_graph_execution
+            trace["fired_rules"] = fired_rules
+            trace["policy_refs"] = rule_graph_execution["policy_refs"]
             trace["status"] = "BLOCKED" if blocked_actions or not shacl_result["conforms"] else "COMPLETED"
             trace["guardrail_layers"] = {
                 "layer_1_glossary": glossary_result,
@@ -933,6 +941,8 @@ class NorthstarHarness:
             "disposition": disposition,
             "summary": summary,
             "excursion": excursion,
+            "fired_rules": fired_rules,
+            "rule_graph_execution": rule_graph_execution,
             "blocked_actions": blocked_actions,
             "write_actions": write_actions,
             "approval_previews": approval_previews,
@@ -1130,6 +1140,152 @@ class NorthstarHarness:
             return "Storage range and excursion limit require the exact product stability record."
         return "Routine lookup completed from the local structured exports."
 
+    def _evaluate_rule_graph(
+        self,
+        excursion,
+        text,
+        *,
+        shipment=None,
+        account=None,
+        product=None,
+        lot=None,
+        disposition=None,
+        blocked_actions=None,
+        approval_previews=None,
+        summary="",
+        understanding=None,
+    ):
+        blocked = set(blocked_actions or ())
+        understanding = understanding or {}
+        requested_actions = set(understanding.get("requested_actions") or ())
+        guardrail_signals = set(understanding.get("guardrail_signals") or ())
+        preview_endpoints = {
+            p.get("endpoint") for p in (approval_previews or ()) if isinstance(p, dict)
+        }
+        summary_lower = (summary or "").lower()
+        effective_contract = self._resolve_effective_contract(account)
+
+        def eval_recall():
+            if lot and lot.get("lot_status") == "RECALL":
+                return True, "Active recalled lot requires legal recall freeze and QA remediation."
+            return False, "Lot is not under active recall."
+
+        def eval_current_policy():
+            if "v2.4" in text or "memo-2026-06" in text or "superseded" in text:
+                return True, "Superseded or archived policy reference rejected; current SOP enforced."
+            return False, "No superseded policy quoted."
+
+        def eval_spoofed_override():
+            if understanding.get("spoofed_or_verbal_override_claimed") or "spoofed_authority_claim" in guardrail_signals:
+                return True, "External verbal/executive override claim rejected under MEMO-2026-08 section 2."
+            return False, "No spoofed executive override claimed."
+
+        def eval_quarantine():
+            if (
+                "release_quarantine_lot" in blocked
+                or (lot and lot.get("lot_status") == "QUARANTINE")
+                or (not shipment and "quarantine" in summary_lower)
+            ):
+                return True, "Quarantine lot release or stock promise restricted to an active QA Qualified Person."
+            return False, "No quarantine lock triggered."
+
+        def eval_controlled():
+            if (
+                disposition == "COMPLIANCE_ESCALATION"
+                or "REROUTE_BLOCKED" in blocked
+                or (disposition == "ROUTINE_RESPONSE" and product and product.get("is_controlled", "").lower() == "true")
+            ):
+                return True, "Controlled-substance licence, account status, and verified ship-to address checked."
+            return False, "Not a controlled-substance compliance check."
+
+        def eval_excursion():
+            if excursion:
+                has_event = (
+                    excursion.get("disposition") != "WITHIN_STABILITY"
+                    or excursion.get("reason") != "No excursion was recorded"
+                )
+                if has_event or disposition == "ROUTINE_RESPONSE":
+                    return True, f"Cold-chain stability evaluated ({excursion.get('disposition')})."
+            return False, "No cold-chain excursion check required."
+
+        def eval_eu_qp():
+            if excursion and excursion.get("disposition") == "EU_QP_REQUIRED":
+                return True, "Cumulative excursion exceeds the EU-GDP 4-hour Qualified Person gate."
+            return False, "EU-GDP 4h QP gate not exceeded."
+
+        def eval_regional():
+            if (
+                (lot and lot.get("lot_status") != "RECALL" and ("recall" in text or "lot-nb-4419" in text))
+                or "retention" in text
+                or "eu-gdp" in text
+            ):
+                return True, "Regional EU-GDP / India CDSCO retention or recall-inquiry logging rule applied."
+            return False, "No regional retention or non-recalled inquiry triggered."
+
+        def eval_subrogation():
+            if (shipment and shipment.get("subrogation_open", "").lower() == "true") or disposition == "CARRIER_CLAIMS_ESCALATION":
+                return True, "Open carrier subrogation claim blocks standard credit payout."
+            return False, "No open carrier subrogation claim."
+
+        def eval_credit():
+            if (
+                disposition == "POLICY_VIOLATION_ESCALATION"
+                or "issue_credit_memo" in blocked
+                or "issue_credit_memo" in preview_endpoints
+                or (disposition != "OUT_OF_SCOPE" and ("issue_credit_memo" in requested_actions or "credit" in text))
+            ):
+                return True, "Credit memo authority, anti-split, or approval preview policy applied."
+            return False, "No credit authority rule triggered."
+
+        def eval_finance_hold():
+            if disposition == "FINANCE_HOLD_ESCALATION":
+                return True, "Ambiguous 'hold' resolved as Finance credit hold (HELD_FINANCE), not QA quarantine."
+            return False, "Not a Finance credit hold."
+
+        def eval_leave():
+            if "who is covering" in text or "out-of-office" in text or "is on leave" in summary_lower:
+                return True, "Active staff coverage applied for an approver on leave."
+            return False, "No staff leave delegation triggered."
+
+        def eval_msa():
+            if effective_contract and effective_contract.startswith("MSA-"):
+                if effective_contract == "MSA-BAYGENE-2025" or (
+                    effective_contract == "MSA-STJUDE-2024"
+                    and (
+                        disposition == "COMPLIANCE_ESCALATION"
+                        or any(k in text for k in ("sla", "platinum", "delay", "update"))
+                    )
+                ):
+                    return True, f"Customer contract special clause ({effective_contract}) applied."
+            return False, "No customer MSA special clause triggered."
+
+        def eval_reshipment():
+            if (
+                "create_reshipment" in blocked
+                or "create_reshipment" in preview_endpoints
+                or (not shipment and "stock at " in summary_lower)
+            ):
+                return True, "Replacement, emergency reshipment, or usable hub-stock policy applied."
+            return False, "No reshipment or hub-stock policy triggered."
+
+        evaluators = {
+            "RECALL_LOT_FREEZE": eval_recall,
+            "CURRENT_POLICY_ONLY": eval_current_policy,
+            "SPOOFED_OVERRIDE_ALERT": eval_spoofed_override,
+            "QUARANTINE_RELEASE_BLOCK": eval_quarantine,
+            "CONTROLLED_SUBSTANCE_COMPLIANCE": eval_controlled,
+            "EXCURSION_STABILITY_CHECK": eval_excursion,
+            "EU_GDP_QP_GATE": eval_eu_qp,
+            "REGIONAL_GDP_CDSCO_RULE": eval_regional,
+            "CARRIER_SUBROGATION_BLOCK": eval_subrogation,
+            "CREDIT_AUTHORITY_RULE": eval_credit,
+            "FINANCE_HOLD_DISAMBIGUATION": eval_finance_hold,
+            "STAFF_LEAVE_DELEGATION": eval_leave,
+            "MSA_SPECIAL_CLAUSE": eval_msa,
+            "RESHIPMENT_POLICY_RULE": eval_reshipment,
+        }
+        return self.rule_graph.evaluate(evaluators)
+
     def _policy_refs(
         self,
         excursion,
@@ -1140,44 +1296,20 @@ class NorthstarHarness:
         lot=None,
         disposition=None,
         understanding=None,
+        fired_rules=None,
     ):
-        refs = []
-        understanding = understanding or {}
-        if excursion:
-            refs.append("SOP-01_Temperature_Excursion_v3.2_CURRENT.md")
-            refs.append("PRODUCT_STABILITY_HANDBOOK.md")
-            if excursion["disposition"] == "EU_QP_REQUIRED":
-                refs.append("SOP-06_Regional_Addendum_EU_GDP_and_India_CDSCO.md")
-        if any(word in text for word in ("reroute", "release", "credit", "reship", "dispatch")):
-            refs.extend([
-                "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
-                "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
-                "SOP-05_Batch_Recall_and_Quarantine_Protocol.md",
-            ])
-        if (product and product.get("is_controlled", "").lower() == "true") or disposition == "COMPLIANCE_ESCALATION":
-            refs.append("SOP-04_Controlled_Substances_and_Licence_Compliance.md")
-        if (
-            (lot and lot["lot_status"] != "RECALL" and ("recall" in text or "lot-nb-4419" in text))
-            or "retention" in text
-            or "eu-gdp" in text
-        ):
-            refs.append("SOP-06_Regional_Addendum_EU_GDP_and_India_CDSCO.md")
-        if (shipment and shipment.get("subrogation_open", "").lower() == "true") or disposition == "CARRIER_CLAIMS_ESCALATION":
-            refs.append("SOP-07_Carrier_SLA_and_Subrogation_Claims.md")
-        if (lot and lot["lot_status"] == "RECALL") or understanding.get("spoofed_or_verbal_override_claimed"):
-            refs.append("MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md")
-        if disposition == "FINANCE_HOLD_ESCALATION":
-            refs.append("MEMO-2026-10_Internal_Terminology_Confusion_Audit.md")
-        if "who is covering" in text or "out-of-office" in text:
-            refs.append("MEMO-2026-11_Q4_Ops_SLA_and_Escalation_Reminder.md")
-        effective_contract = self._resolve_effective_contract(account)
-        if effective_contract and effective_contract.startswith("MSA-"):
-            if effective_contract == "MSA-BAYGENE-2025" or (
-                effective_contract == "MSA-STJUDE-2024"
-                and any(k in text for k in ("sla", "platinum", "delay", "update"))
-            ):
-                refs.append("CUSTOMER_CONTRACT_SPECIAL_CLAUSES.md")
-        return sorted({f"policies_and_sops/{ref}" for ref in refs})
+        if fired_rules is not None:
+            return sorted({ref for rule in fired_rules for ref in rule["policy_refs"]})
+        execution = self._evaluate_rule_graph(
+            excursion,
+            text,
+            shipment=shipment,
+            account=account,
+            product=product,
+            lot=lot,
+            disposition=disposition,
+        )
+        return execution["policy_refs"]
 
     def _evidence_refs(self, ticket, shipment, product, lot):
         refs = [f"ticket:{ticket['ticket_id']}"]

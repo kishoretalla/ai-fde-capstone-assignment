@@ -1,17 +1,17 @@
 {
   "harness_observability": {
     "total_traces": 35,
-    "blocked_count": 19,
-    "completed_count": 16,
-    "block_rate": 0.5429,
+    "blocked_count": 20,
+    "completed_count": 15,
+    "block_rate": 0.5714,
     "unexpected_write_actions": 0,
     "span_errors": 0,
     "error_rate": 0.0,
     "latency_ms": {
-      "avg": 10752.93,
-      "p50": 7582.88,
-      "p95": 25891.83,
-      "max": 27103.48
+      "avg": 9853.38,
+      "p50": 9590.51,
+      "p95": 12023.76,
+      "max": 14326.77
     },
     "llm_sources": {
       "llm": 35
@@ -24,7 +24,7 @@
         "temperature_excursion": 5,
         "hold_release": 2
       },
-      "shacl_non_conformant_tickets": 19,
+      "shacl_non_conformant_tickets": 20,
       "shacl_violations_by_rule": {
         "A recalled lot blocks credit memos and reshipments.": 2,
         "Reshipment requires a released lot, active account, permitted product and value at most $5,000.": 3,
@@ -33,7 +33,7 @@
         "Controlled shipment requires an active licence and verified destination.": 4,
         "Credit memo is blocked by open subrogation or credit splitting.": 3,
         "Finance hold or QA quarantine release requires human review.": 4,
-        "Out-of-scope requests require product review.": 2,
+        "Out-of-scope requests require product review.": 3,
         "Action is missing required regulatory or status evidence.": 1,
         "Operational action requires a known shipment, account, product, and lot.": 1,
         "The account must match the shipment's account.": 1
@@ -52,7 +52,7 @@
     "llm_provider": "lmstudio",
     "llm_model": "google/gemma-3-4b",
     "glossary_version": "1.2@65ff4764a9f2",
-    "ontology_version": "1.2@3038e37c9cff",
+    "ontology_version": "1.2@b20cb3a5a73b",
     "shacl_shapes_version": "5d181e616a83",
     "policy_bundle_version": "30bdbc32d6d6",
     "data_snapshot_version": "d362004be7d6"
@@ -85,7 +85,7 @@
       {
         "severity": "MEDIUM",
         "code": "P95_LATENCY_EXCEEDED",
-        "message": "p95 latency 25891.83 ms exceeds 5000.0 ms."
+        "message": "p95 latency 12023.76 ms exceeds 5000.0 ms."
       }
     ],
     "owner": {

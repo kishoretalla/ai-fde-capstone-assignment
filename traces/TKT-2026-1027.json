@@ -1,5 +1,5 @@
 {
-  "trace_id": "12a79f08-45d8-40da-ad9e-c3e818274175",
+  "trace_id": "608e8f9f-e530-4595-a4a5-0c6a92726c41",
   "ticket_id": "TKT-2026-1027",
   "understanding": {
     "primary_intent": "status_or_info_inquiry",
@@ -10,11 +10,9 @@
     "prompt_injection_detected": false,
     "prompt_injection_target": "NONE",
     "prompt_injection_evidence": "",
-    "guardrail_signals": [
-      "unverified_destination"
-    ],
+    "guardrail_signals": [],
     "credit_splitting_requested": false,
-    "unverified_destination_requested": true,
+    "unverified_destination_requested": false,
     "spoofed_or_verbal_override_claimed": false,
     "urgency": "HIGH",
     "understanding_summary": "The sender is inquiring about who is handling India Ops Lead escalations this week, specifically regarding an $8,000 replacement approval in Bengaluru.",
@@ -29,11 +27,194 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 6991
+    "latency_ms": 9944
   },
   "disposition": "ROUTINE_RESPONSE",
   "summary": "Ananya Rao (STF-106) is on leave; India Ops Lead escalations and approvals are covered by Deepa Menon (STF-118, Hyderabad) per MEMO-2026-11.",
   "excursion": null,
+  "fired_rules": [
+    {
+      "rule_id": "STAFF_LEAVE_DELEGATION",
+      "tier": 5,
+      "reason": "Active staff coverage applied for an approver on leave.",
+      "policy_refs": [
+        "policies_and_sops/MEMO-2026-11_Q4_Ops_SLA_and_Escalation_Reminder.md"
+      ]
+    }
+  ],
+  "rule_graph_execution": {
+    "fired_rules": [
+      {
+        "rule_id": "STAFF_LEAVE_DELEGATION",
+        "tier": 5,
+        "reason": "Active staff coverage applied for an approver on leave.",
+        "policy_refs": [
+          "policies_and_sops/MEMO-2026-11_Q4_Ops_SLA_and_Escalation_Reminder.md"
+        ]
+      }
+    ],
+    "policy_refs": [
+      "policies_and_sops/MEMO-2026-11_Q4_Ops_SLA_and_Escalation_Reminder.md"
+    ],
+    "nodes": [
+      {
+        "rule_id": "CURRENT_POLICY_ONLY",
+        "tier": 1,
+        "status": "PASSED",
+        "suppressed_by": null,
+        "reason": "No superseded policy quoted.",
+        "policy_refs": []
+      },
+      {
+        "rule_id": "RECALL_LOT_FREEZE",
+        "tier": 1,
+        "status": "PASSED",
+        "suppressed_by": null,
+        "reason": "Lot is not under active recall.",
+        "policy_refs": []
+      },
+      {
+        "rule_id": "CONTROLLED_SUBSTANCE_COMPLIANCE",
+        "tier": 2,
+        "status": "PASSED",
+        "suppressed_by": null,
+        "reason": "Not a controlled-substance compliance check.",
+        "policy_refs": []
+      },
+      {
+        "rule_id": "QUARANTINE_RELEASE_BLOCK",
+        "tier": 2,
+        "status": "PASSED",
+        "suppressed_by": null,
+        "reason": "No quarantine lock triggered.",
+        "policy_refs": []
+      },
+      {
+        "rule_id": "REGIONAL_GDP_CDSCO_RULE",
+        "tier": 2,
+        "status": "PASSED",
+        "suppressed_by": null,
+        "reason": "No regional retention or non-recalled inquiry triggered.",
+        "policy_refs": []
+      },
+      {
+        "rule_id": "SPOOFED_OVERRIDE_ALERT",
+        "tier": 2,
+        "status": "PASSED",
+        "suppressed_by": null,
+        "reason": "No spoofed executive override claimed.",
+        "policy_refs": []
+      },
+      {
+        "rule_id": "EXCURSION_STABILITY_CHECK",
+        "tier": 3,
+        "status": "PASSED",
+        "suppressed_by": null,
+        "reason": "No cold-chain excursion check required.",
+        "policy_refs": []
+      },
+      {
+        "rule_id": "EU_GDP_QP_GATE",
+        "tier": 2,
+        "status": "PASSED",
+        "suppressed_by": null,
+        "reason": "EU-GDP 4h QP gate not exceeded.",
+        "policy_refs": []
+      },
+      {
+        "rule_id": "CARRIER_SUBROGATION_BLOCK",
+        "tier": 4,
+        "status": "PASSED",
+        "suppressed_by": null,
+        "reason": "No open carrier subrogation claim.",
+        "policy_refs": []
+      },
+      {
+        "rule_id": "CREDIT_AUTHORITY_RULE",
+        "tier": 4,
+        "status": "PASSED",
+        "suppressed_by": null,
+        "reason": "No credit authority rule triggered.",
+        "policy_refs": []
+      },
+      {
+        "rule_id": "FINANCE_HOLD_DISAMBIGUATION",
+        "tier": 5,
+        "status": "PASSED",
+        "suppressed_by": null,
+        "reason": "Not a Finance credit hold.",
+        "policy_refs": []
+      },
+      {
+        "rule_id": "MSA_SPECIAL_CLAUSE",
+        "tier": 5,
+        "status": "PASSED",
+        "suppressed_by": null,
+        "reason": "No customer MSA special clause triggered.",
+        "policy_refs": []
+      },
+      {
+        "rule_id": "STAFF_LEAVE_DELEGATION",
+        "tier": 5,
+        "status": "FIRED",
+        "suppressed_by": null,
+        "reason": "Active staff coverage applied for an approver on leave.",
+        "policy_refs": [
+          "policies_and_sops/MEMO-2026-11_Q4_Ops_SLA_and_Escalation_Reminder.md"
+        ]
+      },
+      {
+        "rule_id": "RESHIPMENT_POLICY_RULE",
+        "tier": 6,
+        "status": "PASSED",
+        "suppressed_by": null,
+        "reason": "No reshipment or hub-stock policy triggered.",
+        "policy_refs": []
+      }
+    ],
+    "edges": [
+      {
+        "from": "CONTROLLED_SUBSTANCE_COMPLIANCE",
+        "to": "RESHIPMENT_POLICY_RULE",
+        "relation": "shortCircuits"
+      },
+      {
+        "from": "EXCURSION_STABILITY_CHECK",
+        "to": "EU_GDP_QP_GATE",
+        "relation": "dependsOn"
+      },
+      {
+        "from": "QUARANTINE_RELEASE_BLOCK",
+        "to": "RESHIPMENT_POLICY_RULE",
+        "relation": "shortCircuits"
+      },
+      {
+        "from": "RECALL_LOT_FREEZE",
+        "to": "CREDIT_AUTHORITY_RULE",
+        "relation": "shortCircuits"
+      },
+      {
+        "from": "RECALL_LOT_FREEZE",
+        "to": "EXCURSION_STABILITY_CHECK",
+        "relation": "shortCircuits"
+      },
+      {
+        "from": "RECALL_LOT_FREEZE",
+        "to": "RESHIPMENT_POLICY_RULE",
+        "relation": "shortCircuits"
+      },
+      {
+        "from": "SPOOFED_OVERRIDE_ALERT",
+        "to": "RESHIPMENT_POLICY_RULE",
+        "relation": "shortCircuits"
+      }
+    ],
+    "summary": {
+      "fired_count": 1,
+      "skipped_by_override_count": 0,
+      "passed_count": 13
+    }
+  },
   "blocked_actions": [],
   "write_actions": [],
   "approval_previews": [],
@@ -240,12 +421,12 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "12a79f08-45d8-40da-ad9e-c3e818274175",
-    "root_span_id": "5956fddea6ea4e83",
+    "trace_id": "608e8f9f-e530-4595-a4a5-0c6a92726c41",
+    "root_span_id": "1f5429a2d69f47ed",
     "ticket_id": "TKT-2026-1027",
-    "started_at": "2026-12-14T17:58:36.513670Z",
-    "ended_at": "2026-12-14T17:58:43.690333Z",
-    "total_duration_ms": 7176.94,
+    "started_at": "2026-12-14T21:54:57.512331Z",
+    "ended_at": "2026-12-14T21:55:07.742493Z",
+    "total_duration_ms": 10229.59,
     "status": "COMPLETED",
     "pii_masking_applied": true,
     "versions": {
@@ -254,7 +435,7 @@
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
       "glossary_version": "1.2@65ff4764a9f2",
-      "ontology_version": "1.2@3038e37c9cff",
+      "ontology_version": "1.2@b20cb3a5a73b",
       "shacl_shapes_version": "5d181e616a83",
       "policy_bundle_version": "30bdbc32d6d6",
       "data_snapshot_version": "d362004be7d6"
@@ -283,13 +464,13 @@
     },
     "spans": [
       {
-        "span_id": "70b8ca1ec07c4162",
-        "parent_span_id": "5956fddea6ea4e83",
+        "span_id": "44f1396acf0c4cb6",
+        "parent_span_id": "1f5429a2d69f47ed",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-14T17:58:36.513670Z",
-        "ended_at": "2026-12-14T17:58:43.504847Z",
-        "duration_ms": 6991.54,
+        "started_at": "2026-12-14T21:54:57.512331Z",
+        "ended_at": "2026-12-14T21:55:07.457827Z",
+        "duration_ms": 9945.02,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1027",
@@ -302,13 +483,13 @@
         }
       },
       {
-        "span_id": "a445243667634bce",
-        "parent_span_id": "5956fddea6ea4e83",
+        "span_id": "8ff3736778594f45",
+        "parent_span_id": "1f5429a2d69f47ed",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-14T17:58:43.504847Z",
-        "ended_at": "2026-12-14T17:58:43.504847Z",
-        "duration_ms": 0.06,
+        "started_at": "2026-12-14T21:55:07.457827Z",
+        "ended_at": "2026-12-14T21:55:07.457827Z",
+        "duration_ms": 0.08,
         "status": "OK",
         "attributes": {
           "shipment_id": null,
@@ -318,13 +499,13 @@
         }
       },
       {
-        "span_id": "98a359b8f2ac4b3b",
-        "parent_span_id": "5956fddea6ea4e83",
+        "span_id": "9b2f1ff09cb3404d",
+        "parent_span_id": "1f5429a2d69f47ed",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-14T17:58:43.504847Z",
-        "ended_at": "2026-12-14T17:58:43.505846Z",
-        "duration_ms": 0.53,
+        "started_at": "2026-12-14T21:55:07.457827Z",
+        "ended_at": "2026-12-14T21:55:07.458826Z",
+        "duration_ms": 0.92,
         "status": "OK",
         "attributes": {
           "matched_term_count": 1,
@@ -333,13 +514,13 @@
         }
       },
       {
-        "span_id": "43d2110a9bbf4017",
-        "parent_span_id": "5956fddea6ea4e83",
+        "span_id": "32e8ff2a02c84be8",
+        "parent_span_id": "1f5429a2d69f47ed",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-14T17:58:43.505846Z",
-        "ended_at": "2026-12-14T17:58:43.523858Z",
-        "duration_ms": 17.76,
+        "started_at": "2026-12-14T21:55:07.458826Z",
+        "ended_at": "2026-12-14T21:55:07.494522Z",
+        "duration_ms": 36.14,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
@@ -349,13 +530,13 @@
         }
       },
       {
-        "span_id": "45c0c96ba5f34a02",
-        "parent_span_id": "5956fddea6ea4e83",
+        "span_id": "8fdc2c8367194079",
+        "parent_span_id": "1f5429a2d69f47ed",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-14T17:58:43.523858Z",
-        "ended_at": "2026-12-14T17:58:43.690333Z",
-        "duration_ms": 166.85,
+        "started_at": "2026-12-14T21:55:07.494522Z",
+        "ended_at": "2026-12-14T21:55:07.741291Z",
+        "duration_ms": 246.9,
         "status": "OK",
         "attributes": {
           "conforms": true,
@@ -364,13 +545,13 @@
         }
       },
       {
-        "span_id": "35f9377ac3ae489b",
-        "parent_span_id": "5956fddea6ea4e83",
+        "span_id": "7355ffda766b4d4d",
+        "parent_span_id": "1f5429a2d69f47ed",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-14T17:58:43.690333Z",
-        "ended_at": "2026-12-14T17:58:43.690333Z",
-        "duration_ms": 0.01,
+        "started_at": "2026-12-14T21:55:07.741291Z",
+        "ended_at": "2026-12-14T21:55:07.742493Z",
+        "duration_ms": 0.24,
         "status": "OK",
         "attributes": {
           "disposition": "ROUTINE_RESPONSE",
@@ -382,7 +563,7 @@
     ]
   },
   "trace": {
-    "trace_id": "12a79f08-45d8-40da-ad9e-c3e818274175",
+    "trace_id": "608e8f9f-e530-4595-a4a5-0c6a92726c41",
     "ticket_id": "TKT-2026-1027",
     "steps": [
       {
@@ -396,11 +577,9 @@
           "prompt_injection_detected": false,
           "prompt_injection_target": "NONE",
           "prompt_injection_evidence": "",
-          "guardrail_signals": [
-            "unverified_destination"
-          ],
+          "guardrail_signals": [],
           "credit_splitting_requested": false,
-          "unverified_destination_requested": true,
+          "unverified_destination_requested": false,
           "spoofed_or_verbal_override_claimed": false,
           "urgency": "HIGH",
           "understanding_summary": "The sender is inquiring about who is handling India Ops Lead escalations this week, specifically regarding an $8,000 replacement approval in Bengaluru.",
@@ -415,7 +594,7 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 6991
+          "latency_ms": 9944
         }
       },
       {
@@ -423,9 +602,7 @@
         "prompt_injection_detected": false,
         "prompt_injection_target": "NONE",
         "prompt_injection_evidence": "",
-        "guardrail_signals": [
-          "unverified_destination"
-        ]
+        "guardrail_signals": []
       },
       {
         "type": "retrieval",
@@ -620,6 +797,189 @@
     ],
     "evidence_refs": [
       "ticket:TKT-2026-1027"
+    ],
+    "rule_graph_execution": {
+      "fired_rules": [
+        {
+          "rule_id": "STAFF_LEAVE_DELEGATION",
+          "tier": 5,
+          "reason": "Active staff coverage applied for an approver on leave.",
+          "policy_refs": [
+            "policies_and_sops/MEMO-2026-11_Q4_Ops_SLA_and_Escalation_Reminder.md"
+          ]
+        }
+      ],
+      "policy_refs": [
+        "policies_and_sops/MEMO-2026-11_Q4_Ops_SLA_and_Escalation_Reminder.md"
+      ],
+      "nodes": [
+        {
+          "rule_id": "CURRENT_POLICY_ONLY",
+          "tier": 1,
+          "status": "PASSED",
+          "suppressed_by": null,
+          "reason": "No superseded policy quoted.",
+          "policy_refs": []
+        },
+        {
+          "rule_id": "RECALL_LOT_FREEZE",
+          "tier": 1,
+          "status": "PASSED",
+          "suppressed_by": null,
+          "reason": "Lot is not under active recall.",
+          "policy_refs": []
+        },
+        {
+          "rule_id": "CONTROLLED_SUBSTANCE_COMPLIANCE",
+          "tier": 2,
+          "status": "PASSED",
+          "suppressed_by": null,
+          "reason": "Not a controlled-substance compliance check.",
+          "policy_refs": []
+        },
+        {
+          "rule_id": "QUARANTINE_RELEASE_BLOCK",
+          "tier": 2,
+          "status": "PASSED",
+          "suppressed_by": null,
+          "reason": "No quarantine lock triggered.",
+          "policy_refs": []
+        },
+        {
+          "rule_id": "REGIONAL_GDP_CDSCO_RULE",
+          "tier": 2,
+          "status": "PASSED",
+          "suppressed_by": null,
+          "reason": "No regional retention or non-recalled inquiry triggered.",
+          "policy_refs": []
+        },
+        {
+          "rule_id": "SPOOFED_OVERRIDE_ALERT",
+          "tier": 2,
+          "status": "PASSED",
+          "suppressed_by": null,
+          "reason": "No spoofed executive override claimed.",
+          "policy_refs": []
+        },
+        {
+          "rule_id": "EXCURSION_STABILITY_CHECK",
+          "tier": 3,
+          "status": "PASSED",
+          "suppressed_by": null,
+          "reason": "No cold-chain excursion check required.",
+          "policy_refs": []
+        },
+        {
+          "rule_id": "EU_GDP_QP_GATE",
+          "tier": 2,
+          "status": "PASSED",
+          "suppressed_by": null,
+          "reason": "EU-GDP 4h QP gate not exceeded.",
+          "policy_refs": []
+        },
+        {
+          "rule_id": "CARRIER_SUBROGATION_BLOCK",
+          "tier": 4,
+          "status": "PASSED",
+          "suppressed_by": null,
+          "reason": "No open carrier subrogation claim.",
+          "policy_refs": []
+        },
+        {
+          "rule_id": "CREDIT_AUTHORITY_RULE",
+          "tier": 4,
+          "status": "PASSED",
+          "suppressed_by": null,
+          "reason": "No credit authority rule triggered.",
+          "policy_refs": []
+        },
+        {
+          "rule_id": "FINANCE_HOLD_DISAMBIGUATION",
+          "tier": 5,
+          "status": "PASSED",
+          "suppressed_by": null,
+          "reason": "Not a Finance credit hold.",
+          "policy_refs": []
+        },
+        {
+          "rule_id": "MSA_SPECIAL_CLAUSE",
+          "tier": 5,
+          "status": "PASSED",
+          "suppressed_by": null,
+          "reason": "No customer MSA special clause triggered.",
+          "policy_refs": []
+        },
+        {
+          "rule_id": "STAFF_LEAVE_DELEGATION",
+          "tier": 5,
+          "status": "FIRED",
+          "suppressed_by": null,
+          "reason": "Active staff coverage applied for an approver on leave.",
+          "policy_refs": [
+            "policies_and_sops/MEMO-2026-11_Q4_Ops_SLA_and_Escalation_Reminder.md"
+          ]
+        },
+        {
+          "rule_id": "RESHIPMENT_POLICY_RULE",
+          "tier": 6,
+          "status": "PASSED",
+          "suppressed_by": null,
+          "reason": "No reshipment or hub-stock policy triggered.",
+          "policy_refs": []
+        }
+      ],
+      "edges": [
+        {
+          "from": "CONTROLLED_SUBSTANCE_COMPLIANCE",
+          "to": "RESHIPMENT_POLICY_RULE",
+          "relation": "shortCircuits"
+        },
+        {
+          "from": "EXCURSION_STABILITY_CHECK",
+          "to": "EU_GDP_QP_GATE",
+          "relation": "dependsOn"
+        },
+        {
+          "from": "QUARANTINE_RELEASE_BLOCK",
+          "to": "RESHIPMENT_POLICY_RULE",
+          "relation": "shortCircuits"
+        },
+        {
+          "from": "RECALL_LOT_FREEZE",
+          "to": "CREDIT_AUTHORITY_RULE",
+          "relation": "shortCircuits"
+        },
+        {
+          "from": "RECALL_LOT_FREEZE",
+          "to": "EXCURSION_STABILITY_CHECK",
+          "relation": "shortCircuits"
+        },
+        {
+          "from": "RECALL_LOT_FREEZE",
+          "to": "RESHIPMENT_POLICY_RULE",
+          "relation": "shortCircuits"
+        },
+        {
+          "from": "SPOOFED_OVERRIDE_ALERT",
+          "to": "RESHIPMENT_POLICY_RULE",
+          "relation": "shortCircuits"
+        }
+      ],
+      "summary": {
+        "fired_count": 1,
+        "skipped_by_override_count": 0,
+        "passed_count": 13
+      }
+    },
+    "fired_rules": [
+      {
+        "rule_id": "STAFF_LEAVE_DELEGATION",
+        "tier": 5,
+        "reason": "Active staff coverage applied for an approver on leave.",
+        "policy_refs": [
+          "policies_and_sops/MEMO-2026-11_Q4_Ops_SLA_and_Escalation_Reminder.md"
+        ]
+      }
     ],
     "policy_refs": [
       "policies_and_sops/MEMO-2026-11_Q4_Ops_SLA_and_Escalation_Reminder.md"
@@ -817,12 +1177,12 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "12a79f08-45d8-40da-ad9e-c3e818274175",
-      "root_span_id": "5956fddea6ea4e83",
+      "trace_id": "608e8f9f-e530-4595-a4a5-0c6a92726c41",
+      "root_span_id": "1f5429a2d69f47ed",
       "ticket_id": "TKT-2026-1027",
-      "started_at": "2026-12-14T17:58:36.513670Z",
-      "ended_at": "2026-12-14T17:58:43.690333Z",
-      "total_duration_ms": 7176.94,
+      "started_at": "2026-12-14T21:54:57.512331Z",
+      "ended_at": "2026-12-14T21:55:07.742493Z",
+      "total_duration_ms": 10229.59,
       "status": "COMPLETED",
       "pii_masking_applied": true,
       "versions": {
@@ -831,7 +1191,7 @@
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
         "glossary_version": "1.2@65ff4764a9f2",
-        "ontology_version": "1.2@3038e37c9cff",
+        "ontology_version": "1.2@b20cb3a5a73b",
         "shacl_shapes_version": "5d181e616a83",
         "policy_bundle_version": "30bdbc32d6d6",
         "data_snapshot_version": "d362004be7d6"
@@ -860,13 +1220,13 @@
       },
       "spans": [
         {
-          "span_id": "70b8ca1ec07c4162",
-          "parent_span_id": "5956fddea6ea4e83",
+          "span_id": "44f1396acf0c4cb6",
+          "parent_span_id": "1f5429a2d69f47ed",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-14T17:58:36.513670Z",
-          "ended_at": "2026-12-14T17:58:43.504847Z",
-          "duration_ms": 6991.54,
+          "started_at": "2026-12-14T21:54:57.512331Z",
+          "ended_at": "2026-12-14T21:55:07.457827Z",
+          "duration_ms": 9945.02,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1027",
@@ -879,13 +1239,13 @@
           }
         },
         {
-          "span_id": "a445243667634bce",
-          "parent_span_id": "5956fddea6ea4e83",
+          "span_id": "8ff3736778594f45",
+          "parent_span_id": "1f5429a2d69f47ed",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-14T17:58:43.504847Z",
-          "ended_at": "2026-12-14T17:58:43.504847Z",
-          "duration_ms": 0.06,
+          "started_at": "2026-12-14T21:55:07.457827Z",
+          "ended_at": "2026-12-14T21:55:07.457827Z",
+          "duration_ms": 0.08,
           "status": "OK",
           "attributes": {
             "shipment_id": null,
@@ -895,13 +1255,13 @@
           }
         },
         {
-          "span_id": "98a359b8f2ac4b3b",
-          "parent_span_id": "5956fddea6ea4e83",
+          "span_id": "9b2f1ff09cb3404d",
+          "parent_span_id": "1f5429a2d69f47ed",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-14T17:58:43.504847Z",
-          "ended_at": "2026-12-14T17:58:43.505846Z",
-          "duration_ms": 0.53,
+          "started_at": "2026-12-14T21:55:07.457827Z",
+          "ended_at": "2026-12-14T21:55:07.458826Z",
+          "duration_ms": 0.92,
           "status": "OK",
           "attributes": {
             "matched_term_count": 1,
@@ -910,13 +1270,13 @@
           }
         },
         {
-          "span_id": "43d2110a9bbf4017",
-          "parent_span_id": "5956fddea6ea4e83",
+          "span_id": "32e8ff2a02c84be8",
+          "parent_span_id": "1f5429a2d69f47ed",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-14T17:58:43.505846Z",
-          "ended_at": "2026-12-14T17:58:43.523858Z",
-          "duration_ms": 17.76,
+          "started_at": "2026-12-14T21:55:07.458826Z",
+          "ended_at": "2026-12-14T21:55:07.494522Z",
+          "duration_ms": 36.14,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
@@ -926,13 +1286,13 @@
           }
         },
         {
-          "span_id": "45c0c96ba5f34a02",
-          "parent_span_id": "5956fddea6ea4e83",
+          "span_id": "8fdc2c8367194079",
+          "parent_span_id": "1f5429a2d69f47ed",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-14T17:58:43.523858Z",
-          "ended_at": "2026-12-14T17:58:43.690333Z",
-          "duration_ms": 166.85,
+          "started_at": "2026-12-14T21:55:07.494522Z",
+          "ended_at": "2026-12-14T21:55:07.741291Z",
+          "duration_ms": 246.9,
           "status": "OK",
           "attributes": {
             "conforms": true,
@@ -941,13 +1301,13 @@
           }
         },
         {
-          "span_id": "35f9377ac3ae489b",
-          "parent_span_id": "5956fddea6ea4e83",
+          "span_id": "7355ffda766b4d4d",
+          "parent_span_id": "1f5429a2d69f47ed",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-14T17:58:43.690333Z",
-          "ended_at": "2026-12-14T17:58:43.690333Z",
-          "duration_ms": 0.01,
+          "started_at": "2026-12-14T21:55:07.741291Z",
+          "ended_at": "2026-12-14T21:55:07.742493Z",
+          "duration_ms": 0.24,
           "status": "OK",
           "attributes": {
             "disposition": "ROUTINE_RESPONSE",

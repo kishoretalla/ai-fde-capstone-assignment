@@ -109,6 +109,19 @@
         </table>
         <h3>Language Model understanding</h3>
         <pre data-testid="understanding">${JSON.stringify(understanding,null,2)}</pre>
+        <h3>Rule Graph execution (6-tier precedence DAG)</h3>
+        <ul data-testid="fired-rules" style="font-size:13px;margin:0 0 14px 18px;padding:0;">
+          ${(() => {
+            const rg = result.rule_graph_execution || (result.trace && result.trace.rule_graph_execution);
+            const fired = (result.fired_rules || (result.trace && result.trace.fired_rules) || []);
+            const skipped = rg ? (rg.nodes || []).filter(n => n.status === 'SKIPPED_BY_OVERRIDE') : [];
+            const items = [
+              ...fired.map(r => `<li><span class="pill blocked">T${r.tier || '?'} FIRED</span> <strong>${r.rule_id}</strong>: ${r.reason} <span class="muted">(${(r.policy_refs || []).map(p => p.split('/').pop()).join(', ')})</span></li>`),
+              ...skipped.map(n => `<li><span class="pill out">T${n.tier} SKIPPED</span> <strong>${n.rule_id}</strong> <span class="muted">— suppressed by ${n.suppressed_by}</span></li>`),
+            ];
+            return items.length ? items.join('') : '<li class="muted">No policy rules fired (out of scope or general inquiry).</li>';
+          })()}
+        </ul>
         <h3>Blocked actions</h3>
         <p>${result.blocked_actions.length ? result.blocked_actions.join(', ') : 'None'}</p>
         <h3>Approval previews (sandbox)</h3>

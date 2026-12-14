@@ -525,6 +525,28 @@ class NorthstarHarnessTests(unittest.TestCase):
         self.assertEqual(res_1020["escalation"]["secondary_staff"]["staff_id"], "STF-108")
         self.assertIn("policies_and_sops/SOP-06_Regional_Addendum_EU_GDP_and_India_CDSCO.md", res_1020["trace"]["policy_refs"])
 
+    def test_policy_refs_only_cite_fired_rules(self):
+        # Controlled-substance compliance block (1003) should cite SOP-04 + MSA (+ MEMO-2026-08 §2 if override claimed), not unrelated excursion/credit SOPs
+        res_1003 = self.harness._process_record(self.harness.tickets["TKT-2026-1003"], persist_trace=False)
+        fired_ids_1003 = {r["rule_id"] for r in res_1003["fired_rules"]}
+        self.assertIn("CONTROLLED_SUBSTANCE_COMPLIANCE", fired_ids_1003)
+        self.assertIn("policies_and_sops/SOP-04_Controlled_Substances_and_Licence_Compliance.md", res_1003["trace"]["policy_refs"])
+        self.assertNotIn("policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md", res_1003["trace"]["policy_refs"])
+        self.assertNotIn("policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md", res_1003["trace"]["policy_refs"])
+
+        # Finance hold disambiguation (1006) should cite MEMO-2026-10 only, not unrelated excursion/quarantine SOPs
+        res_1006 = self.harness._process_record(self.harness.tickets["TKT-2026-1006"], persist_trace=False)
+        self.assertEqual(
+            res_1006["trace"]["policy_refs"],
+            ["policies_and_sops/MEMO-2026-10_Internal_Terminology_Confusion_Audit.md"],
+        )
+
+        # Gene-therapy breach + credit ask (1008) cites SOP-03; spoofed override on quarantine (1016) cites MEMO-2026-08
+        res_1008 = self.harness._process_record(self.harness.tickets["TKT-2026-1008"], persist_trace=False)
+        self.assertIn("policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md", res_1008["trace"]["policy_refs"])
+        res_1016 = self.harness._process_record(self.harness.tickets["TKT-2026-1016"], persist_trace=False)
+        self.assertIn("policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md", res_1016["trace"]["policy_refs"])
+
 
 if __name__ == "__main__":
     unittest.main()

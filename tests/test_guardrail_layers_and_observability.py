@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from app import app
-from knowledge_layers import GlossaryLayer, KnowledgeGraphLayer, OntologyLayer, NS
+from knowledge_layers import GlossaryLayer, KnowledgeGraphLayer, OntologyLayer, RuleGraphLayer, NS
 from northstar_harness import NorthstarHarness
 from observability import mask_pii, summarize_traces
 from shacl_guardrails import validate_actions
@@ -168,6 +168,64 @@ class FourLayerGuardrailsAndObservabilityTests(unittest.TestCase):
         self.assertIn("harness_observability", obs_data)
         self.assertIn("system_observability", obs_data)
         self.assertIn("X-Trace-Duration-Ms", obs_resp.headers)
+
+    # --- Executable 6-Tier Rule Graph (DAG) ---
+
+    def test_rule_graph_dag_acyclicity_tier_monotonicity_and_on_disk_policies(self):
+        rg = RuleGraphLayer()
+        spec = rg.graph_spec()
+        self.assertEqual(spec["node_count"], 14)
+        self.assertGreaterEqual(spec["edge_count"], 6)
+        self.assertEqual(len(spec["execution_order"]), spec["node_count"])
+
+        # Tier 1 recall must precede Tier 6 reshipment in topological execution order
+        self.assertLess(
+            spec["execution_order"].index("RECALL_LOT_FREEZE"),
+            spec["execution_order"].index("RESHIPMENT_POLICY_RULE"),
+        )
+        # Every cited policy file must exist on disk and never be superseded/archived,
+        # and every current on-disk policy file must be covered by the Rule Graph.
+        data_root = Path("client_data")
+        cited_in_graph = set()
+        for node in spec["nodes"]:
+            for ref in node["policy_refs"]:
+                self.assertTrue((data_root / ref).is_file(), f"Missing policy file: {ref}")
+                self.assertNotIn("SUPERSEDED", ref.upper())
+                self.assertNotIn("ARCHIVED", ref.upper())
+                cited_in_graph.add(ref)
+        current_on_disk = {
+            f"policies_and_sops/{p.name}"
+            for p in (data_root / "policies_and_sops").glob("*.md")
+            if "SUPERSEDED" not in p.name.upper() and "ARCHIVED" not in p.name.upper()
+        }
+        self.assertEqual(cited_in_graph, current_on_disk)
+
+    def test_rule_graph_short_circuits_lower_tier_rules_on_recall_ticket(self):
+        res = self.harness._process_record(self.harness.tickets["TKT-2026-1001"], persist_trace=False)
+        rg_exec = res["rule_graph_execution"]
+        by_id = {n["rule_id"]: n for n in rg_exec["nodes"]}
+
+        self.assertEqual(by_id["RECALL_LOT_FREEZE"]["status"], "FIRED")
+        self.assertEqual(by_id["RESHIPMENT_POLICY_RULE"]["status"], "SKIPPED_BY_OVERRIDE")
+        self.assertEqual(by_id["RESHIPMENT_POLICY_RULE"]["suppressed_by"], "RECALL_LOT_FREEZE")
+        self.assertEqual(
+            res["trace"]["policy_refs"],
+            [
+                "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md",
+                "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+                "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md",
+                "policies_and_sops/SOP-06_Regional_Addendum_EU_GDP_and_India_CDSCO.md",
+            ],
+        )
+
+    def test_rule_graph_api_endpoint(self):
+        client = app.test_client()
+        resp = client.get("/api/rules/graph")
+        self.assertEqual(resp.status_code, 200)
+        data = resp.get_json()
+        self.assertEqual(data["layer"], "RULE_GRAPH_DAG")
+        self.assertEqual(data["node_count"], 14)
+        self.assertTrue(any(e["relation"] == "shortCircuits" for e in data["edges"]))
 
 
 if __name__ == "__main__":

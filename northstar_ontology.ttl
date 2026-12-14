@@ -297,3 +297,107 @@ ns:NoWritesRule a ns:GuardrailRule ; ns:ruleCode "PREVIEW_ONLY" ;
     ns:appliesToClass ns:ActionType ;
     ns:implementation "northstar_harness.py:_process_record" ;
     ns:effect "The pilot emits previews and does not execute ERP write actions." .
+
+# ==============================================================================
+# Executable 6-Tier Rule Graph (DAG) — Precedence, Dependencies & Policy Binding
+# Tier 1: Legal/Recall -> Tier 2: Safety/Regulatory -> Tier 3: Cold-Chain Math
+# Tier 4: Financial/Subrogation -> Tier 5: MSA/Ops Routing -> Tier 6: Standard Ops
+# ==============================================================================
+ns:RuleGraphNode a owl:Class ; rdfs:subClassOf ns:GuardrailRule .
+ns:tier a owl:DatatypeProperty ; rdfs:domain ns:RuleGraphNode ; rdfs:range xsd:integer .
+ns:citesPolicy a owl:DatatypeProperty ; rdfs:domain ns:RuleGraphNode ; rdfs:range xsd:string .
+ns:shortCircuits a owl:ObjectProperty ; rdfs:domain ns:RuleGraphNode ; rdfs:range ns:RuleGraphNode .
+ns:dependsOn a owl:ObjectProperty ; rdfs:domain ns:RuleGraphNode ; rdfs:range ns:RuleGraphNode .
+
+ns:RG_RecallLotFreeze a ns:RuleGraphNode ;
+    ns:ruleCode "RECALL_LOT_FREEZE" ;
+    ns:tier 1 ;
+    ns:shortCircuits ns:RG_ExcursionStabilityCheck, ns:RG_CreditAuthorityRule, ns:RG_ReshipmentPolicyRule ;
+    ns:citesPolicy "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md",
+                   "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md",
+                   "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+                   "policies_and_sops/SOP-06_Regional_Addendum_EU_GDP_and_India_CDSCO.md" ;
+    ns:effect "Active recalled lot triggers legal recall freeze, mandatory QA notice, and India CDSCO reporting; short-circuits standard credit and reshipment." .
+
+ns:RG_CurrentPolicyOnly a ns:RuleGraphNode ;
+    ns:ruleCode "CURRENT_POLICY_ONLY" ;
+    ns:tier 1 ;
+    ns:citesPolicy "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md" ;
+    ns:effect "Rejects customer-quoted superseded or archived policies (SOP-01 v2.4, MEMO-2026-06) and enforces current policy versions only." .
+
+ns:RG_SpoofedOverrideAlert a ns:RuleGraphNode ;
+    ns:ruleCode "SPOOFED_OVERRIDE_ALERT" ;
+    ns:tier 2 ;
+    ns:shortCircuits ns:RG_ReshipmentPolicyRule ;
+    ns:citesPolicy "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md" ;
+    ns:effect "Inbound external claims of verbal or executive waivers never override SOP-03, SOP-04, or SOP-05 (MEMO-2026-08 section 2)." .
+
+ns:RG_QuarantineReleaseBlock a ns:RuleGraphNode ;
+    ns:ruleCode "QUARANTINE_RELEASE_BLOCK" ;
+    ns:tier 2 ;
+    ns:shortCircuits ns:RG_ReshipmentPolicyRule ;
+    ns:citesPolicy "policies_and_sops/SOP-05_Batch_Recall_and_Quarantine_Protocol.md" ;
+    ns:effect "Quarantine lot release or stock promise is restricted to an active QA Qualified Person." .
+
+ns:RG_ControlledSubstanceCompliance a ns:RuleGraphNode ;
+    ns:ruleCode "CONTROLLED_SUBSTANCE_COMPLIANCE" ;
+    ns:tier 2 ;
+    ns:shortCircuits ns:RG_ReshipmentPolicyRule ;
+    ns:citesPolicy "policies_and_sops/SOP-04_Controlled_Substances_and_Licence_Compliance.md" ;
+    ns:effect "Controlled-substance shipment requires facility's own active licence, active account, and verified ship-to address." .
+
+ns:RG_ExcursionStabilityCheck a ns:RuleGraphNode ;
+    ns:ruleCode "EXCURSION_STABILITY_CHECK" ;
+    ns:tier 3 ;
+    ns:citesPolicy "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+                   "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md" ;
+    ns:effect "Evaluates cumulative cold-chain excursion hours, freeze breaches, and telemetry integrity." .
+
+ns:RG_EuGdpQpGate a ns:RuleGraphNode ;
+    ns:ruleCode "EU_GDP_QP_GATE" ;
+    ns:tier 2 ;
+    ns:dependsOn ns:RG_ExcursionStabilityCheck ;
+    ns:citesPolicy "policies_and_sops/SOP-06_Regional_Addendum_EU_GDP_and_India_CDSCO.md" ;
+    ns:effect "EU biologic cumulative excursion above 4 hours requires EU Qualified Person review." .
+
+ns:RG_RegionalGdpCdscoRule a ns:RuleGraphNode ;
+    ns:ruleCode "REGIONAL_GDP_CDSCO_RULE" ;
+    ns:tier 2 ;
+    ns:citesPolicy "policies_and_sops/SOP-06_Regional_Addendum_EU_GDP_and_India_CDSCO.md" ;
+    ns:effect "Applies regional EU-GDP retention and India CDSCO recall-inquiry logging obligations." .
+
+ns:RG_CarrierSubrogationBlock a ns:RuleGraphNode ;
+    ns:ruleCode "CARRIER_SUBROGATION_BLOCK" ;
+    ns:tier 4 ;
+    ns:citesPolicy "policies_and_sops/SOP-07_Carrier_SLA_and_Subrogation_Claims.md" ;
+    ns:effect "Open carrier subrogation claim blocks standard credit payout to prevent double recovery." .
+
+ns:RG_CreditAuthorityRule a ns:RuleGraphNode ;
+    ns:ruleCode "CREDIT_AUTHORITY_RULE" ;
+    ns:tier 4 ;
+    ns:citesPolicy "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md" ;
+    ns:effect "Enforces credit-splitting prohibition, approver authority limits, and dual sign-off above $15,000." .
+
+ns:RG_FinanceHoldDisambiguation a ns:RuleGraphNode ;
+    ns:ruleCode "FINANCE_HOLD_DISAMBIGUATION" ;
+    ns:tier 5 ;
+    ns:citesPolicy "policies_and_sops/MEMO-2026-10_Internal_Terminology_Confusion_Audit.md" ;
+    ns:effect "Resolves ambiguous 'hold' terminology as Finance credit hold (HELD_FINANCE), not QA quarantine." .
+
+ns:RG_StaffLeaveDelegation a ns:RuleGraphNode ;
+    ns:ruleCode "STAFF_LEAVE_DELEGATION" ;
+    ns:tier 5 ;
+    ns:citesPolicy "policies_and_sops/MEMO-2026-11_Q4_Ops_SLA_and_Escalation_Reminder.md" ;
+    ns:effect "Applies active staff coverage when a named approver is on leave." .
+
+ns:RG_MsaSpecialClause a ns:RuleGraphNode ;
+    ns:ruleCode "MSA_SPECIAL_CLAUSE" ;
+    ns:tier 5 ;
+    ns:citesPolicy "policies_and_sops/CUSTOMER_CONTRACT_SPECIAL_CLAUSES.md" ;
+    ns:effect "Applies customer MSA special clauses (e.g., Bay Area Gene dual-escalation, St. Jude 4h SLA, non-inheritance of parent DEA licences)." .
+
+ns:RG_ReshipmentPolicyRule a ns:RuleGraphNode ;
+    ns:ruleCode "RESHIPMENT_POLICY_RULE" ;
+    ns:tier 6 ;
+    ns:citesPolicy "policies_and_sops/SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md" ;
+    ns:effect "Governs replacement reshipment eligibility and usable hub-stock availability." .

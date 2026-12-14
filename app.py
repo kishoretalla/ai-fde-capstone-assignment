@@ -75,6 +75,11 @@ def guardrail_layers():
     return jsonify(harness.guardrail_layers_overview())
 
 
+@app.route("/api/rules/graph")
+def rules_graph():
+    return jsonify(harness.rule_graph.graph_spec())
+
+
 @app.route("/api/observability")
 def observability():
     req_count = SYSTEM_METRICS["http_requests_total"]

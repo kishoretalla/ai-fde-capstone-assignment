@@ -519,3 +519,171 @@ class KnowledgeGraphLayer:
             "triple_count": len(self.graph),
             "entity_counts": counts,
         }
+
+
+class RuleGraphLayer:
+    """Executable 6-Tier Rule Graph (DAG) loaded from northstar_ontology.ttl.
+
+    Validates DAG acyclicity and tier monotonicity on startup, computes a
+    topological + tier-ordered execution plan, propagates short-circuit
+    overrides, and derives policy_refs strictly from rules that fired.
+    """
+
+    def __init__(self, ontology_path=None):
+        self.path = Path(ontology_path) if ontology_path else Path(__file__).with_name("northstar_ontology.ttl")
+        self.graph = Graph().parse(self.path, format="turtle")
+        self.version = self._read_version()
+        self.nodes = {}
+        self.edges = []
+        self._load_graph()
+        self._validate_tier_monotonicity()
+        self.execution_order = self._compute_execution_order()
+
+    def _read_version(self):
+        for value in self.graph.objects(URIRef("https://northstar.example/ontology"), OWL.versionInfo):
+            return str(value)
+        return "1.0"
+
+    def _load_graph(self):
+        uri_to_code = {}
+        for subject in sorted(self.graph.subjects(RDF.type, NS.RuleGraphNode), key=str):
+            code = str(self.graph.value(subject, NS.ruleCode) or str(subject).split("#")[-1])
+            tier_val = self.graph.value(subject, NS.tier)
+            tier = int(tier_val) if tier_val is not None else 6
+            effect = str(self.graph.value(subject, NS.effect) or "")
+            policies = sorted(str(p) for p in self.graph.objects(subject, NS.citesPolicy))
+            uri_to_code[subject] = code
+            self.nodes[code] = {
+                "node_id": str(subject).split("#")[-1],
+                "rule_id": code,
+                "tier": tier,
+                "effect": effect,
+                "policy_refs": policies,
+                "short_circuits": [],
+                "depends_on": [],
+            }
+
+        for subject, code in uri_to_code.items():
+            for target in sorted(self.graph.objects(subject, NS.shortCircuits), key=str):
+                t_code = uri_to_code.get(target)
+                if t_code:
+                    self.nodes[code]["short_circuits"].append(t_code)
+                    self.edges.append({"from": code, "to": t_code, "relation": "shortCircuits"})
+            for dep in sorted(self.graph.objects(subject, NS.dependsOn), key=str):
+                d_code = uri_to_code.get(dep)
+                if d_code:
+                    self.nodes[code]["depends_on"].append(d_code)
+                    self.edges.append({"from": d_code, "to": code, "relation": "dependsOn"})
+
+    def _validate_tier_monotonicity(self):
+        for edge in self.edges:
+            if edge["relation"] == "shortCircuits":
+                src_tier = self.nodes[edge["from"]]["tier"]
+                dst_tier = self.nodes[edge["to"]]["tier"]
+                if not (src_tier < dst_tier):
+                    raise ValueError(
+                        f"RuleGraph tier-monotonicity violation: {edge['from']} (tier {src_tier}) "
+                        f"cannot shortCircuits {edge['to']} (tier {dst_tier})"
+                    )
+
+    def _compute_execution_order(self):
+        # Directed prerequisites: both dependsOn (prereq -> dependent) and shortCircuits (higher -> lower)
+        indegree = {code: 0 for code in self.nodes}
+        outgoing = {code: [] for code in self.nodes}
+        for edge in self.edges:
+            src, dst = edge["from"], edge["to"]
+            if dst not in outgoing[src]:
+                outgoing[src].append(dst)
+                indegree[dst] += 1
+
+        ready = sorted(
+            [code for code, deg in indegree.items() if deg == 0],
+            key=lambda c: (self.nodes[c]["tier"], c),
+        )
+        order = []
+        while ready:
+            current = ready.pop(0)
+            order.append(current)
+            for nxt in outgoing[current]:
+                indegree[nxt] -= 1
+                if indegree[nxt] == 0:
+                    ready.append(nxt)
+                    ready.sort(key=lambda c: (self.nodes[c]["tier"], c))
+
+        if len(order) != len(self.nodes):
+            raise ValueError("RuleGraph cycle detected in northstar_ontology.ttl")
+        return order
+
+    def evaluate(self, evaluators):
+        """Execute rule predicates in DAG + tier order with short-circuit propagation."""
+        suppressed_by = {}
+        node_results = []
+        fired_rules = []
+        policy_set = set()
+
+        for code in self.execution_order:
+            meta = self.nodes[code]
+            if code in suppressed_by:
+                node_results.append({
+                    "rule_id": code,
+                    "tier": meta["tier"],
+                    "status": "SKIPPED_BY_OVERRIDE",
+                    "suppressed_by": suppressed_by[code],
+                    "reason": f"Short-circuited by Tier {self.nodes[suppressed_by[code]]['tier']} rule {suppressed_by[code]}.",
+                    "policy_refs": [],
+                })
+                continue
+
+            fn = evaluators.get(code)
+            fired, reason = fn() if fn else (False, "No evaluator registered.")
+            if fired:
+                node_results.append({
+                    "rule_id": code,
+                    "tier": meta["tier"],
+                    "status": "FIRED",
+                    "suppressed_by": None,
+                    "reason": reason or meta["effect"],
+                    "policy_refs": list(meta["policy_refs"]),
+                })
+                fired_rules.append({
+                    "rule_id": code,
+                    "tier": meta["tier"],
+                    "reason": reason or meta["effect"],
+                    "policy_refs": list(meta["policy_refs"]),
+                })
+                policy_set.update(meta["policy_refs"])
+                for target in meta["short_circuits"]:
+                    suppressed_by.setdefault(target, code)
+            else:
+                node_results.append({
+                    "rule_id": code,
+                    "tier": meta["tier"],
+                    "status": "PASSED",
+                    "suppressed_by": None,
+                    "reason": reason or "Condition not triggered.",
+                    "policy_refs": [],
+                })
+
+        return {
+            "fired_rules": fired_rules,
+            "policy_refs": sorted(policy_set),
+            "nodes": node_results,
+            "edges": list(self.edges),
+            "summary": {
+                "fired_count": len(fired_rules),
+                "skipped_by_override_count": sum(1 for n in node_results if n["status"] == "SKIPPED_BY_OVERRIDE"),
+                "passed_count": sum(1 for n in node_results if n["status"] == "PASSED"),
+            },
+        }
+
+    def graph_spec(self):
+        return {
+            "layer": "RULE_GRAPH_DAG",
+            "source_file": self.path.name,
+            "version": self.version,
+            "node_count": len(self.nodes),
+            "edge_count": len(self.edges),
+            "execution_order": list(self.execution_order),
+            "nodes": [self.nodes[c] for c in self.execution_order],
+            "edges": list(self.edges),
+        }
