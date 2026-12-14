@@ -62,7 +62,7 @@ SELECT ?rule ?effect WHERE {
 }
 ```
 
-At runtime, `knowledge_layers.py` loads `northstar_glossary.ttl` (Layer 1 SKOS disambiguation), `northstar_ontology.ttl` (Layer 2 OWL class inheritance, derived obligations, and SPARQL rule lookup—including `CREDIT_SPLITTING` enforcement metadata), and populates an in-memory RDF Knowledge Graph (`KnowledgeGraphLayer`, Layer 3) from the ERP/WMS/IoT exports. Python (`northstar_harness.py`) and SHACL (`action_shapes.ttl`, Layer 4) remain the executable enforcement authority; update and test the catalog when those rules change.
+At runtime, `knowledge_layers.py` loads `northstar_glossary.ttl` (Layer 1 SKOS disambiguation), `northstar_ontology.ttl` (Layer 2 OWL class inheritance, derived obligations, SPARQL rule lookup, and the **14-node 6-tier Executable Rule Graph (`RuleGraphLayer`)** covering all 12 current policies with DAG acyclicity, tier-monotonicity, and `ns:shortCircuits` override propagation), and populates an in-memory RDF Knowledge Graph (`KnowledgeGraphLayer`, Layer 3) from the ERP/WMS/IoT exports. Python (`northstar_harness.py`) and SHACL (`action_shapes.ttl`, Layer 4) remain the executable enforcement authority; `GET /api/rules/graph` exposes the full DAG spec.
 
 ## SHACL validation
 

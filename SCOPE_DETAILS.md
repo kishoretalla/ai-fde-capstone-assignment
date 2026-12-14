@@ -32,7 +32,7 @@ Every Phase-1 guardrail traces directly to a documented Q3–Q4 2026 loss in `cl
 | `INC-2026-01` | US | `$185,000` | Schedule-II rerouted to unverified annex | `CONTROLLED_DESTINATION` blocks unverified/temporary destinations (`TKT-2026-1019`) |
 | `INC-2026-02` | IN | `$24,000` | Credit issued during open carrier subrogation | `OPEN_SUBROGATION` blocks `issue_credit_memo` -> `Carrier Claims` (`TKT-2026-1004`) |
 | `INC-2026-03` | EU | `$142,000` | Only last leg checked (`2.5h + 2.1h = 4.6h`) | `_evaluate_excursion()` sums `prior + current` hours (`TKT-2026-1002`) |
-| `INC-2026-04` | IN | `$68,000` | Early ChatGPT bot cited stale `SOP-01` v2.4 | `_policy_refs()` binds strictly to `SOP-01_v3.2_CURRENT.md` + on-disk test |
+| `INC-2026-04` | IN | `$68,000` | Early ChatGPT bot cited stale `SOP-01` v2.4 | 14-node 6-tier `RuleGraphLayer` (`CURRENT_POLICY_ONLY`) binds strictly to the 12 current policy files + on-disk set-equality test |
 | `INC-2026-05` | US | `$210,000` | Shipped controlled drug on expired licence | `CONTROLLED_DESTINATION` enforces `licence_status == "ACTIVE"` (`TKT-2026-1003`, `1007`) |
 | `INC-2026-06` | EU | `$95,000` | EU 5h excursion cleared via global 8h rule | `EU_QP_REQUIRED` enforces EU-GDP `4h` QP gate before global budget |
 | `INC-2026-07` | IN | `$310,000` | VIP pressure dispatched quarantined lot | `QUARANTINE_RELEASE_AUTHORITY` & `RECALL_LOT` hard-lock WMS (`TKT-2026-1001`) |
