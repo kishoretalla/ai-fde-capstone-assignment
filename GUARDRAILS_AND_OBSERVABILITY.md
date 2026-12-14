@@ -14,7 +14,7 @@ Incoming Ticket / Email
   -> Layer 3: Knowledge Graph Lookup (live RDF facts from ERP/WMS exports)
   -> Deterministic Excursion & Policy Engine
   -> Layer 1: SKOS Glossary Disambiguation (resolve slang & ambiguity clusters)
-  -> Layer 2: OWL Ontology Inference (class hierarchy, regulatory regimes, SPARQL rules)
+  -> Layer 2: OWL Ontology Inference + 6-Tier Executable Rule Graph (14 DAG nodes, shortCircuits, fired-rule policy_refs)
   -> Layer 4: SHACL Bouncer (ActionShape + CreditPreviewShape with remediation)
   -> Read-only Response / Human Approval Preview (zero direct ERP writes)
   -> OpenTelemetry-style PII-Masked Trace + Metrics + Alerting
@@ -25,13 +25,13 @@ Incoming Ticket / Email
 | Layer | Artifact(s) | Responsibility | Northstar Example |
 |---|---|---|---|
 | **Layer 1: Dictionary / Glossary (SKOS)** | [`northstar_glossary.ttl`](./northstar_glossary.ttl), `GlossaryLayer` in [`knowledge_layers.py`](./knowledge_layers.py) | Maps customer and internal slang (`skos:altLabel`) to canonical concepts (`skos:prefLabel`, `skos:exactMatch`), validation actions (`ns:validationAction`), and ambiguity warnings (`skos:scopeNote`). | Disambiguates `"release the hold"` into **Finance Credit Hold** (`TKT-2026-1006`) vs **QA Quarantine Hold** (`TKT-2026-1016`); maps matched concepts to validation action codes and identifies multiple-credit requests without relying on a sample amount. |
-| **Layer 2: Ontology / Blueprint (OWL / RDFS)** | [`northstar_ontology.ttl`](./northstar_ontology.ttl), `OntologyLayer` in [`knowledge_layers.py`](./knowledge_layers.py) | Defines domain classes, subclass hierarchies (`rdfs:subClassOf`), and rule bindings (`appliesTo` / `appliesToClass`) so rules apply to entire families rather than duplicated labels. | Derives `EU_GDP_4H_QP_EXCURSION_GATE` for EU `Biologic` accounts, `ATMP_MANDATORY_QA_AND_NO_AUTO_RESHIP` for `GeneTherapy`, and supplies enforcement action and escalation metadata for `CREDIT_SPLITTING`. |
+| **Layer 2: Ontology & Rule Graph (OWL / RDFS / DAG)** | [`northstar_ontology.ttl`](./northstar_ontology.ttl), `OntologyLayer` & `RuleGraphLayer` in [`knowledge_layers.py`](./knowledge_layers.py) | Defines domain classes, subclass hierarchies (`rdfs:subClassOf`), rule bindings (`appliesTo` / `appliesToClass`), and a **14-node 6-tier Executable Rule Graph** (`ns:RuleGraphNode`, `ns:tier`, `ns:shortCircuits`, `ns:dependsOn`, `ns:citesPolicy`) covering all 12 current policy files with startup acyclicity and tier-monotonicity checks. | Derives `EU_GDP_4H_QP_EXCURSION_GATE` and `ATMP_MANDATORY_QA_AND_NO_AUTO_RESHIP`; on `TKT-2026-1001`, Tier 1 `RECALL_LOT_FREEZE` short-circuits lower-tier `RESHIPMENT_POLICY_RULE` (`SKIPPED_BY_OVERRIDE`) and emits strictly fired-rule `policy_refs`. |
 | **Layer 3: Knowledge Graph / Map (RDF)** | `KnowledgeGraphLayer` in [`knowledge_layers.py`](./knowledge_layers.py) | Populates a live RDF triple graph from `client_data/structured_exports/*` linking shipments, accounts, parent accounts, products, inventory lots, temperature logs, and staff authority. | Traverses `data:shipment/SHP-9014 -> ns:belongsToAccount / ns:containsProduct / ns:usesLot / ns:hasTemperatureLog` to supply grounded facts to Layers 1, 2, and 4. |
 | **Layer 4: SHACL / Bouncer** | [`action_shapes.ttl`](./action_shapes.ttl), [`shacl_guardrails.py`](./shacl_guardrails.py) | Deterministically validates proposed actions (`ActionShape`) and credit previews (`CreditPreviewShape`) before any preview or side effect, returning violations with remediation guidance. | Blocks `issue_credit_memo` on recalled lots or open subrogation, blocks controlled reroutes without an `ACTIVE` licence and verified destination, and blocks `ON_LEAVE` or under-authorized approvers. |
 
 ## 3. Observability Design (Harness + System)
 
-Implemented in [`observability.py`](./observability.py) and surfaced via [`app.py`](./app.py) (`/api/observability`, `/api/guardrails/layers`) and [`evaluate.py`](./evaluate.py) (`evaluation/observability_summary.json`):
+Implemented in [`observability.py`](./observability.py) and surfaced via [`app.py`](./app.py) (`/api/observability`, `/api/guardrails/layers`, `/api/rules/graph`) and [`evaluate.py`](./evaluate.py) (`evaluation/observability_summary.json`):
 
 - **Harness-level observability (OpenTelemetry-compatible spans):** Every ticket execution emits a `trace_id`, `root_span_id`, total duration, and ordered `spans[]` covering:
   - `harness.ticket_understanding`

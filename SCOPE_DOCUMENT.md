@@ -58,8 +58,8 @@ Used to identify the relevant current SOP and product evidence. The pilot indexe
 ### Optional frontier model
 A frontier model is not required for the pilot. If used, limit it to paraphrased response drafting after all hard checks pass; it must not replace the bounded extractor or deterministic policy engine.
 
-### Ontology and guardrails
-A lightweight typed ontology resolves `lot`, `shipment`, `product`, `account`, `jurisdiction`, `licence`, `staff`, and `hold` relationships. Guardrails execute before any write preview can be promoted.
+### Ontology, Rule Graph, and guardrails
+A four-layer semantic guardrail stack (Layer 1 SKOS Glossary, Layer 2 OWL Ontology + **14-node 6-tier Executable Rule Graph**, Layer 3 populated RDF Knowledge Graph, and Layer 4 fail-closed SHACL Bouncer) resolves `lot`, `shipment`, `product`, `account`, `jurisdiction`, `licence`, `staff`, and `hold` relationships, enforces legal/safety-first short-circuit precedence across all 12 current policy files (`GET /api/rules/graph`), and blocks unsafe proposals before any write preview can be promoted.
 
 ### Human-in-the-loop
 QA/QP, Compliance, Finance, Carrier Claims, and Ops Leads remain decision owners where authority is high-value, regulatory, or uncertain.

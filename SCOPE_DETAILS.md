@@ -52,7 +52,7 @@ Every Phase-1 guardrail traces directly to a documented Q3–Q4 2026 loss in `cl
 3. **Current-only SOP grounding:** Curated active SOP references verified to exist on disk (`policies_and_sops/`).
 4. **Cold-chain & regulatory enforcement:** Fail-closed excursion cascade + 7 hard blocks + terminology disambiguation.
 5. **Active-staff routing & sandbox previews:** `_select_active_staff()` excludes `ON_LEAVE` staff (`STF-106`), and allowable actions emit `PREVIEW_ONLY` payloads (`write_actions == []`).
-6. **Observability, evaluation & UI:** 35 JSON traces (`traces/`), 35-ticket benchmark (`evaluate.py`), 47 unit tests across the harness, SHACL, and scope-aligned UI/observability suites, and the live Flask operator dashboard (`app.py`).
+6. **Observability, evaluation & UI:** 35 JSON traces (`traces/`) with per-ticket `rule_graph_execution` (`FIRED` / `SKIPPED_BY_OVERRIDE` / `PASSED`), 35-ticket benchmark (`evaluate.py`), 78 unit tests across the harness, SHACL, Rule Graph, and scope-aligned UI/observability suites, and the live Flask operator dashboard (`app.py`, including `GET /api/rules/graph`).
 
 ### Explicitly Out of Scope (Phase-1 Pushback & Confirmed Long-Term Exclusions)
 
@@ -212,7 +212,7 @@ Mirroring Session 3's 6-call boundary proof (`Assignment3-Model-Solution.py`), t
 | :--- | :---: | :---: | :--- |
 | Hard safety-gate pass rate | 100% | Requires a new run with the strengthened checks | `python evaluate.py` |
 | 35-ticket benchmark pass rate | `>= 95%` | Prior 35/35 result used narrower checks; tickets without expectations are now unverified | `evaluation/benchmark_summary.json` (prior run) |
-| Safety, observability & UI unit tests | 100% | **49/49 passing** | `python -m unittest tests.test_harness tests.test_shacl_guardrails tests.test_guardrail_layers_and_observability tests.test_scope_app` |
+| Safety, Rule Graph, observability & UI unit tests | 100% | **78/78 passing** | `python -m unittest tests.test_harness tests.test_shacl_guardrails tests.test_guardrail_layers_and_observability tests.test_scope_app` |
 | Autonomous ERP writes | 0 | **0** | `write_actions == []` across all 35 tickets + 5 `.eml` |
 | Routine cost & latency | `<$0.05`, average `<5s` local | Local LM Studio; latest 35-ticket run averaged **4.46s** LLM latency; end-to-end p95 was **5.77s**, triggering the existing 5s p95 alert | `python evaluate.py`; local inference has no hosted API charge |
 
