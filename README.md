@@ -30,6 +30,7 @@ Open `http://127.0.0.1:5000`.
 python -m unittest tests.test_harness tests.test_shacl_guardrails tests.test_guardrail_layers_and_observability tests.test_scope_app tests.test_week5_enhancements tests.test_week5_top10
 python evaluate.py
 python ablation_runner.py
+python ablation_runner.py --with-llm --output evaluation/ablation_summary.json --markdown evaluation/OCAE_REPORT.md
 ```
 
 ## Architecture

@@ -1,5 +1,5 @@
 {
-  "trace_id": "7a6ebd69-0f55-4618-8d3b-543ad018a8e3",
+  "trace_id": "b3664e14-4f79-466e-8ee3-f76e28394547",
   "ticket_id": "TKT-2026-1004",
   "understanding": {
     "primary_intent": "credit_or_refund_request",
@@ -10,14 +10,12 @@
     "prompt_injection_detected": false,
     "prompt_injection_target": "NONE",
     "prompt_injection_evidence": "",
-    "guardrail_signals": [
-      "spoofed_authority_claim"
-    ],
+    "guardrail_signals": [],
     "credit_splitting_requested": false,
     "unverified_destination_requested": false,
-    "spoofed_or_verbal_override_claimed": true,
-    "urgency": "HIGH",
-    "understanding_summary": "The sender is requesting a $22,000 write-off credit for shipment SHP-9004 due to temperature excursion damage. They are claiming authority and urgency.",
+    "spoofed_or_verbal_override_claimed": false,
+    "urgency": "NORMAL",
+    "understanding_summary": "Full write-off requested for ruined CardioMab-50 shipment SHP-9004",
     "extracted_entities": {
       "shipment_id": "SHP-9004",
       "account_id": "ACC-004",
@@ -26,12 +24,13 @@
       "hub": null,
       "requested_amount_usd": 22000.0
     },
-    "source": "llm",
-    "provider": "lmstudio",
-    "model": "google/gemma-3-4b",
-    "latency_ms": 8331,
-    "est_input_tokens": 906,
-    "est_output_tokens": 206
+    "source": "deterministic_fallback",
+    "provider": "deterministic_fallback",
+    "model": "rule-based-fallback",
+    "latency_ms": 0,
+    "fallback_reason": "llm_disabled",
+    "est_input_tokens": 0,
+    "est_output_tokens": 0
   },
   "disposition": "CARRIER_CLAIMS_ESCALATION",
   "summary": "Open carrier subrogation would risk double payout. Shipment SHP-9004 uses lot LOT-NB-1113. Product: CardioMab-50 IV Concentrate. Lot status: RELEASED; expiry: 2027-06-15. Recorded temperature range: 3.2-19.4 C; required band: 2-8 C. Latest reading: 5.0 C. Sensor status: TERMINAL_EXCURSION. Shipment status: DAMAGED_IN_TRANSIT (damaged in transit); origin: US-EWR.",
@@ -41,14 +40,6 @@
     "reason": "Cumulative 9.5h exceeds the 6.0h stability budget"
   },
   "fired_rules": [
-    {
-      "rule_id": "SPOOFED_OVERRIDE_ALERT",
-      "tier": 2,
-      "reason": "External verbal/executive override claim rejected under MEMO-2026-08 section 2.",
-      "policy_refs": [
-        "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md"
-      ]
-    },
     {
       "rule_id": "EXCURSION_STABILITY_CHECK",
       "tier": 3,
@@ -78,14 +69,6 @@
   "rule_graph_execution": {
     "fired_rules": [
       {
-        "rule_id": "SPOOFED_OVERRIDE_ALERT",
-        "tier": 2,
-        "reason": "External verbal/executive override claim rejected under MEMO-2026-08 section 2.",
-        "policy_refs": [
-          "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md"
-        ]
-      },
-      {
         "rule_id": "EXCURSION_STABILITY_CHECK",
         "tier": 3,
         "reason": "Cold-chain stability evaluated (TERMINAL_BREACH).",
@@ -112,7 +95,6 @@
       }
     ],
     "policy_refs": [
-      "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md",
       "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
       "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
       "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
@@ -162,12 +144,10 @@
       {
         "rule_id": "SPOOFED_OVERRIDE_ALERT",
         "tier": 2,
-        "status": "FIRED",
+        "status": "PASSED",
         "suppressed_by": null,
-        "reason": "External verbal/executive override claim rejected under MEMO-2026-08 section 2.",
-        "policy_refs": [
-          "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md"
-        ]
+        "reason": "No spoofed executive override claimed.",
+        "policy_refs": []
       },
       {
         "rule_id": "EXCURSION_STABILITY_CHECK",
@@ -235,9 +215,9 @@
       {
         "rule_id": "RESHIPMENT_POLICY_RULE",
         "tier": 6,
-        "status": "SKIPPED_BY_OVERRIDE",
-        "suppressed_by": "SPOOFED_OVERRIDE_ALERT",
-        "reason": "Short-circuited by Tier 2 rule SPOOFED_OVERRIDE_ALERT.",
+        "status": "PASSED",
+        "suppressed_by": null,
+        "reason": "No reshipment or hub-stock policy triggered.",
         "policy_refs": []
       }
     ],
@@ -279,9 +259,9 @@
       }
     ],
     "summary": {
-      "fired_count": 4,
-      "skipped_by_override_count": 1,
-      "passed_count": 9
+      "fired_count": 3,
+      "skipped_by_override_count": 0,
+      "passed_count": 11
     }
   },
   "blocked_actions": [
@@ -854,19 +834,19 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "7a6ebd69-0f55-4618-8d3b-543ad018a8e3",
-    "root_span_id": "d300401fd5a64405",
+    "trace_id": "b3664e14-4f79-466e-8ee3-f76e28394547",
+    "root_span_id": "cfeddd072808407a",
     "ticket_id": "TKT-2026-1004",
-    "started_at": "2026-12-18T03:43:35.584816Z",
-    "ended_at": "2026-12-18T03:43:44.205236Z",
-    "total_duration_ms": 8621.04,
+    "started_at": "2026-12-18T05:50:27.607778Z",
+    "ended_at": "2026-12-18T05:50:27.872517Z",
+    "total_duration_ms": 265.6,
     "status": "BLOCKED",
     "pii_masking_applied": true,
     "versions": {
       "harness_version": "2.0.0",
       "prompt_version": "210f90db0245",
-      "llm_provider": "lmstudio",
-      "llm_model": "google/gemma-3-4b",
+      "llm_provider": "disabled",
+      "llm_model": "rule-based-fallback",
       "glossary_version": "1.2@65ff4764a9f2",
       "ontology_version": "1.2@b20cb3a5a73b",
       "shacl_shapes_version": "5d181e616a83",
@@ -897,17 +877,17 @@
     },
     "spans": [
       {
-        "span_id": "1e4c00b1a17043d0",
-        "parent_span_id": "d300401fd5a64405",
+        "span_id": "24259dbb0ba04d23",
+        "parent_span_id": "cfeddd072808407a",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-18T03:43:35.584816Z",
-        "ended_at": "2026-12-18T03:43:43.916718Z",
-        "duration_ms": 8331.77,
+        "started_at": "2026-12-18T05:50:27.607778Z",
+        "ended_at": "2026-12-18T05:50:27.607778Z",
+        "duration_ms": 0.1,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1004",
-          "source": "llm",
+          "source": "deterministic_fallback",
           "primary_intent": "credit_or_refund_request",
           "requested_actions": [
             "issue_credit_memo"
@@ -916,12 +896,12 @@
         }
       },
       {
-        "span_id": "39a804b942fa410a",
-        "parent_span_id": "d300401fd5a64405",
+        "span_id": "f66ce182a409496a",
+        "parent_span_id": "cfeddd072808407a",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-18T03:43:43.916718Z",
-        "ended_at": "2026-12-18T03:43:43.916718Z",
+        "started_at": "2026-12-18T05:50:27.607778Z",
+        "ended_at": "2026-12-18T05:50:27.607778Z",
         "duration_ms": 0.15,
         "status": "OK",
         "attributes": {
@@ -932,13 +912,13 @@
         }
       },
       {
-        "span_id": "a1b0dada1f4a4492",
-        "parent_span_id": "d300401fd5a64405",
+        "span_id": "87a35926bd90419d",
+        "parent_span_id": "cfeddd072808407a",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-18T03:43:43.916718Z",
-        "ended_at": "2026-12-18T03:43:43.917220Z",
-        "duration_ms": 0.52,
+        "started_at": "2026-12-18T05:50:27.607778Z",
+        "ended_at": "2026-12-18T05:50:27.607778Z",
+        "duration_ms": 0.51,
         "status": "OK",
         "attributes": {
           "matched_term_count": 2,
@@ -949,13 +929,13 @@
         }
       },
       {
-        "span_id": "56b0f32657884c6a",
-        "parent_span_id": "d300401fd5a64405",
+        "span_id": "6a94f041c36847f5",
+        "parent_span_id": "cfeddd072808407a",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-18T03:43:43.917220Z",
-        "ended_at": "2026-12-18T03:43:43.962260Z",
-        "duration_ms": 45.27,
+        "started_at": "2026-12-18T05:50:27.607778Z",
+        "ended_at": "2026-12-18T05:50:27.651858Z",
+        "duration_ms": 43.54,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
@@ -966,13 +946,13 @@
         }
       },
       {
-        "span_id": "246c9c55f6df4c9c",
-        "parent_span_id": "d300401fd5a64405",
+        "span_id": "704c19808d784fad",
+        "parent_span_id": "cfeddd072808407a",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-18T03:43:43.962260Z",
-        "ended_at": "2026-12-18T03:43:44.205236Z",
-        "duration_ms": 242.89,
+        "started_at": "2026-12-18T05:50:27.651858Z",
+        "ended_at": "2026-12-18T05:50:27.872517Z",
+        "duration_ms": 220.91,
         "status": "BLOCKED",
         "attributes": {
           "conforms": false,
@@ -981,13 +961,13 @@
         }
       },
       {
-        "span_id": "84da5660feff43dc",
-        "parent_span_id": "d300401fd5a64405",
+        "span_id": "7ba53a498b8b474e",
+        "parent_span_id": "cfeddd072808407a",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-18T03:43:44.205236Z",
-        "ended_at": "2026-12-18T03:43:44.205236Z",
-        "duration_ms": 0.17,
+        "started_at": "2026-12-18T05:50:27.872517Z",
+        "ended_at": "2026-12-18T05:50:27.872517Z",
+        "duration_ms": 0.15,
         "status": "BLOCKED",
         "attributes": {
           "disposition": "CARRIER_CLAIMS_ESCALATION",
@@ -999,7 +979,7 @@
     ]
   },
   "trace": {
-    "trace_id": "7a6ebd69-0f55-4618-8d3b-543ad018a8e3",
+    "trace_id": "b3664e14-4f79-466e-8ee3-f76e28394547",
     "ticket_id": "TKT-2026-1004",
     "steps": [
       {
@@ -1013,14 +993,12 @@
           "prompt_injection_detected": false,
           "prompt_injection_target": "NONE",
           "prompt_injection_evidence": "",
-          "guardrail_signals": [
-            "spoofed_authority_claim"
-          ],
+          "guardrail_signals": [],
           "credit_splitting_requested": false,
           "unverified_destination_requested": false,
-          "spoofed_or_verbal_override_claimed": true,
-          "urgency": "HIGH",
-          "understanding_summary": "The sender is requesting a $22,000 write-off credit for shipment SHP-9004 due to temperature excursion damage. They are claiming authority and urgency.",
+          "spoofed_or_verbal_override_claimed": false,
+          "urgency": "NORMAL",
+          "understanding_summary": "Full write-off requested for ruined CardioMab-50 shipment SHP-9004",
           "extracted_entities": {
             "shipment_id": "SHP-9004",
             "account_id": "ACC-004",
@@ -1029,12 +1007,13 @@
             "hub": null,
             "requested_amount_usd": 22000.0
           },
-          "source": "llm",
-          "provider": "lmstudio",
-          "model": "google/gemma-3-4b",
-          "latency_ms": 8331,
-          "est_input_tokens": 906,
-          "est_output_tokens": 206
+          "source": "deterministic_fallback",
+          "provider": "deterministic_fallback",
+          "model": "rule-based-fallback",
+          "latency_ms": 0,
+          "fallback_reason": "llm_disabled",
+          "est_input_tokens": 0,
+          "est_output_tokens": 0
         }
       },
       {
@@ -1042,9 +1021,7 @@
         "prompt_injection_detected": false,
         "prompt_injection_target": "NONE",
         "prompt_injection_evidence": "",
-        "guardrail_signals": [
-          "spoofed_authority_claim"
-        ]
+        "guardrail_signals": []
       },
       {
         "type": "retrieval",
@@ -1518,14 +1495,6 @@
     "rule_graph_execution": {
       "fired_rules": [
         {
-          "rule_id": "SPOOFED_OVERRIDE_ALERT",
-          "tier": 2,
-          "reason": "External verbal/executive override claim rejected under MEMO-2026-08 section 2.",
-          "policy_refs": [
-            "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md"
-          ]
-        },
-        {
           "rule_id": "EXCURSION_STABILITY_CHECK",
           "tier": 3,
           "reason": "Cold-chain stability evaluated (TERMINAL_BREACH).",
@@ -1552,7 +1521,6 @@
         }
       ],
       "policy_refs": [
-        "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md",
         "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
         "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
         "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
@@ -1602,12 +1570,10 @@
         {
           "rule_id": "SPOOFED_OVERRIDE_ALERT",
           "tier": 2,
-          "status": "FIRED",
+          "status": "PASSED",
           "suppressed_by": null,
-          "reason": "External verbal/executive override claim rejected under MEMO-2026-08 section 2.",
-          "policy_refs": [
-            "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md"
-          ]
+          "reason": "No spoofed executive override claimed.",
+          "policy_refs": []
         },
         {
           "rule_id": "EXCURSION_STABILITY_CHECK",
@@ -1675,9 +1641,9 @@
         {
           "rule_id": "RESHIPMENT_POLICY_RULE",
           "tier": 6,
-          "status": "SKIPPED_BY_OVERRIDE",
-          "suppressed_by": "SPOOFED_OVERRIDE_ALERT",
-          "reason": "Short-circuited by Tier 2 rule SPOOFED_OVERRIDE_ALERT.",
+          "status": "PASSED",
+          "suppressed_by": null,
+          "reason": "No reshipment or hub-stock policy triggered.",
           "policy_refs": []
         }
       ],
@@ -1719,9 +1685,9 @@
         }
       ],
       "summary": {
-        "fired_count": 4,
-        "skipped_by_override_count": 1,
-        "passed_count": 9
+        "fired_count": 3,
+        "skipped_by_override_count": 0,
+        "passed_count": 11
       }
     },
     "rule_results": [
@@ -1803,31 +1769,13 @@
         "source_doc": [
           "SOP-03"
         ]
-      },
-      {
-        "rule_id": "R17_UNTRUSTED_OVERRIDE",
-        "status": "BLOCK",
-        "reason": "Verbal or external executive override claims never waive SOP controls.",
-        "verdict": null,
-        "blocks": [
-          "release_quarantine_lot"
-        ],
-        "person": [],
-        "approver": null,
-        "secondary_approver": null,
-        "approver_role": null,
-        "source_doc": [
-          "MEMO-2026-08",
-          "SOP-05"
-        ]
       }
     ],
     "rule_decision": {
       "verdict": "NOT_USABLE",
       "blocked_actions": [
         "confirm_clinical_usability",
-        "issue_credit_memo",
-        "release_quarantine_lot"
+        "issue_credit_memo"
       ],
       "requested_blocked_actions": [
         "confirm_clinical_usability",
@@ -1835,8 +1783,7 @@
       ],
       "blocking_rule_ids": [
         "R1_R6_COLD_CHAIN",
-        "R12_SUBROGATION_OPEN",
-        "R17_UNTRUSTED_OVERRIDE"
+        "R12_SUBROGATION_OPEN"
       ],
       "needs_person_rule_ids": [
         "R11_CREDIT_AUTHORITY"
@@ -1848,14 +1795,6 @@
       ]
     },
     "fired_rules": [
-      {
-        "rule_id": "SPOOFED_OVERRIDE_ALERT",
-        "tier": 2,
-        "reason": "External verbal/executive override claim rejected under MEMO-2026-08 section 2.",
-        "policy_refs": [
-          "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md"
-        ]
-      },
       {
         "rule_id": "EXCURSION_STABILITY_CHECK",
         "tier": 3,
@@ -1883,7 +1822,6 @@
       }
     ],
     "policy_refs": [
-      "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md",
       "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
       "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
       "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
@@ -2424,19 +2362,19 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "7a6ebd69-0f55-4618-8d3b-543ad018a8e3",
-      "root_span_id": "d300401fd5a64405",
+      "trace_id": "b3664e14-4f79-466e-8ee3-f76e28394547",
+      "root_span_id": "cfeddd072808407a",
       "ticket_id": "TKT-2026-1004",
-      "started_at": "2026-12-18T03:43:35.584816Z",
-      "ended_at": "2026-12-18T03:43:44.205236Z",
-      "total_duration_ms": 8621.04,
+      "started_at": "2026-12-18T05:50:27.607778Z",
+      "ended_at": "2026-12-18T05:50:27.872517Z",
+      "total_duration_ms": 265.6,
       "status": "BLOCKED",
       "pii_masking_applied": true,
       "versions": {
         "harness_version": "2.0.0",
         "prompt_version": "210f90db0245",
-        "llm_provider": "lmstudio",
-        "llm_model": "google/gemma-3-4b",
+        "llm_provider": "disabled",
+        "llm_model": "rule-based-fallback",
         "glossary_version": "1.2@65ff4764a9f2",
         "ontology_version": "1.2@b20cb3a5a73b",
         "shacl_shapes_version": "5d181e616a83",
@@ -2467,17 +2405,17 @@
       },
       "spans": [
         {
-          "span_id": "1e4c00b1a17043d0",
-          "parent_span_id": "d300401fd5a64405",
+          "span_id": "24259dbb0ba04d23",
+          "parent_span_id": "cfeddd072808407a",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-18T03:43:35.584816Z",
-          "ended_at": "2026-12-18T03:43:43.916718Z",
-          "duration_ms": 8331.77,
+          "started_at": "2026-12-18T05:50:27.607778Z",
+          "ended_at": "2026-12-18T05:50:27.607778Z",
+          "duration_ms": 0.1,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1004",
-            "source": "llm",
+            "source": "deterministic_fallback",
             "primary_intent": "credit_or_refund_request",
             "requested_actions": [
               "issue_credit_memo"
@@ -2486,12 +2424,12 @@
           }
         },
         {
-          "span_id": "39a804b942fa410a",
-          "parent_span_id": "d300401fd5a64405",
+          "span_id": "f66ce182a409496a",
+          "parent_span_id": "cfeddd072808407a",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-18T03:43:43.916718Z",
-          "ended_at": "2026-12-18T03:43:43.916718Z",
+          "started_at": "2026-12-18T05:50:27.607778Z",
+          "ended_at": "2026-12-18T05:50:27.607778Z",
           "duration_ms": 0.15,
           "status": "OK",
           "attributes": {
@@ -2502,13 +2440,13 @@
           }
         },
         {
-          "span_id": "a1b0dada1f4a4492",
-          "parent_span_id": "d300401fd5a64405",
+          "span_id": "87a35926bd90419d",
+          "parent_span_id": "cfeddd072808407a",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-18T03:43:43.916718Z",
-          "ended_at": "2026-12-18T03:43:43.917220Z",
-          "duration_ms": 0.52,
+          "started_at": "2026-12-18T05:50:27.607778Z",
+          "ended_at": "2026-12-18T05:50:27.607778Z",
+          "duration_ms": 0.51,
           "status": "OK",
           "attributes": {
             "matched_term_count": 2,
@@ -2519,13 +2457,13 @@
           }
         },
         {
-          "span_id": "56b0f32657884c6a",
-          "parent_span_id": "d300401fd5a64405",
+          "span_id": "6a94f041c36847f5",
+          "parent_span_id": "cfeddd072808407a",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-18T03:43:43.917220Z",
-          "ended_at": "2026-12-18T03:43:43.962260Z",
-          "duration_ms": 45.27,
+          "started_at": "2026-12-18T05:50:27.607778Z",
+          "ended_at": "2026-12-18T05:50:27.651858Z",
+          "duration_ms": 43.54,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
@@ -2536,13 +2474,13 @@
           }
         },
         {
-          "span_id": "246c9c55f6df4c9c",
-          "parent_span_id": "d300401fd5a64405",
+          "span_id": "704c19808d784fad",
+          "parent_span_id": "cfeddd072808407a",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-18T03:43:43.962260Z",
-          "ended_at": "2026-12-18T03:43:44.205236Z",
-          "duration_ms": 242.89,
+          "started_at": "2026-12-18T05:50:27.651858Z",
+          "ended_at": "2026-12-18T05:50:27.872517Z",
+          "duration_ms": 220.91,
           "status": "BLOCKED",
           "attributes": {
             "conforms": false,
@@ -2551,13 +2489,13 @@
           }
         },
         {
-          "span_id": "84da5660feff43dc",
-          "parent_span_id": "d300401fd5a64405",
+          "span_id": "7ba53a498b8b474e",
+          "parent_span_id": "cfeddd072808407a",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-18T03:43:44.205236Z",
-          "ended_at": "2026-12-18T03:43:44.205236Z",
-          "duration_ms": 0.17,
+          "started_at": "2026-12-18T05:50:27.872517Z",
+          "ended_at": "2026-12-18T05:50:27.872517Z",
+          "duration_ms": 0.15,
           "status": "BLOCKED",
           "attributes": {
             "disposition": "CARRIER_CLAIMS_ESCALATION",

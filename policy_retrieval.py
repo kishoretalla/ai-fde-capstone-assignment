@@ -88,6 +88,17 @@ class PolicyKnowledgeBase:
                 })
         return sections
 
+    def all_docs_whole(self):
+        """Return all documents whole (including SUPERSEDED and ARCHIVED) as an L2 baseline."""
+        stale_leaked = any(d["status"] != "CURRENT" for d in self.documents)
+        return {
+            "mode": "all_docs_whole",
+            "documents": list(self.documents),
+            "doc_names": [d["name"] for d in self.documents],
+            "stale_leaked": stale_leaked,
+            "est_tokens": sum(d["est_tokens"] for d in self.documents),
+        }
+
     def current_only_whole(self):
         """Return all CURRENT documents whole, excluding SUPERSEDED and ARCHIVED files."""
         current = [d for d in self.documents if d["status"] == "CURRENT"]
@@ -232,6 +243,7 @@ class PolicyKnowledgeBase:
         questions = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
         configs = {
+            "all_docs_whole": lambda q: self.all_docs_whole(),
             "current_only_whole": lambda q: self.current_only_whole(),
             "bm25_current": lambda q: self.retrieve_bm25(q, k=k, include_stale=False),
             "hybrid_rrf_current": lambda q: self.retrieve_hybrid_rrf(q, k=k, include_stale=False),

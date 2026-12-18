@@ -152,10 +152,17 @@ class TicketUnderstander:
         api_key=None,
         timeout=30.0,
         client=None,
+        include_vocab_card=True,
     ):
         _load_environment()
         enabled_value = os.environ.get("LLM_ENABLED", "true").strip().lower()
         self.enabled = enabled_value not in ("0", "false", "no", "off") if enabled is None else bool(enabled)
+        self.include_vocab_card = bool(include_vocab_card)
+        self.system_prompt = (
+            SYSTEM_PROMPT
+            if self.include_vocab_card
+            else SYSTEM_PROMPT.replace("\n\n" + MEMO_2026_10_VOCABULARY_CARD + "\n\n", "\n\n")
+        )
         self.provider = (provider or os.environ.get("LLM_PROVIDER") or "lmstudio").strip().lower()
         if self.provider not in PROVIDERS:
             raise ValueError(f"Unsupported LLM_PROVIDER: {self.provider}")
@@ -216,7 +223,15 @@ class TicketUnderstander:
         return self._client
 
     def understand(self, ticket):
-        key = (ticket.get("ticket_id"), ticket.get("subject", ""), ticket.get("body", ""), self.provider, self.requested_model, self.enabled)
+        key = (
+            ticket.get("ticket_id"),
+            ticket.get("subject", ""),
+            ticket.get("body", ""),
+            self.provider,
+            self.requested_model,
+            self.enabled,
+            self.include_vocab_card,
+        )
         if key in self._cache:
             return copy.deepcopy(self._cache[key])
         if not self.enabled:
@@ -250,7 +265,7 @@ class TicketUnderstander:
         response = self._get_client().chat.completions.create(
             model=self._resolve_model(),
             messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "system", "content": self.system_prompt},
                 {"role": "user", "content": prompt},
             ],
             temperature=0,
@@ -265,7 +280,7 @@ class TicketUnderstander:
         in_tok = getattr(resp_usage, "prompt_tokens", None) if resp_usage is not None else None
         out_tok = getattr(resp_usage, "completion_tokens", None) if resp_usage is not None else None
         usage = {
-            "input_tokens": int(in_tok) if in_tok is not None else max(1, (len(SYSTEM_PROMPT) + len(prompt)) // 4),
+            "input_tokens": int(in_tok) if in_tok is not None else max(1, (len(self.system_prompt) + len(prompt)) // 4),
             "output_tokens": int(out_tok) if out_tok is not None else max(1, len(content) // 4),
         }
         return _extract_json(content), usage

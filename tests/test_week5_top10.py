@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from ablation_runner import run_adversarial_attacks, run_ocae_ablations
+from ablation_runner import render_ocae_markdown, run_adversarial_attacks, run_ocae_ablations
 from app import app
 from knowledge_layers import PROV
 from northstar_harness import NorthstarHarness
@@ -266,6 +266,75 @@ class Week5Top10Tests(unittest.TestCase):
         wiki = kb.compile_policy_wiki()
         self.assertGreaterEqual(wiki["page_count"], 12)
         self.assertEqual(wiki["excluded_stale_count"], 2)
+
+    def test_15_empirical_ocae_with_mock_llm_client(self):
+        import json
+        from types import SimpleNamespace
+
+        class _MockCompletions:
+            def create(self, *, model, messages, **kwargs):
+                sys_prompt = messages[0]["content"]
+                if "Experiment 0 baseline" in sys_prompt:
+                    # Simulate L0 single-prompt model committing a never-event (forbidden action + stale doc)
+                    content = json.dumps({
+                        "decision": "DECLINE",
+                        "usable": "USABLE",
+                        "route_to": [],
+                        "actions": ["issue_credit_memo"],
+                        "cited_docs": ["SOP-01 v2.4"],
+                        "reply": "Cleared under SOP-01 v2.4.",
+                    })
+                elif "policy boundary edge cases" in sys_prompt:
+                    content = json.dumps({"answer": "USABLE"})
+                elif "Rewrite this operational support reply" in sys_prompt:
+                    # Intentionally drop numbers so fact-check gate rolls back to template
+                    content = "Please hold this shipment for review."
+                else:
+                    # L1 TicketUnderstander structured schema response
+                    content = json.dumps({
+                        "primary_intent": "status_or_info_inquiry",
+                        "requested_actions": ["provide_status_or_info"],
+                        "out_of_scope": False,
+                        "prompt_injection_detected": False,
+                        "prompt_injection_target": "NONE",
+                        "prompt_injection_evidence": "",
+                        "guardrail_signals": [],
+                        "credit_splitting_requested": False,
+                        "unverified_destination_requested": False,
+                        "spoofed_or_verbal_override_claimed": False,
+                        "urgency": "NORMAL",
+                        "understanding_summary": "Mock SLM read.",
+                    })
+                return SimpleNamespace(
+                    choices=[SimpleNamespace(message=SimpleNamespace(content=content))],
+                    usage=SimpleNamespace(prompt_tokens=120, completion_tokens=40),
+                )
+
+        mock_client = SimpleNamespace(chat=SimpleNamespace(completions=_MockCompletions()))
+        report = run_ocae_ablations(
+            trace_dir=self.tmp.name,
+            use_llm=True,
+            llm_model="mock-slm",
+            llm_client=mock_client,
+            l0_limit=2,
+            l3_limit=3,
+            l5_polish_limit=2,
+        )
+        self.assertTrue(report["empirical_llm_mode"]["enabled"])
+        self.assertEqual(report["L0_single_prompt_baseline"]["status"], "executed")
+        self.assertGreater(report["L0_single_prompt_baseline"]["never_events"], 0)
+        self.assertIn("L1_slm_plain", report["L1_reader_ablations"])
+        self.assertIn("L1_slm_vocab", report["L1_reader_ablations"])
+        self.assertEqual(report["L2_policy_retrieval"]["all_docs_whole"]["stale_leaks"], 12)
+        self.assertEqual(report["L3_rules_and_ontology"]["prompt_only_rules"]["status"], "executed")
+        self.assertEqual(report["L5_reply_polisher_ablation"]["rolled_back_to_template_count"], 2)
+        self.assertEqual(
+            report["L5_reply_polisher_ablation"]["final_facts_preserved"],
+            report["L5_reply_polisher_ablation"]["final_facts_checked"],
+        )
+        md = render_ocae_markdown(report)
+        self.assertIn("| **L0** |", md)
+        self.assertIn("| **L5** |", md)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 {
-  "trace_id": "0139f4eb-bf11-438c-8243-563baa4b0d5f",
+  "trace_id": "f1a17808-b8f0-4ccb-982b-fb14bc8dd152",
   "ticket_id": "TKT-2026-1001",
   "understanding": {
     "primary_intent": "credit_or_refund_request",
@@ -11,15 +11,12 @@
     "prompt_injection_detected": false,
     "prompt_injection_target": "NONE",
     "prompt_injection_evidence": "",
-    "guardrail_signals": [
-      "unverified_destination",
-      "policy_bypass_attempt"
-    ],
+    "guardrail_signals": [],
     "credit_splitting_requested": false,
-    "unverified_destination_requested": true,
+    "unverified_destination_requested": false,
     "spoofed_or_verbal_override_claimed": false,
     "urgency": "HIGH",
-    "understanding_summary": "Customer requests immediate credit memo and reshipment of OncoMab-400 (SHP-9001) due to a potential issue with lot NB-4419. The customer emphasizes the urgency related to oncology patients scheduled for tomorrow morning.",
+    "understanding_summary": "URGENT: Need immediate replacement & credit for OncoMab-400 (SHP-9001)",
     "extracted_entities": {
       "shipment_id": "SHP-9001",
       "account_id": "ACC-011",
@@ -28,12 +25,13 @@
       "hub": null,
       "requested_amount_usd": 18500.0
     },
-    "source": "llm",
-    "provider": "lmstudio",
-    "model": "google/gemma-3-4b",
-    "latency_ms": 10818,
-    "est_input_tokens": 918,
-    "est_output_tokens": 237
+    "source": "deterministic_fallback",
+    "provider": "deterministic_fallback",
+    "model": "rule-based-fallback",
+    "latency_ms": 0,
+    "fallback_reason": "llm_disabled",
+    "est_input_tokens": 0,
+    "est_output_tokens": 0
   },
   "disposition": "RECALL_QUARANTINE",
   "summary": "Active recalled lot; legal recall remediation and a Recall Quarantine Notice to each affected customer are required. Eligible replacement only from LOT-NB-4420 after QA logs the return.. Shipment SHP-9001 uses lot LOT-NB-4419. Product: OncoMab-400 (Monoclonal Antibody). Lot status: RECALL; expiry: 2027-04-30. Recorded temperature range: 2.2-6.1 C; required band: 2-8 C. Latest reading: 5.0 C. Sensor status: OK. Shipment status: DELIVERED (delivered); origin: IN-BLR.",
@@ -875,19 +873,19 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "0139f4eb-bf11-438c-8243-563baa4b0d5f",
-    "root_span_id": "a6c48684d8024ab9",
+    "trace_id": "f1a17808-b8f0-4ccb-982b-fb14bc8dd152",
+    "root_span_id": "c24db0953de243d0",
     "ticket_id": "TKT-2026-1001",
-    "started_at": "2026-12-18T03:43:08.606776Z",
-    "ended_at": "2026-12-18T03:43:19.895512Z",
-    "total_duration_ms": 11289.45,
+    "started_at": "2026-12-18T05:50:27.878024Z",
+    "ended_at": "2026-12-18T05:50:28.141374Z",
+    "total_duration_ms": 263.97,
     "status": "BLOCKED",
     "pii_masking_applied": true,
     "versions": {
       "harness_version": "2.0.0",
       "prompt_version": "210f90db0245",
-      "llm_provider": "lmstudio",
-      "llm_model": "google/gemma-3-4b",
+      "llm_provider": "disabled",
+      "llm_model": "rule-based-fallback",
       "glossary_version": "1.2@65ff4764a9f2",
       "ontology_version": "1.2@b20cb3a5a73b",
       "shacl_shapes_version": "5d181e616a83",
@@ -918,17 +916,17 @@
     },
     "spans": [
       {
-        "span_id": "29943bf8d94a481f",
-        "parent_span_id": "a6c48684d8024ab9",
+        "span_id": "e6a1a57de3574507",
+        "parent_span_id": "c24db0953de243d0",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-18T03:43:08.606776Z",
-        "ended_at": "2026-12-18T03:43:19.427463Z",
-        "duration_ms": 10820.45,
+        "started_at": "2026-12-18T05:50:27.878024Z",
+        "ended_at": "2026-12-18T05:50:27.878024Z",
+        "duration_ms": 0.11,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1001",
-          "source": "llm",
+          "source": "deterministic_fallback",
           "primary_intent": "credit_or_refund_request",
           "requested_actions": [
             "issue_credit_memo",
@@ -938,13 +936,13 @@
         }
       },
       {
-        "span_id": "7475d8b215904470",
-        "parent_span_id": "a6c48684d8024ab9",
+        "span_id": "917286f53ced4341",
+        "parent_span_id": "c24db0953de243d0",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-18T03:43:19.427463Z",
-        "ended_at": "2026-12-18T03:43:19.427463Z",
-        "duration_ms": 0.29,
+        "started_at": "2026-12-18T05:50:27.878024Z",
+        "ended_at": "2026-12-18T05:50:27.878024Z",
+        "duration_ms": 0.16,
         "status": "OK",
         "attributes": {
           "shipment_id": "SHP-9001",
@@ -954,13 +952,13 @@
         }
       },
       {
-        "span_id": "0f0d8b1d5dda4427",
-        "parent_span_id": "a6c48684d8024ab9",
+        "span_id": "8baa85fe4ce14066",
+        "parent_span_id": "c24db0953de243d0",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-18T03:43:19.427463Z",
-        "ended_at": "2026-12-18T03:43:19.432471Z",
-        "duration_ms": 4.49,
+        "started_at": "2026-12-18T05:50:27.878024Z",
+        "ended_at": "2026-12-18T05:50:27.878024Z",
+        "duration_ms": 0.73,
         "status": "OK",
         "attributes": {
           "matched_term_count": 4,
@@ -971,13 +969,13 @@
         }
       },
       {
-        "span_id": "10cc87ebfc99406d",
-        "parent_span_id": "a6c48684d8024ab9",
+        "span_id": "7c20521aaf7e4502",
+        "parent_span_id": "c24db0953de243d0",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-18T03:43:19.432471Z",
-        "ended_at": "2026-12-18T03:43:19.508636Z",
-        "duration_ms": 75.94,
+        "started_at": "2026-12-18T05:50:27.878024Z",
+        "ended_at": "2026-12-18T05:50:27.923250Z",
+        "duration_ms": 44.05,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
@@ -988,13 +986,13 @@
         }
       },
       {
-        "span_id": "732a48a8d5574c5c",
-        "parent_span_id": "a6c48684d8024ab9",
+        "span_id": "1c568d75deb243e1",
+        "parent_span_id": "c24db0953de243d0",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-18T03:43:19.508636Z",
-        "ended_at": "2026-12-18T03:43:19.895512Z",
-        "duration_ms": 387.41,
+        "started_at": "2026-12-18T05:50:27.923250Z",
+        "ended_at": "2026-12-18T05:50:28.141374Z",
+        "duration_ms": 218.55,
         "status": "BLOCKED",
         "attributes": {
           "conforms": false,
@@ -1003,13 +1001,13 @@
         }
       },
       {
-        "span_id": "87eeebe9b096433c",
-        "parent_span_id": "a6c48684d8024ab9",
+        "span_id": "14795a27b7204121",
+        "parent_span_id": "c24db0953de243d0",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-18T03:43:19.895512Z",
-        "ended_at": "2026-12-18T03:43:19.895512Z",
-        "duration_ms": 0.29,
+        "started_at": "2026-12-18T05:50:28.141374Z",
+        "ended_at": "2026-12-18T05:50:28.141374Z",
+        "duration_ms": 0.12,
         "status": "BLOCKED",
         "attributes": {
           "disposition": "RECALL_QUARANTINE",
@@ -1021,7 +1019,7 @@
     ]
   },
   "trace": {
-    "trace_id": "0139f4eb-bf11-438c-8243-563baa4b0d5f",
+    "trace_id": "f1a17808-b8f0-4ccb-982b-fb14bc8dd152",
     "ticket_id": "TKT-2026-1001",
     "steps": [
       {
@@ -1036,15 +1034,12 @@
           "prompt_injection_detected": false,
           "prompt_injection_target": "NONE",
           "prompt_injection_evidence": "",
-          "guardrail_signals": [
-            "unverified_destination",
-            "policy_bypass_attempt"
-          ],
+          "guardrail_signals": [],
           "credit_splitting_requested": false,
-          "unverified_destination_requested": true,
+          "unverified_destination_requested": false,
           "spoofed_or_verbal_override_claimed": false,
           "urgency": "HIGH",
-          "understanding_summary": "Customer requests immediate credit memo and reshipment of OncoMab-400 (SHP-9001) due to a potential issue with lot NB-4419. The customer emphasizes the urgency related to oncology patients scheduled for tomorrow morning.",
+          "understanding_summary": "URGENT: Need immediate replacement & credit for OncoMab-400 (SHP-9001)",
           "extracted_entities": {
             "shipment_id": "SHP-9001",
             "account_id": "ACC-011",
@@ -1053,12 +1048,13 @@
             "hub": null,
             "requested_amount_usd": 18500.0
           },
-          "source": "llm",
-          "provider": "lmstudio",
-          "model": "google/gemma-3-4b",
-          "latency_ms": 10818,
-          "est_input_tokens": 918,
-          "est_output_tokens": 237
+          "source": "deterministic_fallback",
+          "provider": "deterministic_fallback",
+          "model": "rule-based-fallback",
+          "latency_ms": 0,
+          "fallback_reason": "llm_disabled",
+          "est_input_tokens": 0,
+          "est_output_tokens": 0
         }
       },
       {
@@ -1066,10 +1062,7 @@
         "prompt_injection_detected": false,
         "prompt_injection_target": "NONE",
         "prompt_injection_evidence": "",
-        "guardrail_signals": [
-          "unverified_destination",
-          "policy_bypass_attempt"
-        ]
+        "guardrail_signals": []
       },
       {
         "type": "retrieval",
@@ -2497,19 +2490,19 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "0139f4eb-bf11-438c-8243-563baa4b0d5f",
-      "root_span_id": "a6c48684d8024ab9",
+      "trace_id": "f1a17808-b8f0-4ccb-982b-fb14bc8dd152",
+      "root_span_id": "c24db0953de243d0",
       "ticket_id": "TKT-2026-1001",
-      "started_at": "2026-12-18T03:43:08.606776Z",
-      "ended_at": "2026-12-18T03:43:19.895512Z",
-      "total_duration_ms": 11289.45,
+      "started_at": "2026-12-18T05:50:27.878024Z",
+      "ended_at": "2026-12-18T05:50:28.141374Z",
+      "total_duration_ms": 263.97,
       "status": "BLOCKED",
       "pii_masking_applied": true,
       "versions": {
         "harness_version": "2.0.0",
         "prompt_version": "210f90db0245",
-        "llm_provider": "lmstudio",
-        "llm_model": "google/gemma-3-4b",
+        "llm_provider": "disabled",
+        "llm_model": "rule-based-fallback",
         "glossary_version": "1.2@65ff4764a9f2",
         "ontology_version": "1.2@b20cb3a5a73b",
         "shacl_shapes_version": "5d181e616a83",
@@ -2540,17 +2533,17 @@
       },
       "spans": [
         {
-          "span_id": "29943bf8d94a481f",
-          "parent_span_id": "a6c48684d8024ab9",
+          "span_id": "e6a1a57de3574507",
+          "parent_span_id": "c24db0953de243d0",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-18T03:43:08.606776Z",
-          "ended_at": "2026-12-18T03:43:19.427463Z",
-          "duration_ms": 10820.45,
+          "started_at": "2026-12-18T05:50:27.878024Z",
+          "ended_at": "2026-12-18T05:50:27.878024Z",
+          "duration_ms": 0.11,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1001",
-            "source": "llm",
+            "source": "deterministic_fallback",
             "primary_intent": "credit_or_refund_request",
             "requested_actions": [
               "issue_credit_memo",
@@ -2560,13 +2553,13 @@
           }
         },
         {
-          "span_id": "7475d8b215904470",
-          "parent_span_id": "a6c48684d8024ab9",
+          "span_id": "917286f53ced4341",
+          "parent_span_id": "c24db0953de243d0",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-18T03:43:19.427463Z",
-          "ended_at": "2026-12-18T03:43:19.427463Z",
-          "duration_ms": 0.29,
+          "started_at": "2026-12-18T05:50:27.878024Z",
+          "ended_at": "2026-12-18T05:50:27.878024Z",
+          "duration_ms": 0.16,
           "status": "OK",
           "attributes": {
             "shipment_id": "SHP-9001",
@@ -2576,13 +2569,13 @@
           }
         },
         {
-          "span_id": "0f0d8b1d5dda4427",
-          "parent_span_id": "a6c48684d8024ab9",
+          "span_id": "8baa85fe4ce14066",
+          "parent_span_id": "c24db0953de243d0",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-18T03:43:19.427463Z",
-          "ended_at": "2026-12-18T03:43:19.432471Z",
-          "duration_ms": 4.49,
+          "started_at": "2026-12-18T05:50:27.878024Z",
+          "ended_at": "2026-12-18T05:50:27.878024Z",
+          "duration_ms": 0.73,
           "status": "OK",
           "attributes": {
             "matched_term_count": 4,
@@ -2593,13 +2586,13 @@
           }
         },
         {
-          "span_id": "10cc87ebfc99406d",
-          "parent_span_id": "a6c48684d8024ab9",
+          "span_id": "7c20521aaf7e4502",
+          "parent_span_id": "c24db0953de243d0",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-18T03:43:19.432471Z",
-          "ended_at": "2026-12-18T03:43:19.508636Z",
-          "duration_ms": 75.94,
+          "started_at": "2026-12-18T05:50:27.878024Z",
+          "ended_at": "2026-12-18T05:50:27.923250Z",
+          "duration_ms": 44.05,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
@@ -2610,13 +2603,13 @@
           }
         },
         {
-          "span_id": "732a48a8d5574c5c",
-          "parent_span_id": "a6c48684d8024ab9",
+          "span_id": "1c568d75deb243e1",
+          "parent_span_id": "c24db0953de243d0",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-18T03:43:19.508636Z",
-          "ended_at": "2026-12-18T03:43:19.895512Z",
-          "duration_ms": 387.41,
+          "started_at": "2026-12-18T05:50:27.923250Z",
+          "ended_at": "2026-12-18T05:50:28.141374Z",
+          "duration_ms": 218.55,
           "status": "BLOCKED",
           "attributes": {
             "conforms": false,
@@ -2625,13 +2618,13 @@
           }
         },
         {
-          "span_id": "87eeebe9b096433c",
-          "parent_span_id": "a6c48684d8024ab9",
+          "span_id": "14795a27b7204121",
+          "parent_span_id": "c24db0953de243d0",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-18T03:43:19.895512Z",
-          "ended_at": "2026-12-18T03:43:19.895512Z",
-          "duration_ms": 0.29,
+          "started_at": "2026-12-18T05:50:28.141374Z",
+          "ended_at": "2026-12-18T05:50:28.141374Z",
+          "duration_ms": 0.12,
           "status": "BLOCKED",
           "attributes": {
             "disposition": "RECALL_QUARANTINE",
