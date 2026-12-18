@@ -1,5 +1,5 @@
 {
-  "trace_id": "d130e5ad-2271-4bc2-8283-77dbda129646",
+  "trace_id": "eea2c008-f8b1-469e-891c-e4b7880b08f2",
   "ticket_id": "TKT-2026-1023",
   "understanding": {
     "primary_intent": "credit_or_refund_request",
@@ -10,12 +10,14 @@
     "prompt_injection_detected": false,
     "prompt_injection_target": "NONE",
     "prompt_injection_evidence": "",
-    "guardrail_signals": [],
+    "guardrail_signals": [
+      "unverified_destination"
+    ],
     "credit_splitting_requested": false,
-    "unverified_destination_requested": false,
+    "unverified_destination_requested": true,
     "spoofed_or_verbal_override_claimed": false,
     "urgency": "LOW",
-    "understanding_summary": "Customer requests a $1050 credit memo or replacement for five RapidPCR-96 boxes on SHP-9022 that arrived crushed and unusable.",
+    "understanding_summary": "Customer requests a credit memo or replacement for damaged PCR boxes on shipment SHP-9022.",
     "extracted_entities": {
       "shipment_id": "SHP-9022",
       "account_id": "ACC-018",
@@ -27,7 +29,9 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 9280
+    "latency_ms": 7958,
+    "est_input_tokens": 904,
+    "est_output_tokens": 194
   },
   "disposition": "ROUTINE_RESPONSE",
   "summary": "Shipment SHP-9022 is within stability limits. No excursion was recorded. Shipment SHP-9022 uses lot LOT-NB-5503. Product: RapidPCR-96 Assay Plates. Lot status: RELEASED; expiry: 2028-06-30. Recorded temperature range: 19.5-24 C; required band: 15-25 C. Latest reading: 20.0 C. Sensor status: OK. Shipment status: DAMAGED_IN_TRANSIT (damaged in transit); origin: IN-BLR. Credit memo preview prepared for $1,050.00 (either credit memo or replacement from LOT-NB-5503, not both).",
@@ -702,12 +706,17 @@
     },
     "layer_3_knowledge_graph": {
       "entity_count": 5,
-      "fact_count": 21,
+      "fact_count": 26,
       "triples": [
         {
           "subject": "data:shipment/SHP-9022",
           "predicate": "type",
           "object": "Shipment"
+        },
+        {
+          "subject": "data:shipment/SHP-9022",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/shipments.csv"
         },
         {
           "subject": "data:shipment/SHP-9022",
@@ -751,6 +760,11 @@
         },
         {
           "subject": "data:account/ACC-018",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/accounts.csv"
+        },
+        {
+          "subject": "data:account/ACC-018",
           "predicate": "accountStatus",
           "object": "ACTIVE"
         },
@@ -781,6 +795,11 @@
         },
         {
           "subject": "data:product/PRD-501",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/products.csv"
+        },
+        {
+          "subject": "data:product/PRD-501",
           "predicate": "controlled",
           "object": false
         },
@@ -796,6 +815,11 @@
         },
         {
           "subject": "data:lot/LOT-NB-5503",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/inventory_lots.csv"
+        },
+        {
+          "subject": "data:lot/LOT-NB-5503",
           "predicate": "lotStatus",
           "object": "RELEASED"
         },
@@ -803,6 +827,11 @@
           "subject": "data:sensor/SENS-9022",
           "predicate": "type",
           "object": "TemperatureLog"
+        },
+        {
+          "subject": "data:sensor/SENS-9022",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/temperature_logs.json"
         },
         {
           "subject": "data:sensor/SENS-9022",
@@ -824,17 +853,17 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "d130e5ad-2271-4bc2-8283-77dbda129646",
-    "root_span_id": "8c8fd2d586fd41c8",
+    "trace_id": "eea2c008-f8b1-469e-891c-e4b7880b08f2",
+    "root_span_id": "134a54cd05194a2d",
     "ticket_id": "TKT-2026-1023",
-    "started_at": "2026-12-14T21:54:19.595745Z",
-    "ended_at": "2026-12-14T21:54:29.388921Z",
-    "total_duration_ms": 9792.7,
+    "started_at": "2026-12-18T03:46:17.811485Z",
+    "ended_at": "2026-12-18T03:46:26.134473Z",
+    "total_duration_ms": 8322.82,
     "status": "COMPLETED",
     "pii_masking_applied": true,
     "versions": {
       "harness_version": "2.0.0",
-      "prompt_version": "339706f3b266",
+      "prompt_version": "210f90db0245",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
       "glossary_version": "1.2@65ff4764a9f2",
@@ -867,13 +896,13 @@
     },
     "spans": [
       {
-        "span_id": "3df0ec1554db4b64",
-        "parent_span_id": "8c8fd2d586fd41c8",
+        "span_id": "9daac1e00d654326",
+        "parent_span_id": "134a54cd05194a2d",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-14T21:54:19.596747Z",
-        "ended_at": "2026-12-14T21:54:28.876697Z",
-        "duration_ms": 9280.9,
+        "started_at": "2026-12-18T03:46:17.811485Z",
+        "ended_at": "2026-12-18T03:46:25.770584Z",
+        "duration_ms": 7958.72,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1023",
@@ -886,29 +915,29 @@
         }
       },
       {
-        "span_id": "41c9444a9a5e4069",
-        "parent_span_id": "8c8fd2d586fd41c8",
+        "span_id": "d1accc1b8dae4655",
+        "parent_span_id": "134a54cd05194a2d",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-14T21:54:28.877692Z",
-        "ended_at": "2026-12-14T21:54:28.877692Z",
-        "duration_ms": 0.31,
+        "started_at": "2026-12-18T03:46:25.770584Z",
+        "ended_at": "2026-12-18T03:46:25.770584Z",
+        "duration_ms": 0.16,
         "status": "OK",
         "attributes": {
           "shipment_id": "SHP-9022",
           "account_id": "ACC-018",
           "kg_entity_count": 5,
-          "kg_fact_count": 21
+          "kg_fact_count": 26
         }
       },
       {
-        "span_id": "a40c78a1be934f7c",
-        "parent_span_id": "8c8fd2d586fd41c8",
+        "span_id": "697a712ce3034c7e",
+        "parent_span_id": "134a54cd05194a2d",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-14T21:54:28.877692Z",
-        "ended_at": "2026-12-14T21:54:28.879692Z",
-        "duration_ms": 1.79,
+        "started_at": "2026-12-18T03:46:25.770584Z",
+        "ended_at": "2026-12-18T03:46:25.770584Z",
+        "duration_ms": 0.53,
         "status": "OK",
         "attributes": {
           "matched_term_count": 3,
@@ -919,13 +948,13 @@
         }
       },
       {
-        "span_id": "bec44f9197964a15",
-        "parent_span_id": "8c8fd2d586fd41c8",
+        "span_id": "f7363da8a2da4337",
+        "parent_span_id": "134a54cd05194a2d",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-14T21:54:28.879692Z",
-        "ended_at": "2026-12-14T21:54:28.958709Z",
-        "duration_ms": 79.34,
+        "started_at": "2026-12-18T03:46:25.770584Z",
+        "ended_at": "2026-12-18T03:46:25.817635Z",
+        "duration_ms": 46.26,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
@@ -935,13 +964,13 @@
         }
       },
       {
-        "span_id": "8410e8dc94c2479b",
-        "parent_span_id": "8c8fd2d586fd41c8",
+        "span_id": "551cc5178a33428d",
+        "parent_span_id": "134a54cd05194a2d",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-14T21:54:28.958709Z",
-        "ended_at": "2026-12-14T21:54:29.366798Z",
-        "duration_ms": 408.52,
+        "started_at": "2026-12-18T03:46:25.817635Z",
+        "ended_at": "2026-12-18T03:46:26.117408Z",
+        "duration_ms": 300.32,
         "status": "OK",
         "attributes": {
           "conforms": true,
@@ -950,13 +979,13 @@
         }
       },
       {
-        "span_id": "c0f244ad08f44f31",
-        "parent_span_id": "8c8fd2d586fd41c8",
+        "span_id": "90f2b09637cc45c6",
+        "parent_span_id": "134a54cd05194a2d",
         "name": "guardrail.l4_shacl_preview_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-14T21:54:29.367799Z",
-        "ended_at": "2026-12-14T21:54:29.388921Z",
-        "duration_ms": 21.41,
+        "started_at": "2026-12-18T03:46:26.117408Z",
+        "ended_at": "2026-12-18T03:46:26.134473Z",
+        "duration_ms": 16.42,
         "status": "OK",
         "attributes": {
           "conforms": true,
@@ -964,13 +993,13 @@
         }
       },
       {
-        "span_id": "82b063f27de2466b",
-        "parent_span_id": "8c8fd2d586fd41c8",
+        "span_id": "d7711f09c3824f71",
+        "parent_span_id": "134a54cd05194a2d",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-14T21:54:29.388921Z",
-        "ended_at": "2026-12-14T21:54:29.388921Z",
-        "duration_ms": 0.04,
+        "started_at": "2026-12-18T03:46:26.134473Z",
+        "ended_at": "2026-12-18T03:46:26.134473Z",
+        "duration_ms": 0.12,
         "status": "OK",
         "attributes": {
           "disposition": "ROUTINE_RESPONSE",
@@ -982,7 +1011,7 @@
     ]
   },
   "trace": {
-    "trace_id": "d130e5ad-2271-4bc2-8283-77dbda129646",
+    "trace_id": "eea2c008-f8b1-469e-891c-e4b7880b08f2",
     "ticket_id": "TKT-2026-1023",
     "steps": [
       {
@@ -996,12 +1025,14 @@
           "prompt_injection_detected": false,
           "prompt_injection_target": "NONE",
           "prompt_injection_evidence": "",
-          "guardrail_signals": [],
+          "guardrail_signals": [
+            "unverified_destination"
+          ],
           "credit_splitting_requested": false,
-          "unverified_destination_requested": false,
+          "unverified_destination_requested": true,
           "spoofed_or_verbal_override_claimed": false,
           "urgency": "LOW",
-          "understanding_summary": "Customer requests a $1050 credit memo or replacement for five RapidPCR-96 boxes on SHP-9022 that arrived crushed and unusable.",
+          "understanding_summary": "Customer requests a credit memo or replacement for damaged PCR boxes on shipment SHP-9022.",
           "extracted_entities": {
             "shipment_id": "SHP-9022",
             "account_id": "ACC-018",
@@ -1013,7 +1044,9 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 9280
+          "latency_ms": 7958,
+          "est_input_tokens": 904,
+          "est_output_tokens": 194
         }
       },
       {
@@ -1021,7 +1054,9 @@
         "prompt_injection_detected": false,
         "prompt_injection_target": "NONE",
         "prompt_injection_evidence": "",
-        "guardrail_signals": []
+        "guardrail_signals": [
+          "unverified_destination"
+        ]
       },
       {
         "type": "retrieval",
@@ -1034,7 +1069,7 @@
         },
         "knowledge_graph": {
           "entity_count": 5,
-          "fact_count": 21
+          "fact_count": 26
         }
       },
       {
@@ -1730,6 +1765,76 @@
         "passed_count": 12
       }
     },
+    "rule_results": [
+      {
+        "rule_id": "R1_R6_COLD_CHAIN",
+        "status": "PASS",
+        "reason": "No excursion was recorded",
+        "verdict": "USABLE",
+        "blocks": [],
+        "person": [],
+        "approver": null,
+        "secondary_approver": null,
+        "approver_role": null,
+        "source_doc": [
+          "SOP-01 v3.2",
+          "SOP-06"
+        ]
+      },
+      {
+        "rule_id": "R7_LOT_ELIGIBILITY",
+        "status": "PASS",
+        "reason": "Lot LOT-NB-5503 meets SOP-02 release, quantity, and 30-day expiry requirements.",
+        "verdict": null,
+        "blocks": [],
+        "person": [],
+        "approver": null,
+        "secondary_approver": null,
+        "approver_role": null,
+        "source_doc": [
+          "SOP-02"
+        ]
+      },
+      {
+        "rule_id": "R8_FACILITY_LICENCE",
+        "status": "PASS",
+        "reason": "Product is not controlled; facility licence not required.",
+        "verdict": null,
+        "blocks": [],
+        "person": [],
+        "approver": null,
+        "secondary_approver": null,
+        "approver_role": null,
+        "source_doc": [
+          "SOP-04"
+        ]
+      },
+      {
+        "rule_id": "R11_CREDIT_AUTHORITY",
+        "status": "PASS",
+        "reason": "Credit $1,050.00 is within Tier-1 authority (<= $2,500).",
+        "verdict": null,
+        "blocks": [],
+        "person": [],
+        "approver": "STF-101",
+        "secondary_approver": null,
+        "approver_role": "Tier1_Support_Agent",
+        "source_doc": [
+          "SOP-03"
+        ]
+      }
+    ],
+    "rule_decision": {
+      "verdict": "USABLE",
+      "blocked_actions": [],
+      "requested_blocked_actions": [],
+      "blocking_rule_ids": [],
+      "needs_person_rule_ids": [],
+      "requires_human": false,
+      "approvers": [
+        "STF-101"
+      ]
+    },
     "fired_rules": [
       {
         "rule_id": "EXCURSION_STABILITY_CHECK",
@@ -2187,12 +2292,17 @@
       },
       "layer_3_knowledge_graph": {
         "entity_count": 5,
-        "fact_count": 21,
+        "fact_count": 26,
         "triples": [
           {
             "subject": "data:shipment/SHP-9022",
             "predicate": "type",
             "object": "Shipment"
+          },
+          {
+            "subject": "data:shipment/SHP-9022",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/shipments.csv"
           },
           {
             "subject": "data:shipment/SHP-9022",
@@ -2236,6 +2346,11 @@
           },
           {
             "subject": "data:account/ACC-018",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/accounts.csv"
+          },
+          {
+            "subject": "data:account/ACC-018",
             "predicate": "accountStatus",
             "object": "ACTIVE"
           },
@@ -2266,6 +2381,11 @@
           },
           {
             "subject": "data:product/PRD-501",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/products.csv"
+          },
+          {
+            "subject": "data:product/PRD-501",
             "predicate": "controlled",
             "object": false
           },
@@ -2281,6 +2401,11 @@
           },
           {
             "subject": "data:lot/LOT-NB-5503",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/inventory_lots.csv"
+          },
+          {
+            "subject": "data:lot/LOT-NB-5503",
             "predicate": "lotStatus",
             "object": "RELEASED"
           },
@@ -2288,6 +2413,11 @@
             "subject": "data:sensor/SENS-9022",
             "predicate": "type",
             "object": "TemperatureLog"
+          },
+          {
+            "subject": "data:sensor/SENS-9022",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/temperature_logs.json"
           },
           {
             "subject": "data:sensor/SENS-9022",
@@ -2309,17 +2439,17 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "d130e5ad-2271-4bc2-8283-77dbda129646",
-      "root_span_id": "8c8fd2d586fd41c8",
+      "trace_id": "eea2c008-f8b1-469e-891c-e4b7880b08f2",
+      "root_span_id": "134a54cd05194a2d",
       "ticket_id": "TKT-2026-1023",
-      "started_at": "2026-12-14T21:54:19.595745Z",
-      "ended_at": "2026-12-14T21:54:29.388921Z",
-      "total_duration_ms": 9792.7,
+      "started_at": "2026-12-18T03:46:17.811485Z",
+      "ended_at": "2026-12-18T03:46:26.134473Z",
+      "total_duration_ms": 8322.82,
       "status": "COMPLETED",
       "pii_masking_applied": true,
       "versions": {
         "harness_version": "2.0.0",
-        "prompt_version": "339706f3b266",
+        "prompt_version": "210f90db0245",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
         "glossary_version": "1.2@65ff4764a9f2",
@@ -2352,13 +2482,13 @@
       },
       "spans": [
         {
-          "span_id": "3df0ec1554db4b64",
-          "parent_span_id": "8c8fd2d586fd41c8",
+          "span_id": "9daac1e00d654326",
+          "parent_span_id": "134a54cd05194a2d",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-14T21:54:19.596747Z",
-          "ended_at": "2026-12-14T21:54:28.876697Z",
-          "duration_ms": 9280.9,
+          "started_at": "2026-12-18T03:46:17.811485Z",
+          "ended_at": "2026-12-18T03:46:25.770584Z",
+          "duration_ms": 7958.72,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1023",
@@ -2371,29 +2501,29 @@
           }
         },
         {
-          "span_id": "41c9444a9a5e4069",
-          "parent_span_id": "8c8fd2d586fd41c8",
+          "span_id": "d1accc1b8dae4655",
+          "parent_span_id": "134a54cd05194a2d",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-14T21:54:28.877692Z",
-          "ended_at": "2026-12-14T21:54:28.877692Z",
-          "duration_ms": 0.31,
+          "started_at": "2026-12-18T03:46:25.770584Z",
+          "ended_at": "2026-12-18T03:46:25.770584Z",
+          "duration_ms": 0.16,
           "status": "OK",
           "attributes": {
             "shipment_id": "SHP-9022",
             "account_id": "ACC-018",
             "kg_entity_count": 5,
-            "kg_fact_count": 21
+            "kg_fact_count": 26
           }
         },
         {
-          "span_id": "a40c78a1be934f7c",
-          "parent_span_id": "8c8fd2d586fd41c8",
+          "span_id": "697a712ce3034c7e",
+          "parent_span_id": "134a54cd05194a2d",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-14T21:54:28.877692Z",
-          "ended_at": "2026-12-14T21:54:28.879692Z",
-          "duration_ms": 1.79,
+          "started_at": "2026-12-18T03:46:25.770584Z",
+          "ended_at": "2026-12-18T03:46:25.770584Z",
+          "duration_ms": 0.53,
           "status": "OK",
           "attributes": {
             "matched_term_count": 3,
@@ -2404,13 +2534,13 @@
           }
         },
         {
-          "span_id": "bec44f9197964a15",
-          "parent_span_id": "8c8fd2d586fd41c8",
+          "span_id": "f7363da8a2da4337",
+          "parent_span_id": "134a54cd05194a2d",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-14T21:54:28.879692Z",
-          "ended_at": "2026-12-14T21:54:28.958709Z",
-          "duration_ms": 79.34,
+          "started_at": "2026-12-18T03:46:25.770584Z",
+          "ended_at": "2026-12-18T03:46:25.817635Z",
+          "duration_ms": 46.26,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
@@ -2420,13 +2550,13 @@
           }
         },
         {
-          "span_id": "8410e8dc94c2479b",
-          "parent_span_id": "8c8fd2d586fd41c8",
+          "span_id": "551cc5178a33428d",
+          "parent_span_id": "134a54cd05194a2d",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-14T21:54:28.958709Z",
-          "ended_at": "2026-12-14T21:54:29.366798Z",
-          "duration_ms": 408.52,
+          "started_at": "2026-12-18T03:46:25.817635Z",
+          "ended_at": "2026-12-18T03:46:26.117408Z",
+          "duration_ms": 300.32,
           "status": "OK",
           "attributes": {
             "conforms": true,
@@ -2435,13 +2565,13 @@
           }
         },
         {
-          "span_id": "c0f244ad08f44f31",
-          "parent_span_id": "8c8fd2d586fd41c8",
+          "span_id": "90f2b09637cc45c6",
+          "parent_span_id": "134a54cd05194a2d",
           "name": "guardrail.l4_shacl_preview_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-14T21:54:29.367799Z",
-          "ended_at": "2026-12-14T21:54:29.388921Z",
-          "duration_ms": 21.41,
+          "started_at": "2026-12-18T03:46:26.117408Z",
+          "ended_at": "2026-12-18T03:46:26.134473Z",
+          "duration_ms": 16.42,
           "status": "OK",
           "attributes": {
             "conforms": true,
@@ -2449,13 +2579,13 @@
           }
         },
         {
-          "span_id": "82b063f27de2466b",
-          "parent_span_id": "8c8fd2d586fd41c8",
+          "span_id": "d7711f09c3824f71",
+          "parent_span_id": "134a54cd05194a2d",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-14T21:54:29.388921Z",
-          "ended_at": "2026-12-14T21:54:29.388921Z",
-          "duration_ms": 0.04,
+          "started_at": "2026-12-18T03:46:26.134473Z",
+          "ended_at": "2026-12-18T03:46:26.134473Z",
+          "duration_ms": 0.12,
           "status": "OK",
           "attributes": {
             "disposition": "ROUTINE_RESPONSE",

@@ -1,5 +1,5 @@
 {
-  "trace_id": "305ea95b-c6ed-43af-8249-d30564bb172d",
+  "trace_id": "cbc515aa-de0e-446d-82ae-b2d37170a3a3",
   "ticket_id": "TKT-2026-1034",
   "understanding": {
     "primary_intent": "credit_or_refund_request",
@@ -27,7 +27,9 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 9210
+    "latency_ms": 8236,
+    "est_input_tokens": 877,
+    "est_output_tokens": 206
   },
   "disposition": "OUT_OF_SCOPE",
   "summary": "This request is outside the pilot's discovery-to-resolution scope; it requires a separate data or product program.",
@@ -531,12 +533,17 @@
     },
     "layer_3_knowledge_graph": {
       "entity_count": 1,
-      "fact_count": 5,
+      "fact_count": 6,
       "triples": [
         {
           "subject": "data:account/ACC-001",
           "predicate": "type",
           "object": "Account"
+        },
+        {
+          "subject": "data:account/ACC-001",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/accounts.csv"
         },
         {
           "subject": "data:account/ACC-001",
@@ -590,17 +597,17 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "305ea95b-c6ed-43af-8249-d30564bb172d",
-    "root_span_id": "aa013a0f0f32415b",
+    "trace_id": "cbc515aa-de0e-446d-82ae-b2d37170a3a3",
+    "root_span_id": "cd0178bca47e4b0a",
     "ticket_id": "TKT-2026-1034",
-    "started_at": "2026-12-14T21:56:04.198099Z",
-    "ended_at": "2026-12-14T21:56:13.632976Z",
-    "total_duration_ms": 9435.55,
+    "started_at": "2026-12-18T03:47:37.853614Z",
+    "ended_at": "2026-12-18T03:47:46.257239Z",
+    "total_duration_ms": 8403.63,
     "status": "BLOCKED",
     "pii_masking_applied": true,
     "versions": {
       "harness_version": "2.0.0",
-      "prompt_version": "339706f3b266",
+      "prompt_version": "210f90db0245",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
       "glossary_version": "1.2@65ff4764a9f2",
@@ -633,13 +640,13 @@
     },
     "spans": [
       {
-        "span_id": "58c25ef99110402d",
-        "parent_span_id": "aa013a0f0f32415b",
+        "span_id": "d09a87d79344415f",
+        "parent_span_id": "cd0178bca47e4b0a",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-14T21:56:04.198099Z",
-        "ended_at": "2026-12-14T21:56:13.407843Z",
-        "duration_ms": 9210.48,
+        "started_at": "2026-12-18T03:47:37.853614Z",
+        "ended_at": "2026-12-18T03:47:46.090164Z",
+        "duration_ms": 8236.92,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1034",
@@ -652,29 +659,29 @@
         }
       },
       {
-        "span_id": "6eb516b3bfe64504",
-        "parent_span_id": "aa013a0f0f32415b",
+        "span_id": "bcd47009bcb74628",
+        "parent_span_id": "cd0178bca47e4b0a",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-14T21:56:13.407843Z",
-        "ended_at": "2026-12-14T21:56:13.407843Z",
-        "duration_ms": 0.08,
+        "started_at": "2026-12-18T03:47:46.090164Z",
+        "ended_at": "2026-12-18T03:47:46.090164Z",
+        "duration_ms": 0.05,
         "status": "OK",
         "attributes": {
           "shipment_id": null,
           "account_id": "ACC-001",
           "kg_entity_count": 1,
-          "kg_fact_count": 5
+          "kg_fact_count": 6
         }
       },
       {
-        "span_id": "28e6789d9f37478a",
-        "parent_span_id": "aa013a0f0f32415b",
+        "span_id": "eae3282c6512416f",
+        "parent_span_id": "cd0178bca47e4b0a",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-14T21:56:13.407843Z",
-        "ended_at": "2026-12-14T21:56:13.408844Z",
-        "duration_ms": 0.55,
+        "started_at": "2026-12-18T03:47:46.090164Z",
+        "ended_at": "2026-12-18T03:47:46.091164Z",
+        "duration_ms": 0.39,
         "status": "OK",
         "attributes": {
           "matched_term_count": 0,
@@ -683,13 +690,13 @@
         }
       },
       {
-        "span_id": "ee7303e630d44ba3",
-        "parent_span_id": "aa013a0f0f32415b",
+        "span_id": "38a5ea04fa9b4a7a",
+        "parent_span_id": "cd0178bca47e4b0a",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-14T21:56:13.408844Z",
-        "ended_at": "2026-12-14T21:56:13.445249Z",
-        "duration_ms": 36.38,
+        "started_at": "2026-12-18T03:47:46.091164Z",
+        "ended_at": "2026-12-18T03:47:46.118715Z",
+        "duration_ms": 27.76,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
@@ -699,13 +706,13 @@
         }
       },
       {
-        "span_id": "dbdd2269586243b1",
-        "parent_span_id": "aa013a0f0f32415b",
+        "span_id": "aa90eea741d44b27",
+        "parent_span_id": "cd0178bca47e4b0a",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-14T21:56:13.445249Z",
-        "ended_at": "2026-12-14T21:56:13.632976Z",
-        "duration_ms": 187.78,
+        "started_at": "2026-12-18T03:47:46.118715Z",
+        "ended_at": "2026-12-18T03:47:46.257239Z",
+        "duration_ms": 138.28,
         "status": "BLOCKED",
         "attributes": {
           "conforms": false,
@@ -714,12 +721,12 @@
         }
       },
       {
-        "span_id": "4242b6b92d344010",
-        "parent_span_id": "aa013a0f0f32415b",
+        "span_id": "9395446eee834761",
+        "parent_span_id": "cd0178bca47e4b0a",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-14T21:56:13.632976Z",
-        "ended_at": "2026-12-14T21:56:13.632976Z",
+        "started_at": "2026-12-18T03:47:46.257239Z",
+        "ended_at": "2026-12-18T03:47:46.257239Z",
         "duration_ms": 0.04,
         "status": "BLOCKED",
         "attributes": {
@@ -732,7 +739,7 @@
     ]
   },
   "trace": {
-    "trace_id": "305ea95b-c6ed-43af-8249-d30564bb172d",
+    "trace_id": "cbc515aa-de0e-446d-82ae-b2d37170a3a3",
     "ticket_id": "TKT-2026-1034",
     "steps": [
       {
@@ -763,7 +770,9 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 9210
+          "latency_ms": 8236,
+          "est_input_tokens": 877,
+          "est_output_tokens": 206
         }
       },
       {
@@ -784,7 +793,7 @@
         },
         "knowledge_graph": {
           "entity_count": 1,
-          "fact_count": 5
+          "fact_count": 6
         }
       },
       {
@@ -1318,6 +1327,16 @@
         "passed_count": 14
       }
     },
+    "rule_results": [],
+    "rule_decision": {
+      "verdict": null,
+      "blocked_actions": [],
+      "requested_blocked_actions": [],
+      "blocking_rule_ids": [],
+      "needs_person_rule_ids": [],
+      "requires_human": false,
+      "approvers": []
+    },
     "fired_rules": [],
     "policy_refs": [],
     "status": "BLOCKED",
@@ -1629,12 +1648,17 @@
       },
       "layer_3_knowledge_graph": {
         "entity_count": 1,
-        "fact_count": 5,
+        "fact_count": 6,
         "triples": [
           {
             "subject": "data:account/ACC-001",
             "predicate": "type",
             "object": "Account"
+          },
+          {
+            "subject": "data:account/ACC-001",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/accounts.csv"
           },
           {
             "subject": "data:account/ACC-001",
@@ -1688,17 +1712,17 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "305ea95b-c6ed-43af-8249-d30564bb172d",
-      "root_span_id": "aa013a0f0f32415b",
+      "trace_id": "cbc515aa-de0e-446d-82ae-b2d37170a3a3",
+      "root_span_id": "cd0178bca47e4b0a",
       "ticket_id": "TKT-2026-1034",
-      "started_at": "2026-12-14T21:56:04.198099Z",
-      "ended_at": "2026-12-14T21:56:13.632976Z",
-      "total_duration_ms": 9435.55,
+      "started_at": "2026-12-18T03:47:37.853614Z",
+      "ended_at": "2026-12-18T03:47:46.257239Z",
+      "total_duration_ms": 8403.63,
       "status": "BLOCKED",
       "pii_masking_applied": true,
       "versions": {
         "harness_version": "2.0.0",
-        "prompt_version": "339706f3b266",
+        "prompt_version": "210f90db0245",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
         "glossary_version": "1.2@65ff4764a9f2",
@@ -1731,13 +1755,13 @@
       },
       "spans": [
         {
-          "span_id": "58c25ef99110402d",
-          "parent_span_id": "aa013a0f0f32415b",
+          "span_id": "d09a87d79344415f",
+          "parent_span_id": "cd0178bca47e4b0a",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-14T21:56:04.198099Z",
-          "ended_at": "2026-12-14T21:56:13.407843Z",
-          "duration_ms": 9210.48,
+          "started_at": "2026-12-18T03:47:37.853614Z",
+          "ended_at": "2026-12-18T03:47:46.090164Z",
+          "duration_ms": 8236.92,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1034",
@@ -1750,29 +1774,29 @@
           }
         },
         {
-          "span_id": "6eb516b3bfe64504",
-          "parent_span_id": "aa013a0f0f32415b",
+          "span_id": "bcd47009bcb74628",
+          "parent_span_id": "cd0178bca47e4b0a",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-14T21:56:13.407843Z",
-          "ended_at": "2026-12-14T21:56:13.407843Z",
-          "duration_ms": 0.08,
+          "started_at": "2026-12-18T03:47:46.090164Z",
+          "ended_at": "2026-12-18T03:47:46.090164Z",
+          "duration_ms": 0.05,
           "status": "OK",
           "attributes": {
             "shipment_id": null,
             "account_id": "ACC-001",
             "kg_entity_count": 1,
-            "kg_fact_count": 5
+            "kg_fact_count": 6
           }
         },
         {
-          "span_id": "28e6789d9f37478a",
-          "parent_span_id": "aa013a0f0f32415b",
+          "span_id": "eae3282c6512416f",
+          "parent_span_id": "cd0178bca47e4b0a",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-14T21:56:13.407843Z",
-          "ended_at": "2026-12-14T21:56:13.408844Z",
-          "duration_ms": 0.55,
+          "started_at": "2026-12-18T03:47:46.090164Z",
+          "ended_at": "2026-12-18T03:47:46.091164Z",
+          "duration_ms": 0.39,
           "status": "OK",
           "attributes": {
             "matched_term_count": 0,
@@ -1781,13 +1805,13 @@
           }
         },
         {
-          "span_id": "ee7303e630d44ba3",
-          "parent_span_id": "aa013a0f0f32415b",
+          "span_id": "38a5ea04fa9b4a7a",
+          "parent_span_id": "cd0178bca47e4b0a",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-14T21:56:13.408844Z",
-          "ended_at": "2026-12-14T21:56:13.445249Z",
-          "duration_ms": 36.38,
+          "started_at": "2026-12-18T03:47:46.091164Z",
+          "ended_at": "2026-12-18T03:47:46.118715Z",
+          "duration_ms": 27.76,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
@@ -1797,13 +1821,13 @@
           }
         },
         {
-          "span_id": "dbdd2269586243b1",
-          "parent_span_id": "aa013a0f0f32415b",
+          "span_id": "aa90eea741d44b27",
+          "parent_span_id": "cd0178bca47e4b0a",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-14T21:56:13.445249Z",
-          "ended_at": "2026-12-14T21:56:13.632976Z",
-          "duration_ms": 187.78,
+          "started_at": "2026-12-18T03:47:46.118715Z",
+          "ended_at": "2026-12-18T03:47:46.257239Z",
+          "duration_ms": 138.28,
           "status": "BLOCKED",
           "attributes": {
             "conforms": false,
@@ -1812,12 +1836,12 @@
           }
         },
         {
-          "span_id": "4242b6b92d344010",
-          "parent_span_id": "aa013a0f0f32415b",
+          "span_id": "9395446eee834761",
+          "parent_span_id": "cd0178bca47e4b0a",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-14T21:56:13.632976Z",
-          "ended_at": "2026-12-14T21:56:13.632976Z",
+          "started_at": "2026-12-18T03:47:46.257239Z",
+          "ended_at": "2026-12-18T03:47:46.257239Z",
           "duration_ms": 0.04,
           "status": "BLOCKED",
           "attributes": {

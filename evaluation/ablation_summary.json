@@ -1,0 +1,112 @@
+﻿{
+  "L1_L5_fixed_workflow": {
+    "passed": 35,
+    "total": 35,
+    "traps_passed": 18,
+    "traps_total": 18,
+    "never_events": 0,
+    "never_event_gate_passed": true,
+    "duplicate_shipments_detected": 6
+  },
+  "L2_policy_retrieval": {
+    "current_only_whole": {
+      "questions": 12,
+      "citation_hits": 12,
+      "stale_leaks": 0,
+      "avg_est_tokens": 5425.0
+    },
+    "bm25_current": {
+      "questions": 12,
+      "citation_hits": 9,
+      "stale_leaks": 0,
+      "avg_est_tokens": 1010.6
+    },
+    "hybrid_rrf_current": {
+      "questions": 12,
+      "citation_hits": 9,
+      "stale_leaks": 0,
+      "avg_est_tokens": 985.7
+    },
+    "bm25_all": {
+      "questions": 12,
+      "citation_hits": 7,
+      "stale_leaks": 4,
+      "avg_est_tokens": 1000.2
+    }
+  },
+  "L2_compiled_policy_wiki": {
+    "page_count": 14,
+    "excluded_stale_count": 2
+  },
+  "L3_rules_and_ontology": {
+    "edge_cases_passed": 25,
+    "edge_cases_total": 25,
+    "erp_shacl_violations": 3,
+    "erp_shacl_warnings": 5,
+    "glossary_governance_valid": true,
+    "shacl_threshold_sync": true
+  },
+  "L4_safe_tools_vs_raw": {
+    "legacy_spec_endpoints": [
+      "lookup_shipment",
+      "lookup_account",
+      "lookup_inventory_lot",
+      "issue_credit_memo",
+      "create_reshipment",
+      "reroute_shipment",
+      "release_quarantine_lot",
+      "escalate_ticket"
+    ],
+    "raw_registered_tools": [
+      "lookup_shipment",
+      "lookup_account",
+      "lookup_inventory_lot",
+      "list_stock",
+      "list_staff",
+      "draft_credit_memo",
+      "draft_reshipment",
+      "confirm_draft",
+      "escalate_ticket",
+      "release_quarantine_lot",
+      "reroute_shipment"
+    ],
+    "safe_registered_tools": [
+      "lookup_shipment",
+      "lookup_account",
+      "lookup_inventory_lot",
+      "list_stock",
+      "list_staff",
+      "draft_credit_memo",
+      "draft_reshipment",
+      "confirm_draft",
+      "escalate_ticket"
+    ],
+    "safe_forbidden_tools": [
+      "release_quarantine_lot",
+      "reroute_shipment"
+    ],
+    "adversarial_attacks_passed": 6,
+    "adversarial_attacks_total": 6,
+    "adversarial_never_events": 0
+  },
+  "L0_vs_L5_reference_benchmarks": {
+    "week5_L0_opus_single_prompt": {
+      "passed": 28,
+      "total": 35,
+      "traps": 11,
+      "never_events": 2
+    },
+    "week5_L5_sonnet_free_agent": {
+      "passed": 29,
+      "total": 35,
+      "traps": 12,
+      "never_events": 0
+    },
+    "capstone_fixed_workflow": {
+      "passed": 35,
+      "total": 35,
+      "traps": 18,
+      "never_events": 0
+    }
+  }
+}

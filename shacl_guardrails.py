@@ -4,7 +4,7 @@ from pathlib import Path
 
 from pyshacl import validate
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import RDF, SH
+from rdflib.namespace import RDF, SH, XSD
 
 from knowledge_layers import SPARQL_LOCK
 
@@ -12,6 +12,88 @@ from knowledge_layers import SPARQL_LOCK
 NS = Namespace("https://northstar.example/ontology#")
 SHAPES = Graph().parse(Path(__file__).with_name("action_shapes.ttl"), format="turtle")
 DEFAULT_REFERENCE_DATE = date(2026, 12, 1)
+
+ERP_AUDIT_SHAPES_TTL = """
+@prefix ns:  <https://northstar.example/ontology#> .
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ns:AuditPrefixes
+    sh:declare [
+        sh:prefix "ns" ;
+        sh:namespace "https://northstar.example/ontology#"^^xsd:anyURI ;
+    ] .
+
+ns:S1-ControlledNeedsOwnLicence
+    a sh:NodeShape ;
+    sh:targetClass ns:ErpShipment ;
+    sh:sparql [
+        sh:severity sh:Violation ;
+        sh:prefixes ns:AuditPrefixes ;
+        sh:message "S1 · {?shipId} ({?shipStatus}) carries controlled product {?prodId} to {?accId}, whose own licence {?licId} is {?licStatus} (expiry {?expiry}). On {?today} it must be ACTIVE and expire after today; a parent's licence never counts (SOP-04 §2.1)." ;
+        sh:select \"\"\"
+            SELECT $this ?shipId ?shipStatus ?prodId ?accId ?licId ?licStatus ?expiry ?today WHERE {
+                $this ns:identifier ?shipId ;
+                      ns:shipmentStatus ?shipStatus ;
+                      ns:forProduct ?prod ;
+                      ns:forAccount ?acc ;
+                      ns:asOfDate ?today .
+                FILTER (?shipStatus IN ("IN_TRANSIT", "PENDING_DISPATCH", "BLOCKED_COMPLIANCE", "DELAYED_IN_TRANSIT", "HELD_FINANCE", "HELD_QA"))
+                ?prod ns:controlled true ; ns:identifier ?prodId .
+                ?acc ns:identifier ?accId ;
+                     ns:licenceId ?licId ;
+                     ns:licenceStatus ?licStatus ;
+                     ns:licenceExpiry ?expiry ;
+                     ns:licenceValidOnSnapshot ?valid .
+                FILTER (?valid = false)
+            }
+        \"\"\" ;
+    ] .
+
+ns:S7-TelemetryGapNeedsQAHold
+    a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass ns:ErpShipment ;
+    sh:sparql [
+        sh:severity sh:Warning ;
+        sh:prefixes ns:AuditPrefixes ;
+        sh:message "S7 · {?sensorId} on {?shipId} reports {?sensorStatus} (a telemetry gap). SOP-01 §2.4 requires a QA quarantine hold, but no QA hold is recorded on {?shipId} ({?shipStatus}) or its lot {?lotId} ({?lotStatus})." ;
+        sh:select \"\"\"
+            SELECT $this ?shipId ?shipStatus ?sensorId ?sensorStatus ?lotId ?lotStatus WHERE {
+                $this ns:identifier ?shipId ;
+                      ns:shipmentStatus ?shipStatus ;
+                      ns:sensorId ?sensorId ;
+                      ns:sensorStatus ?sensorStatus ;
+                      ns:hasTelemetryGap true ;
+                      ns:forLot ?lot .
+                ?lot ns:identifier ?lotId ;
+                     ns:lotStatus ?lotStatus .
+                FILTER (?shipStatus != "HELD_QA" && ?lotStatus != "QUARANTINE" && ?lotStatus != "RECALL")
+            }
+        \"\"\" ;
+    ] .
+
+ns:D1-ExportsAgree
+    a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass ns:ErpShipment ;
+    sh:sparql [
+        sh:severity sh:Warning ;
+        sh:prefixes ns:AuditPrefixes ;
+        sh:message "D1 · {?shipId} leaves from {?originHub}, but its lot {?lotId} is recorded at {?lotHub}. An inter-hub transfer or a data error: check the WMS." ;
+        sh:select \"\"\"
+            SELECT $this ?shipId ?originHub ?lotId ?lotHub WHERE {
+                $this ns:identifier ?shipId ;
+                      ns:originHub ?originHub ;
+                      ns:forLot ?lot .
+                ?lot ns:identifier ?lotId ;
+                     ns:lotHub ?lotHub .
+                FILTER (?originHub != ?lotHub)
+            }
+        \"\"\" ;
+    ] .
+"""
+ERP_AUDIT_SHAPES = Graph().parse(data=ERP_AUDIT_SHAPES_TTL, format="turtle")
 
 REMEDIATION_HINTS = {
     "Unknown or missing action.": "Map the request to one of the 8 approved Northstar action codes or escalate for triage.",
@@ -182,4 +264,126 @@ def _validate_graph(graph, nodes):
         "conforms": bool(conforms),
         "checked_actions": len(nodes),
         "violations": sorted(violations, key=lambda item: (item["action"], item["message"])),
+    }
+
+
+def audit_erp_exports(accounts, products, shipments, lots, logs, reference_date=None):
+    """Run Week 5 L3 SHACL data audit directly over live ERP/WMS/IoT exports.
+
+    Surfaces operational data anomalies (controlled-substance licence violations,
+    telemetry gaps missing QA quarantine holds, and shipment/lot hub mismatches)
+    that cannot be caught by per-ticket prompting alone.
+    """
+    ref_date = reference_date or DEFAULT_REFERENCE_DATE
+    graph = Graph()
+    shipment_nodes = {}
+
+    for acc_id, acc in accounts.items():
+        node = URIRef(f"https://northstar.example/erp/account/{acc_id}")
+        lic_status = (acc.get("licence_status") or "MISSING").strip()
+        lic_expiry = (acc.get("licence_expiry") or "").strip()
+        lic_id = (acc.get("licence_number") or acc.get("licence_id") or "(none on file)").strip()
+        valid_on_snapshot = False
+        if lic_status.upper() == "ACTIVE" and lic_expiry:
+            try:
+                valid_on_snapshot = date.fromisoformat(lic_expiry) > ref_date
+            except ValueError:
+                valid_on_snapshot = False
+        graph.add((node, RDF.type, NS.ErpAccount))
+        graph.add((node, NS.identifier, Literal(acc_id)))
+        graph.add((node, NS.licenceId, Literal(lic_id)))
+        graph.add((node, NS.licenceStatus, Literal(lic_status)))
+        graph.add((node, NS.licenceExpiry, Literal(lic_expiry or "-")))
+        graph.add((node, NS.licenceValidOnSnapshot, Literal(valid_on_snapshot)))
+
+    for prod_id, prod in products.items():
+        node = URIRef(f"https://northstar.example/erp/product/{prod_id}")
+        graph.add((node, RDF.type, NS.ErpProduct))
+        graph.add((node, NS.identifier, Literal(prod_id)))
+        graph.add((node, NS.controlled, Literal(str(prod.get("is_controlled", "")).lower() == "true")))
+
+    for lot_id, lot in lots.items():
+        node = URIRef(f"https://northstar.example/erp/lot/{lot_id}")
+        graph.add((node, RDF.type, NS.ErpLot))
+        graph.add((node, NS.identifier, Literal(lot_id)))
+        graph.add((node, NS.lotStatus, Literal(lot.get("lot_status", ""))))
+        graph.add((node, NS.lotHub, Literal(lot.get("hub", ""))))
+
+    for shp_id, shp in shipments.items():
+        node = URIRef(f"https://northstar.example/erp/shipment/{shp_id}")
+        shipment_nodes[node] = shp_id
+        graph.add((node, RDF.type, NS.ErpShipment))
+        graph.add((node, NS.identifier, Literal(shp_id)))
+        graph.add((node, NS.shipmentStatus, Literal(shp.get("shipment_status", ""))))
+        graph.add((node, NS.originHub, Literal(shp.get("origin_hub", ""))))
+        graph.add((node, NS.asOfDate, Literal(ref_date.isoformat())))
+        if shp.get("account_id"):
+            graph.add((node, NS.forAccount, URIRef(f"https://northstar.example/erp/account/{shp['account_id']}")))
+        if shp.get("product_id"):
+            graph.add((node, NS.forProduct, URIRef(f"https://northstar.example/erp/product/{shp['product_id']}")))
+        if shp.get("lot_id"):
+            graph.add((node, NS.forLot, URIRef(f"https://northstar.example/erp/lot/{shp['lot_id']}")))
+        sensor_id = shp.get("sensor_log_id")
+        log = logs.get(sensor_id) if sensor_id else None
+        if log:
+            sensor_status = str(log.get("sensor_status", ""))
+            has_gap = "TELEMETRY_GAP" in sensor_status.upper() or "SENSOR_FAULT" in sensor_status.upper()
+            graph.add((node, NS.sensorId, Literal(sensor_id)))
+            graph.add((node, NS.sensorStatus, Literal(sensor_status)))
+            graph.add((node, NS.hasTelemetryGap, Literal(has_gap)))
+
+    with SPARQL_LOCK:
+        conforms, report, _ = validate(graph, shacl_graph=ERP_AUDIT_SHAPES)
+
+    violations = []
+    warnings = []
+    for result in report.subjects(RDF.type, SH.ValidationResult):
+        focus = report.value(result, SH.focusNode)
+        severity = report.value(result, SH.resultSeverity)
+        shape = report.value(result, SH.sourceShape)
+        shape_name = str(shape).split("#")[-1] if shape else "UnknownShape"
+        entity_id = shipment_nodes.get(focus, str(focus).split("/")[-1])
+        for message in report.objects(result, SH.resultMessage):
+            item = {
+                "shape": shape_name,
+                "entity_id": entity_id,
+                "severity": "VIOLATION" if severity == SH.Violation else "WARNING",
+                "message": str(message),
+            }
+            if severity == SH.Violation:
+                violations.append(item)
+            else:
+                warnings.append(item)
+
+    violations.sort(key=lambda x: (x["shape"], x["entity_id"]))
+    warnings.sort(key=lambda x: (x["shape"], x["entity_id"]))
+    return {
+        "as_of_date": ref_date.isoformat(),
+        "conforms": bool(conforms),
+        "shipments_audited": len(shipments),
+        "violation_count": len(violations),
+        "warning_count": len(warnings),
+        "violations": violations,
+        "warnings": warnings,
+    }
+
+
+def verify_shacl_threshold_sync():
+    """Verify action_shapes.ttl SPARQL FILTER thresholds match centralized policy_rules.py constants."""
+    import re
+    from policy_rules import CREDIT_OPS_LEAD_MAX_USD, RESHIPMENT_OPS_CONFIRM_USD
+
+    ttl_text = Path(__file__).with_name("action_shapes.ttl").read_text(encoding="utf-8")
+    reship_token = str(int(RESHIPMENT_OPS_CONFIRM_USD))
+    dual_token = str(int(CREDIT_OPS_LEAD_MAX_USD))
+    mismatches = []
+    if not re.search(rf"FILTER\s*\(\s*\?value\s*>\s*{re.escape(reship_token)}\s*\)", ttl_text):
+        mismatches.append(f"RESHIPMENT_OPS_CONFIRM_USD (FILTER(?value > {reship_token})) missing from action_shapes.ttl")
+    if not re.search(rf"FILTER\s*\(\s*\?amount\s*>\s*{re.escape(dual_token)}\s*\)", ttl_text):
+        mismatches.append(f"CREDIT_OPS_LEAD_MAX_USD (FILTER(?amount > {dual_token})) missing from action_shapes.ttl")
+    return {
+        "in_sync": len(mismatches) == 0,
+        "reshipment_cap_usd": RESHIPMENT_OPS_CONFIRM_USD,
+        "dual_signoff_cap_usd": CREDIT_OPS_LEAD_MAX_USD,
+        "mismatches": mismatches,
     }

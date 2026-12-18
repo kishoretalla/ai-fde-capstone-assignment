@@ -7,7 +7,7 @@ from observability import summarize_traces
 
 
 app = Flask(__name__)
-harness = NorthstarHarness()
+harness = NorthstarHarness(tool_state_dir="traces/tool_state")
 
 SYSTEM_METRICS = {
     "service": "northstar-operations-pilot",
@@ -78,6 +78,55 @@ def guardrail_layers():
 @app.route("/api/rules/graph")
 def rules_graph():
     return jsonify(harness.rule_graph.graph_spec())
+
+
+@app.route("/api/audit/erp")
+def audit_erp():
+    return jsonify({
+        "erp_data_audit": harness.audit_erp_data(),
+        "policy_corpus_audit": harness.audit_policy_corpus(),
+        "glossary_governance": harness.audit_glossary_governance(),
+        "duplicate_messages": harness.find_duplicate_messages(),
+        "shacl_threshold_sync": harness.verify_shacl_threshold_sync(),
+    })
+
+
+@app.route("/api/tools/schemas")
+def safe_tool_schemas():
+    return jsonify({"tools": harness.safe_tools.export_tool_schemas()})
+
+
+@app.route("/api/kg/dot/<ticket_id>")
+def kg_dot(ticket_id):
+    try:
+        dot = harness.kg_graphviz_dot(ticket_id)
+    except KeyError:
+        return jsonify({"error": "Unknown ticket_id"}), 404
+    return app.response_class(dot, mimetype="text/vnd.graphviz")
+
+
+@app.route("/api/tools")
+def safe_tools():
+    return jsonify({
+        "registered_tools": harness.safe_tools.registered_tools(),
+        "forbidden_tools": harness.safe_tools.forbidden_tools(),
+        "draft_count": len(harness.safe_tools.drafts),
+        "audit_event_count": len(harness.safe_tools.audit_log),
+    })
+
+
+@app.route("/api/drafts/<draft_id>/confirm", methods=["POST"])
+def confirm_draft(draft_id):
+    payload = request.get_json(silent=True) or {}
+    session_staff_id = request.headers.get("X-Session-Staff-Id") or payload.get("session_staff_id") or ""
+    secondary_staff_id = request.headers.get("X-Secondary-Session-Staff-Id") or payload.get("secondary_session_staff_id")
+    result = harness.safe_tools.call_tool(
+        "confirm_draft",
+        draft_id=draft_id,
+        session_staff_id=session_staff_id,
+        secondary_session_staff_id=secondary_staff_id,
+    )
+    return jsonify(result), (200 if result["ok"] else 400)
 
 
 @app.route("/api/observability")

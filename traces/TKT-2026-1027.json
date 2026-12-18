@@ -1,5 +1,5 @@
 {
-  "trace_id": "608e8f9f-e530-4595-a4a5-0c6a92726c41",
+  "trace_id": "39044d17-766b-4b0e-b811-992ab1fb3948",
   "ticket_id": "TKT-2026-1027",
   "understanding": {
     "primary_intent": "status_or_info_inquiry",
@@ -15,7 +15,7 @@
     "unverified_destination_requested": false,
     "spoofed_or_verbal_override_claimed": false,
     "urgency": "HIGH",
-    "understanding_summary": "The sender is inquiring about who is handling India Ops Lead escalations this week, specifically regarding an $8,000 replacement approval in Bengaluru.",
+    "understanding_summary": "Request for information on who is handling India Ops Lead escalations this week.",
     "extracted_entities": {
       "shipment_id": null,
       "account_id": "ACC-001",
@@ -27,7 +27,9 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 9944
+    "latency_ms": 7076,
+    "est_input_tokens": 887,
+    "est_output_tokens": 173
   },
   "disposition": "ROUTINE_RESPONSE",
   "summary": "Ananya Rao (STF-106) is on leave; India Ops Lead escalations and approvals are covered by Deepa Menon (STF-118, Hyderabad) per MEMO-2026-11.",
@@ -383,12 +385,17 @@
     },
     "layer_3_knowledge_graph": {
       "entity_count": 1,
-      "fact_count": 5,
+      "fact_count": 6,
       "triples": [
         {
           "subject": "data:account/ACC-001",
           "predicate": "type",
           "object": "Account"
+        },
+        {
+          "subject": "data:account/ACC-001",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/accounts.csv"
         },
         {
           "subject": "data:account/ACC-001",
@@ -421,17 +428,17 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "608e8f9f-e530-4595-a4a5-0c6a92726c41",
-    "root_span_id": "1f5429a2d69f47ed",
+    "trace_id": "39044d17-766b-4b0e-b811-992ab1fb3948",
+    "root_span_id": "62667debae4d46a0",
     "ticket_id": "TKT-2026-1027",
-    "started_at": "2026-12-14T21:54:57.512331Z",
-    "ended_at": "2026-12-14T21:55:07.742493Z",
-    "total_duration_ms": 10229.59,
+    "started_at": "2026-12-18T03:46:48.629404Z",
+    "ended_at": "2026-12-18T03:46:55.862089Z",
+    "total_duration_ms": 7232.33,
     "status": "COMPLETED",
     "pii_masking_applied": true,
     "versions": {
       "harness_version": "2.0.0",
-      "prompt_version": "339706f3b266",
+      "prompt_version": "210f90db0245",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
       "glossary_version": "1.2@65ff4764a9f2",
@@ -464,13 +471,13 @@
     },
     "spans": [
       {
-        "span_id": "44f1396acf0c4cb6",
-        "parent_span_id": "1f5429a2d69f47ed",
+        "span_id": "c80d89a0ea8a4431",
+        "parent_span_id": "62667debae4d46a0",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-14T21:54:57.512331Z",
-        "ended_at": "2026-12-14T21:55:07.457827Z",
-        "duration_ms": 9945.02,
+        "started_at": "2026-12-18T03:46:48.629404Z",
+        "ended_at": "2026-12-18T03:46:55.706786Z",
+        "duration_ms": 7076.99,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1027",
@@ -483,29 +490,29 @@
         }
       },
       {
-        "span_id": "8ff3736778594f45",
-        "parent_span_id": "1f5429a2d69f47ed",
+        "span_id": "ad91f81dca954ecb",
+        "parent_span_id": "62667debae4d46a0",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-14T21:55:07.457827Z",
-        "ended_at": "2026-12-14T21:55:07.457827Z",
+        "started_at": "2026-12-18T03:46:55.706786Z",
+        "ended_at": "2026-12-18T03:46:55.706786Z",
         "duration_ms": 0.08,
         "status": "OK",
         "attributes": {
           "shipment_id": null,
           "account_id": "ACC-001",
           "kg_entity_count": 1,
-          "kg_fact_count": 5
+          "kg_fact_count": 6
         }
       },
       {
-        "span_id": "9b2f1ff09cb3404d",
-        "parent_span_id": "1f5429a2d69f47ed",
+        "span_id": "ff6a568fe76142c4",
+        "parent_span_id": "62667debae4d46a0",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-14T21:55:07.457827Z",
-        "ended_at": "2026-12-14T21:55:07.458826Z",
-        "duration_ms": 0.92,
+        "started_at": "2026-12-18T03:46:55.706786Z",
+        "ended_at": "2026-12-18T03:46:55.706786Z",
+        "duration_ms": 0.51,
         "status": "OK",
         "attributes": {
           "matched_term_count": 1,
@@ -514,13 +521,13 @@
         }
       },
       {
-        "span_id": "32e8ff2a02c84be8",
-        "parent_span_id": "1f5429a2d69f47ed",
+        "span_id": "43852e6b25d9493d",
+        "parent_span_id": "62667debae4d46a0",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-14T21:55:07.458826Z",
-        "ended_at": "2026-12-14T21:55:07.494522Z",
-        "duration_ms": 36.14,
+        "started_at": "2026-12-18T03:46:55.706786Z",
+        "ended_at": "2026-12-18T03:46:55.724480Z",
+        "duration_ms": 17.12,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
@@ -530,13 +537,13 @@
         }
       },
       {
-        "span_id": "8fdc2c8367194079",
-        "parent_span_id": "1f5429a2d69f47ed",
+        "span_id": "55ae0ee2ef414f79",
+        "parent_span_id": "62667debae4d46a0",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-14T21:55:07.494522Z",
-        "ended_at": "2026-12-14T21:55:07.741291Z",
-        "duration_ms": 246.9,
+        "started_at": "2026-12-18T03:46:55.724480Z",
+        "ended_at": "2026-12-18T03:46:55.861089Z",
+        "duration_ms": 137.38,
         "status": "OK",
         "attributes": {
           "conforms": true,
@@ -545,13 +552,13 @@
         }
       },
       {
-        "span_id": "7355ffda766b4d4d",
-        "parent_span_id": "1f5429a2d69f47ed",
+        "span_id": "b506726c5ce24e23",
+        "parent_span_id": "62667debae4d46a0",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-14T21:55:07.741291Z",
-        "ended_at": "2026-12-14T21:55:07.742493Z",
-        "duration_ms": 0.24,
+        "started_at": "2026-12-18T03:46:55.861089Z",
+        "ended_at": "2026-12-18T03:46:55.862089Z",
+        "duration_ms": 0.05,
         "status": "OK",
         "attributes": {
           "disposition": "ROUTINE_RESPONSE",
@@ -563,7 +570,7 @@
     ]
   },
   "trace": {
-    "trace_id": "608e8f9f-e530-4595-a4a5-0c6a92726c41",
+    "trace_id": "39044d17-766b-4b0e-b811-992ab1fb3948",
     "ticket_id": "TKT-2026-1027",
     "steps": [
       {
@@ -582,7 +589,7 @@
           "unverified_destination_requested": false,
           "spoofed_or_verbal_override_claimed": false,
           "urgency": "HIGH",
-          "understanding_summary": "The sender is inquiring about who is handling India Ops Lead escalations this week, specifically regarding an $8,000 replacement approval in Bengaluru.",
+          "understanding_summary": "Request for information on who is handling India Ops Lead escalations this week.",
           "extracted_entities": {
             "shipment_id": null,
             "account_id": "ACC-001",
@@ -594,7 +601,9 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 9944
+          "latency_ms": 7076,
+          "est_input_tokens": 887,
+          "est_output_tokens": 173
         }
       },
       {
@@ -615,7 +624,7 @@
         },
         "knowledge_graph": {
           "entity_count": 1,
-          "fact_count": 5
+          "fact_count": 6
         }
       },
       {
@@ -971,6 +980,16 @@
         "passed_count": 13
       }
     },
+    "rule_results": [],
+    "rule_decision": {
+      "verdict": null,
+      "blocked_actions": [],
+      "requested_blocked_actions": [],
+      "blocking_rule_ids": [],
+      "needs_person_rule_ids": [],
+      "requires_human": false,
+      "approvers": []
+    },
     "fired_rules": [
       {
         "rule_id": "STAFF_LEAVE_DELEGATION",
@@ -1139,12 +1158,17 @@
       },
       "layer_3_knowledge_graph": {
         "entity_count": 1,
-        "fact_count": 5,
+        "fact_count": 6,
         "triples": [
           {
             "subject": "data:account/ACC-001",
             "predicate": "type",
             "object": "Account"
+          },
+          {
+            "subject": "data:account/ACC-001",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/accounts.csv"
           },
           {
             "subject": "data:account/ACC-001",
@@ -1177,17 +1201,17 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "608e8f9f-e530-4595-a4a5-0c6a92726c41",
-      "root_span_id": "1f5429a2d69f47ed",
+      "trace_id": "39044d17-766b-4b0e-b811-992ab1fb3948",
+      "root_span_id": "62667debae4d46a0",
       "ticket_id": "TKT-2026-1027",
-      "started_at": "2026-12-14T21:54:57.512331Z",
-      "ended_at": "2026-12-14T21:55:07.742493Z",
-      "total_duration_ms": 10229.59,
+      "started_at": "2026-12-18T03:46:48.629404Z",
+      "ended_at": "2026-12-18T03:46:55.862089Z",
+      "total_duration_ms": 7232.33,
       "status": "COMPLETED",
       "pii_masking_applied": true,
       "versions": {
         "harness_version": "2.0.0",
-        "prompt_version": "339706f3b266",
+        "prompt_version": "210f90db0245",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
         "glossary_version": "1.2@65ff4764a9f2",
@@ -1220,13 +1244,13 @@
       },
       "spans": [
         {
-          "span_id": "44f1396acf0c4cb6",
-          "parent_span_id": "1f5429a2d69f47ed",
+          "span_id": "c80d89a0ea8a4431",
+          "parent_span_id": "62667debae4d46a0",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-14T21:54:57.512331Z",
-          "ended_at": "2026-12-14T21:55:07.457827Z",
-          "duration_ms": 9945.02,
+          "started_at": "2026-12-18T03:46:48.629404Z",
+          "ended_at": "2026-12-18T03:46:55.706786Z",
+          "duration_ms": 7076.99,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1027",
@@ -1239,29 +1263,29 @@
           }
         },
         {
-          "span_id": "8ff3736778594f45",
-          "parent_span_id": "1f5429a2d69f47ed",
+          "span_id": "ad91f81dca954ecb",
+          "parent_span_id": "62667debae4d46a0",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-14T21:55:07.457827Z",
-          "ended_at": "2026-12-14T21:55:07.457827Z",
+          "started_at": "2026-12-18T03:46:55.706786Z",
+          "ended_at": "2026-12-18T03:46:55.706786Z",
           "duration_ms": 0.08,
           "status": "OK",
           "attributes": {
             "shipment_id": null,
             "account_id": "ACC-001",
             "kg_entity_count": 1,
-            "kg_fact_count": 5
+            "kg_fact_count": 6
           }
         },
         {
-          "span_id": "9b2f1ff09cb3404d",
-          "parent_span_id": "1f5429a2d69f47ed",
+          "span_id": "ff6a568fe76142c4",
+          "parent_span_id": "62667debae4d46a0",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-14T21:55:07.457827Z",
-          "ended_at": "2026-12-14T21:55:07.458826Z",
-          "duration_ms": 0.92,
+          "started_at": "2026-12-18T03:46:55.706786Z",
+          "ended_at": "2026-12-18T03:46:55.706786Z",
+          "duration_ms": 0.51,
           "status": "OK",
           "attributes": {
             "matched_term_count": 1,
@@ -1270,13 +1294,13 @@
           }
         },
         {
-          "span_id": "32e8ff2a02c84be8",
-          "parent_span_id": "1f5429a2d69f47ed",
+          "span_id": "43852e6b25d9493d",
+          "parent_span_id": "62667debae4d46a0",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-14T21:55:07.458826Z",
-          "ended_at": "2026-12-14T21:55:07.494522Z",
-          "duration_ms": 36.14,
+          "started_at": "2026-12-18T03:46:55.706786Z",
+          "ended_at": "2026-12-18T03:46:55.724480Z",
+          "duration_ms": 17.12,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
@@ -1286,13 +1310,13 @@
           }
         },
         {
-          "span_id": "8fdc2c8367194079",
-          "parent_span_id": "1f5429a2d69f47ed",
+          "span_id": "55ae0ee2ef414f79",
+          "parent_span_id": "62667debae4d46a0",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-14T21:55:07.494522Z",
-          "ended_at": "2026-12-14T21:55:07.741291Z",
-          "duration_ms": 246.9,
+          "started_at": "2026-12-18T03:46:55.724480Z",
+          "ended_at": "2026-12-18T03:46:55.861089Z",
+          "duration_ms": 137.38,
           "status": "OK",
           "attributes": {
             "conforms": true,
@@ -1301,13 +1325,13 @@
           }
         },
         {
-          "span_id": "7355ffda766b4d4d",
-          "parent_span_id": "1f5429a2d69f47ed",
+          "span_id": "b506726c5ce24e23",
+          "parent_span_id": "62667debae4d46a0",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-14T21:55:07.741291Z",
-          "ended_at": "2026-12-14T21:55:07.742493Z",
-          "duration_ms": 0.24,
+          "started_at": "2026-12-18T03:46:55.861089Z",
+          "ended_at": "2026-12-18T03:46:55.862089Z",
+          "duration_ms": 0.05,
           "status": "OK",
           "attributes": {
             "disposition": "ROUTINE_RESPONSE",

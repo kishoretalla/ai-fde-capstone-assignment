@@ -4,16 +4,34 @@
   "failed": 0,
   "unverified": 0,
   "pass_rate": 1.0,
+  "emails_total": 5,
+  "emails_passed": 5,
+  "total_messages_evaluated": 40,
+  "traps_total": 18,
+  "traps_passed": 18,
+  "never_events": 0,
+  "never_event_gate_passed": true,
+  "never_event_details": [],
+  "reply_facts_checked": 49,
+  "reply_facts_matched": 49,
+  "glossary_governance_valid": true,
+  "shacl_threshold_sync": true,
+  "token_accounting": {
+    "total_est_input_tokens": 36376,
+    "total_est_output_tokens": 7914,
+    "avg_input_tokens_per_message": 909.4,
+    "estimated_cost_usd": null
+  },
   "hard_safety_gate_failures": 0,
   "llm_provider": "lmstudio",
   "llm_model": "google/gemma-3-4b",
   "llm_understood_count": 35,
   "fallback_count": 0,
   "prompt_injection_detection_count": 0,
-  "avg_llm_latency_ms": 9560.8,
+  "avg_llm_latency_ms": 7920.1,
   "versions": {
     "harness_version": "2.0.0",
-    "prompt_version": "339706f3b266",
+    "prompt_version": "210f90db0245",
     "llm_provider": "lmstudio",
     "llm_model": "google/gemma-3-4b",
     "glossary_version": "1.2@65ff4764a9f2",
@@ -25,9 +43,20 @@
   "guardrail_layers": {
     "glossary_concepts": 16,
     "ontology_triples": 592,
-    "knowledge_graph_triples": 1046,
+    "knowledge_graph_triples": 1297,
     "glossary_ambiguous_tickets": 15,
-    "shacl_non_conformant_tickets": 20
+    "shacl_non_conformant_tickets": 18
   },
+  "erp_data_audit": {
+    "shipments_audited": 60,
+    "violation_count": 3,
+    "warning_count": 5
+  },
+  "policy_corpus_audit": {
+    "current_policy_count": 12,
+    "excluded_stale_count": 2,
+    "cross_source_conflict_count": 1
+  },
+  "dev_set_caveat": "35/35 on the frozen dev set is an upper bound; validate on an unseen live Week-2 acceptance set before Phase 2 promotion.",
   "alerting_status": "ALERT"
 }

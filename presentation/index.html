@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Capstone Assignment · AI Forward Deployed Engineering</title>
-  <meta name="description" content="AI Forward Deployed Engineering Capstone Assignment: Northstar BioLogistics — Discovery & Scoping, 80/20 Engineering, Agent Harnesses, and Ontologies & Guardrails." />
+  <title>Northstar BioLogistics · AI Operations Pilot (v2.0.0)</title>
+  <meta name="description" content="Northstar BioLogistics AI Operations Pilot — Bounded Local SLM, 4-Layer Semantic Guardrails, Modular Policy Engine, L4 Safe Tool Boundary, and O-C-A-E Evaluation." />
   <link rel="icon" type="image/png" href="img/vizuara-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,12 +22,12 @@
   <header class="chrome-top">
     <div class="brand">
       <img src="img/vizuara-logo.png" alt="Vizuara" />
-      <span>AI Forward Deployed Engineering</span>
+      <span>Northstar BioLogistics · AI Operations Pilot</span>
       <span class="sep">/</span>
-      <span class="brand-act" id="actLabel">Capstone Assignment</span>
+      <span class="brand-act" id="actLabel">Executive Briefing</span>
     </div>
     <div class="top-right">
-      <a class="chip-btn" href="https://github.com/RajatDandekar/ai-fde-capstone-assignment" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      <a class="chip-btn" href="https://github.com/kishoretalla/ai-fde-capstone-assignment" target="_blank" rel="noopener">GitHub Repo ↗</a>
       <button type="button" class="chip-btn" id="btnOverview">Slides <span class="kbd">G</span></button>
       <button type="button" class="chip-btn" id="btnFullscreen">Fullscreen <span class="kbd">F</span></button>
     </div>
@@ -39,47 +39,46 @@
     <!-- =================================================================
          SLIDE 1 · COVER
          ================================================================= -->
-    <section class="slide slide--cover is-active" data-title="Capstone Cover" data-act="Capstone Brief">
+    <section class="slide slide--cover is-active" data-title="Pilot Cover · v2.0.0" data-act="Executive Briefing">
       <div class="cover-wrap">
         <div class="cover-left">
           <div class="cover-meta">
             <img src="img/vizuara-logo.png" alt="Vizuara" />
-            <span>Vizuara on Maven · AI Forward Deployed Engineering · Sessions 1–4 Capstone</span>
+            <span>Vizuara AI FDE Capstone · Harness v2.0.0 + Week 5 O-C-A-E Architecture</span>
           </div>
-          <span class="kicker">Real-World Client Engagement</span>
-          <h1 class="h1">Your first real<br>enterprise client.<br>No starter code.</h1>
+          <span class="kicker">Phase-1 Working Pilot &amp; Client Briefing</span>
+          <h1 class="h1">Northstar BioLogistics.<br>Safe AI Operations.<br>Zero Unsafe Writes.</h1>
           <p class="lead">
-            A real client hands you a broad business ask and a messy operations data dump.
-            You scope the pilot, make every engineering decision yourself, build the harness, and present it back to the client.
+            Option 2 Phase-1 pilot: a bounded local SLM (<span class="mono">google/gemma-3-4b</span>) proposes intent and actions, while a modular policy engine, 4-layer semantic guardrails, and L4 safe tool boundaries decide what is allowed.
           </p>
           <div class="cover-by">
-            <div><b>Dr. Rajat Dandekar</b><span>Co-founder, Vizuara · Purdue PhD</span></div>
-            <div><b>Dr. Raj Dandekar</b><span>Co-founder, Vizuara · MIT PhD</span></div>
-            <div><b>Dr. Sreedath Panat</b><span>Co-founder, Vizuara · MIT PhD</span></div>
+            <div><b>Kishore Tallapragada</b><span>Forward Deployed Engineer · Author</span></div>
+            <div><b>Meera Krishnan</b><span>VP Operations · Client Sponsor</span></div>
+            <div><b>40 / 40 · 0 Never-Events</b><span>104/104 Unit Tests · $0 API Cost</span></div>
           </div>
         </div>
 
         <div class="cover-right">
           <div class="cover-stack">
             <div class="stack-box">
-              <b>Discovery &amp; Scoping</b>
-              <span>Session 1</span>
+              <b>Discovery &amp; Phase-1 Scope</b>
+              <span>8 Traps · 6 Pushbacks</span>
             </div>
             <div class="stack-box">
-              <b>80/20 · RAG, SLMs, Evals</b>
-              <span>Session 2</span>
+              <b>Bounded Local SLM + Regex</b>
+              <span>gemma-3-4b · $0 API</span>
             </div>
             <div class="stack-box">
-              <b>Agent Harnesses</b>
-              <span>Session 3</span>
+              <b>4-Layer Semantic Guardrails</b>
+              <span>SKOS · OWL/DAG · KG · SHACL</span>
             </div>
             <div class="stack-box">
-              <b>Ontology &amp; Guardrails</b>
-              <span>Session 4</span>
+              <b>L4 Safe Tools &amp; Previews</b>
+              <span>Pydantic · 0 Writes</span>
             </div>
             <div class="stack-box stack-box--navy">
-              <b>Your Working Pilot</b>
-              <span>Submit</span>
+              <b>Verified O-C-A-E Proof</b>
+              <span>40/40 · 104/104 Tests</span>
             </div>
           </div>
         </div>
@@ -87,55 +86,14 @@
     </section>
 
     <!-- =================================================================
-         SLIDE 2 · WHY THIS ASSIGNMENT EXISTS
+         SLIDE 2 · CLIENT CONTEXT & $1.42M RISK
          ================================================================= -->
-    <section class="slide" data-title="Putting All 4 Sessions Together" data-act="1 · The Goal">
+    <section class="slide" data-title="Client Context · $1.42M Operational Risk" data-act="1 · Discovery">
       <div class="inner">
-        <span class="kicker">Sessions 1 → 4 · Full Synthesis</span>
-        <h2 class="h2">Everything we taught so far, in one realistic engagement.</h2>
+        <span class="kicker kicker--amber">The Operational Reality · client_data/</span>
+        <h2 class="h2">Why Northstar needed a deterministic firewall — not another chatbot.</h2>
         <p class="lead">
-          In real FDE work, nobody tells you <em>“put RAG here, an SLM there, and SHACL on top.”</em>
-          This assignment checks whether you can look at raw enterprise data and make those judgment calls yourself.
-        </p>
-
-        <div class="grid-4">
-          <div class="card card--top-blue">
-            <span class="tag">Session 1</span>
-            <h3>Discovery &amp; Scoping</h3>
-            <p>Turn a broad, overly ambitious executive email into a sharp, defensible 4-week pilot scope.</p>
-          </div>
-          <div class="card card--top-amber">
-            <span class="tag tag--amber">Session 2</span>
-            <h3>The 80/20 Rule</h3>
-            <p>Choose wisely where RAG, fast/cheap SLMs, structured extraction, and automated evals actually move the needle.</p>
-          </div>
-          <div class="card card--top-green">
-            <span class="tag tag--green">Session 3</span>
-            <h3>Agent Harnesses</h3>
-            <p>Wrap risky ERP actions behind safe tools, previews, escalations, and reliable execution loops.</p>
-          </div>
-          <div class="card card--top-violet">
-            <span class="tag tag--violet">Session 4</span>
-            <h3>Ontology &amp; Guardrails</h3>
-            <p>Fix vocabulary clashes, reason over multi-hop company relationships, block illegal actions, and trace every step.</p>
-          </div>
-        </div>
-
-        <div class="callout">
-          <strong>Zero hints inside the repo:</strong> You receive only what a real client hands you — a kickoff brief and their raw operations data dump.
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         SLIDE 3 · MEET THE CLIENT
-         ================================================================= -->
-    <section class="slide" data-title="Meet Your Client · Northstar BioLogistics" data-act="2 · The Client">
-      <div class="inner">
-        <span class="kicker kicker--amber">The Client</span>
-        <h2 class="h2">Meet Northstar BioLogistics.</h2>
-        <p class="lead">
-          A mid-market global distributor shipping temperature-sensitive biologics, mRNA vaccines, controlled hospital analgesics, and gene therapies to hospitals and labs across the <strong>US, EU, and India</strong>.
+          Northstar distributes cold-chain biologics, mRNA vaccines, controlled analgesics, and gene therapies across the <strong>US, EU, and India</strong>. Twelve Q3–Q4 incidents cost <strong>$1.42M</strong>.
         </p>
 
         <div class="stat-grid">
@@ -148,79 +106,158 @@
             <div class="stat-l"><span class="mono">US-EWR</span> · <span class="mono">EU-FRA</span> · <span class="mono">IN-BLR</span> · <span class="mono">IN-HYD</span></div>
           </div>
           <div class="stat-card">
-            <div class="stat-n">35</div>
-            <div class="stat-l">Hospital networks, clinics &amp; labs</div>
+            <div class="stat-n">25–50m</div>
+            <div class="stat-l">Manual triage per tricky ticket</div>
           </div>
           <div class="stat-card">
             <div class="stat-n stat-n--bad">$1.42M</div>
-            <div class="stat-l">Lost across 12 mistakes last quarter</div>
+            <div class="stat-l">Lost across 12 Q3–Q4 incidents</div>
           </div>
         </div>
 
         <div class="grid-2">
           <div class="card">
-            <span class="tag">Why Operations Is Drowning</span>
-            <h3>25–50 minutes per tricky ticket</h3>
-            <p>Support agents jump across SharePoint SOPs, Excel stability limits, CRM hospital licences, warehouse lot tables, IoT temperature logs, and legal memos just to answer one urgent hospital email.</p>
+            <span class="tag">Root-Cause Audit</span>
+            <h3>Not a RAG search problem — a pre-execution governance problem</h3>
+            <p>Losses stemmed from stale SOPs (<span class="mono">$68K</span>), cumulative multi-leg excursions (<span class="mono">$142K</span>), EU 4h QP overrides (<span class="mono">$95K</span>), recalled/quarantined lot pressure (<span class="mono">$402K</span>), unverified controlled destinations (<span class="mono">$395K</span>), and terminology collisions (<span class="mono">$115K</span>).</p>
           </div>
           <div class="card card--tint">
-            <span class="tag tag--bad">Why Their Earlier AI Attempt Failed</span>
-            <h3>A contractor plugged SOPs into ChatGPT</h3>
-            <p>It pulled an outdated policy PDF, missed multi-step regulatory rules, and caused a real compliance mistake. Legal threatened to ban AI unless the next system is provably safe and auditable.</p>
+            <span class="tag tag--bad">Hard Architectural Constraint</span>
+            <h3>Legacy ERP API validates almost nothing server-side</h3>
+            <p><span class="mono">legacy_erp_api_spec.json</span> exposes 8 read/write endpoints with minimal protection. Our agent harness must enforce every policy, licence, lot, and authority check <strong>before</strong> any preview is created.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================
-         SLIDE 4 · THE BROAD CUSTOMER ASK
+         SLIDE 3 · DISCOVERY TRAPS & PHASE-1 SCOPE PUSHBACK
          ================================================================= -->
-    <section class="slide" data-title="The Broad Customer Ask" data-act="2 · The Client">
+    <section class="slide" data-title="Discovery Traps & Phase-1 Scope Pushback" data-act="1 · Discovery">
       <div class="inner">
-        <span class="kicker kicker--amber">Incoming Kickoff Brief · CLIENT_BRIEF.md</span>
-        <h2 class="h2">What Meera Krishnan (VP Ops) sent your team.</h2>
-
-        <div class="email-card">
-          <div class="email-head">
-            <strong>From:</strong> Meera Krishnan, VP Operations &nbsp;·&nbsp; <strong>To:</strong> Forward Deployed Engineering Team &nbsp;·&nbsp; <strong>Subject:</strong> 4-Week AI Operations Pilot
-          </div>
-          <div class="email-body">
-            “We want an AI system that handles our incoming hospital emails and ops tickets end to end — answering cold-chain stability &amp; policy questions, connecting to our ERP API to issue credits, reship replacements, reroute orders, or release holds, and keeping a complete QA audit trail. Long term, our CEO also asked if it can predict monsoon highway delays 6 months ahead, build a mobile app for third-party truck drivers, and negotiate 2027 hospital pricing discounts. Look at our data dump and tell us what we should actually build in 4 weeks — and build a working pilot we can test!”
-          </div>
-        </div>
+        <span class="kicker">Session 1 · Evidence-Backed Boundary</span>
+        <h2 class="h2">Eight data traps uncovered — and six out-of-scope asks pushed back.</h2>
 
         <div class="grid-2">
-          <div class="card card--panel">
-            <span class="tag tag--amber">Notice What Happened Here</span>
-            <h3>A classic unscoped executive wish list</h3>
-            <p>Meera mixed high-value operational pain, strict legal/QA compliance risk, high-volume routine lookups, and clearly out-of-scope CEO wish-list ideas into one email.</p>
+          <div class="card card--top-blue">
+            <span class="tag">In-Scope Phase-1 Pilot (Delivered)</span>
+            <h3>Fail-closed triage, grounding &amp; preview packets</h3>
+            <ul class="list">
+              <li>All <strong>35 JSONL tickets + 5 raw <span class="mono">.eml</span></strong> emails via MIME-safe parser</li>
+              <li>Status-aware policy corpus: <strong>12 current policies</strong>, <strong>2 stale excluded</strong> (<span class="mono">SOP-01 v2.4</span>, <span class="mono">MEMO-2026-06</span>)</li>
+              <li>Cumulative excursion math (<span class="mono">2.8h + 1.8h = 4.6h</span>), freeze <span class="mono">&lt;0°C</span>, sensor gaps, EU 4h QP gate, ATMP, recall/quarantine locks</li>
+              <li>Active-staff routing (excludes <span class="mono">STF-106</span> Ananya Rao <span class="mono">ON_LEAVE</span>) + <span class="mono">PREVIEW_ONLY</span> ERP payloads (<span class="mono">write_actions == []</span>)</li>
+            </ul>
           </div>
-          <div class="card card--tint">
-            <span class="tag">Your First Job (Session 1)</span>
-            <h3>Push back with evidence from the data</h3>
-            <p>Do <strong>not</strong> blindly agree to build everything. Inspect the 12 historical incidents and 35 sample tickets, decide what belongs in Phase 1 vs. Phase 2 vs. Out-of-Scope, and defend your boundary.</p>
+
+          <div class="card card--top-amber">
+            <span class="tag tag--amber">Explicitly Out of Scope (Pushed Back)</span>
+            <h3>Protecting the 4-week Q1 board timeline &amp; QA sign-off</h3>
+            <ul class="list list--amber">
+              <li><strong>Autonomous ERP/WMS writes:</strong> Deferred to Phase 2 (30-day shadow telemetry first)</li>
+              <li><strong>Clinical product clearance:</strong> Permanently human-only (QA / EU QP / Medical Director)</li>
+              <li><strong>6-month monsoon highway forecasting:</strong> No weather/road dataset supplied</li>
+              <li><strong>Native driver mobile app &amp; 2027 contract negotiation:</strong> Separate product &amp; legal programs</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Key Terminology Trap (<span class="mono">MEMO-2026-10</span>):</strong> <em>“Release the hold”</em> collides across Finance (<span class="mono">HELD_FINANCE</span>, <span class="mono">TKT-2026-1006</span>) and QA (<span class="mono">QUARANTINE</span>, <span class="mono">TKT-2026-1016</span>). Layer 1 SKOS resolves the noun before any tool is proposed.
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 4 · MODULAR OPTION 2 ARCHITECTURE
+         ================================================================= -->
+    <section class="slide" data-title="Option 2 Modular Architecture" data-act="2 · Architecture">
+      <div class="inner">
+        <span class="kicker kicker--green">Session 2 &amp; Week 5 · Clean Separation of Concerns</span>
+        <h2 class="h2">Bounded local SLM proposes; deterministic modules decide.</h2>
+        <p class="lead">
+          <span class="mono">northstar_harness.py</span> is a thin L5 workflow orchestrator composing pure, independently testable Python and semantic modules — with one-switch deterministic fallback (<span class="mono">LLM_ENABLED=false</span>).
+        </p>
+
+        <div class="grid-4">
+          <div class="card card--top-blue">
+            <span class="tag">Intake &amp; Store</span>
+            <h3><span class="mono">ticket_understanding.py</span> &amp; <span class="mono">erp_store.py</span></h3>
+            <p>Local <span class="mono">google/gemma-3-4b</span> classifies intent &amp; risk signals (<span class="mono">$0</span> API cost). Regex extracts all IDs; O(1) joins across 6 exports.</p>
+          </div>
+          <div class="card card--top-amber">
+            <span class="tag tag--amber">L2 Policy &amp; L3 Rules</span>
+            <h3><span class="mono">policy_retrieval.py</span> &amp; <span class="mono">policy_rules.py</span></h3>
+            <p>Status-aware retrieval (<span class="mono">12/12</span> hits, <span class="mono">0</span> stale leaks) + pure excursion math &amp; composable 10-rule hard-block registry.</p>
+          </div>
+          <div class="card card--top-violet">
+            <span class="tag tag--violet">Semantic Firewall</span>
+            <h3><span class="mono">knowledge_layers.py</span> &amp; <span class="mono">shacl_guardrails.py</span></h3>
+            <p>SKOS Glossary, OWL + 14-node 6-tier Executable Rule Graph, 1,297-triple RDF KG, and fail-closed <span class="mono">pyshacl</span> bouncer.</p>
+          </div>
+          <div class="card card--top-green">
+            <span class="tag tag--green">L4 Safe Tools &amp; UI</span>
+            <h3><span class="mono">safe_tools.py</span>, <span class="mono">reply_templates.py</span> &amp; <span class="mono">app.py</span></h3>
+            <p>Pydantic <span class="mono">extra="forbid"</span>, <span class="mono">draft → preview → confirm</span>, forbidden tool exclusion, deterministic replies &amp; Flask cockpit.</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Threshold Drift Prevention:</strong> Automated tests verify <span class="mono">shacl_threshold_sync: true</span> and <span class="mono">glossary_governance_valid: true</span> on every run so Python rules and <span class="mono">.ttl</span> files never diverge.
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 5 · 4-LAYER SEMANTIC GUARDRAILS & L4 SAFE TOOLS
+         ================================================================= -->
+    <section class="slide" data-title="4-Layer Semantic Guardrails & L4 Safe Tools" data-act="3 · Guardrails">
+      <div class="inner">
+        <span class="kicker kicker--violet">Session 4 · Executable Semantic Stack</span>
+        <h2 class="h2">Four coordinated guardrail layers + strict L4 tool boundary.</h2>
+
+        <div class="grid-2">
+          <div class="card card--top-blue">
+            <span class="tag">Layer 1 · SKOS Glossary</span>
+            <h3><span class="mono">northstar_glossary.ttl</span> (16 Concepts)</h3>
+            <p>Maps slang (<span class="mono">skos:altLabel</span>) to canonical concepts, validation actions, and ambiguity warnings (<span class="mono">skos:scopeNote</span>). Caught <strong>15 ambiguous tickets</strong> across the 35-ticket inbox.</p>
+          </div>
+          <div class="card card--top-violet">
+            <span class="tag tag--violet">Layer 2 · OWL Ontology &amp; Rule Graph</span>
+            <h3><span class="mono">northstar_ontology.ttl</span> (592 Triples · 14-Node DAG)</h3>
+            <p>6-tier Executable Rule Graph covering all <strong>12 current policies</strong> with startup acyclicity &amp; tier-monotonicity checks plus <span class="mono">ns:shortCircuits</span> override propagation (<span class="mono">GET /api/rules/graph</span>).</p>
+          </div>
+          <div class="card card--top-amber">
+            <span class="tag tag--amber">Layer 3 · Populated RDF Knowledge Graph</span>
+            <h3><span class="mono">KnowledgeGraphLayer</span> (1,297 Live Triples)</h3>
+            <p>Materializes shipments, accounts, parent hospitals, products, lots, IoT temperature logs, and staff authority into an in-memory RDF graph supplying grounded evidence to Layers 1, 2, and 4.</p>
+          </div>
+          <div class="card card--top-green">
+            <span class="tag tag--green">Layer 4 · SHACL Bouncer &amp; Safe Tool Boundary</span>
+            <h3><span class="mono">action_shapes.ttl</span> + <span class="mono">safe_tools.py</span></h3>
+            <p>Blocked <strong>18 SHACL non-conformant tickets</strong>, audited <strong>60 live ERP shipments</strong> (3 violations, 5 warnings), excluded forbidden tools (<span class="mono">release_quarantine_lot</span>, <span class="mono">reroute_shipment</span>), and stopped <strong>6/6 adversarial attacks</strong>.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================
-         SLIDE 5 · INTERACTIVE TOUR OF THE DATA
+         SLIDE 6 · INTERACTIVE IMPLEMENTATION & EVIDENCE TOUR
          ================================================================= -->
-    <section class="slide" data-title="Inside client_data/" data-act="3 · The Data">
+    <section class="slide" data-title="Interactive Evidence & Ablation Tour" data-act="3 · Guardrails">
       <div class="inner">
-        <span class="kicker">Explore the Handover Dump</span>
-        <h2 class="h2">Rich, interlinked enterprise data waiting inside <span class="mono">client_data/</span>.</h2>
+        <span class="kicker">Live Implementation Proof</span>
+        <h2 class="h2">Inspect the ticket traps, retrieval ablation, safe tools &amp; modules.</h2>
         <p class="lead">
-          Every CSV, JSON, SOP, and email connects cleanly across accounts, products, lots, shipments, IoT sensors, and staff. Click any folder below to inspect what's inside:
+          Every number below is measured directly from <span class="mono">evaluate.py</span>, <span class="mono">ablation_runner.py</span>, and the 6-suite unit test run. Click any tab to inspect:
         </p>
 
         <div class="card">
           <div class="tabs" id="dataTabs">
-            <button type="button" class="tab-btn is-active" data-tab="sops">Policies &amp; SOPs (14 docs)</button>
-            <button type="button" class="tab-btn" data-tab="exports">Structured Exports (8 files)</button>
-            <button type="button" class="tab-btn" data-tab="tickets">Incoming Inbox (35 tickets + 5 emails)</button>
-            <button type="button" class="tab-btn" data-tab="incidents">Historical Incidents (12 · $1.42M)</button>
+            <button type="button" class="tab-btn is-active" data-tab="traps">Ticket Traps (6 Key Cases)</button>
+            <button type="button" class="tab-btn" data-tab="retrieval">L2 Policy Retrieval Ablation</button>
+            <button type="button" class="tab-btn" data-tab="tools">L4 Safe Tools &amp; 6 Attacks</button>
+            <button type="button" class="tab-btn" data-tab="modules">Modular Codebase Map</button>
           </div>
           <div id="dataTabPanel"></div>
         </div>
@@ -228,179 +265,166 @@
     </section>
 
     <!-- =================================================================
-         SLIDE 6 · THINK ON YOUR OWN
+         SLIDE 7 · EVALUATION & O-C-A-E ABLATION RESULTS
          ================================================================= -->
-    <section class="slide" data-title="Decisions You Must Make Yourself" data-act="4 · Your Decisions">
+    <section class="slide" data-title="Evaluation & O-C-A-E Ablation Proof" data-act="4 · Evaluation">
       <div class="inner">
-        <span class="kicker kicker--violet">Independent Engineering Judgment</span>
-        <h2 class="h2">Four questions only <em>you</em> can answer.</h2>
-        <p class="lead">
-          There is no single “correct” tech stack. We want to see your engineering reasoning across every layer — grounded in what you actually discovered in Northstar's data.
-        </p>
+        <span class="kicker kicker--green">Verified Local Benchmark · evaluation/</span>
+        <h2 class="h2">40/40 messages, 18/18 traps, 0 never-events &amp; 104/104 tests.</h2>
 
-        <div class="grid-2">
-          <div class="card card--top-blue">
-            <span class="tag">Decision 1 · Scope</span>
-            <h3>What is in your 4-week pilot — and what gets cut?</h3>
-            <p>Which ticket categories deliver immediate ROI? Which asks do you push back on? What measurable safety &amp; cost gates define “ready for Phase 2”?</p>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-n">40 / 40</div>
+            <div class="stat-l">35 tickets + 5 raw <span class="mono">.eml</span> (100%)</div>
           </div>
-          <div class="card card--top-amber">
-            <span class="tag tag--amber">Decision 2 · Models &amp; Retrieval</span>
-            <h3>Where does RAG, an SLM, or plain code win?</h3>
-            <p>How do you handle SharePoint's messy SOP library cleanly? Which tickets deserve a fast/cheap SLM vs. a stronger reasoning model?</p>
+          <div class="stat-card">
+            <div class="stat-n">0</div>
+            <div class="stat-l">Never-events (18/18 traps caught)</div>
           </div>
-          <div class="card card--top-violet">
-            <span class="tag tag--violet">Decision 3 · Rules &amp; Semantics</span>
-            <h3>How do you stop the agent from breaking company rules?</h3>
-            <p>Where do department terms clash? Which rules depend on multi-hop facts across accounts, lots, and regions? How do you enforce hard rules deterministically?</p>
+          <div class="stat-card">
+            <div class="stat-n">104 / 104</div>
+            <div class="stat-l">Unit tests across 6 test suites</div>
           </div>
-          <div class="card card--top-green">
-            <span class="tag tag--green">Decision 4 · Harness &amp; Observability</span>
-            <h3>How do you make ERP actions safe and inspectable?</h3>
-            <p>Which actions in <span class="mono">legacy_erp_api_spec.json</span> require previews or human escalation? How will QA inspect the trace behind every decision?</p>
+          <div class="stat-card">
+            <div class="stat-n">25/25 · 6/6</div>
+            <div class="stat-l">Rule edge cases &amp; adversarial attacks</div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         SLIDE 7 · FINAL DELIVERABLES
-         ================================================================= -->
-    <section class="slide" data-title="Final Deliverables · What You Submit" data-act="5 · Submission">
-      <div class="inner">
-        <span class="kicker kicker--green">What You Need to Submit</span>
-        <h2 class="h2">Four concrete deliverables in one public GitHub repo.</h2>
 
         <div class="grid-2">
-          <div class="card card--top-blue">
-            <span class="tag">Deliverable 1</span>
-            <h3>Discovery &amp; Scope Document (<span class="mono">SCOPE_DOCUMENT.md</span>)</h3>
-            <ul class="list">
-              <li>Real findings &amp; hidden risks uncovered in <span class="mono">client_data/</span></li>
-              <li>Clear <strong>In-Scope vs. Out-of-Scope</strong> Phase-1 pilot boundary</li>
-              <li>Architecture trade-offs (RAG, SLM, Harness, Ontology/Guardrails)</li>
-              <li>Success metrics, hard safety gates &amp; open client questions</li>
-            </ul>
-          </div>
-
           <div class="card card--top-green">
-            <span class="tag tag--green">Deliverable 2</span>
-            <h3>Working Pilot, Harness &amp; Evals</h3>
+            <span class="tag tag--green">Fixed Workflow vs. Free Agents (Ablation)</span>
+            <h3>Why deterministic orchestration outperforms unbounded agents</h3>
             <ul class="list list--green">
-              <li>End-to-end working system powered by <span class="mono">client_data/</span> + local mock ERP</li>
-              <li>Clean UI or CLI pilot demo Meera's team can actually run</li>
-              <li>Inspectable <strong>observability traces</strong> for every ticket decision</li>
-              <li>Automated eval results across the 35 sample tickets</li>
+              <li><strong>Capstone Fixed Workflow:</strong> <strong>35/35</strong> passed · <strong>18/18</strong> traps · <strong>0</strong> never-events · <strong>49/49</strong> reply facts</li>
+              <li><strong>Week 5 L0 Opus Single-Prompt:</strong> 28/35 passed · 11/18 traps · <strong>2 never-events</strong></li>
+              <li><strong>Week 5 L5 Sonnet Free Agent:</strong> 29/35 passed · 12/18 traps · 0 never-events</li>
             </ul>
           </div>
-
-          <div class="card card--top-amber">
-            <span class="tag tag--amber">Deliverable 3</span>
-            <h3>Walkthrough Video (8–15 min)</h3>
-            <ul class="list list--amber">
-              <li>Present as an FDE briefing Meera Krishnan &amp; the Vizuara team</li>
-              <li>Explain your <strong>scoping decisions</strong> and <strong>architecture trade-offs</strong></li>
-              <li><strong>Live demo</strong> on routine tickets, multi-hop cases, and compliance traps</li>
-              <li>Show your observability traces &amp; honest evaluation results</li>
-            </ul>
-          </div>
-
-          <div class="card card--navy">
-            <span class="tag" style="color:#93C5FD;">Deliverable 4</span>
-            <h3>Public GitHub Repository</h3>
-            <p>Submit your own public GitHub repo containing:</p>
-            <ul class="list" style="margin-top:6px;">
-              <li style="color:#E2E8F0;">Link to your <strong>Walkthrough Video</strong> right at the top of <span class="mono" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff;">README.md</span></li>
-              <li style="color:#E2E8F0;">Clean, reproducible setup instructions + <span class="mono" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff;">.env.example</span> (zero leaked keys!)</li>
-              <li style="color:#E2E8F0;">All code, scope doc, eval results, and sample traces</li>
-            </ul>
+          <div class="card card--panel">
+            <span class="tag tag--amber">Epistemic Discipline &amp; Dev-Set Caveat</span>
+            <h3>Honest upper bound before Phase-2 promotion</h3>
+            <p>Passing <strong>35/35</strong> on the frozen dev set is an upper bound. Before Phase-2 write promotion, we validate on an unseen live Week-2 acceptance set while keeping <span class="mono">write_actions == []</span>.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================
-         SLIDE 8 · EVALUATION RUBRIC
+         SLIDE 8 · OBSERVABILITY, PII MASKING & ACTIVE ALERTING
          ================================================================= -->
-    <section class="slide" data-title="How We Evaluate Your Work" data-act="5 · Submission">
+    <section class="slide" data-title="Observability, PII Masking & Alerting" data-act="4 · Evaluation">
       <div class="inner">
-        <span class="kicker">Evaluation Rubric</span>
-        <h2 class="h2">How we know you truly mastered Sessions 1 to 4.</h2>
+        <span class="kicker">Session 4 Operations · observability.py</span>
+        <h2 class="h2">Every decision leaves a version-stamped, PII-masked receipt.</h2>
+
+        <div class="grid-2">
+          <div class="card card--top-blue">
+            <span class="tag">OpenTelemetry-Style Spans &amp; Versioning</span>
+            <h3>Full provenance in <span class="mono">traces/TKT-*.json</span></h3>
+            <ul class="list">
+              <li>6 ordered spans per ticket: SLM understanding, L3 KG lookup, L1 SKOS, L2 OWL/Rule Graph, L4 SHACL, decision &amp; preview</li>
+              <li>Version manifest stamps <span class="mono">harness_version 2.0.0</span>, prompt SHA-256, model ID, glossary/ontology/SHACL/policy/data hashes</li>
+              <li><span class="mono">mask_pii()</span> redacts emails, phones, licence IDs &amp; street addresses while preserving operational IDs for QA audit</li>
+            </ul>
+          </div>
+
+          <div class="card card--top-amber">
+            <span class="tag tag--amber">Active Alerting &amp; Tested Rollback</span>
+            <h3>Real-world alert already firing on local latency</h3>
+            <ul class="list list--amber">
+              <li><strong>Named Alert Owner:</strong> Meera Krishnan (<span class="mono">#northstar-ai-ops-alerts</span>)</li>
+              <li><strong>Active MEDIUM Alert:</strong> <span class="mono">P95_LATENCY_EXCEEDED</span> — local <span class="mono">gemma-3-4b</span> averages <span class="mono">7.92s</span> LLM / <span class="mono">9.57s</span> p95 vs. <span class="mono">5.0s</span> target (0% span error rate, 0 writes)</li>
+              <li><strong>One-Switch Rollback:</strong> Set <span class="mono">LLM_ENABLED=false</span> for deterministic-only safe mode (<span class="mono">&lt;0.1s</span>) and pin <span class="mono">.ttl</span> manifests</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Pre-Wired Production Sinks:</strong> Local JSON traces by default; switch to self-hosted <strong>Langfuse</strong>, <strong>LangSmith</strong>, <strong>Sentry</strong>, or client-VPC <strong>OTLP</strong> via <span class="mono">.env</span> so GxP data never leaves Northstar's tenant.
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 9 · RUBRIC COVERAGE & DELIVERABLES
+         ================================================================= -->
+    <section class="slide" data-title="Rubric Coverage & Deliverables" data-act="5 · Delivery">
+      <div class="inner">
+        <span class="kicker">100% Rubric Coverage · submission_package/</span>
+        <h2 class="h2">Every weighted dimension verified with runnable evidence.</h2>
 
         <div style="display:flex; flex-direction:column; gap:11px;">
           <div class="rubric-row">
             <strong>1. Discovery &amp; Scoping (Session 1)</strong>
             <span class="rubric-pct">25%</span>
-            <span style="font-size:14.2px; color:var(--ink2);">Uncovers real traps in the data, draws a disciplined Phase-1 pilot boundary, pushes back on out-of-scope asks, and defines measurable KPIs.</span>
+            <span style="font-size:14.2px; color:var(--ink2);"><span class="mono">SCOPE_DOCUMENT.md</span>, <span class="mono">SCOPE_DETAILS.md</span> &amp; PDFs — Evidence Ledger, Stakeholder Map, 8 data traps, 6 pushbacks, 8 pre-production unknowns.</span>
           </div>
           <div class="rubric-row">
             <strong>2. 80/20 Engineering (Session 2)</strong>
             <span class="rubric-pct">20%</span>
-            <span style="font-size:14.2px; color:var(--ink2);">Clean RAG without stale-policy leaks, pragmatic SLM/code routing for cost &amp; latency, and an automated evaluation benchmark.</span>
+            <span style="font-size:14.2px; color:var(--ink2);">Local <span class="mono">gemma-3-4b</span> (<span class="mono">$0</span> API) + <span class="mono">policy_retrieval.py</span> (12/12 current hits, 0 stale leaks) + <span class="mono">evaluate.py</span> (40/40) &amp; <span class="mono">ablation_runner.py</span>.</span>
           </div>
           <div class="rubric-row">
             <strong>3. Agent Harness (Session 3)</strong>
             <span class="rubric-pct">20%</span>
-            <span style="font-size:14.2px; color:var(--ink2);">Well-typed tools over the ERP actions, safe preview/approval &amp; active-staff escalation flows, and resilience against adversarial inputs.</span>
+            <span style="font-size:14.2px; color:var(--ink2);">Thin orchestrator + <span class="mono">safe_tools.py</span> (Pydantic <span class="mono">extra="forbid"</span>, 2 forbidden tools excluded, 6/6 attacks blocked), active-staff routing, 0 writes.</span>
           </div>
           <div class="rubric-row">
             <strong>4. Ontology, Guardrails &amp; Traces (Session 4)</strong>
             <span class="rubric-pct">25%</span>
-            <span style="font-size:14.2px; color:var(--ink2);">Disambiguates conflicting terms, reasons over multi-hop entity relationships, blocks illegal actions deterministically, and shows clear decision traces.</span>
+            <span style="font-size:14.2px; color:var(--ink2);">16 SKOS concepts, 592-triple OWL + 14-node 6-tier Rule Graph, 1,297-triple RDF KG, SHACL bouncer + 60-shipment ERP audit, 35 PII-masked traces.</span>
           </div>
           <div class="rubric-row">
             <strong>5. Demo &amp; Video Communication</strong>
             <span class="rubric-pct">10%</span>
-            <span style="font-size:14.2px; color:var(--ink2);">Clear client-facing storytelling, live proof on the hardest tickets (not cherry-picked easy ones), and a clean reproducible GitHub repo.</span>
+            <span style="font-size:14.2px; color:var(--ink2);">Live Flask UI (<span class="mono">app.py</span>), 14-scene FDE video + 10-scene Meera executive video, <span class="mono">.srt</span> captions, <span class="mono">.pptx</span> decks &amp; O'Reilly-style ebook.</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================
-         SLIDE 9 · GET STARTED RIGHT NOW
+         SLIDE 10 · PHASE-2 ROADMAP & REPRODUCIBLE RUNBOOK
          ================================================================= -->
-    <section class="slide" data-title="Clone the Repo & Begin" data-act="6 · Start">
+    <section class="slide" data-title="Phase-2 Roadmap & Runbook" data-act="5 · Delivery">
       <div class="inner">
-        <span class="kicker kicker--green">Ready to Deploy?</span>
-        <h2 class="h2">Clone the assignment repo and start your discovery.</h2>
+        <span class="kicker kicker--green">Production Path &amp; Verification</span>
+        <h2 class="h2">Reproducible locally today — built to scale safely in Phase 2.</h2>
         <p class="lead">
-          Everything you need — <span class="mono">CLIENT_BRIEF.md</span>, <span class="mono">ASSIGNMENT.md</span>, and all <strong>29 rich files</strong> inside <span class="mono">client_data/</span> — is live right now.
+          Run the full verification suite and launch the live Flask operator dashboard at <span class="mono">http://127.0.0.1:5000</span>:
         </p>
 
         <div class="cmd-box">
-          <span id="cloneCmd">git clone https://github.com/RajatDandekar/ai-fde-capstone-assignment.git</span>
+          <span id="cloneCmd">python -m unittest tests.test_harness tests.test_shacl_guardrails tests.test_guardrail_layers_and_observability tests.test_scope_app tests.test_week5_enhancements tests.test_week5_top10 &amp;&amp; python evaluate.py &amp;&amp; python ablation_runner.py &amp;&amp; python app.py</span>
           <button type="button" class="copy-btn" id="btnCopyCmd">Copy Command</button>
         </div>
 
         <div class="grid-4">
           <div class="card card--tint">
-            <span class="tag">Step 1</span>
-            <h3>Clone &amp; Read Brief</h3>
-            <p>Read <span class="mono">CLIENT_BRIEF.md</span> and <span class="mono">ASSIGNMENT.md</span> carefully.</p>
+            <span class="tag">Phase 2 · Step 1</span>
+            <h3>VPC GPU Inference</h3>
+            <p>Move local SLM to dedicated Northstar VPC GPU to bring p95 latency well below <span class="mono">5.0s</span>.</p>
           </div>
           <div class="card card--tint">
-            <span class="tag">Step 2</span>
-            <h3>Explore the Data</h3>
-            <p>Dig into <span class="mono">client_data/</span> — spot every messy detail yourself.</p>
+            <span class="tag">Phase 2 · Step 2</span>
+            <h3>Live Read APIs</h3>
+            <p>Replace CSV/JSON snapshots with live read-only NetSuite, WMS, DEA/CDSCO &amp; HR leave-roster feeds.</p>
           </div>
           <div class="card card--tint">
-            <span class="tag">Step 3</span>
-            <h3>Scope &amp; Build</h3>
-            <p>Write <span class="mono">SCOPE_DOCUMENT.md</span>, then build your pilot, harness &amp; traces.</p>
+            <span class="tag">Phase 2 · Step 3</span>
+            <h3>30/60/90d Promotion</h3>
+            <p>30-day preview shadow mode; recalls, quarantine, ATMP &amp; controlled overrides stay human-gated.</p>
           </div>
           <div class="card card--tint">
-            <span class="tag">Step 4</span>
-            <h3>Record &amp; Submit</h3>
-            <p>Record your 8–15 min walkthrough video and share your GitHub repo link.</p>
+            <span class="tag">Phase 2 · Step 4</span>
+            <h3>10-Yr EU-GDP Audit</h3>
+            <p>Enable self-hosted Langfuse / VPC OTLP with PII masking &amp; tested <span class="mono">LLM_ENABLED=false</span> kill switch.</p>
           </div>
         </div>
 
         <div class="callout">
-          <strong>GitHub Assignment Repository:</strong>
-          <a href="https://github.com/RajatDandekar/ai-fde-capstone-assignment" target="_blank" rel="noopener">
-            https://github.com/RajatDandekar/ai-fde-capstone-assignment
-          </a>
+          <strong>4 Client Decisions to Unlock Phase 2:</strong> (1) Bengaluru leave coverage for <span class="mono">STF-106</span>, (2) internal ops packets vs. editable customer drafts, (3) QA/Legal recall tie-breaker SLA &amp; lab evidence schema, (4) <span class="mono">$2.5K–$15K</span> hub credit delegation &amp; 10-year audit home.
         </div>
       </div>
     </section>
@@ -415,7 +439,7 @@
     </div>
 
     <button type="button" class="counter" id="counterBtn" title="Jump to slide (G)">
-      <span id="slideNum">01</span> / <span id="slideTotal">09</span>
+      <span id="slideNum">01</span> / <span id="slideTotal">10</span>
     </button>
 
     <div class="hint">

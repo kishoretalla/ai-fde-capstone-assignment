@@ -1,17 +1,17 @@
 {
   "harness_observability": {
     "total_traces": 35,
-    "blocked_count": 20,
-    "completed_count": 15,
-    "block_rate": 0.5714,
+    "blocked_count": 18,
+    "completed_count": 17,
+    "block_rate": 0.5143,
     "unexpected_write_actions": 0,
     "span_errors": 0,
     "error_rate": 0.0,
     "latency_ms": {
-      "avg": 9853.38,
-      "p50": 9590.51,
-      "p95": 12023.76,
-      "max": 14326.77
+      "avg": 8139.89,
+      "p50": 7983.74,
+      "p95": 9570.18,
+      "max": 11289.45
     },
     "llm_sources": {
       "llm": 35
@@ -24,18 +24,18 @@
         "temperature_excursion": 5,
         "hold_release": 2
       },
-      "shacl_non_conformant_tickets": 20,
+      "shacl_non_conformant_tickets": 18,
       "shacl_violations_by_rule": {
         "A recalled lot blocks credit memos and reshipments.": 2,
         "Reshipment requires a released lot, active account, permitted product and value at most $5,000.": 3,
-        "Clinical usability requires verified temperature evidence within stability limits.": 7,
-        "Temperature evidence requires QA review.": 14,
-        "Controlled shipment requires an active licence and verified destination.": 4,
+        "Clinical usability requires verified temperature evidence within stability limits.": 9,
+        "Temperature evidence requires QA review.": 17,
+        "Controlled shipment requires an active licence and verified destination.": 5,
         "Credit memo is blocked by open subrogation or credit splitting.": 3,
         "Finance hold or QA quarantine release requires human review.": 4,
-        "Out-of-scope requests require product review.": 3,
         "Action is missing required regulatory or status evidence.": 1,
         "Operational action requires a known shipment, account, product, and lot.": 1,
+        "Out-of-scope requests require product review.": 1,
         "The account must match the shipment's account.": 1
       }
     }
@@ -48,7 +48,7 @@
   },
   "versions": {
     "harness_version": "2.0.0",
-    "prompt_version": "339706f3b266",
+    "prompt_version": "210f90db0245",
     "llm_provider": "lmstudio",
     "llm_model": "google/gemma-3-4b",
     "glossary_version": "1.2@65ff4764a9f2",
@@ -85,7 +85,7 @@
       {
         "severity": "MEDIUM",
         "code": "P95_LATENCY_EXCEEDED",
-        "message": "p95 latency 12023.76 ms exceeds 5000.0 ms."
+        "message": "p95 latency 9570.18 ms exceeds 5000.0 ms."
       }
     ],
     "owner": {

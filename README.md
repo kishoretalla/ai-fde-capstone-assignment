@@ -27,8 +27,9 @@ Open `http://127.0.0.1:5000`.
 ## Run tests
 
 ```powershell
-python -m unittest tests.test_harness tests.test_shacl_guardrails tests.test_guardrail_layers_and_observability tests.test_scope_app
+python -m unittest tests.test_harness tests.test_shacl_guardrails tests.test_guardrail_layers_and_observability tests.test_scope_app tests.test_week5_enhancements tests.test_week5_top10
 python evaluate.py
+python ablation_runner.py
 ```
 
 ## Architecture
@@ -85,9 +86,16 @@ The benchmark checks incident-specific dispositions, required blocks, selected e
 | `northstar_ontology.ttl` | Layer 2: OWL/RDF entities, actions, and rule catalog |
 | `knowledge_layers.py` | Runtime engine for Layers 1–3 (SKOS glossary, OWL inference, populated RDF KG) |
 | `action_shapes.ttl` | Layer 4: SHACL action and credit-preview constraints |
-| `shacl_guardrails.py` | Layer 4: RDF fact mapping, SHACL validation, and remediation hints |
+| `shacl_guardrails.py` | Layer 4: RDF fact mapping, SHACL action/preview validation, and live ERP export SHACL data audit (`S1`, `S7`, `D1`) |
+| `policy_retrieval.py` | Week 5 L2 status-aware policy knowledge base (`current_only_whole` + Okapi BM25 section retriever) & 12-question policy QA evaluator |
+| `ablation_runner.py` | Week 5 O-C-A-E ablation & 6-scenario adversarial attack runner (`L1–L5`, `A01–A06`) |
+| `eval/` | Frozen read-only Week 5 evaluation suites (`golden_tickets.jsonl`, `rules_edge_cases.jsonl`, `attacks.jsonl`, `policy_questions.jsonl`, `LABEL_QUESTIONS.md`) |
+| `safe_tools.py` | Week 5 L4 safe tool boundary: Pydantic `extra="forbid"` schemas, timeouts, forbidden tool exclusion, `draft -> preview -> confirm`, cumulative anti-split (`E21`), `NO_SESSION_IDENTITY`, topic-role escalation + cover hints, and `raw`/`safe` mode |
 | `observability.py` | OpenTelemetry-style spans, version manifest, PII masking, metrics & alerts |
-| `northstar_harness.py` | Local harness and policy engine |
+| `erp_store.py` | Read-only ERP/WMS/IoT export store, email MIME ingestion, entity lookups, and L2 policy corpus audit |
+| `policy_rules.py` | Pure-function L3 deterministic policy rules, excursion math, active staff selection, and 14-node rule-graph evaluators |
+| `reply_templates.py` | Deterministic L5 shipment/general reply templates and human approval preview builders |
+| `northstar_harness.py` | Thin L5 workflow orchestrator composing store, rules, templates, guardrails, and observability |
 | `app.py` | Flask demo surface |
 | `evaluate.py` | 35-ticket benchmark |
 | `tests/test_harness.py` | Focused safety unit tests |

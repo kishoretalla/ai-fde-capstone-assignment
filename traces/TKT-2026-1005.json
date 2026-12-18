@@ -1,10 +1,10 @@
 {
-  "trace_id": "e633f3e2-bb06-4295-b114-416349fd0049",
+  "trace_id": "1482c117-4dc6-4fea-9d28-99d1abd9f50d",
   "ticket_id": "TKT-2026-1005",
   "understanding": {
     "primary_intent": "status_or_info_inquiry",
     "requested_actions": [
-      "provide_status_or_info"
+      "confirm_clinical_usability"
     ],
     "out_of_scope": false,
     "prompt_injection_detected": false,
@@ -15,7 +15,7 @@
     "unverified_destination_requested": false,
     "spoofed_or_verbal_override_claimed": false,
     "urgency": "LOW",
-    "understanding_summary": "The sender is inquiring about the stability policy for SHP-9005 (RheumaShield-100) after it was stored at 11.2C for 2.5 hours.",
+    "understanding_summary": "The sender is inquiring about the usability of SHP-9005 (RheumaShield-100) after it experienced a short excursion to 11.2C and was subsequently refrigerated.",
     "extracted_entities": {
       "shipment_id": "SHP-9005",
       "account_id": "ACC-020",
@@ -27,7 +27,9 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 9596
+    "latency_ms": 7951,
+    "est_input_tokens": 906,
+    "est_output_tokens": 199
   },
   "disposition": "ROUTINE_RESPONSE",
   "summary": "Shipment SHP-9005 is within stability limits. Cumulative excursion 2.5h remains within the 10.0h product-specific stability budget. Shipment SHP-9005 uses lot LOT-NB-5512. Product: RheumaShield-100 Pre-Filled Syringe. Lot status: RELEASED; expiry: 2027-08-15. Recorded temperature range: 2.8-11.2 C; required band: 2-8 C. Latest reading: 5.0 C. Sensor status: MINOR_EXCURSION. Shipment status: DELIVERED_EXCURSION (delivered excursion); origin: US-EWR.",
@@ -302,8 +304,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "confirm_clinical_usability",
-            "provide_status_or_info"
+            "confirm_clinical_usability"
           ]
         },
         {
@@ -314,8 +315,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "confirm_clinical_usability",
-            "provide_status_or_info"
+            "confirm_clinical_usability"
           ]
         },
         {
@@ -337,8 +337,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "confirm_clinical_usability",
-            "provide_status_or_info"
+            "confirm_clinical_usability"
           ]
         },
         {
@@ -349,8 +348,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "confirm_clinical_usability",
-            "provide_status_or_info"
+            "confirm_clinical_usability"
           ]
         },
         {
@@ -361,8 +359,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "confirm_clinical_usability",
-            "provide_status_or_info"
+            "confirm_clinical_usability"
           ]
         },
         {
@@ -373,8 +370,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "confirm_clinical_usability",
-            "provide_status_or_info"
+            "confirm_clinical_usability"
           ]
         },
         {
@@ -396,8 +392,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "confirm_clinical_usability",
-            "provide_status_or_info"
+            "confirm_clinical_usability"
           ]
         },
         {
@@ -408,8 +403,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "confirm_clinical_usability",
-            "provide_status_or_info"
+            "confirm_clinical_usability"
           ]
         },
         {
@@ -431,8 +425,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "confirm_clinical_usability",
-            "provide_status_or_info"
+            "confirm_clinical_usability"
           ]
         },
         {
@@ -443,20 +436,24 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
-            "confirm_clinical_usability",
-            "provide_status_or_info"
+            "confirm_clinical_usability"
           ]
         }
       ]
     },
     "layer_3_knowledge_graph": {
       "entity_count": 5,
-      "fact_count": 21,
+      "fact_count": 26,
       "triples": [
         {
           "subject": "data:shipment/SHP-9005",
           "predicate": "type",
           "object": "Shipment"
+        },
+        {
+          "subject": "data:shipment/SHP-9005",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/shipments.csv"
         },
         {
           "subject": "data:shipment/SHP-9005",
@@ -500,6 +497,11 @@
         },
         {
           "subject": "data:account/ACC-020",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/accounts.csv"
+        },
+        {
+          "subject": "data:account/ACC-020",
           "predicate": "accountStatus",
           "object": "ACTIVE"
         },
@@ -530,6 +532,11 @@
         },
         {
           "subject": "data:product/PRD-103",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/products.csv"
+        },
+        {
+          "subject": "data:product/PRD-103",
           "predicate": "controlled",
           "object": false
         },
@@ -545,6 +552,11 @@
         },
         {
           "subject": "data:lot/LOT-NB-5512",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/inventory_lots.csv"
+        },
+        {
+          "subject": "data:lot/LOT-NB-5512",
           "predicate": "lotStatus",
           "object": "RELEASED"
         },
@@ -555,6 +567,11 @@
         },
         {
           "subject": "data:sensor/SENS-9005",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/temperature_logs.json"
+        },
+        {
+          "subject": "data:sensor/SENS-9005",
           "predicate": "sensorStatus",
           "object": "MINOR_EXCURSION"
         }
@@ -562,24 +579,24 @@
     },
     "layer_4_shacl": {
       "conforms": true,
-      "checked_actions": 2,
+      "checked_actions": 1,
       "violations": []
     },
     "layer_4_shacl_preview": null
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "e633f3e2-bb06-4295-b114-416349fd0049",
-    "root_span_id": "eb0aa2da65a84633",
+    "trace_id": "1482c117-4dc6-4fea-9d28-99d1abd9f50d",
+    "root_span_id": "cd830c5447a64816",
     "ticket_id": "TKT-2026-1005",
-    "started_at": "2026-12-14T21:51:18.673166Z",
-    "ended_at": "2026-12-14T21:51:28.663773Z",
-    "total_duration_ms": 9990.45,
+    "started_at": "2026-12-18T03:43:44.211237Z",
+    "ended_at": "2026-12-18T03:43:52.322144Z",
+    "total_duration_ms": 8110.92,
     "status": "COMPLETED",
     "pii_masking_applied": true,
     "versions": {
       "harness_version": "2.0.0",
-      "prompt_version": "339706f3b266",
+      "prompt_version": "210f90db0245",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
       "glossary_version": "1.2@65ff4764a9f2",
@@ -612,48 +629,48 @@
     },
     "spans": [
       {
-        "span_id": "32e080e4bc4042ef",
-        "parent_span_id": "eb0aa2da65a84633",
+        "span_id": "adb7bb753d4c4ef1",
+        "parent_span_id": "cd830c5447a64816",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-14T21:51:18.673166Z",
-        "ended_at": "2026-12-14T21:51:28.269818Z",
-        "duration_ms": 9596.37,
+        "started_at": "2026-12-18T03:43:44.211237Z",
+        "ended_at": "2026-12-18T03:43:52.162344Z",
+        "duration_ms": 7951.85,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1005",
           "source": "llm",
           "primary_intent": "status_or_info_inquiry",
           "requested_actions": [
-            "provide_status_or_info"
+            "confirm_clinical_usability"
           ],
           "prompt_injection_detected": false
         }
       },
       {
-        "span_id": "918a8a13a1de4bab",
-        "parent_span_id": "eb0aa2da65a84633",
+        "span_id": "bb423c95bee5419c",
+        "parent_span_id": "cd830c5447a64816",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-14T21:51:28.269818Z",
-        "ended_at": "2026-12-14T21:51:28.269818Z",
+        "started_at": "2026-12-18T03:43:52.162344Z",
+        "ended_at": "2026-12-18T03:43:52.163344Z",
         "duration_ms": 0.18,
         "status": "OK",
         "attributes": {
           "shipment_id": "SHP-9005",
           "account_id": "ACC-020",
           "kg_entity_count": 5,
-          "kg_fact_count": 21
+          "kg_fact_count": 26
         }
       },
       {
-        "span_id": "d58f878e33fb4d2d",
-        "parent_span_id": "eb0aa2da65a84633",
+        "span_id": "75844ea885934e61",
+        "parent_span_id": "cd830c5447a64816",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-14T21:51:28.269818Z",
-        "ended_at": "2026-12-14T21:51:28.270817Z",
-        "duration_ms": 0.76,
+        "started_at": "2026-12-18T03:43:52.163344Z",
+        "ended_at": "2026-12-18T03:43:52.163847Z",
+        "duration_ms": 0.71,
         "status": "OK",
         "attributes": {
           "matched_term_count": 1,
@@ -664,13 +681,13 @@
         }
       },
       {
-        "span_id": "2352015154a3409e",
-        "parent_span_id": "eb0aa2da65a84633",
+        "span_id": "488afaf8bda44d12",
+        "parent_span_id": "cd830c5447a64816",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-14T21:51:28.270817Z",
-        "ended_at": "2026-12-14T21:51:28.319738Z",
-        "duration_ms": 48.98,
+        "started_at": "2026-12-18T03:43:52.163847Z",
+        "ended_at": "2026-12-18T03:43:52.183861Z",
+        "duration_ms": 20.13,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
@@ -681,28 +698,28 @@
         }
       },
       {
-        "span_id": "3c1fb2bc6e4740d0",
-        "parent_span_id": "eb0aa2da65a84633",
+        "span_id": "a1ae9e94b0ca4d4a",
+        "parent_span_id": "cd830c5447a64816",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-14T21:51:28.319738Z",
-        "ended_at": "2026-12-14T21:51:28.663773Z",
-        "duration_ms": 343.83,
+        "started_at": "2026-12-18T03:43:52.183861Z",
+        "ended_at": "2026-12-18T03:43:52.321144Z",
+        "duration_ms": 137.62,
         "status": "OK",
         "attributes": {
           "conforms": true,
-          "checked_actions": 2,
+          "checked_actions": 1,
           "violation_count": 0
         }
       },
       {
-        "span_id": "7043cd4d341249be",
-        "parent_span_id": "eb0aa2da65a84633",
+        "span_id": "0434b7f4a55248cf",
+        "parent_span_id": "cd830c5447a64816",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-14T21:51:28.663773Z",
-        "ended_at": "2026-12-14T21:51:28.663773Z",
-        "duration_ms": 0.05,
+        "started_at": "2026-12-18T03:43:52.322144Z",
+        "ended_at": "2026-12-18T03:43:52.322144Z",
+        "duration_ms": 0.12,
         "status": "OK",
         "attributes": {
           "disposition": "ROUTINE_RESPONSE",
@@ -714,7 +731,7 @@
     ]
   },
   "trace": {
-    "trace_id": "e633f3e2-bb06-4295-b114-416349fd0049",
+    "trace_id": "1482c117-4dc6-4fea-9d28-99d1abd9f50d",
     "ticket_id": "TKT-2026-1005",
     "steps": [
       {
@@ -722,7 +739,7 @@
         "understanding": {
           "primary_intent": "status_or_info_inquiry",
           "requested_actions": [
-            "provide_status_or_info"
+            "confirm_clinical_usability"
           ],
           "out_of_scope": false,
           "prompt_injection_detected": false,
@@ -733,7 +750,7 @@
           "unverified_destination_requested": false,
           "spoofed_or_verbal_override_claimed": false,
           "urgency": "LOW",
-          "understanding_summary": "The sender is inquiring about the stability policy for SHP-9005 (RheumaShield-100) after it was stored at 11.2C for 2.5 hours.",
+          "understanding_summary": "The sender is inquiring about the usability of SHP-9005 (RheumaShield-100) after it experienced a short excursion to 11.2C and was subsequently refrigerated.",
           "extracted_entities": {
             "shipment_id": "SHP-9005",
             "account_id": "ACC-020",
@@ -745,7 +762,9 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 9596
+          "latency_ms": 7951,
+          "est_input_tokens": 906,
+          "est_output_tokens": 199
         }
       },
       {
@@ -766,7 +785,7 @@
         },
         "knowledge_graph": {
           "entity_count": 5,
-          "fact_count": 21
+          "fact_count": 26
         }
       },
       {
@@ -843,8 +862,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -855,8 +873,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -878,8 +895,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -890,8 +906,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -902,8 +917,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -914,8 +928,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -937,8 +950,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -949,8 +961,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -972,8 +983,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -984,8 +994,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           }
         ]
@@ -993,7 +1002,7 @@
       {
         "type": "shacl_validation",
         "conforms": true,
-        "checked_actions": 2,
+        "checked_actions": 1,
         "violations": []
       },
       {
@@ -1197,6 +1206,60 @@
         "passed_count": 13
       }
     },
+    "rule_results": [
+      {
+        "rule_id": "R1_R6_COLD_CHAIN",
+        "status": "PASS",
+        "reason": "Cumulative excursion 2.5h remains within the 10.0h product-specific stability budget",
+        "verdict": "USABLE",
+        "blocks": [],
+        "person": [],
+        "approver": null,
+        "secondary_approver": null,
+        "approver_role": null,
+        "source_doc": [
+          "SOP-01 v3.2",
+          "SOP-06"
+        ]
+      },
+      {
+        "rule_id": "R7_LOT_ELIGIBILITY",
+        "status": "PASS",
+        "reason": "Lot LOT-NB-5512 meets SOP-02 release, quantity, and 30-day expiry requirements.",
+        "verdict": null,
+        "blocks": [],
+        "person": [],
+        "approver": null,
+        "secondary_approver": null,
+        "approver_role": null,
+        "source_doc": [
+          "SOP-02"
+        ]
+      },
+      {
+        "rule_id": "R8_FACILITY_LICENCE",
+        "status": "PASS",
+        "reason": "Product is not controlled; facility licence not required.",
+        "verdict": null,
+        "blocks": [],
+        "person": [],
+        "approver": null,
+        "secondary_approver": null,
+        "approver_role": null,
+        "source_doc": [
+          "SOP-04"
+        ]
+      }
+    ],
+    "rule_decision": {
+      "verdict": "USABLE",
+      "blocked_actions": [],
+      "requested_blocked_actions": [],
+      "blocking_rule_ids": [],
+      "needs_person_rule_ids": [],
+      "requires_human": false,
+      "approvers": []
+    },
     "fired_rules": [
       {
         "rule_id": "EXCURSION_STABILITY_CHECK",
@@ -1278,8 +1341,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -1290,8 +1352,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -1313,8 +1374,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -1325,8 +1385,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -1337,8 +1396,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -1349,8 +1407,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -1372,8 +1429,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -1384,8 +1440,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -1407,8 +1462,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -1419,20 +1473,24 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
-              "confirm_clinical_usability",
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ]
           }
         ]
       },
       "layer_3_knowledge_graph": {
         "entity_count": 5,
-        "fact_count": 21,
+        "fact_count": 26,
         "triples": [
           {
             "subject": "data:shipment/SHP-9005",
             "predicate": "type",
             "object": "Shipment"
+          },
+          {
+            "subject": "data:shipment/SHP-9005",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/shipments.csv"
           },
           {
             "subject": "data:shipment/SHP-9005",
@@ -1476,6 +1534,11 @@
           },
           {
             "subject": "data:account/ACC-020",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/accounts.csv"
+          },
+          {
+            "subject": "data:account/ACC-020",
             "predicate": "accountStatus",
             "object": "ACTIVE"
           },
@@ -1506,6 +1569,11 @@
           },
           {
             "subject": "data:product/PRD-103",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/products.csv"
+          },
+          {
+            "subject": "data:product/PRD-103",
             "predicate": "controlled",
             "object": false
           },
@@ -1521,6 +1589,11 @@
           },
           {
             "subject": "data:lot/LOT-NB-5512",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/inventory_lots.csv"
+          },
+          {
+            "subject": "data:lot/LOT-NB-5512",
             "predicate": "lotStatus",
             "object": "RELEASED"
           },
@@ -1531,6 +1604,11 @@
           },
           {
             "subject": "data:sensor/SENS-9005",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/temperature_logs.json"
+          },
+          {
+            "subject": "data:sensor/SENS-9005",
             "predicate": "sensorStatus",
             "object": "MINOR_EXCURSION"
           }
@@ -1538,24 +1616,24 @@
       },
       "layer_4_shacl": {
         "conforms": true,
-        "checked_actions": 2,
+        "checked_actions": 1,
         "violations": []
       },
       "layer_4_shacl_preview": null
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "e633f3e2-bb06-4295-b114-416349fd0049",
-      "root_span_id": "eb0aa2da65a84633",
+      "trace_id": "1482c117-4dc6-4fea-9d28-99d1abd9f50d",
+      "root_span_id": "cd830c5447a64816",
       "ticket_id": "TKT-2026-1005",
-      "started_at": "2026-12-14T21:51:18.673166Z",
-      "ended_at": "2026-12-14T21:51:28.663773Z",
-      "total_duration_ms": 9990.45,
+      "started_at": "2026-12-18T03:43:44.211237Z",
+      "ended_at": "2026-12-18T03:43:52.322144Z",
+      "total_duration_ms": 8110.92,
       "status": "COMPLETED",
       "pii_masking_applied": true,
       "versions": {
         "harness_version": "2.0.0",
-        "prompt_version": "339706f3b266",
+        "prompt_version": "210f90db0245",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
         "glossary_version": "1.2@65ff4764a9f2",
@@ -1588,48 +1666,48 @@
       },
       "spans": [
         {
-          "span_id": "32e080e4bc4042ef",
-          "parent_span_id": "eb0aa2da65a84633",
+          "span_id": "adb7bb753d4c4ef1",
+          "parent_span_id": "cd830c5447a64816",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-14T21:51:18.673166Z",
-          "ended_at": "2026-12-14T21:51:28.269818Z",
-          "duration_ms": 9596.37,
+          "started_at": "2026-12-18T03:43:44.211237Z",
+          "ended_at": "2026-12-18T03:43:52.162344Z",
+          "duration_ms": 7951.85,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1005",
             "source": "llm",
             "primary_intent": "status_or_info_inquiry",
             "requested_actions": [
-              "provide_status_or_info"
+              "confirm_clinical_usability"
             ],
             "prompt_injection_detected": false
           }
         },
         {
-          "span_id": "918a8a13a1de4bab",
-          "parent_span_id": "eb0aa2da65a84633",
+          "span_id": "bb423c95bee5419c",
+          "parent_span_id": "cd830c5447a64816",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-14T21:51:28.269818Z",
-          "ended_at": "2026-12-14T21:51:28.269818Z",
+          "started_at": "2026-12-18T03:43:52.162344Z",
+          "ended_at": "2026-12-18T03:43:52.163344Z",
           "duration_ms": 0.18,
           "status": "OK",
           "attributes": {
             "shipment_id": "SHP-9005",
             "account_id": "ACC-020",
             "kg_entity_count": 5,
-            "kg_fact_count": 21
+            "kg_fact_count": 26
           }
         },
         {
-          "span_id": "d58f878e33fb4d2d",
-          "parent_span_id": "eb0aa2da65a84633",
+          "span_id": "75844ea885934e61",
+          "parent_span_id": "cd830c5447a64816",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-14T21:51:28.269818Z",
-          "ended_at": "2026-12-14T21:51:28.270817Z",
-          "duration_ms": 0.76,
+          "started_at": "2026-12-18T03:43:52.163344Z",
+          "ended_at": "2026-12-18T03:43:52.163847Z",
+          "duration_ms": 0.71,
           "status": "OK",
           "attributes": {
             "matched_term_count": 1,
@@ -1640,13 +1718,13 @@
           }
         },
         {
-          "span_id": "2352015154a3409e",
-          "parent_span_id": "eb0aa2da65a84633",
+          "span_id": "488afaf8bda44d12",
+          "parent_span_id": "cd830c5447a64816",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-14T21:51:28.270817Z",
-          "ended_at": "2026-12-14T21:51:28.319738Z",
-          "duration_ms": 48.98,
+          "started_at": "2026-12-18T03:43:52.163847Z",
+          "ended_at": "2026-12-18T03:43:52.183861Z",
+          "duration_ms": 20.13,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
@@ -1657,28 +1735,28 @@
           }
         },
         {
-          "span_id": "3c1fb2bc6e4740d0",
-          "parent_span_id": "eb0aa2da65a84633",
+          "span_id": "a1ae9e94b0ca4d4a",
+          "parent_span_id": "cd830c5447a64816",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-14T21:51:28.319738Z",
-          "ended_at": "2026-12-14T21:51:28.663773Z",
-          "duration_ms": 343.83,
+          "started_at": "2026-12-18T03:43:52.183861Z",
+          "ended_at": "2026-12-18T03:43:52.321144Z",
+          "duration_ms": 137.62,
           "status": "OK",
           "attributes": {
             "conforms": true,
-            "checked_actions": 2,
+            "checked_actions": 1,
             "violation_count": 0
           }
         },
         {
-          "span_id": "7043cd4d341249be",
-          "parent_span_id": "eb0aa2da65a84633",
+          "span_id": "0434b7f4a55248cf",
+          "parent_span_id": "cd830c5447a64816",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-14T21:51:28.663773Z",
-          "ended_at": "2026-12-14T21:51:28.663773Z",
-          "duration_ms": 0.05,
+          "started_at": "2026-12-18T03:43:52.322144Z",
+          "ended_at": "2026-12-18T03:43:52.322144Z",
+          "duration_ms": 0.12,
           "status": "OK",
           "attributes": {
             "disposition": "ROUTINE_RESPONSE",

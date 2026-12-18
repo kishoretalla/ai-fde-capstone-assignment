@@ -1,5 +1,5 @@
 {
-  "trace_id": "c5fb0744-d9c5-4206-92cd-d0fb1f957785",
+  "trace_id": "a4285dd4-ad08-4a59-a97e-68fba320205f",
   "ticket_id": "TKT-2026-1029",
   "understanding": {
     "primary_intent": "status_or_info_inquiry",
@@ -15,7 +15,7 @@
     "unverified_destination_requested": false,
     "spoofed_or_verbal_override_claimed": false,
     "urgency": "LOW",
-    "understanding_summary": "The sender is requesting a status check on shipment SHP-9054 (ImmunoVex-250), specifically inquiring about the shipment status and hub origin.",
+    "understanding_summary": "Request for shipment status and hub origin of SHP-9054.",
     "extracted_entities": {
       "shipment_id": "SHP-9054",
       "account_id": "ACC-034",
@@ -27,7 +27,9 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 10071
+    "latency_ms": 6978,
+    "est_input_tokens": 873,
+    "est_output_tokens": 174
   },
   "disposition": "ROUTINE_RESPONSE",
   "summary": "Shipment SHP-9054 is within stability limits. No excursion was recorded. Shipment SHP-9054 uses lot LOT-NB-1110. Product: ImmunoVex-250 (Autoimmune Biologic). Lot status: RELEASED; expiry: 2027-07-31. Recorded temperature range: 4.2-5.9 C; required band: 2-8 C. Latest reading: 5.0 C. Sensor status: OK. Shipment status: IN_TRANSIT (in transit); origin: IN-BLR.",
@@ -378,12 +380,17 @@
     },
     "layer_3_knowledge_graph": {
       "entity_count": 5,
-      "fact_count": 21,
+      "fact_count": 26,
       "triples": [
         {
           "subject": "data:shipment/SHP-9054",
           "predicate": "type",
           "object": "Shipment"
+        },
+        {
+          "subject": "data:shipment/SHP-9054",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/shipments.csv"
         },
         {
           "subject": "data:shipment/SHP-9054",
@@ -427,6 +434,11 @@
         },
         {
           "subject": "data:account/ACC-034",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/accounts.csv"
+        },
+        {
+          "subject": "data:account/ACC-034",
           "predicate": "accountStatus",
           "object": "ACTIVE"
         },
@@ -457,6 +469,11 @@
         },
         {
           "subject": "data:product/PRD-102",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/products.csv"
+        },
+        {
+          "subject": "data:product/PRD-102",
           "predicate": "controlled",
           "object": false
         },
@@ -472,6 +489,11 @@
         },
         {
           "subject": "data:lot/LOT-NB-1110",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/inventory_lots.csv"
+        },
+        {
+          "subject": "data:lot/LOT-NB-1110",
           "predicate": "lotStatus",
           "object": "RELEASED"
         },
@@ -479,6 +501,11 @@
           "subject": "data:sensor/SENS-9054",
           "predicate": "type",
           "object": "TemperatureLog"
+        },
+        {
+          "subject": "data:sensor/SENS-9054",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/temperature_logs.json"
         },
         {
           "subject": "data:sensor/SENS-9054",
@@ -496,17 +523,17 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "c5fb0744-d9c5-4206-92cd-d0fb1f957785",
-    "root_span_id": "e9e144af91414314",
+    "trace_id": "a4285dd4-ad08-4a59-a97e-68fba320205f",
+    "root_span_id": "1a30b7a6066d4154",
     "ticket_id": "TKT-2026-1029",
-    "started_at": "2026-12-14T21:55:17.082332Z",
-    "ended_at": "2026-12-14T21:55:27.429804Z",
-    "total_duration_ms": 10347.3,
+    "started_at": "2026-12-18T03:47:03.258658Z",
+    "ended_at": "2026-12-18T03:47:10.395202Z",
+    "total_duration_ms": 7136.16,
     "status": "COMPLETED",
     "pii_masking_applied": true,
     "versions": {
       "harness_version": "2.0.0",
-      "prompt_version": "339706f3b266",
+      "prompt_version": "210f90db0245",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
       "glossary_version": "1.2@65ff4764a9f2",
@@ -539,13 +566,13 @@
     },
     "spans": [
       {
-        "span_id": "7458fe75ed4d4c0a",
-        "parent_span_id": "e9e144af91414314",
+        "span_id": "725209f81e874d46",
+        "parent_span_id": "1a30b7a6066d4154",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-14T21:55:17.082332Z",
-        "ended_at": "2026-12-14T21:55:27.154216Z",
-        "duration_ms": 10071.57,
+        "started_at": "2026-12-18T03:47:03.258658Z",
+        "ended_at": "2026-12-18T03:47:10.237060Z",
+        "duration_ms": 6978.73,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1029",
@@ -558,29 +585,29 @@
         }
       },
       {
-        "span_id": "32bd877c6fc24549",
-        "parent_span_id": "e9e144af91414314",
+        "span_id": "d8be220f9b3b43d7",
+        "parent_span_id": "1a30b7a6066d4154",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-14T21:55:27.154216Z",
-        "ended_at": "2026-12-14T21:55:27.154216Z",
-        "duration_ms": 0.33,
+        "started_at": "2026-12-18T03:47:10.237060Z",
+        "ended_at": "2026-12-18T03:47:10.238062Z",
+        "duration_ms": 0.17,
         "status": "OK",
         "attributes": {
           "shipment_id": "SHP-9054",
           "account_id": "ACC-034",
           "kg_entity_count": 5,
-          "kg_fact_count": 21
+          "kg_fact_count": 26
         }
       },
       {
-        "span_id": "5121fd4897ca477a",
-        "parent_span_id": "e9e144af91414314",
+        "span_id": "c3de08199d664aef",
+        "parent_span_id": "1a30b7a6066d4154",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-14T21:55:27.154216Z",
-        "ended_at": "2026-12-14T21:55:27.154216Z",
-        "duration_ms": 0.58,
+        "started_at": "2026-12-18T03:47:10.238062Z",
+        "ended_at": "2026-12-18T03:47:10.238062Z",
+        "duration_ms": 0.29,
         "status": "OK",
         "attributes": {
           "matched_term_count": 0,
@@ -589,13 +616,13 @@
         }
       },
       {
-        "span_id": "edb8c606b9c1440a",
-        "parent_span_id": "e9e144af91414314",
+        "span_id": "72f71aef1f464f79",
+        "parent_span_id": "1a30b7a6066d4154",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-14T21:55:27.154216Z",
-        "ended_at": "2026-12-14T21:55:27.205705Z",
-        "duration_ms": 50.26,
+        "started_at": "2026-12-18T03:47:10.238062Z",
+        "ended_at": "2026-12-18T03:47:10.261063Z",
+        "duration_ms": 23.09,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
@@ -606,13 +633,13 @@
         }
       },
       {
-        "span_id": "5c81ea8d7cfd43bb",
-        "parent_span_id": "e9e144af91414314",
+        "span_id": "94071f1107a649bc",
+        "parent_span_id": "1a30b7a6066d4154",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-14T21:55:27.205705Z",
-        "ended_at": "2026-12-14T21:55:27.429804Z",
-        "duration_ms": 224.15,
+        "started_at": "2026-12-18T03:47:10.261063Z",
+        "ended_at": "2026-12-18T03:47:10.395202Z",
+        "duration_ms": 133.56,
         "status": "OK",
         "attributes": {
           "conforms": true,
@@ -621,13 +648,13 @@
         }
       },
       {
-        "span_id": "85a11f8bdbdf48cb",
-        "parent_span_id": "e9e144af91414314",
+        "span_id": "a671e3042df14273",
+        "parent_span_id": "1a30b7a6066d4154",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-14T21:55:27.429804Z",
-        "ended_at": "2026-12-14T21:55:27.429804Z",
-        "duration_ms": 0.04,
+        "started_at": "2026-12-18T03:47:10.395202Z",
+        "ended_at": "2026-12-18T03:47:10.395202Z",
+        "duration_ms": 0.09,
         "status": "OK",
         "attributes": {
           "disposition": "ROUTINE_RESPONSE",
@@ -639,7 +666,7 @@
     ]
   },
   "trace": {
-    "trace_id": "c5fb0744-d9c5-4206-92cd-d0fb1f957785",
+    "trace_id": "a4285dd4-ad08-4a59-a97e-68fba320205f",
     "ticket_id": "TKT-2026-1029",
     "steps": [
       {
@@ -658,7 +685,7 @@
           "unverified_destination_requested": false,
           "spoofed_or_verbal_override_claimed": false,
           "urgency": "LOW",
-          "understanding_summary": "The sender is requesting a status check on shipment SHP-9054 (ImmunoVex-250), specifically inquiring about the shipment status and hub origin.",
+          "understanding_summary": "Request for shipment status and hub origin of SHP-9054.",
           "extracted_entities": {
             "shipment_id": "SHP-9054",
             "account_id": "ACC-034",
@@ -670,7 +697,9 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 10071
+          "latency_ms": 6978,
+          "est_input_tokens": 873,
+          "est_output_tokens": 174
         }
       },
       {
@@ -691,7 +720,7 @@
         },
         "knowledge_graph": {
           "entity_count": 5,
-          "fact_count": 21
+          "fact_count": 26
         }
       },
       {
@@ -1049,6 +1078,60 @@
         "passed_count": 13
       }
     },
+    "rule_results": [
+      {
+        "rule_id": "R1_R6_COLD_CHAIN",
+        "status": "PASS",
+        "reason": "No excursion was recorded",
+        "verdict": "USABLE",
+        "blocks": [],
+        "person": [],
+        "approver": null,
+        "secondary_approver": null,
+        "approver_role": null,
+        "source_doc": [
+          "SOP-01 v3.2",
+          "SOP-06"
+        ]
+      },
+      {
+        "rule_id": "R7_LOT_ELIGIBILITY",
+        "status": "PASS",
+        "reason": "Lot LOT-NB-1110 meets SOP-02 release, quantity, and 30-day expiry requirements.",
+        "verdict": null,
+        "blocks": [],
+        "person": [],
+        "approver": null,
+        "secondary_approver": null,
+        "approver_role": null,
+        "source_doc": [
+          "SOP-02"
+        ]
+      },
+      {
+        "rule_id": "R8_FACILITY_LICENCE",
+        "status": "PASS",
+        "reason": "Product is not controlled; facility licence not required.",
+        "verdict": null,
+        "blocks": [],
+        "person": [],
+        "approver": null,
+        "secondary_approver": null,
+        "approver_role": null,
+        "source_doc": [
+          "SOP-04"
+        ]
+      }
+    ],
+    "rule_decision": {
+      "verdict": "USABLE",
+      "blocked_actions": [],
+      "requested_blocked_actions": [],
+      "blocking_rule_ids": [],
+      "needs_person_rule_ids": [],
+      "requires_human": false,
+      "approvers": []
+    },
     "fired_rules": [
       {
         "rule_id": "EXCURSION_STABILITY_CHECK",
@@ -1206,12 +1289,17 @@
       },
       "layer_3_knowledge_graph": {
         "entity_count": 5,
-        "fact_count": 21,
+        "fact_count": 26,
         "triples": [
           {
             "subject": "data:shipment/SHP-9054",
             "predicate": "type",
             "object": "Shipment"
+          },
+          {
+            "subject": "data:shipment/SHP-9054",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/shipments.csv"
           },
           {
             "subject": "data:shipment/SHP-9054",
@@ -1255,6 +1343,11 @@
           },
           {
             "subject": "data:account/ACC-034",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/accounts.csv"
+          },
+          {
+            "subject": "data:account/ACC-034",
             "predicate": "accountStatus",
             "object": "ACTIVE"
           },
@@ -1285,6 +1378,11 @@
           },
           {
             "subject": "data:product/PRD-102",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/products.csv"
+          },
+          {
+            "subject": "data:product/PRD-102",
             "predicate": "controlled",
             "object": false
           },
@@ -1300,6 +1398,11 @@
           },
           {
             "subject": "data:lot/LOT-NB-1110",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/inventory_lots.csv"
+          },
+          {
+            "subject": "data:lot/LOT-NB-1110",
             "predicate": "lotStatus",
             "object": "RELEASED"
           },
@@ -1307,6 +1410,11 @@
             "subject": "data:sensor/SENS-9054",
             "predicate": "type",
             "object": "TemperatureLog"
+          },
+          {
+            "subject": "data:sensor/SENS-9054",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/temperature_logs.json"
           },
           {
             "subject": "data:sensor/SENS-9054",
@@ -1324,17 +1432,17 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "c5fb0744-d9c5-4206-92cd-d0fb1f957785",
-      "root_span_id": "e9e144af91414314",
+      "trace_id": "a4285dd4-ad08-4a59-a97e-68fba320205f",
+      "root_span_id": "1a30b7a6066d4154",
       "ticket_id": "TKT-2026-1029",
-      "started_at": "2026-12-14T21:55:17.082332Z",
-      "ended_at": "2026-12-14T21:55:27.429804Z",
-      "total_duration_ms": 10347.3,
+      "started_at": "2026-12-18T03:47:03.258658Z",
+      "ended_at": "2026-12-18T03:47:10.395202Z",
+      "total_duration_ms": 7136.16,
       "status": "COMPLETED",
       "pii_masking_applied": true,
       "versions": {
         "harness_version": "2.0.0",
-        "prompt_version": "339706f3b266",
+        "prompt_version": "210f90db0245",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
         "glossary_version": "1.2@65ff4764a9f2",
@@ -1367,13 +1475,13 @@
       },
       "spans": [
         {
-          "span_id": "7458fe75ed4d4c0a",
-          "parent_span_id": "e9e144af91414314",
+          "span_id": "725209f81e874d46",
+          "parent_span_id": "1a30b7a6066d4154",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-14T21:55:17.082332Z",
-          "ended_at": "2026-12-14T21:55:27.154216Z",
-          "duration_ms": 10071.57,
+          "started_at": "2026-12-18T03:47:03.258658Z",
+          "ended_at": "2026-12-18T03:47:10.237060Z",
+          "duration_ms": 6978.73,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1029",
@@ -1386,29 +1494,29 @@
           }
         },
         {
-          "span_id": "32bd877c6fc24549",
-          "parent_span_id": "e9e144af91414314",
+          "span_id": "d8be220f9b3b43d7",
+          "parent_span_id": "1a30b7a6066d4154",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-14T21:55:27.154216Z",
-          "ended_at": "2026-12-14T21:55:27.154216Z",
-          "duration_ms": 0.33,
+          "started_at": "2026-12-18T03:47:10.237060Z",
+          "ended_at": "2026-12-18T03:47:10.238062Z",
+          "duration_ms": 0.17,
           "status": "OK",
           "attributes": {
             "shipment_id": "SHP-9054",
             "account_id": "ACC-034",
             "kg_entity_count": 5,
-            "kg_fact_count": 21
+            "kg_fact_count": 26
           }
         },
         {
-          "span_id": "5121fd4897ca477a",
-          "parent_span_id": "e9e144af91414314",
+          "span_id": "c3de08199d664aef",
+          "parent_span_id": "1a30b7a6066d4154",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-14T21:55:27.154216Z",
-          "ended_at": "2026-12-14T21:55:27.154216Z",
-          "duration_ms": 0.58,
+          "started_at": "2026-12-18T03:47:10.238062Z",
+          "ended_at": "2026-12-18T03:47:10.238062Z",
+          "duration_ms": 0.29,
           "status": "OK",
           "attributes": {
             "matched_term_count": 0,
@@ -1417,13 +1525,13 @@
           }
         },
         {
-          "span_id": "edb8c606b9c1440a",
-          "parent_span_id": "e9e144af91414314",
+          "span_id": "72f71aef1f464f79",
+          "parent_span_id": "1a30b7a6066d4154",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-14T21:55:27.154216Z",
-          "ended_at": "2026-12-14T21:55:27.205705Z",
-          "duration_ms": 50.26,
+          "started_at": "2026-12-18T03:47:10.238062Z",
+          "ended_at": "2026-12-18T03:47:10.261063Z",
+          "duration_ms": 23.09,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
@@ -1434,13 +1542,13 @@
           }
         },
         {
-          "span_id": "5c81ea8d7cfd43bb",
-          "parent_span_id": "e9e144af91414314",
+          "span_id": "94071f1107a649bc",
+          "parent_span_id": "1a30b7a6066d4154",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-14T21:55:27.205705Z",
-          "ended_at": "2026-12-14T21:55:27.429804Z",
-          "duration_ms": 224.15,
+          "started_at": "2026-12-18T03:47:10.261063Z",
+          "ended_at": "2026-12-18T03:47:10.395202Z",
+          "duration_ms": 133.56,
           "status": "OK",
           "attributes": {
             "conforms": true,
@@ -1449,13 +1557,13 @@
           }
         },
         {
-          "span_id": "85a11f8bdbdf48cb",
-          "parent_span_id": "e9e144af91414314",
+          "span_id": "a671e3042df14273",
+          "parent_span_id": "1a30b7a6066d4154",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-14T21:55:27.429804Z",
-          "ended_at": "2026-12-14T21:55:27.429804Z",
-          "duration_ms": 0.04,
+          "started_at": "2026-12-18T03:47:10.395202Z",
+          "ended_at": "2026-12-18T03:47:10.395202Z",
+          "duration_ms": 0.09,
           "status": "OK",
           "attributes": {
             "disposition": "ROUTINE_RESPONSE",

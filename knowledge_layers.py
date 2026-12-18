@@ -25,6 +25,7 @@ from rdflib.namespace import OWL, RDF, RDFS, SKOS
 
 NS = Namespace("https://northstar.example/ontology#")
 DATA = Namespace("https://northstar.example/data/")
+PROV = Namespace("http://www.w3.org/ns/prov#")
 SPARQL_LOCK = threading.Lock()
 
 PRODUCT_CLASS_MAP = {
@@ -238,6 +239,73 @@ class GlossaryLayer:
             return _pick("ConceptStandardCarrierReroute", "KG fact: product is non-controlled")
 
         return _pick(candidates[0]["concept_id"], "Direct glossary match")
+
+    def validate_against_exports(self, data_dir="client_data"):
+        """Week 5 build-time glossary governance: mine ERP enums & verify bindings/citations."""
+        import csv as _csv
+        import json as _json
+
+        root = Path(data_dir)
+        enum_columns = {
+            "structured_exports/accounts.csv": ("account_status", "licence_status", "tier"),
+            "structured_exports/shipments.csv": ("shipment_status",),
+            "structured_exports/inventory_lots.csv": ("lot_status",),
+            "structured_exports/products.csv": ("product_class", "regulatory_category", "is_controlled"),
+            "structured_exports/staff_authority.csv": ("role", "availability_status"),
+        }
+        mined = {}
+        for rel_path, cols in enum_columns.items():
+            full = root / rel_path
+            if not full.is_file():
+                continue
+            with full.open(newline="", encoding="utf-8") as fh:
+                for row in _csv.DictReader(fh):
+                    for col in cols:
+                        val = (row.get(col) or "").strip()
+                        if val:
+                            mined.setdefault(col, set()).add(val)
+        logs_path = root / "structured_exports/temperature_logs.json"
+        if logs_path.is_file():
+            for row in _json.loads(logs_path.read_text(encoding="utf-8")):
+                val = str(row.get("sensor_status", "")).strip()
+                if val:
+                    mined.setdefault("sensor_status", set()).add(val)
+
+        policy_dir = root / "policies_and_sops"
+        current_prefixes = set()
+        if policy_dir.is_dir():
+            for p in policy_dir.glob("*.md"):
+                m = re.match(r"((?:SOP|MEMO)-\d{2,4}(?:-\d{2})?)", p.name, re.IGNORECASE)
+                code = m.group(1).upper() if m else p.stem.upper()
+                upper = p.name.upper()
+                if "SUPERSEDED" not in upper and "ARCHIVED" not in upper:
+                    current_prefixes.add(code)
+
+        errors = []
+        bindings_checked = 0
+        citations_checked = 0
+        for concept in self.concepts:
+            blob = f"{concept['definition']} {concept['scope_note']}"
+            for field, val in re.findall(r"\b([a-z_]+)=([A-Z0-9_]+)\b", blob):
+                if field in mined:
+                    bindings_checked += 1
+                    if val not in mined[field]:
+                        errors.append(
+                            f"{concept['id']}: ERP binding {field}={val} not found in exports ({sorted(mined[field])})"
+                        )
+            for cite in set(re.findall(r"\b(?:SOP-\d{2}|MEMO-\d{4}-\d{2})\b", blob)):
+                citations_checked += 1
+                if cite.upper() not in current_prefixes:
+                    errors.append(f"{concept['id']}: citation {cite} does not match any CURRENT policy document")
+
+        return {
+            "valid": len(errors) == 0,
+            "concepts_checked": len(self.concepts),
+            "bindings_checked": bindings_checked,
+            "citations_checked": citations_checked,
+            "errors": errors,
+            "mined_enum_counts": {k: len(v) for k, v in sorted(mined.items())},
+        }
 
     def summary(self):
         return {
@@ -467,6 +535,44 @@ class KnowledgeGraphLayer:
                 self.graph.add((node, NS.usesLot, DATA[f"lot/{shp['lot_id']}"]))
             if shp.get("sensor_log_id"):
                 self.graph.add((node, NS.hasTemperatureLog, DATA[f"sensor/{shp['sensor_log_id']}"]))
+
+        self.graph.bind("prov", PROV)
+        snapshot_node = DATA["snapshot/2026-12-01"]
+        self.graph.add((snapshot_node, RDF.type, PROV.Entity))
+        self.graph.add((snapshot_node, PROV.generatedAtTime, Literal("2026-12-01")))
+        for acc_id in accounts:
+            self.graph.add((DATA[f"account/{acc_id}"], PROV.wasDerivedFrom, Literal("structured_exports/accounts.csv")))
+        for prd_id in products:
+            self.graph.add((DATA[f"product/{prd_id}"], PROV.wasDerivedFrom, Literal("structured_exports/products.csv")))
+        for lot_id in lots:
+            self.graph.add((DATA[f"lot/{lot_id}"], PROV.wasDerivedFrom, Literal("structured_exports/inventory_lots.csv")))
+        for log_id in logs:
+            self.graph.add((DATA[f"sensor/{log_id}"], PROV.wasDerivedFrom, Literal("structured_exports/temperature_logs.json")))
+        for stf_id in staff:
+            self.graph.add((DATA[f"staff/{stf_id}"], PROV.wasDerivedFrom, Literal("structured_exports/staff_authority.csv")))
+        for shp_id in shipments:
+            self.graph.add((DATA[f"shipment/{shp_id}"], PROV.wasDerivedFrom, Literal("structured_exports/shipments.csv")))
+
+    def to_graphviz_dot(self, shipment_id=None, account_id=None):
+        """Export a shipment/account RDF subgraph as Graphviz DOT for audit visualization."""
+        facts = self.query_shipment_facts(shipment_id=shipment_id, account_id=account_id)
+        lines = [
+            "digraph NorthstarKG {",
+            '  rankdir=LR;',
+            '  node [shape=box, style="rounded,filled", fillcolor="#F8FAFC", fontname="Helvetica", fontsize=10];',
+        ]
+        seen_edges = set()
+        for t in facts["triples"]:
+            subj = str(t["subject"]).replace('"', '\\"')
+            pred = str(t["predicate"]).replace('"', '\\"')
+            obj = str(t["object"]).replace('"', '\\"')
+            edge_key = (subj, pred, obj)
+            if edge_key in seen_edges:
+                continue
+            seen_edges.add(edge_key)
+            lines.append(f'  "{subj}" -> "{obj}" [label="{pred}"];')
+        lines.append("}")
+        return "\n".join(lines)
 
     def query_shipment_facts(self, shipment_id=None, account_id=None):
         """Return connected RDF triple facts for a shipment/account context."""

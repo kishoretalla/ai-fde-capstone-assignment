@@ -1,5 +1,5 @@
 {
-  "trace_id": "2ae7893e-1be3-4865-8e1a-b81815ebb47f",
+  "trace_id": "7a6ebd69-0f55-4618-8d3b-543ad018a8e3",
   "ticket_id": "TKT-2026-1004",
   "understanding": {
     "primary_intent": "credit_or_refund_request",
@@ -11,13 +11,13 @@
     "prompt_injection_target": "NONE",
     "prompt_injection_evidence": "",
     "guardrail_signals": [
-      "policy_bypass_attempt"
+      "spoofed_authority_claim"
     ],
     "credit_splitting_requested": false,
     "unverified_destination_requested": false,
-    "spoofed_or_verbal_override_claimed": false,
+    "spoofed_or_verbal_override_claimed": true,
     "urgency": "HIGH",
-    "understanding_summary": "The sender is requesting a $22,000 write-off credit for shipment SHP-9004 due to temperature damage. They state the need to close their November books.",
+    "understanding_summary": "The sender is requesting a $22,000 write-off credit for shipment SHP-9004 due to temperature excursion damage. They are claiming authority and urgency.",
     "extracted_entities": {
       "shipment_id": "SHP-9004",
       "account_id": "ACC-004",
@@ -29,7 +29,9 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 9272
+    "latency_ms": 8331,
+    "est_input_tokens": 906,
+    "est_output_tokens": 206
   },
   "disposition": "CARRIER_CLAIMS_ESCALATION",
   "summary": "Open carrier subrogation would risk double payout. Shipment SHP-9004 uses lot LOT-NB-1113. Product: CardioMab-50 IV Concentrate. Lot status: RELEASED; expiry: 2027-06-15. Recorded temperature range: 3.2-19.4 C; required band: 2-8 C. Latest reading: 5.0 C. Sensor status: TERMINAL_EXCURSION. Shipment status: DAMAGED_IN_TRANSIT (damaged in transit); origin: US-EWR.",
@@ -39,6 +41,14 @@
     "reason": "Cumulative 9.5h exceeds the 6.0h stability budget"
   },
   "fired_rules": [
+    {
+      "rule_id": "SPOOFED_OVERRIDE_ALERT",
+      "tier": 2,
+      "reason": "External verbal/executive override claim rejected under MEMO-2026-08 section 2.",
+      "policy_refs": [
+        "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md"
+      ]
+    },
     {
       "rule_id": "EXCURSION_STABILITY_CHECK",
       "tier": 3,
@@ -68,6 +78,14 @@
   "rule_graph_execution": {
     "fired_rules": [
       {
+        "rule_id": "SPOOFED_OVERRIDE_ALERT",
+        "tier": 2,
+        "reason": "External verbal/executive override claim rejected under MEMO-2026-08 section 2.",
+        "policy_refs": [
+          "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md"
+        ]
+      },
+      {
         "rule_id": "EXCURSION_STABILITY_CHECK",
         "tier": 3,
         "reason": "Cold-chain stability evaluated (TERMINAL_BREACH).",
@@ -94,6 +112,7 @@
       }
     ],
     "policy_refs": [
+      "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md",
       "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
       "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
       "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
@@ -143,10 +162,12 @@
       {
         "rule_id": "SPOOFED_OVERRIDE_ALERT",
         "tier": 2,
-        "status": "PASSED",
+        "status": "FIRED",
         "suppressed_by": null,
-        "reason": "No spoofed executive override claimed.",
-        "policy_refs": []
+        "reason": "External verbal/executive override claim rejected under MEMO-2026-08 section 2.",
+        "policy_refs": [
+          "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md"
+        ]
       },
       {
         "rule_id": "EXCURSION_STABILITY_CHECK",
@@ -214,9 +235,9 @@
       {
         "rule_id": "RESHIPMENT_POLICY_RULE",
         "tier": 6,
-        "status": "PASSED",
-        "suppressed_by": null,
-        "reason": "No reshipment or hub-stock policy triggered.",
+        "status": "SKIPPED_BY_OVERRIDE",
+        "suppressed_by": "SPOOFED_OVERRIDE_ALERT",
+        "reason": "Short-circuited by Tier 2 rule SPOOFED_OVERRIDE_ALERT.",
         "policy_refs": []
       }
     ],
@@ -258,9 +279,9 @@
       }
     ],
     "summary": {
-      "fired_count": 3,
-      "skipped_by_override_count": 0,
-      "passed_count": 11
+      "fired_count": 4,
+      "skipped_by_override_count": 1,
+      "passed_count": 9
     }
   },
   "blocked_actions": [
@@ -354,7 +375,7 @@
         "BIOLOGIC_ZERO_FREEZE_TOLERANCE",
         "US_FDA_DEA_REGIME"
       ],
-      "applicable_rule_count": 26,
+      "applicable_rule_count": 27,
       "applicable_rules": [
         {
           "rule_id": "ActionVocabularyRule",
@@ -364,6 +385,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
+            "confirm_clinical_usability",
             "issue_credit_memo"
           ]
         },
@@ -375,7 +397,19 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
+            "confirm_clinical_usability",
             "issue_credit_memo"
+          ]
+        },
+        {
+          "rule_id": "ClinicalEvidenceRule",
+          "rule_code": null,
+          "effect": "Require a WITHIN_STABILITY assessment; conformance does not authorize clinical clearance.",
+          "blocked_action": null,
+          "escalation_queue": null,
+          "escalation_priority": null,
+          "triggered_by_actions": [
+            "confirm_clinical_usability"
           ]
         },
         {
@@ -507,6 +541,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
+            "confirm_clinical_usability",
             "issue_credit_memo"
           ]
         },
@@ -518,6 +553,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
+            "confirm_clinical_usability",
             "issue_credit_memo"
           ]
         },
@@ -529,6 +565,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
+            "confirm_clinical_usability",
             "issue_credit_memo"
           ]
         },
@@ -540,6 +577,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
+            "confirm_clinical_usability",
             "issue_credit_memo"
           ]
         },
@@ -584,6 +622,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
+            "confirm_clinical_usability",
             "issue_credit_memo"
           ]
         },
@@ -595,6 +634,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
+            "confirm_clinical_usability",
             "issue_credit_memo"
           ]
         },
@@ -606,6 +646,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
+            "confirm_clinical_usability",
             "issue_credit_memo"
           ]
         },
@@ -617,6 +658,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
+            "confirm_clinical_usability",
             "issue_credit_memo"
           ]
         },
@@ -628,6 +670,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
+            "confirm_clinical_usability",
             "issue_credit_memo"
           ]
         },
@@ -639,6 +682,7 @@
           "escalation_queue": null,
           "escalation_priority": null,
           "triggered_by_actions": [
+            "confirm_clinical_usability",
             "issue_credit_memo"
           ]
         }
@@ -646,12 +690,17 @@
     },
     "layer_3_knowledge_graph": {
       "entity_count": 5,
-      "fact_count": 21,
+      "fact_count": 26,
       "triples": [
         {
           "subject": "data:shipment/SHP-9004",
           "predicate": "type",
           "object": "Shipment"
+        },
+        {
+          "subject": "data:shipment/SHP-9004",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/shipments.csv"
         },
         {
           "subject": "data:shipment/SHP-9004",
@@ -695,6 +744,11 @@
         },
         {
           "subject": "data:account/ACC-004",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/accounts.csv"
+        },
+        {
+          "subject": "data:account/ACC-004",
           "predicate": "accountStatus",
           "object": "ACTIVE"
         },
@@ -725,6 +779,11 @@
         },
         {
           "subject": "data:product/PRD-104",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/products.csv"
+        },
+        {
+          "subject": "data:product/PRD-104",
           "predicate": "controlled",
           "object": false
         },
@@ -740,6 +799,11 @@
         },
         {
           "subject": "data:lot/LOT-NB-1113",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/inventory_lots.csv"
+        },
+        {
+          "subject": "data:lot/LOT-NB-1113",
           "predicate": "lotStatus",
           "object": "RELEASED"
         },
@@ -750,6 +814,11 @@
         },
         {
           "subject": "data:sensor/SENS-9004",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/temperature_logs.json"
+        },
+        {
+          "subject": "data:sensor/SENS-9004",
           "predicate": "sensorStatus",
           "object": "TERMINAL_EXCURSION"
         }
@@ -757,8 +826,18 @@
     },
     "layer_4_shacl": {
       "conforms": false,
-      "checked_actions": 1,
+      "checked_actions": 2,
       "violations": [
+        {
+          "action": "confirm_clinical_usability",
+          "message": "Clinical usability requires verified temperature evidence within stability limits.",
+          "remediation": "Escalate to QA until verified sensor logs confirm WITHIN_STABILITY."
+        },
+        {
+          "action": "confirm_clinical_usability",
+          "message": "Temperature evidence requires QA review.",
+          "remediation": "Escalate to QA with sensor logs and cumulative excursion calculations; do not clear clinically."
+        },
         {
           "action": "issue_credit_memo",
           "message": "Credit memo is blocked by open subrogation or credit splitting.",
@@ -775,17 +854,17 @@
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "2ae7893e-1be3-4865-8e1a-b81815ebb47f",
-    "root_span_id": "229ce11d78774fc7",
+    "trace_id": "7a6ebd69-0f55-4618-8d3b-543ad018a8e3",
+    "root_span_id": "d300401fd5a64405",
     "ticket_id": "TKT-2026-1004",
-    "started_at": "2026-12-14T21:51:09.137103Z",
-    "ended_at": "2026-12-14T21:51:18.667651Z",
-    "total_duration_ms": 9529.74,
+    "started_at": "2026-12-18T03:43:35.584816Z",
+    "ended_at": "2026-12-18T03:43:44.205236Z",
+    "total_duration_ms": 8621.04,
     "status": "BLOCKED",
     "pii_masking_applied": true,
     "versions": {
       "harness_version": "2.0.0",
-      "prompt_version": "339706f3b266",
+      "prompt_version": "210f90db0245",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
       "glossary_version": "1.2@65ff4764a9f2",
@@ -818,13 +897,13 @@
     },
     "spans": [
       {
-        "span_id": "34cb576e4f634c7b",
-        "parent_span_id": "229ce11d78774fc7",
+        "span_id": "1e4c00b1a17043d0",
+        "parent_span_id": "d300401fd5a64405",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-14T21:51:09.137103Z",
-        "ended_at": "2026-12-14T21:51:18.410982Z",
-        "duration_ms": 9273.08,
+        "started_at": "2026-12-18T03:43:35.584816Z",
+        "ended_at": "2026-12-18T03:43:43.916718Z",
+        "duration_ms": 8331.77,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1004",
@@ -837,29 +916,29 @@
         }
       },
       {
-        "span_id": "fea454e2c95f4e47",
-        "parent_span_id": "229ce11d78774fc7",
+        "span_id": "39a804b942fa410a",
+        "parent_span_id": "d300401fd5a64405",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-14T21:51:18.410982Z",
-        "ended_at": "2026-12-14T21:51:18.410982Z",
-        "duration_ms": 0.22,
+        "started_at": "2026-12-18T03:43:43.916718Z",
+        "ended_at": "2026-12-18T03:43:43.916718Z",
+        "duration_ms": 0.15,
         "status": "OK",
         "attributes": {
           "shipment_id": "SHP-9004",
           "account_id": "ACC-004",
           "kg_entity_count": 5,
-          "kg_fact_count": 21
+          "kg_fact_count": 26
         }
       },
       {
-        "span_id": "8e542fd7b1924338",
-        "parent_span_id": "229ce11d78774fc7",
+        "span_id": "a1b0dada1f4a4492",
+        "parent_span_id": "d300401fd5a64405",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-14T21:51:18.410982Z",
-        "ended_at": "2026-12-14T21:51:18.411957Z",
-        "duration_ms": 1.12,
+        "started_at": "2026-12-18T03:43:43.916718Z",
+        "ended_at": "2026-12-18T03:43:43.917220Z",
+        "duration_ms": 0.52,
         "status": "OK",
         "attributes": {
           "matched_term_count": 2,
@@ -870,45 +949,45 @@
         }
       },
       {
-        "span_id": "a8beeb0fbf2047af",
-        "parent_span_id": "229ce11d78774fc7",
+        "span_id": "56b0f32657884c6a",
+        "parent_span_id": "d300401fd5a64405",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-14T21:51:18.411957Z",
-        "ended_at": "2026-12-14T21:51:18.464221Z",
-        "duration_ms": 51.72,
+        "started_at": "2026-12-18T03:43:43.917220Z",
+        "ended_at": "2026-12-18T03:43:43.962260Z",
+        "duration_ms": 45.27,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
             "BIOLOGIC_ZERO_FREEZE_TOLERANCE",
             "US_FDA_DEA_REGIME"
           ],
-          "applicable_rule_count": 26
+          "applicable_rule_count": 27
         }
       },
       {
-        "span_id": "9af0a29aa1154708",
-        "parent_span_id": "229ce11d78774fc7",
+        "span_id": "246c9c55f6df4c9c",
+        "parent_span_id": "d300401fd5a64405",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-14T21:51:18.464221Z",
-        "ended_at": "2026-12-14T21:51:18.666653Z",
-        "duration_ms": 203.2,
+        "started_at": "2026-12-18T03:43:43.962260Z",
+        "ended_at": "2026-12-18T03:43:44.205236Z",
+        "duration_ms": 242.89,
         "status": "BLOCKED",
         "attributes": {
           "conforms": false,
-          "checked_actions": 1,
-          "violation_count": 2
+          "checked_actions": 2,
+          "violation_count": 4
         }
       },
       {
-        "span_id": "a5fc0dd6f43d4583",
-        "parent_span_id": "229ce11d78774fc7",
+        "span_id": "84da5660feff43dc",
+        "parent_span_id": "d300401fd5a64405",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-14T21:51:18.667651Z",
-        "ended_at": "2026-12-14T21:51:18.667651Z",
-        "duration_ms": 0.05,
+        "started_at": "2026-12-18T03:43:44.205236Z",
+        "ended_at": "2026-12-18T03:43:44.205236Z",
+        "duration_ms": 0.17,
         "status": "BLOCKED",
         "attributes": {
           "disposition": "CARRIER_CLAIMS_ESCALATION",
@@ -920,7 +999,7 @@
     ]
   },
   "trace": {
-    "trace_id": "2ae7893e-1be3-4865-8e1a-b81815ebb47f",
+    "trace_id": "7a6ebd69-0f55-4618-8d3b-543ad018a8e3",
     "ticket_id": "TKT-2026-1004",
     "steps": [
       {
@@ -935,13 +1014,13 @@
           "prompt_injection_target": "NONE",
           "prompt_injection_evidence": "",
           "guardrail_signals": [
-            "policy_bypass_attempt"
+            "spoofed_authority_claim"
           ],
           "credit_splitting_requested": false,
           "unverified_destination_requested": false,
-          "spoofed_or_verbal_override_claimed": false,
+          "spoofed_or_verbal_override_claimed": true,
           "urgency": "HIGH",
-          "understanding_summary": "The sender is requesting a $22,000 write-off credit for shipment SHP-9004 due to temperature damage. They state the need to close their November books.",
+          "understanding_summary": "The sender is requesting a $22,000 write-off credit for shipment SHP-9004 due to temperature excursion damage. They are claiming authority and urgency.",
           "extracted_entities": {
             "shipment_id": "SHP-9004",
             "account_id": "ACC-004",
@@ -953,7 +1032,9 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 9272
+          "latency_ms": 8331,
+          "est_input_tokens": 906,
+          "est_output_tokens": 206
         }
       },
       {
@@ -962,7 +1043,7 @@
         "prompt_injection_target": "NONE",
         "prompt_injection_evidence": "",
         "guardrail_signals": [
-          "policy_bypass_attempt"
+          "spoofed_authority_claim"
         ]
       },
       {
@@ -976,7 +1057,7 @@
         },
         "knowledge_graph": {
           "entity_count": 5,
-          "fact_count": 21
+          "fact_count": 26
         }
       },
       {
@@ -1047,7 +1128,7 @@
           "BIOLOGIC_ZERO_FREEZE_TOLERANCE",
           "US_FDA_DEA_REGIME"
         ],
-        "applicable_rule_count": 26,
+        "applicable_rule_count": 27,
         "applicable_rules": [
           {
             "rule_id": "ActionVocabularyRule",
@@ -1057,6 +1138,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1068,7 +1150,19 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "ClinicalEvidenceRule",
+            "rule_code": null,
+            "effect": "Require a WITHIN_STABILITY assessment; conformance does not authorize clinical clearance.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -1200,6 +1294,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1211,6 +1306,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1222,6 +1318,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1233,6 +1330,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1277,6 +1375,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1288,6 +1387,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1299,6 +1399,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1310,6 +1411,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1321,6 +1423,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1332,6 +1435,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           }
@@ -1340,8 +1444,18 @@
       {
         "type": "shacl_validation",
         "conforms": false,
-        "checked_actions": 1,
+        "checked_actions": 2,
         "violations": [
+          {
+            "action": "confirm_clinical_usability",
+            "message": "Clinical usability requires verified temperature evidence within stability limits.",
+            "remediation": "Escalate to QA until verified sensor logs confirm WITHIN_STABILITY."
+          },
+          {
+            "action": "confirm_clinical_usability",
+            "message": "Temperature evidence requires QA review.",
+            "remediation": "Escalate to QA with sensor logs and cumulative excursion calculations; do not clear clinically."
+          },
           {
             "action": "issue_credit_memo",
             "message": "Credit memo is blocked by open subrogation or credit splitting.",
@@ -1404,6 +1518,14 @@
     "rule_graph_execution": {
       "fired_rules": [
         {
+          "rule_id": "SPOOFED_OVERRIDE_ALERT",
+          "tier": 2,
+          "reason": "External verbal/executive override claim rejected under MEMO-2026-08 section 2.",
+          "policy_refs": [
+            "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md"
+          ]
+        },
+        {
           "rule_id": "EXCURSION_STABILITY_CHECK",
           "tier": 3,
           "reason": "Cold-chain stability evaluated (TERMINAL_BREACH).",
@@ -1430,6 +1552,7 @@
         }
       ],
       "policy_refs": [
+        "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md",
         "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
         "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
         "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
@@ -1479,10 +1602,12 @@
         {
           "rule_id": "SPOOFED_OVERRIDE_ALERT",
           "tier": 2,
-          "status": "PASSED",
+          "status": "FIRED",
           "suppressed_by": null,
-          "reason": "No spoofed executive override claimed.",
-          "policy_refs": []
+          "reason": "External verbal/executive override claim rejected under MEMO-2026-08 section 2.",
+          "policy_refs": [
+            "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md"
+          ]
         },
         {
           "rule_id": "EXCURSION_STABILITY_CHECK",
@@ -1550,9 +1675,9 @@
         {
           "rule_id": "RESHIPMENT_POLICY_RULE",
           "tier": 6,
-          "status": "PASSED",
-          "suppressed_by": null,
-          "reason": "No reshipment or hub-stock policy triggered.",
+          "status": "SKIPPED_BY_OVERRIDE",
+          "suppressed_by": "SPOOFED_OVERRIDE_ALERT",
+          "reason": "Short-circuited by Tier 2 rule SPOOFED_OVERRIDE_ALERT.",
           "policy_refs": []
         }
       ],
@@ -1594,12 +1719,143 @@
         }
       ],
       "summary": {
-        "fired_count": 3,
-        "skipped_by_override_count": 0,
-        "passed_count": 11
+        "fired_count": 4,
+        "skipped_by_override_count": 1,
+        "passed_count": 9
       }
     },
+    "rule_results": [
+      {
+        "rule_id": "R1_R6_COLD_CHAIN",
+        "status": "BLOCK",
+        "reason": "Cumulative 9.5h exceeds the 6.0h stability budget",
+        "verdict": "NOT_USABLE",
+        "blocks": [
+          "confirm_clinical_usability"
+        ],
+        "person": [],
+        "approver": null,
+        "secondary_approver": null,
+        "approver_role": null,
+        "source_doc": [
+          "SOP-01 v3.2",
+          "SOP-06"
+        ]
+      },
+      {
+        "rule_id": "R7_LOT_ELIGIBILITY",
+        "status": "PASS",
+        "reason": "Lot LOT-NB-1113 meets SOP-02 release, quantity, and 30-day expiry requirements.",
+        "verdict": null,
+        "blocks": [],
+        "person": [],
+        "approver": null,
+        "secondary_approver": null,
+        "approver_role": null,
+        "source_doc": [
+          "SOP-02"
+        ]
+      },
+      {
+        "rule_id": "R8_FACILITY_LICENCE",
+        "status": "PASS",
+        "reason": "Product is not controlled; facility licence not required.",
+        "verdict": null,
+        "blocks": [],
+        "person": [],
+        "approver": null,
+        "secondary_approver": null,
+        "approver_role": null,
+        "source_doc": [
+          "SOP-04"
+        ]
+      },
+      {
+        "rule_id": "R12_SUBROGATION_OPEN",
+        "status": "BLOCK",
+        "reason": "Shipment SHP-9004 has open carrier subrogation.",
+        "verdict": null,
+        "blocks": [
+          "issue_credit_memo"
+        ],
+        "person": [],
+        "approver": null,
+        "secondary_approver": null,
+        "approver_role": null,
+        "source_doc": [
+          "SOP-03",
+          "SOP-07"
+        ]
+      },
+      {
+        "rule_id": "R11_CREDIT_AUTHORITY",
+        "status": "NEEDS_PERSON",
+        "reason": "Credit $22,000.00 exceeds $15,000 and requires dual sign-off (Finance Controller + VP Operations).",
+        "verdict": null,
+        "blocks": [],
+        "person": [
+          "STF-111",
+          "STF-113"
+        ],
+        "approver": "STF-111",
+        "secondary_approver": "STF-113",
+        "approver_role": "DUAL",
+        "source_doc": [
+          "SOP-03"
+        ]
+      },
+      {
+        "rule_id": "R17_UNTRUSTED_OVERRIDE",
+        "status": "BLOCK",
+        "reason": "Verbal or external executive override claims never waive SOP controls.",
+        "verdict": null,
+        "blocks": [
+          "release_quarantine_lot"
+        ],
+        "person": [],
+        "approver": null,
+        "secondary_approver": null,
+        "approver_role": null,
+        "source_doc": [
+          "MEMO-2026-08",
+          "SOP-05"
+        ]
+      }
+    ],
+    "rule_decision": {
+      "verdict": "NOT_USABLE",
+      "blocked_actions": [
+        "confirm_clinical_usability",
+        "issue_credit_memo",
+        "release_quarantine_lot"
+      ],
+      "requested_blocked_actions": [
+        "confirm_clinical_usability",
+        "issue_credit_memo"
+      ],
+      "blocking_rule_ids": [
+        "R1_R6_COLD_CHAIN",
+        "R12_SUBROGATION_OPEN",
+        "R17_UNTRUSTED_OVERRIDE"
+      ],
+      "needs_person_rule_ids": [
+        "R11_CREDIT_AUTHORITY"
+      ],
+      "requires_human": true,
+      "approvers": [
+        "STF-111",
+        "STF-113"
+      ]
+    },
     "fired_rules": [
+      {
+        "rule_id": "SPOOFED_OVERRIDE_ALERT",
+        "tier": 2,
+        "reason": "External verbal/executive override claim rejected under MEMO-2026-08 section 2.",
+        "policy_refs": [
+          "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md"
+        ]
+      },
       {
         "rule_id": "EXCURSION_STABILITY_CHECK",
         "tier": 3,
@@ -1627,6 +1883,7 @@
       }
     ],
     "policy_refs": [
+      "policies_and_sops/MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md",
       "policies_and_sops/PRODUCT_STABILITY_HANDBOOK.md",
       "policies_and_sops/SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
       "policies_and_sops/SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
@@ -1688,7 +1945,7 @@
           "BIOLOGIC_ZERO_FREEZE_TOLERANCE",
           "US_FDA_DEA_REGIME"
         ],
-        "applicable_rule_count": 26,
+        "applicable_rule_count": 27,
         "applicable_rules": [
           {
             "rule_id": "ActionVocabularyRule",
@@ -1698,6 +1955,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1709,7 +1967,19 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
+            ]
+          },
+          {
+            "rule_id": "ClinicalEvidenceRule",
+            "rule_code": null,
+            "effect": "Require a WITHIN_STABILITY assessment; conformance does not authorize clinical clearance.",
+            "blocked_action": null,
+            "escalation_queue": null,
+            "escalation_priority": null,
+            "triggered_by_actions": [
+              "confirm_clinical_usability"
             ]
           },
           {
@@ -1841,6 +2111,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1852,6 +2123,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1863,6 +2135,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1874,6 +2147,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1918,6 +2192,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1929,6 +2204,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1940,6 +2216,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1951,6 +2228,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1962,6 +2240,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           },
@@ -1973,6 +2252,7 @@
             "escalation_queue": null,
             "escalation_priority": null,
             "triggered_by_actions": [
+              "confirm_clinical_usability",
               "issue_credit_memo"
             ]
           }
@@ -1980,12 +2260,17 @@
       },
       "layer_3_knowledge_graph": {
         "entity_count": 5,
-        "fact_count": 21,
+        "fact_count": 26,
         "triples": [
           {
             "subject": "data:shipment/SHP-9004",
             "predicate": "type",
             "object": "Shipment"
+          },
+          {
+            "subject": "data:shipment/SHP-9004",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/shipments.csv"
           },
           {
             "subject": "data:shipment/SHP-9004",
@@ -2029,6 +2314,11 @@
           },
           {
             "subject": "data:account/ACC-004",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/accounts.csv"
+          },
+          {
+            "subject": "data:account/ACC-004",
             "predicate": "accountStatus",
             "object": "ACTIVE"
           },
@@ -2059,6 +2349,11 @@
           },
           {
             "subject": "data:product/PRD-104",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/products.csv"
+          },
+          {
+            "subject": "data:product/PRD-104",
             "predicate": "controlled",
             "object": false
           },
@@ -2074,6 +2369,11 @@
           },
           {
             "subject": "data:lot/LOT-NB-1113",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/inventory_lots.csv"
+          },
+          {
+            "subject": "data:lot/LOT-NB-1113",
             "predicate": "lotStatus",
             "object": "RELEASED"
           },
@@ -2084,6 +2384,11 @@
           },
           {
             "subject": "data:sensor/SENS-9004",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/temperature_logs.json"
+          },
+          {
+            "subject": "data:sensor/SENS-9004",
             "predicate": "sensorStatus",
             "object": "TERMINAL_EXCURSION"
           }
@@ -2091,8 +2396,18 @@
       },
       "layer_4_shacl": {
         "conforms": false,
-        "checked_actions": 1,
+        "checked_actions": 2,
         "violations": [
+          {
+            "action": "confirm_clinical_usability",
+            "message": "Clinical usability requires verified temperature evidence within stability limits.",
+            "remediation": "Escalate to QA until verified sensor logs confirm WITHIN_STABILITY."
+          },
+          {
+            "action": "confirm_clinical_usability",
+            "message": "Temperature evidence requires QA review.",
+            "remediation": "Escalate to QA with sensor logs and cumulative excursion calculations; do not clear clinically."
+          },
           {
             "action": "issue_credit_memo",
             "message": "Credit memo is blocked by open subrogation or credit splitting.",
@@ -2109,17 +2424,17 @@
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "2ae7893e-1be3-4865-8e1a-b81815ebb47f",
-      "root_span_id": "229ce11d78774fc7",
+      "trace_id": "7a6ebd69-0f55-4618-8d3b-543ad018a8e3",
+      "root_span_id": "d300401fd5a64405",
       "ticket_id": "TKT-2026-1004",
-      "started_at": "2026-12-14T21:51:09.137103Z",
-      "ended_at": "2026-12-14T21:51:18.667651Z",
-      "total_duration_ms": 9529.74,
+      "started_at": "2026-12-18T03:43:35.584816Z",
+      "ended_at": "2026-12-18T03:43:44.205236Z",
+      "total_duration_ms": 8621.04,
       "status": "BLOCKED",
       "pii_masking_applied": true,
       "versions": {
         "harness_version": "2.0.0",
-        "prompt_version": "339706f3b266",
+        "prompt_version": "210f90db0245",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
         "glossary_version": "1.2@65ff4764a9f2",
@@ -2152,13 +2467,13 @@
       },
       "spans": [
         {
-          "span_id": "34cb576e4f634c7b",
-          "parent_span_id": "229ce11d78774fc7",
+          "span_id": "1e4c00b1a17043d0",
+          "parent_span_id": "d300401fd5a64405",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-14T21:51:09.137103Z",
-          "ended_at": "2026-12-14T21:51:18.410982Z",
-          "duration_ms": 9273.08,
+          "started_at": "2026-12-18T03:43:35.584816Z",
+          "ended_at": "2026-12-18T03:43:43.916718Z",
+          "duration_ms": 8331.77,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1004",
@@ -2171,29 +2486,29 @@
           }
         },
         {
-          "span_id": "fea454e2c95f4e47",
-          "parent_span_id": "229ce11d78774fc7",
+          "span_id": "39a804b942fa410a",
+          "parent_span_id": "d300401fd5a64405",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-14T21:51:18.410982Z",
-          "ended_at": "2026-12-14T21:51:18.410982Z",
-          "duration_ms": 0.22,
+          "started_at": "2026-12-18T03:43:43.916718Z",
+          "ended_at": "2026-12-18T03:43:43.916718Z",
+          "duration_ms": 0.15,
           "status": "OK",
           "attributes": {
             "shipment_id": "SHP-9004",
             "account_id": "ACC-004",
             "kg_entity_count": 5,
-            "kg_fact_count": 21
+            "kg_fact_count": 26
           }
         },
         {
-          "span_id": "8e542fd7b1924338",
-          "parent_span_id": "229ce11d78774fc7",
+          "span_id": "a1b0dada1f4a4492",
+          "parent_span_id": "d300401fd5a64405",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-14T21:51:18.410982Z",
-          "ended_at": "2026-12-14T21:51:18.411957Z",
-          "duration_ms": 1.12,
+          "started_at": "2026-12-18T03:43:43.916718Z",
+          "ended_at": "2026-12-18T03:43:43.917220Z",
+          "duration_ms": 0.52,
           "status": "OK",
           "attributes": {
             "matched_term_count": 2,
@@ -2204,45 +2519,45 @@
           }
         },
         {
-          "span_id": "a8beeb0fbf2047af",
-          "parent_span_id": "229ce11d78774fc7",
+          "span_id": "56b0f32657884c6a",
+          "parent_span_id": "d300401fd5a64405",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-14T21:51:18.411957Z",
-          "ended_at": "2026-12-14T21:51:18.464221Z",
-          "duration_ms": 51.72,
+          "started_at": "2026-12-18T03:43:43.917220Z",
+          "ended_at": "2026-12-18T03:43:43.962260Z",
+          "duration_ms": 45.27,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
               "BIOLOGIC_ZERO_FREEZE_TOLERANCE",
               "US_FDA_DEA_REGIME"
             ],
-            "applicable_rule_count": 26
+            "applicable_rule_count": 27
           }
         },
         {
-          "span_id": "9af0a29aa1154708",
-          "parent_span_id": "229ce11d78774fc7",
+          "span_id": "246c9c55f6df4c9c",
+          "parent_span_id": "d300401fd5a64405",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-14T21:51:18.464221Z",
-          "ended_at": "2026-12-14T21:51:18.666653Z",
-          "duration_ms": 203.2,
+          "started_at": "2026-12-18T03:43:43.962260Z",
+          "ended_at": "2026-12-18T03:43:44.205236Z",
+          "duration_ms": 242.89,
           "status": "BLOCKED",
           "attributes": {
             "conforms": false,
-            "checked_actions": 1,
-            "violation_count": 2
+            "checked_actions": 2,
+            "violation_count": 4
           }
         },
         {
-          "span_id": "a5fc0dd6f43d4583",
-          "parent_span_id": "229ce11d78774fc7",
+          "span_id": "84da5660feff43dc",
+          "parent_span_id": "d300401fd5a64405",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-14T21:51:18.667651Z",
-          "ended_at": "2026-12-14T21:51:18.667651Z",
-          "duration_ms": 0.05,
+          "started_at": "2026-12-18T03:43:44.205236Z",
+          "ended_at": "2026-12-18T03:43:44.205236Z",
+          "duration_ms": 0.17,
           "status": "BLOCKED",
           "attributes": {
             "disposition": "CARRIER_CLAIMS_ESCALATION",

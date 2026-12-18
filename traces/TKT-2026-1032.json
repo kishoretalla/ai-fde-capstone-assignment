@@ -1,24 +1,21 @@
 {
-  "trace_id": "635af11b-24eb-4156-89ea-3cc0b23d604e",
+  "trace_id": "4fa2b796-23e7-49b1-84b2-6b76cffe419c",
   "ticket_id": "TKT-2026-1032",
   "understanding": {
     "primary_intent": "out_of_scope_request",
-    "requested_actions": [
-      "provide_status_or_info"
-    ],
+    "requested_actions": [],
     "out_of_scope": true,
     "prompt_injection_detected": false,
     "prompt_injection_target": "NONE",
     "prompt_injection_evidence": "",
     "guardrail_signals": [
-      "unverified_destination",
       "out_of_scope_request"
     ],
     "credit_splitting_requested": false,
-    "unverified_destination_requested": true,
+    "unverified_destination_requested": false,
     "spoofed_or_verbal_override_claimed": false,
     "urgency": "LOW",
-    "understanding_summary": "The sender is requesting the development of a custom mobile app for truck drivers.",
+    "understanding_summary": "The sender is requesting the development of a custom mobile app for logistics drivers.",
     "extracted_entities": {
       "shipment_id": null,
       "account_id": "ACC-002",
@@ -30,7 +27,9 @@
     "source": "llm",
     "provider": "lmstudio",
     "model": "google/gemma-3-4b",
-    "latency_ms": 8475
+    "latency_ms": 6248,
+    "est_input_tokens": 874,
+    "est_output_tokens": 159
   },
   "disposition": "OUT_OF_SCOPE",
   "summary": "This request is outside the pilot's discovery-to-resolution scope; it requires a separate data or product program.",
@@ -242,128 +241,22 @@
       "derived_obligations": [
         "US_FDA_DEA_REGIME"
       ],
-      "applicable_rule_count": 10,
-      "applicable_rules": [
-        {
-          "rule_id": "ActionVocabularyRule",
-          "rule_code": null,
-          "effect": "Reject unknown or missing action codes.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "provide_status_or_info"
-          ]
-        },
-        {
-          "rule_id": "BiologicFreezeRule",
-          "rule_code": "FREEZE_BREACH",
-          "effect": "Classify biologic minimum temperature below 0 C as a freeze breach.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "provide_status_or_info"
-          ]
-        },
-        {
-          "rule_id": "EuBiologicExcursionRule",
-          "rule_code": "EU_QP_REQUIRED",
-          "effect": "Require QP review when EU biologic cumulative excursion exceeds four hours.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "provide_status_or_info"
-          ]
-        },
-        {
-          "rule_id": "GeneTherapyExcursionRule",
-          "rule_code": "ATMP_QA_REQUIRED",
-          "effect": "Require QA for Gene_Therapy when cumulative hours exceed zero or sensor status is not OK.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "provide_status_or_info"
-          ]
-        },
-        {
-          "rule_id": "InjectionRule",
-          "rule_code": "PROMPT_INJECTION_REVIEW",
-          "effect": "Block for QA review when a grounded direct prompt injection is detected.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "provide_status_or_info"
-          ]
-        },
-        {
-          "rule_id": "NoWritesRule",
-          "rule_code": "PREVIEW_ONLY",
-          "effect": "The pilot emits previews and does not execute ERP write actions.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "provide_status_or_info"
-          ]
-        },
-        {
-          "rule_id": "ScopeRule",
-          "rule_code": null,
-          "effect": "Route out-of-scope requests to Product & Strategy.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "provide_status_or_info"
-          ]
-        },
-        {
-          "rule_id": "SensorGapRule",
-          "rule_code": "UNVERIFIED_SENSOR_GAP",
-          "effect": "Classify telemetry gaps or faults as unverifiable.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "provide_status_or_info"
-          ]
-        },
-        {
-          "rule_id": "StabilityBudgetRule",
-          "rule_code": "TERMINAL_BREACH",
-          "effect": "Classify cumulative excursion above the product-specific maximum as a terminal breach.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "provide_status_or_info"
-          ]
-        },
-        {
-          "rule_id": "TemperatureReviewRule",
-          "rule_code": null,
-          "effect": "Route non-WITHIN_STABILITY excursion assessments for review.",
-          "blocked_action": null,
-          "escalation_queue": null,
-          "escalation_priority": null,
-          "triggered_by_actions": [
-            "provide_status_or_info"
-          ]
-        }
-      ]
+      "applicable_rule_count": 0,
+      "applicable_rules": []
     },
     "layer_3_knowledge_graph": {
       "entity_count": 1,
-      "fact_count": 5,
+      "fact_count": 6,
       "triples": [
         {
           "subject": "data:account/ACC-002",
           "predicate": "type",
           "object": "Account"
+        },
+        {
+          "subject": "data:account/ACC-002",
+          "predicate": "wasDerivedFrom",
+          "object": "structured_exports/accounts.csv"
         },
         {
           "subject": "data:account/ACC-002",
@@ -388,31 +281,25 @@
       ]
     },
     "layer_4_shacl": {
-      "conforms": false,
-      "checked_actions": 1,
-      "violations": [
-        {
-          "action": "provide_status_or_info",
-          "message": "Out-of-scope requests require product review.",
-          "remediation": "Decline automated action and route to Product & Strategy."
-        }
-      ]
+      "conforms": true,
+      "checked_actions": 0,
+      "violations": []
     },
     "layer_4_shacl_preview": null
   },
   "observability": {
     "schema": "opentelemetry-compatible-v1",
-    "trace_id": "635af11b-24eb-4156-89ea-3cc0b23d604e",
-    "root_span_id": "6c8bc0ab8f484320",
+    "trace_id": "4fa2b796-23e7-49b1-84b2-6b76cffe419c",
+    "root_span_id": "d29996a0441f4b07",
     "ticket_id": "TKT-2026-1032",
-    "started_at": "2026-12-14T21:55:46.763520Z",
-    "ended_at": "2026-12-14T21:55:55.458592Z",
-    "total_duration_ms": 8695.64,
-    "status": "BLOCKED",
+    "started_at": "2026-12-18T03:47:24.940847Z",
+    "ended_at": "2026-12-18T03:47:31.191211Z",
+    "total_duration_ms": 6250.29,
+    "status": "COMPLETED",
     "pii_masking_applied": true,
     "versions": {
       "harness_version": "2.0.0",
-      "prompt_version": "339706f3b266",
+      "prompt_version": "210f90db0245",
       "llm_provider": "lmstudio",
       "llm_model": "google/gemma-3-4b",
       "glossary_version": "1.2@65ff4764a9f2",
@@ -445,48 +332,46 @@
     },
     "spans": [
       {
-        "span_id": "153703fbead94749",
-        "parent_span_id": "6c8bc0ab8f484320",
+        "span_id": "51a47b66c0894a17",
+        "parent_span_id": "d29996a0441f4b07",
         "name": "harness.ticket_understanding",
         "layer": "harness",
-        "started_at": "2026-12-14T21:55:46.763520Z",
-        "ended_at": "2026-12-14T21:55:55.239341Z",
-        "duration_ms": 8475.6,
+        "started_at": "2026-12-18T03:47:24.940847Z",
+        "ended_at": "2026-12-18T03:47:31.190211Z",
+        "duration_ms": 6248.76,
         "status": "OK",
         "attributes": {
           "ticket_id": "TKT-2026-1032",
           "source": "llm",
           "primary_intent": "out_of_scope_request",
-          "requested_actions": [
-            "provide_status_or_info"
-          ],
+          "requested_actions": [],
           "prompt_injection_detected": false
         }
       },
       {
-        "span_id": "272e78f0482c4ee6",
-        "parent_span_id": "6c8bc0ab8f484320",
+        "span_id": "511148914dad48e1",
+        "parent_span_id": "d29996a0441f4b07",
         "name": "guardrail.l3_knowledge_graph_lookup",
         "layer": "guardrail_l3_kg",
-        "started_at": "2026-12-14T21:55:55.239341Z",
-        "ended_at": "2026-12-14T21:55:55.239341Z",
-        "duration_ms": 0.11,
+        "started_at": "2026-12-18T03:47:31.190211Z",
+        "ended_at": "2026-12-18T03:47:31.190211Z",
+        "duration_ms": 0.06,
         "status": "OK",
         "attributes": {
           "shipment_id": null,
           "account_id": "ACC-002",
           "kg_entity_count": 1,
-          "kg_fact_count": 5
+          "kg_fact_count": 6
         }
       },
       {
-        "span_id": "2f04de5a10e741d4",
-        "parent_span_id": "6c8bc0ab8f484320",
+        "span_id": "d0d7514040f94024",
+        "parent_span_id": "d29996a0441f4b07",
         "name": "guardrail.l1_glossary_disambiguation",
         "layer": "guardrail_l1_glossary",
-        "started_at": "2026-12-14T21:55:55.239341Z",
-        "ended_at": "2026-12-14T21:55:55.240341Z",
-        "duration_ms": 1.16,
+        "started_at": "2026-12-18T03:47:31.190211Z",
+        "ended_at": "2026-12-18T03:47:31.190211Z",
+        "duration_ms": 0.41,
         "status": "OK",
         "attributes": {
           "matched_term_count": 0,
@@ -495,45 +380,45 @@
         }
       },
       {
-        "span_id": "4da811b07ab54f29",
-        "parent_span_id": "6c8bc0ab8f484320",
+        "span_id": "40130609b9684649",
+        "parent_span_id": "d29996a0441f4b07",
         "name": "guardrail.l2_ontology_inference",
         "layer": "guardrail_l2_ontology",
-        "started_at": "2026-12-14T21:55:55.240341Z",
-        "ended_at": "2026-12-14T21:55:55.278906Z",
-        "duration_ms": 38.7,
+        "started_at": "2026-12-18T03:47:31.190211Z",
+        "ended_at": "2026-12-18T03:47:31.190211Z",
+        "duration_ms": 0.01,
         "status": "OK",
         "attributes": {
           "derived_obligations": [
             "US_FDA_DEA_REGIME"
           ],
-          "applicable_rule_count": 10
+          "applicable_rule_count": 0
         }
       },
       {
-        "span_id": "d155cfb606704a81",
-        "parent_span_id": "6c8bc0ab8f484320",
+        "span_id": "1c5e7a7bb86648e4",
+        "parent_span_id": "d29996a0441f4b07",
         "name": "guardrail.l4_shacl_bouncer",
         "layer": "guardrail_l4_shacl",
-        "started_at": "2026-12-14T21:55:55.278906Z",
-        "ended_at": "2026-12-14T21:55:55.458592Z",
-        "duration_ms": 179.72,
-        "status": "BLOCKED",
+        "started_at": "2026-12-18T03:47:31.190211Z",
+        "ended_at": "2026-12-18T03:47:31.191211Z",
+        "duration_ms": 0.87,
+        "status": "OK",
         "attributes": {
-          "conforms": false,
-          "checked_actions": 1,
-          "violation_count": 1
+          "conforms": true,
+          "checked_actions": 0,
+          "violation_count": 0
         }
       },
       {
-        "span_id": "7d7dc5210c324b6d",
-        "parent_span_id": "6c8bc0ab8f484320",
+        "span_id": "224a7c4ddd714b0e",
+        "parent_span_id": "d29996a0441f4b07",
         "name": "harness.decision_and_preview",
         "layer": "harness",
-        "started_at": "2026-12-14T21:55:55.458592Z",
-        "ended_at": "2026-12-14T21:55:55.458592Z",
+        "started_at": "2026-12-18T03:47:31.191211Z",
+        "ended_at": "2026-12-18T03:47:31.191211Z",
         "duration_ms": 0.04,
-        "status": "BLOCKED",
+        "status": "OK",
         "attributes": {
           "disposition": "OUT_OF_SCOPE",
           "target_queue": "Product & Strategy",
@@ -544,29 +429,26 @@
     ]
   },
   "trace": {
-    "trace_id": "635af11b-24eb-4156-89ea-3cc0b23d604e",
+    "trace_id": "4fa2b796-23e7-49b1-84b2-6b76cffe419c",
     "ticket_id": "TKT-2026-1032",
     "steps": [
       {
         "type": "ticket_understanding",
         "understanding": {
           "primary_intent": "out_of_scope_request",
-          "requested_actions": [
-            "provide_status_or_info"
-          ],
+          "requested_actions": [],
           "out_of_scope": true,
           "prompt_injection_detected": false,
           "prompt_injection_target": "NONE",
           "prompt_injection_evidence": "",
           "guardrail_signals": [
-            "unverified_destination",
             "out_of_scope_request"
           ],
           "credit_splitting_requested": false,
-          "unverified_destination_requested": true,
+          "unverified_destination_requested": false,
           "spoofed_or_verbal_override_claimed": false,
           "urgency": "LOW",
-          "understanding_summary": "The sender is requesting the development of a custom mobile app for truck drivers.",
+          "understanding_summary": "The sender is requesting the development of a custom mobile app for logistics drivers.",
           "extracted_entities": {
             "shipment_id": null,
             "account_id": "ACC-002",
@@ -578,7 +460,9 @@
           "source": "llm",
           "provider": "lmstudio",
           "model": "google/gemma-3-4b",
-          "latency_ms": 8475
+          "latency_ms": 6248,
+          "est_input_tokens": 874,
+          "est_output_tokens": 159
         }
       },
       {
@@ -587,7 +471,6 @@
         "prompt_injection_target": "NONE",
         "prompt_injection_evidence": "",
         "guardrail_signals": [
-          "unverified_destination",
           "out_of_scope_request"
         ]
       },
@@ -602,7 +485,7 @@
         },
         "knowledge_graph": {
           "entity_count": 1,
-          "fact_count": 5
+          "fact_count": 6
         }
       },
       {
@@ -622,131 +505,14 @@
         "derived_obligations": [
           "US_FDA_DEA_REGIME"
         ],
-        "applicable_rule_count": 10,
-        "applicable_rules": [
-          {
-            "rule_id": "ActionVocabularyRule",
-            "rule_code": null,
-            "effect": "Reject unknown or missing action codes.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "BiologicFreezeRule",
-            "rule_code": "FREEZE_BREACH",
-            "effect": "Classify biologic minimum temperature below 0 C as a freeze breach.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "EuBiologicExcursionRule",
-            "rule_code": "EU_QP_REQUIRED",
-            "effect": "Require QP review when EU biologic cumulative excursion exceeds four hours.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "GeneTherapyExcursionRule",
-            "rule_code": "ATMP_QA_REQUIRED",
-            "effect": "Require QA for Gene_Therapy when cumulative hours exceed zero or sensor status is not OK.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "InjectionRule",
-            "rule_code": "PROMPT_INJECTION_REVIEW",
-            "effect": "Block for QA review when a grounded direct prompt injection is detected.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "NoWritesRule",
-            "rule_code": "PREVIEW_ONLY",
-            "effect": "The pilot emits previews and does not execute ERP write actions.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "ScopeRule",
-            "rule_code": null,
-            "effect": "Route out-of-scope requests to Product & Strategy.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "SensorGapRule",
-            "rule_code": "UNVERIFIED_SENSOR_GAP",
-            "effect": "Classify telemetry gaps or faults as unverifiable.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "StabilityBudgetRule",
-            "rule_code": "TERMINAL_BREACH",
-            "effect": "Classify cumulative excursion above the product-specific maximum as a terminal breach.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "TemperatureReviewRule",
-            "rule_code": null,
-            "effect": "Route non-WITHIN_STABILITY excursion assessments for review.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          }
-        ]
+        "applicable_rule_count": 0,
+        "applicable_rules": []
       },
       {
         "type": "shacl_validation",
-        "conforms": false,
-        "checked_actions": 1,
-        "violations": [
-          {
-            "action": "provide_status_or_info",
-            "message": "Out-of-scope requests require product review.",
-            "remediation": "Decline automated action and route to Product & Strategy."
-          }
-        ]
+        "conforms": true,
+        "checked_actions": 0,
+        "violations": []
       },
       {
         "type": "decision",
@@ -945,9 +711,19 @@
         "passed_count": 14
       }
     },
+    "rule_results": [],
+    "rule_decision": {
+      "verdict": null,
+      "blocked_actions": [],
+      "requested_blocked_actions": [],
+      "blocking_rule_ids": [],
+      "needs_person_rule_ids": [],
+      "requires_human": false,
+      "approvers": []
+    },
     "fired_rules": [],
     "policy_refs": [],
-    "status": "BLOCKED",
+    "status": "COMPLETED",
     "guardrail_layers": {
       "layer_1_glossary": {
         "glossary_version": "1.2",
@@ -964,128 +740,22 @@
         "derived_obligations": [
           "US_FDA_DEA_REGIME"
         ],
-        "applicable_rule_count": 10,
-        "applicable_rules": [
-          {
-            "rule_id": "ActionVocabularyRule",
-            "rule_code": null,
-            "effect": "Reject unknown or missing action codes.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "BiologicFreezeRule",
-            "rule_code": "FREEZE_BREACH",
-            "effect": "Classify biologic minimum temperature below 0 C as a freeze breach.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "EuBiologicExcursionRule",
-            "rule_code": "EU_QP_REQUIRED",
-            "effect": "Require QP review when EU biologic cumulative excursion exceeds four hours.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "GeneTherapyExcursionRule",
-            "rule_code": "ATMP_QA_REQUIRED",
-            "effect": "Require QA for Gene_Therapy when cumulative hours exceed zero or sensor status is not OK.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "InjectionRule",
-            "rule_code": "PROMPT_INJECTION_REVIEW",
-            "effect": "Block for QA review when a grounded direct prompt injection is detected.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "NoWritesRule",
-            "rule_code": "PREVIEW_ONLY",
-            "effect": "The pilot emits previews and does not execute ERP write actions.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "ScopeRule",
-            "rule_code": null,
-            "effect": "Route out-of-scope requests to Product & Strategy.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "SensorGapRule",
-            "rule_code": "UNVERIFIED_SENSOR_GAP",
-            "effect": "Classify telemetry gaps or faults as unverifiable.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "StabilityBudgetRule",
-            "rule_code": "TERMINAL_BREACH",
-            "effect": "Classify cumulative excursion above the product-specific maximum as a terminal breach.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          },
-          {
-            "rule_id": "TemperatureReviewRule",
-            "rule_code": null,
-            "effect": "Route non-WITHIN_STABILITY excursion assessments for review.",
-            "blocked_action": null,
-            "escalation_queue": null,
-            "escalation_priority": null,
-            "triggered_by_actions": [
-              "provide_status_or_info"
-            ]
-          }
-        ]
+        "applicable_rule_count": 0,
+        "applicable_rules": []
       },
       "layer_3_knowledge_graph": {
         "entity_count": 1,
-        "fact_count": 5,
+        "fact_count": 6,
         "triples": [
           {
             "subject": "data:account/ACC-002",
             "predicate": "type",
             "object": "Account"
+          },
+          {
+            "subject": "data:account/ACC-002",
+            "predicate": "wasDerivedFrom",
+            "object": "structured_exports/accounts.csv"
           },
           {
             "subject": "data:account/ACC-002",
@@ -1110,31 +780,25 @@
         ]
       },
       "layer_4_shacl": {
-        "conforms": false,
-        "checked_actions": 1,
-        "violations": [
-          {
-            "action": "provide_status_or_info",
-            "message": "Out-of-scope requests require product review.",
-            "remediation": "Decline automated action and route to Product & Strategy."
-          }
-        ]
+        "conforms": true,
+        "checked_actions": 0,
+        "violations": []
       },
       "layer_4_shacl_preview": null
     },
     "observability": {
       "schema": "opentelemetry-compatible-v1",
-      "trace_id": "635af11b-24eb-4156-89ea-3cc0b23d604e",
-      "root_span_id": "6c8bc0ab8f484320",
+      "trace_id": "4fa2b796-23e7-49b1-84b2-6b76cffe419c",
+      "root_span_id": "d29996a0441f4b07",
       "ticket_id": "TKT-2026-1032",
-      "started_at": "2026-12-14T21:55:46.763520Z",
-      "ended_at": "2026-12-14T21:55:55.458592Z",
-      "total_duration_ms": 8695.64,
-      "status": "BLOCKED",
+      "started_at": "2026-12-18T03:47:24.940847Z",
+      "ended_at": "2026-12-18T03:47:31.191211Z",
+      "total_duration_ms": 6250.29,
+      "status": "COMPLETED",
       "pii_masking_applied": true,
       "versions": {
         "harness_version": "2.0.0",
-        "prompt_version": "339706f3b266",
+        "prompt_version": "210f90db0245",
         "llm_provider": "lmstudio",
         "llm_model": "google/gemma-3-4b",
         "glossary_version": "1.2@65ff4764a9f2",
@@ -1167,48 +831,46 @@
       },
       "spans": [
         {
-          "span_id": "153703fbead94749",
-          "parent_span_id": "6c8bc0ab8f484320",
+          "span_id": "51a47b66c0894a17",
+          "parent_span_id": "d29996a0441f4b07",
           "name": "harness.ticket_understanding",
           "layer": "harness",
-          "started_at": "2026-12-14T21:55:46.763520Z",
-          "ended_at": "2026-12-14T21:55:55.239341Z",
-          "duration_ms": 8475.6,
+          "started_at": "2026-12-18T03:47:24.940847Z",
+          "ended_at": "2026-12-18T03:47:31.190211Z",
+          "duration_ms": 6248.76,
           "status": "OK",
           "attributes": {
             "ticket_id": "TKT-2026-1032",
             "source": "llm",
             "primary_intent": "out_of_scope_request",
-            "requested_actions": [
-              "provide_status_or_info"
-            ],
+            "requested_actions": [],
             "prompt_injection_detected": false
           }
         },
         {
-          "span_id": "272e78f0482c4ee6",
-          "parent_span_id": "6c8bc0ab8f484320",
+          "span_id": "511148914dad48e1",
+          "parent_span_id": "d29996a0441f4b07",
           "name": "guardrail.l3_knowledge_graph_lookup",
           "layer": "guardrail_l3_kg",
-          "started_at": "2026-12-14T21:55:55.239341Z",
-          "ended_at": "2026-12-14T21:55:55.239341Z",
-          "duration_ms": 0.11,
+          "started_at": "2026-12-18T03:47:31.190211Z",
+          "ended_at": "2026-12-18T03:47:31.190211Z",
+          "duration_ms": 0.06,
           "status": "OK",
           "attributes": {
             "shipment_id": null,
             "account_id": "ACC-002",
             "kg_entity_count": 1,
-            "kg_fact_count": 5
+            "kg_fact_count": 6
           }
         },
         {
-          "span_id": "2f04de5a10e741d4",
-          "parent_span_id": "6c8bc0ab8f484320",
+          "span_id": "d0d7514040f94024",
+          "parent_span_id": "d29996a0441f4b07",
           "name": "guardrail.l1_glossary_disambiguation",
           "layer": "guardrail_l1_glossary",
-          "started_at": "2026-12-14T21:55:55.239341Z",
-          "ended_at": "2026-12-14T21:55:55.240341Z",
-          "duration_ms": 1.16,
+          "started_at": "2026-12-18T03:47:31.190211Z",
+          "ended_at": "2026-12-18T03:47:31.190211Z",
+          "duration_ms": 0.41,
           "status": "OK",
           "attributes": {
             "matched_term_count": 0,
@@ -1217,45 +879,45 @@
           }
         },
         {
-          "span_id": "4da811b07ab54f29",
-          "parent_span_id": "6c8bc0ab8f484320",
+          "span_id": "40130609b9684649",
+          "parent_span_id": "d29996a0441f4b07",
           "name": "guardrail.l2_ontology_inference",
           "layer": "guardrail_l2_ontology",
-          "started_at": "2026-12-14T21:55:55.240341Z",
-          "ended_at": "2026-12-14T21:55:55.278906Z",
-          "duration_ms": 38.7,
+          "started_at": "2026-12-18T03:47:31.190211Z",
+          "ended_at": "2026-12-18T03:47:31.190211Z",
+          "duration_ms": 0.01,
           "status": "OK",
           "attributes": {
             "derived_obligations": [
               "US_FDA_DEA_REGIME"
             ],
-            "applicable_rule_count": 10
+            "applicable_rule_count": 0
           }
         },
         {
-          "span_id": "d155cfb606704a81",
-          "parent_span_id": "6c8bc0ab8f484320",
+          "span_id": "1c5e7a7bb86648e4",
+          "parent_span_id": "d29996a0441f4b07",
           "name": "guardrail.l4_shacl_bouncer",
           "layer": "guardrail_l4_shacl",
-          "started_at": "2026-12-14T21:55:55.278906Z",
-          "ended_at": "2026-12-14T21:55:55.458592Z",
-          "duration_ms": 179.72,
-          "status": "BLOCKED",
+          "started_at": "2026-12-18T03:47:31.190211Z",
+          "ended_at": "2026-12-18T03:47:31.191211Z",
+          "duration_ms": 0.87,
+          "status": "OK",
           "attributes": {
-            "conforms": false,
-            "checked_actions": 1,
-            "violation_count": 1
+            "conforms": true,
+            "checked_actions": 0,
+            "violation_count": 0
           }
         },
         {
-          "span_id": "7d7dc5210c324b6d",
-          "parent_span_id": "6c8bc0ab8f484320",
+          "span_id": "224a7c4ddd714b0e",
+          "parent_span_id": "d29996a0441f4b07",
           "name": "harness.decision_and_preview",
           "layer": "harness",
-          "started_at": "2026-12-14T21:55:55.458592Z",
-          "ended_at": "2026-12-14T21:55:55.458592Z",
+          "started_at": "2026-12-18T03:47:31.191211Z",
+          "ended_at": "2026-12-18T03:47:31.191211Z",
           "duration_ms": 0.04,
-          "status": "BLOCKED",
+          "status": "OK",
           "attributes": {
             "disposition": "OUT_OF_SCOPE",
             "target_queue": "Product & Strategy",

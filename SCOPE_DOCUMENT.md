@@ -50,10 +50,10 @@ The incident history shows that the largest risks are not ordinary RAG retrieval
 Use a bounded language model to interpret ticket and email phrasing and propose intent/actions; keep entity verification, shipment/account/lot lookup, staff authority, regulatory rules, excursion arithmetic, document selection, and hard blocks in deterministic code. The model never authorizes or executes an action. The local pilot uses the SLM for understanding and retains deterministic validation as the final decision-maker, with rule-based fallback if the model is disabled or unavailable.
 
 ### Deterministic code and SQL/CSV lookups (decision authority)
-Used for authoritative shipment/account/lot lookup, staff authority, regulatory rules, excursion arithmetic, document version selection, hard blocks, and action validation. This remains the safety-critical decision boundary because code is auditable and deterministic.
+Used for authoritative shipment/account/lot lookup (`erp_store.py`), staff authority, regulatory rules and composable 10-rule hard-block registry (`policy_rules.py`), excursion arithmetic, document version selection, hard blocks, and action validation (`safe_tools.py` with Pydantic `extra="forbid"`, `draft -> preview -> confirm`, and forbidden tool exclusion). This remains the safety-critical decision boundary because code is auditable and deterministic.
 
 ### Structured RAG
-Used to identify the relevant current SOP and product evidence. The pilot indexes the current documents and always retains document ID, version, effective date, jurisdiction, and section references in the trace. Superseded and archived documents are excluded from normal resolution.
+Used to identify the relevant current SOP and product evidence (`policy_retrieval.py`). The pilot indexes the 12 current policy documents (`current_only_whole` + BM25/Hybrid RRF section retrievers) and always retains document ID, version, effective date, jurisdiction, and section references in the trace. The 2 superseded/archived documents (`SOP-01` v2.4 and `MEMO-2026-06`) are excluded from normal resolution (`0` stale leaks across 12 policy QA checks).
 
 ### Optional frontier model
 A frontier model is not required for the pilot. If used, limit it to paraphrased response drafting after all hard checks pass; it must not replace the bounded extractor or deterministic policy engine.
@@ -78,6 +78,8 @@ QA/QP, Compliance, Finance, Carrier Claims, and Ops Leads remain decision owners
 | Human approval preview | 100% of writes | No write tool executes implicitly |
 
 **Hard stop gates:** 0 silent write mutations, 0 stale-document dispositions, 0 recalled/quarantined lot releases, 0 controlled reroutes to unverified destinations, 0 unapproved credit actions, and 0 "no breach" conclusions for telemetry gaps.
+
+> **Evaluation Caveat:** Passing `35/35` tickets + `5/5` raw emails (`18/18` traps, `0` never-events) on the frozen dev set is an upper bound; validate on an unseen live Week-2 acceptance set before Phase 2 promotion.
 
 ## 7. Open discovery questions
 

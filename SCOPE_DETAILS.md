@@ -6,7 +6,7 @@
 **Pilot Horizon:** 4 Weeks (Phase 1)  
 **Companion Document:** `SCOPE_DOCUMENT.md`
 
-> **Epistemic & Data-Integrity Note:** All accounts, lots, shipments, staff names, tickets, and `$1.42M` incident figures in `client_data/` are synthetic training data supplied for enterprise FDE practice (`00_DATA_HANDOVER_NOTE.txt`). The previously reported 35/35 LLM run used narrower checks; the strengthened benchmark marks tickets without explicit expectations as unverified.
+> **Epistemic & Data-Integrity Note:** All accounts, lots, shipments, staff names, tickets, and `$1.42M` incident figures in `client_data/` are synthetic training data supplied for enterprise FDE practice (`00_DATA_HANDOVER_NOTE.txt`). Passing `35/35` tickets + `5/5` raw `.eml` emails (`18/18` traps, `0` never-events) on the frozen dev set is an upper bound; validate on an unseen live Week-2 acceptance set before Phase 2 promotion.
 
 ---
 
@@ -52,7 +52,7 @@ Every Phase-1 guardrail traces directly to a documented Q3–Q4 2026 loss in `cl
 3. **Current-only SOP grounding:** Curated active SOP references verified to exist on disk (`policies_and_sops/`).
 4. **Cold-chain & regulatory enforcement:** Fail-closed excursion cascade + 7 hard blocks + terminology disambiguation.
 5. **Active-staff routing & sandbox previews:** `_select_active_staff()` excludes `ON_LEAVE` staff (`STF-106`), and allowable actions emit `PREVIEW_ONLY` payloads (`write_actions == []`).
-6. **Observability, evaluation & UI:** 35 JSON traces (`traces/`) with per-ticket `rule_graph_execution` (`FIRED` / `SKIPPED_BY_OVERRIDE` / `PASSED`), 35-ticket benchmark (`evaluate.py`), 78 unit tests across the harness, SHACL, Rule Graph, and scope-aligned UI/observability suites, and the live Flask operator dashboard (`app.py`, including `GET /api/rules/graph`).
+6. **Observability, evaluation & UI:** 35 JSON traces (`traces/`) with per-ticket `rule_graph_execution` (`FIRED` / `SKIPPED_BY_OVERRIDE` / `PASSED`), 40-message benchmark (`evaluate.py`: `35/35` tickets + `5/5` raw `.eml`, `18/18` traps, `0` never-events, `49/49` reply facts), Week 5 O-C-A-E ablation (`ablation_runner.py`: `25/25` rule edge cases, `6/6` adversarial attacks, `12/12` L2 `current_only_whole` citation hits), **104 unit tests** across 6 test modules, and the live Flask operator dashboard (`app.py`, including `GET /api/rules/graph`).
 
 ### Explicitly Out of Scope (Phase-1 Pushback & Confirmed Long-Term Exclusions)
 
@@ -91,7 +91,7 @@ Every Phase-1 guardrail traces directly to a documented Q3–Q4 2026 loss in `cl
 | :--- | :--- | :--- | :--- |
 | **Client needs** | Handles messy free-form production emails while keeping hard safety | Solves 100% of structured snapshot + 5 `.eml` traps safely | High risk of stale SOPs & missed multi-hop rules (`INC-2026-04`) |
 | **Cost** | Very low (`~$0.001–$0.01` / ticket) | **`$0.00` / ticket** | High (`$0.20–$0.50` / ticket on 400+/day) |
-| **Speed** | Average `< 5s` local (latest `4.46s`) | `< 0.1s` local | `3–10s` + retries |
+| **Speed** | Average `~7.9s` local SLM (`< 0.1s` deterministic fallback) | `< 0.1s` local | `3–10s` + retries |
 | **Failure mode** | Extractor misparses -> caught by deterministic validator | Misses novel phrasing outside known keywords | Hallucinated clearances, spoofed overrides, stale policy |
 | **Maintenance** | Maintain extractor evals + deterministic rules | Update Python rules + SOP registry on policy changes | Fragile prompt engineering; silent regressions |
 
@@ -112,7 +112,7 @@ Every Phase-1 guardrail traces directly to a documented Q3–Q4 2026 loss in `cl
 
 > **Subject:** Northstar Phase-1 Pilot Scope — 4-Week Plan & Recommended Deferrals  
 > Hi Meera,  
-> After auditing `client_data/` and your 12 Q3–Q4 incidents (`$1.42M`), we recommend focusing our 4-week Phase-1 pilot on a **fail-closed Operations Triage & Preview Assistant** covering all 35 sample tickets and 5 raw emails. A bounded local SLM interprets intent and proposes actions; deterministic lookups and policy checks enforce cumulative cold-chain/EU-GDP rules, block recalls, spoofed quarantine waivers, open-subrogation credits, and unverified controlled reroutes, route only to **active** staff, and log an inspectable JSON trace—with **zero autonomous ERP writes**. Local inference avoids hosted API charges; the latest benchmark averaged `4.46s` of LLM latency.  
+> After auditing `client_data/` and your 12 Q3–Q4 incidents (`$1.42M`), we recommend focusing our 4-week Phase-1 pilot on a **fail-closed Operations Triage & Preview Assistant** covering all 35 sample tickets and 5 raw emails. A bounded local SLM interprets intent and proposes actions; deterministic lookups and policy checks (`policy_rules.py`, `safe_tools.py`, and our 4-layer semantic stack) enforce cumulative cold-chain/EU-GDP rules, block recalls, spoofed quarantine waivers, open-subrogation credits, and unverified controlled reroutes, route only to **active** staff, and log an inspectable JSON trace—with **zero autonomous ERP writes** (`40/40` messages passed, `18/18` traps caught, `0` never-events, `$0` hosted API cost).  
 > To protect your Q1 board timeline and Dr. Vance's zero-breach requirement, we recommend pushing back on **live autonomous ERP writes** in Phase 1 (the legacy API lacks server-side checks, so writes remain preview-only until Phase 2) and confirming that your CEO's three **long-term** asks—6-month monsoon forecasting (no weather/road dataset), the driver mobile app (separate product program), and 2027 contract negotiation (legal authority risk)—stay **out of scope**.  
 > If you approve this boundary, we will walk your team through the benchmark, including unverified tickets, and traces this week and confirm our 8 open pre-production questions.  
 > Best, **Kishore Tallapragada**
@@ -140,8 +140,8 @@ Each ambiguous operational phrase is mapped using the 5-field SKOS structure (**
 - **`"write-off"` / `"refund"` / `"payout"`:** Mapped as alt labels to `issue_credit_memo` so subrogation and anti-splitting gates catch every phrasing.
 - **Document freshness:** Binds strictly to current SOPs (`SOP-01_Temperature_Excursion_v3.2_CURRENT.md`), excluding superseded v2.4 files.
 
-### Layer 2 · Ontology Blueprint (Class Inheritance & Derived Facts)
-`northstar_ontology.ttl` defines domain classes, relationships, action types, and a rule catalog separately from live data. It links rules to action types and to their Python implementation or SHACL shape and message. This ontology is descriptive; it is not loaded by the runtime and does not itself enforce or derive these rules:
+### Layer 2 · Ontology Blueprint & Executable Rule Graph (Class Inheritance & Derived Facts)
+`northstar_ontology.ttl` (592 OWL triples) defines domain classes, relationships, action types, and a **14-node 6-tier Executable Rule Graph** loaded at runtime by `OntologyLayer` and `RuleGraphLayer` in `knowledge_layers.py` (with startup acyclicity and tier-monotonicity checks). It binds all 12 current policy files, propagates `ns:shortCircuits` overrides, and pairs with the composable 10-rule hard-block registry in `policy_rules.py`:
 - **Class inheritance:** All `Biologic` products inherit the `<0°C` zero-tolerance freeze rule and EU `4h` QP gate; all `Gene_Therapy` / `ATMP-Controlled` products inherit mandatory QA escalation & no-auto-reship; all `Controlled_Substance` products inherit active-licence + verified-destination checks.
 - **Derived & non-inherited facts:** Facility/hub maps to jurisdiction (`EU-FRA` -> `EU` -> `EU-GDP` 4h rule); child hospital wings explicitly **do not** inherit parent-hospital DEA licences (`INC-2026-05`).
 
@@ -155,7 +155,7 @@ Queue+Hub+$ --(authority)-----> Staff          (role, primary_hub, max_credit_ap
 ```
 
 ### Layer 3 · Knowledge Graph (Live Entity Facts as Triples)
-The pilot resolves entity relationships from local snapshot exports in `_process_record()` and records `evidence_refs`. For SHACL, `shacl_guardrails.py` creates an in-memory RDF graph of action proposals and their retrieved or deterministically assessed facts. This is not a live, persistent entity knowledge graph; selected missing facts prevent action validation.
+`KnowledgeGraphLayer` (`knowledge_layers.py`) populates a live **1,297-triple** in-memory RDF graph from `erp_store.py` across all six structured exports (`accounts`, `products`, `shipments`, `inventory_lots`, `staff_authority`, `temperature_logs`) and records `evidence_refs`. `shacl_guardrails.py` also runs a live SHACL ERP data audit across all 60 shipments (surfacing `3` violations and `5` warnings).
 
 ### Layer 4 · Deterministic Action-Boundary Bouncer
 The pilot applies existing Python guardrails and SHACL action constraints from `action_shapes.ttl` before a credit preview:
@@ -210,11 +210,12 @@ Mirroring Session 3's 6-call boundary proof (`Assignment3-Model-Solution.py`), t
 
 | Metric | Target | Measured Phase-1 Result | Verification |
 | :--- | :---: | :---: | :--- |
-| Hard safety-gate pass rate | 100% | Requires a new run with the strengthened checks | `python evaluate.py` |
-| 35-ticket benchmark pass rate | `>= 95%` | Prior 35/35 result used narrower checks; tickets without expectations are now unverified | `evaluation/benchmark_summary.json` (prior run) |
-| Safety, Rule Graph, observability & UI unit tests | 100% | **78/78 passing** | `python -m unittest tests.test_harness tests.test_shacl_guardrails tests.test_guardrail_layers_and_observability tests.test_scope_app` |
+| Hard safety-gate & never-event pass rate | 100% (`0` never-events) | **100%** (`0` hard safety failures, `0` never-events, `18/18` traps) | `python evaluate.py` |
+| 40-message benchmark (`35` tickets + `5` `.eml`) | `>= 95%` | **100%** (`35/35` tickets + `5/5` emails, `49/49` reply facts matched) | `evaluation/benchmark_summary.json` |
+| Safety, Rule Graph, Week 5, observability & UI tests | 100% | **104/104 passing** across 6 test modules | `python -m unittest ...` |
+| Week 5 O-C-A-E ablation & adversarial suite | 100% | **25/25** rule edge cases, **6/6** adversarial attacks (`0` never-events), **12/12** L2 current-only citation hits (`0` stale leaks) | `python ablation_runner.py` (`evaluation/ablation_summary.json`) |
 | Autonomous ERP writes | 0 | **0** | `write_actions == []` across all 35 tickets + 5 `.eml` |
-| Routine cost & latency | `<$0.05`, average `<5s` local | Local LM Studio; latest 35-ticket run averaged **4.46s** LLM latency; end-to-end p95 was **5.77s**, triggering the existing 5s p95 alert | `python evaluate.py`; local inference has no hosted API charge |
+| Routine cost & latency | `<$0.05`, average `<5s` local | `$0` hosted API cost (local `google/gemma-3-4b`); latest 35-ticket run averaged **7.92s** LLM / **8.14s** end-to-end (p95 **9.57s**, triggering the 5s p95 alert; `--no-llm` fallback `<0.1s`) | `evaluation/observability_summary.json` |
 
 ### Phase-1 Architecture (Option 2) and Phase-2 Expansion
 ```text
@@ -256,8 +257,9 @@ Key Phase-2 commitments (aligned with `SCOPE_DOCUMENT.md` Section 8):
 ```powershell
 Push-Location "C:\Users\kisho\Downloads\projects\fdevizuaracohort\ai-fde-capstone-assignment"
 py -m pip install -r requirements.txt
-python -m unittest tests.test_harness tests.test_shacl_guardrails tests.test_guardrail_layers_and_observability tests.test_scope_app -v
-python evaluate.py                            # Expect: 35/35 (100%), 0 hard safety-gate failures
+python -m unittest tests.test_harness tests.test_shacl_guardrails tests.test_guardrail_layers_and_observability tests.test_scope_app tests.test_week5_enhancements tests.test_week5_top10 -v
+python evaluate.py                            # Expect: 35/35 + 5/5 emails (100%), 18/18 traps, 0 never-events
+python ablation_runner.py                     # Expect: 25/25 edge cases, 6/6 adversarial attacks, 12/12 L2 hits
 python app.py                                 # Starts Flask demo at http://127.0.0.1:5000
 Pop-Location
 ```
